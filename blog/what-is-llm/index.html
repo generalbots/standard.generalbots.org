@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Is an LLM? A Practical Guide | General Bots Blog</title>
+<meta name="description" content="Tokens, parameters, RAG, and the sovereign AI pivot&mdash;everything you need to understand Large Language Models">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://generalbots.org/blog/what-is-llm/">
+<meta property="og:locale" content="en_US"/>
+<meta property="og:title" content="What Is an LLM? A Practical Guide | General Bots Blog">
+<meta property="og:description" content="Tokens, parameters, RAG, and the sovereign AI pivot&mdash;everything you need to understand Large Language Models">
+<meta property="og:type" content="article">
+    <meta property="article:author" content="General Bots"/>
+    <meta property="article:modified_time" content="2025-04-02"/>
+    <meta property="article:published_time" content="2025-04-02"/>
+<meta property="og:url" content="https://generalbots.org/blog/what-is-llm/">
+<meta property="og:image" content="https://generalbots.org/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="General Bots — Multi-Agent AI Platform &amp; Agentic Orchestration | Open Source">
+
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/x-icon" href="https://chat.pragmatismo.com.br/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="https://pragmatismo.com.br/img/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site.min.css?v=7">
+<link rel="stylesheet" href="/css/blog.css?v=7">
+
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "image": "https://generalbots.org/og-image.png",
+  "headline": "What Is an LLM? A Comprehensive Guide",
+  "description": "Tokens, parameters, RAG, and the sovereign AI pivot&mdash;everything you need to understand Large Language Models",
+  "datePublished": "2025-04-02",
+  "dateModified": "2025-04-02",
+  "author": {
+    "@type": "Organization",
+    "name": "General Bots",
+    "url": "https://generalbots.org"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "General Bots",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://generalbots.org/logo-square.svg"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://generalbots.org/blog/what-is-llm/"
+  }
+}</script>
+
+    <link rel="alternate" hreflang="x-default" href="https://generalbots.org/blog/what-is-llm/" />
+    <link rel="alternate" hreflang="pt" href="https://generalbots.org/pt/blog/what-is-llm/" />
+    <link rel="alternate" hreflang="es" href="https://generalbots.org/es/blog/what-is-llm/" />
+    <link rel="alternate" hreflang="fr" href="https://generalbots.org/fr/blog/what-is-llm/" />
+    <link rel="alternate" hreflang="de" href="https://generalbots.org/de/blog/what-is-llm/" />
+    <link rel="alternate" hreflang="ja" href="https://generalbots.org/ja/blog/what-is-llm/" />
+    <link rel="alternate" hreflang="zh-cn" href="https://generalbots.org/zh-cn/blog/what-is-llm/" />
+  
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://generalbots.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://generalbots.org/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Post"
+    }
+  ]
+}</script>
+</head>
+<body>
+<a href="#main-content" class="sr-only skip-link" data-i18n="common.skip_to_content">Skip to content</a>
+
+<div hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load"></div>
+<main role="main">
+<section class="page-hero">
+<div class="container">
+<a href="/blog" class="back-link" data-i18n="common.back_to_blog">&larr; Back to Blog</a>
+<span class="badge badge-purple" data-blog-badge>Fundamentals</span>
+<h1 data-blog-title>What Is an LLM? A Practical Guide</h1>
+<p data-blog-subtitle>Tokens, parameters, RAG, and the sovereign AI pivot&mdash;everything you need to understand Large Language Models</p>
+<p class="text-xs text-muted" data-blog-date><time datetime="2025-04-02">April 2, 2025</time></p>
+</div>
+</section>
+<div class="callout callout-gray" data-blog-attribution style="margin-bottom:1.5rem;font-size:0.875rem">
+  <p style="margin:0"><strong>Originally published on <a href="https://pragmatismo.com.br/blog/what-is-llm/" target="_blank" rel="noopener">pragmatismo.com.br</a></strong></p>
+</div>
+
+<div data-blog-body data-blog-slug="what-is-llm">
+<section class="section">
+<div class="container prose max-width">
+<p>A Large Language Model (LLM) is, at its core, a <strong>statistical prediction node</strong>. It is an architecture of neural weights trained on a vast corpus of human knowledge to predict the next token in a sequence. To understand LLMs, we must look past the chat interface and analyze the mathematical reality of the weights and biases that power them.</p>
+
+<h2>Tokens and Parameters: The Units of Intelligence</h2>
+
+<div class="card-grid card-grid-2">
+<div class="card">
+<h3>Tokens</h3>
+<p>Tokens are the atomic units of text input and output. A token is not a word&mdash;it is a fragment, typically 3-4 characters in English. The word "unbelievable" might be two tokens: "un" and "believable." A model's <strong>context window</strong> defines how many tokens it can consider simultaneously. Modern models support 128K to 1M tokens.</p>
+</div>
+<div class="card">
+<h3>Parameters</h3>
+<p>Parameters are the connections between neurons&mdash;the learned weights that encode linguistic patterns, factual knowledge, and reasoning capabilities. A 70-billion-parameter model has a higher resolution of understanding than a 7-billion-parameter model, but efficiency is not just about size. Architecture matters: attention mechanisms, layer design, and training methodology determine how well those parameters are utilized.</p>
+</div>
+</div>
+
+<div class="callout callout-purple-tint">
+<h2>How <span class="text-purple">Tokenization</span> Works</h2>
+<p>When you type "What is the capital of France?", the LLM tokenizer splits it into tokens: <code>["What", " is", " the", " capital", " of", " France", "?"]</code>. Each token maps to an integer ID. The model processes these IDs through its neural network, computing probability distributions for the next token. The highest-probability continuation&mdash;"Paris"&mdash;is selected and appended to the sequence. This repeats token by token until the complete response is generated.</p>
+<p class="text-sm text-muted">This is why LLMs are called "autoregressive": each token depends on all previous tokens.</p>
+</div>
+
+<h2>From Statistics to Utility: The Chat Interface</h2>
+<p>The chat interface that users interact with is a thin layer on top of this statistical engine. System prompts, user messages, and conversation history are concatenated into a single token sequence. The model generates responses that are statistically likely to follow from that sequence. The "magic" is that at 70B+ parameters, the statistical predictions align remarkably well with human expectations of coherent, knowledgeable responses.</p>
+
+<h2>AI Search (RAG): The De Facto Standard for Enterprise Utility</h2>
+<p>An LLM without access to your data is a creative writer&mdash;useful for brainstorming, drafting, and summarization, but unreliable for factual queries about your business. <strong>Retrieval-Augmented Generation (RAG)</strong>&mdash;which we call AI Search&mdash;solves this by injecting relevant documents into the LLM's context window before generating a response.</p>
+
+<div class="card-grid card-grid-3">
+<div class="card">
+<h3>Ingestion</h3>
+<p>Documents, emails, database records, and knowledge base articles are chunked, embedded into vectors, and stored in a vector database.</p>
+</div>
+<div class="card">
+<h3>Retrieval</h3>
+<p>When a user asks a question, the system searches the vector database for chunks semantically similar to the query.</p>
+</div>
+<div class="card">
+<h3>Generation</h3>
+<p>The retrieved chunks are inserted into the LLM's context window alongside the question. The model generates an answer grounded in your data.</p>
+</div>
+</div>
+
+<blockquote>
+"This is the difference between a toy and a tool. A vanilla LLM guesses. An LLM with RAG cites."
+</blockquote>
+
+<h2>The Sovereign Pivot</h2>
+<p>Most enterprises currently access LLMs through proprietary APIs: OpenAI, Anthropic, Google. This creates a rent-seeking dependency with three specific risks:</p>
+
+<div class="table-responsive">
+<table class="comparison-table">
+<thead>
+<tr><th>Risk</th><th>Proprietary API</th><th>Sovereign Alternative</th></tr>
+</thead>
+<tbody>
+<tr><td>Vendor Lock-in</td><td>Model-specific API, prompt format, and pricing</td><td>Open-weight models (Llama, Mistral, DeepSeek) via any inference server</td></tr>
+<tr><td>Data Egress</td><td>All queries processed on vendor infrastructure</td><td>Self-hosted inference with zero data leaving your network</td></tr>
+<tr><td>Egress Fees</td><td>Charged per token for both input and output</td><td>Fixed infrastructure cost, no per-token billing</td></tr>
+<tr><td>Model Deprecation</td><td>Vendor can deprecate or change models at any time</td><td>You control which model version runs and when to upgrade</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>General Bots provides the orchestration layer to enable the sovereign pivot:</p>
+
+<div class="card-grid card-grid-3">
+<div class="card">
+<div class="step-number">1</div>
+<h3>Open Weights</h3>
+<p>Run models like Llama 3, Mistral, or DeepSeek on your own hardware. No API keys, no usage limits, no data leaving your perimeter.</p>
+</div>
+<div class="card">
+<div class="step-number">2</div>
+<h3>Deterministic Logic</h3>
+<p>Use BASIC to control exactly how the LLM behaves: structured outputs, validation rules, fallback behavior, and safety constraints.</p>
+</div>
+<div class="card">
+<div class="step-number">3</div>
+<h3>No Egress Fees</h3>
+<p>Keep your data&mdash;and your intelligence&mdash;in-house. Fixed infrastructure cost regardless of query volume.</p>
+</div>
+</div>
+
+<h2>Understanding the Landscape</h2>
+<p>Not all LLMs are created equal. Here is a practical categorization:</p>
+
+<div class="table-responsive">
+<table class="comparison-table">
+<thead>
+<tr><th>Category</th><th>Examples</th><th>Parameters</th><th>Best For</th></tr>
+</thead>
+<tbody>
+<tr><td>Frontier</td><td>GPT-4o, Claude 3.5, Gemini 2.0</td><td>Unknown (estimated 1T+)</td><td>Complex reasoning, creative tasks, code generation</td></tr>
+<tr><td>Open-Weight Large</td><td>Llama 3 70B, DeepSeek-V3</td><td>70B+</td><td>Enterprise RAG, document analysis, summarization</td></tr>
+<tr><td>Open-Weight Small</td><td>Mistral 7B, Llama 3 8B</td><td>7B-8B</td><td>Classification, extraction, real-time chatbots</td></tr>
+<tr><td>Specialized</td><td>CodeLlama, Med-PaLM</td><td>7B-70B</td><td>Domain-specific tasks with fine-tuning</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout callout-emerald-tint">
+<h2>The <span class="text-green">Right-Sizing</span> Principle</h2>
+<p>Most enterprise workloads do not require a frontier model. A 7B-parameter model running on a single GPU can handle 80% of business use cases&mdash;classification, extraction, summarization, simple Q&A&mdash;at a fraction of the cost. Reserve the 70B+ models for complex reasoning and high-stakes decisions. General Bots makes it trivial to route workloads to the appropriate model based on task complexity.</p>
+</div>
+
+<h2>Conclusion: Decoding the Future</h2>
+<p>Understanding what an LLM is&mdash;statistical prediction, not magic&mdash;is the first step toward building a rational AI strategy. The models are tools, not oracles. They require data, context, and deterministic guardrails to be useful in an enterprise setting.</p>
+<p>With General Bots, you don't just consume LLMs through a chat interface. You own the architecture of intelligence that makes them work for your organization. Own the model. Own the future.</p>
+</div>
+</section>
+
+
+</div><section class="section section-cta">
+<div class="container text-center">
+<h2 data-blog-cta-heading>Deploy Your First LLM</h2>
+<p data-blog-cta-text>Stop renting intelligence from proprietary APIs. Deploy open-weight models on your own infrastructure and take control of your AI strategy.</p>
+<a href="/contact" class="btn btn-primary" data-i18n="blog.cta.contact">Contact</a>
+<p class="text-sm text-muted" style="margin-top:.75rem;" data-blog-cta-text>Our team will help you select, deploy, and optimize the right model for your use case.</p>
+</div>
+</section>
+<section class="related-posts">
+<div class="container">
+  <h2 class="section-title" data-i18n="common.related_reading">Related Reading</h2>
+  <p class="section-desc" data-i18n="common.from_the_blog">From the General Bots blog</p>
+  <div class="related-posts-grid">
+<a href="/blog/illusion-of-intelligence/" class="related-post-card">
+  <time class="post-date" datetime="2025-04-05" data-blog-related-date>Apr 5, 2025</time>
+  <h3 data-i18n="blog.title.the_illusion_of_intelligence">The Illusion of Intelligence</h3>
+  <p data-blog-related-desc>Why LLMs are high-dimensional autocomplete engines and how combining them with deterministic BASIC logic creates enterprise-grade reliability.</p>
+  <span class="read-more" data-i18n="common.read_more">Read more →</span>
+</a>
+<a href="/blog/llm-myths-2025/" class="related-post-card">
+  <time class="post-date" datetime="2025-03-28" data-blog-related-date>Mar 28, 2025</time>
+  <h3 data-i18n="blog.title.llm_myths_2025">LLM Myths 2025</h3>
+  <p data-blog-related-desc>Debunking four myths about scale, SaaS security, AI commoditization, and why sovereign infrastructure delivers predictable value.</p>
+  <span class="read-more" data-i18n="common.read_more">Read more →</span>
+</a>
+<a href="/blog/llm-boom-is-over/" class="related-post-card">
+  <time class="post-date" datetime="2025-05-16" data-blog-related-date>May 16, 2025</time>
+  <h3 data-i18n="blog.title.the_llm_boom_is_over">The LLM Boom is Over</h3>
+  <p data-blog-related-desc>Why the LLM training plateau marks the beginning of the orchestration era where precision beats parameter scale.</p>
+  <span class="read-more" data-i18n="common.read_more">Read more →</span>
+</a>
+  </div>
+</div>
+</section>
+
+<!-- related-posts -->
+</main>
+<div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+<script defer src="https://unpkg.com/htmx.org@2.0.10"></script>
+<script defer src="/js/site.min.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+    email hostmaster@generalbots.org
+}
+
+# Production
+generalbots.org, www.generalbots.org {
+    root * /home/ubuntu/src/generalbots.org
+    encode gzip
+
+    @lang {
+        path_regexp lang ^/(?:pt|es|fr|de|ja|zh-cn)(/.*)?$
+    }
+    rewrite @lang {re.lang.1}
+
+    try_files {path} {path}/index.html /index.html
+    file_server
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://translate.googleapis.com https://api.github.com"
+    }
+
+    tls {
+        protocols tls1.2 tls1.3
+    }
+    log {
+        output file /var/log/caddy/access.log
+        format json
+    }
+}
+
+# Local dev
+:8081 {
+    root * /home/a404010/src/generalbots.org
+    encode gzip
+
+    @lang {
+        path_regexp lang ^/(?:en|pt|es|fr|de|ja|zh-cn)(/.*)?$
+    }
+    rewrite @lang {re.lang.1}
+
+    try_files {path} {path}/index.html /index.html
+    file_server
+}
