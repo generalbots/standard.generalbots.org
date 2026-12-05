@@ -162,8 +162,14 @@ const COMMON = {
 };
 
 const used = {};
+const changed = new Set();
 function add(key, value) {
-  if (!(key in EN)) EN[key] = value;
+  if (!(key in EN)) {
+    EN[key] = value;
+  } else if (key.startsWith('apppages.') && EN[key] !== value) {
+    EN[key] = value;
+    changed.add(key);
+  }
   used[key] = EN[key];
   return key;
 }
@@ -271,6 +277,7 @@ function page(app) {
   const heroLeadKey = add(`appfacts.${app.id}.summary`, app.lead);
   const statusAudience = app.audiences.join(', ');
   const overview = [
+    ...(app.overview ? [p(app.id, app.overview, 'overview_app')] : []),
     p(app.id, `${app.title} is part of the ${app.category} group in General Bots. Its audited inventory contains ${app.features.length} app-specific capabilities: ${app.shipped_count} documented as shipped and ${app.partial_count} marked Partial. The app is owned by the ${app.owner} team and opens at ${app.route} inside the suite.`, 'overview_p1'),
     p(app.id, `It is designed for ${statusAudience}. The page below connects that product role to concrete workflows, configuration dependencies, API routes and operating limits instead of reducing the app to a short feature card.`, 'overview_p2'),
     `<p>${common('overview_source')}</p>`,
@@ -606,6 +613,7 @@ console.log('wrote apps directory');
 for (const lang of LANGS) {
   const file = path.join(ROOT, 'lang', `${lang}.json`);
   const catalog = JSON.parse(fs.readFileSync(file, 'utf8'));
+  for (const key of changed) delete catalog[key];
   for (const key of Object.keys(used)) {
     if (!(key in catalog)) catalog[key] = EN[key];
   }
