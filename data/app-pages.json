@@ -19828,133 +19828,155 @@
      "name": "Streaming real-time turns",
      "description": "Answers stream over a WebSocket connection with visible connection and reconnect states, rather than a request-and-wait page.",
      "status": "shipped",
-     "evidence": "botserver/src/main_module/routes/api_setup.rs; botui/ui/suite/chat/chat-websocket_a.js"
+     "evidence": "botserver/src/main_module/routes/api_setup.rs; botui/ui/suite/chat/chat-websocket_a.js",
+     "group": "converse"
     },
     {
      "name": "Public and private bot access",
      "description": "Access checks keep private bots and model configuration scoped to authorized users; sign-in requirements vary by deployment.",
      "status": "shipped",
-     "evidence": "botui/ui/suite/chat/chat-websocket_a.js::probeBotAccess; /api/bots/:bot_name/access"
+     "evidence": "botui/ui/suite/chat/chat-websocket_a.js::probeBotAccess; /api/bots/:bot_name/access",
+     "group": "converse"
     },
     {
      "name": "Up to ten conversation tabs",
      "description": "Ten conversations stay in a tab strip with per-tab session identity, overflow controls and arrow/Home/End keyboard navigation.",
      "status": "shipped",
-     "evidence": "botui/ui/suite/chat/modules/20_tabs.js; 21_tabs_events*.js"
+     "evidence": "botui/ui/suite/chat/modules/20_tabs.js; 21_tabs_events*.js",
+     "group": "converse"
     },
     {
      "name": "Persistent history management",
      "description": "List, rename, delete, truncate and lock or unlock server-side conversation history sessions.",
      "status": "shipped",
-     "evidence": "botserver/src/main_module/routes/chat_history.rs; chat_history_lock.rs"
+     "evidence": "botserver/src/main_module/routes/chat_history.rs; chat_history_lock.rs",
+     "group": "control"
     },
     {
      "name": "Markdown export and print",
      "description": "Export the transcript as Markdown, or print and save it as PDF through the browser; no server-side PDF engine is implied.",
      "status": "shipped",
-     "evidence": "botui/ui/suite/chat/chat-export.js::buildMarkdown, exportConversation, printConversation"
+     "evidence": "botui/ui/suite/chat/chat-export.js::buildMarkdown, exportConversation, printConversation",
+     "group": "create"
     },
     {
      "name": "Multiple attachments in one turn",
      "description": "Stage several files in one request, including PDFs and images, with extracted text and media notes where the engine supports them.",
      "status": "shipped",
-     "evidence": "botui/ui/suite/partials/chat.html #messageFile[multiple]; chat-staged-files.js"
+     "evidence": "botui/ui/suite/partials/chat.html #messageFile[multiple]; chat-staged-files.js",
+     "group": "create"
     },
     {
      "name": "Turn-based voice transcription",
      "description": "Record one utterance, send it as an audio attachment and receive a transcript-dependent answer; microphone permission is required.",
      "status": "shipped",
-     "evidence": "botui/ui/suite/chat/modules/76_voice.js; BotModels /api/speech/totext"
+     "evidence": "botui/ui/suite/chat/modules/76_voice.js; BotModels /api/speech/totext",
+     "group": "converse"
     },
     {
      "name": "Continuous duplex voice",
      "description": "Stream PCM voice with barge-in when the duplex service is available, with an explicit turn-based fallback when it is not.",
      "status": "shipped",
-     "evidence": "botserver/src/main_module/routes/speech_duplex.rs; modules/76_voice_duplex_*.js"
+     "evidence": "botserver/src/main_module/routes/speech_duplex.rs; modules/76_voice_duplex_*.js",
+     "group": "converse"
     },
     {
      "name": "Camera capture and media description",
      "description": "Capture one frame from a live camera preview or the native picker; image and video description require BotModels and browser permission.",
      "status": "shipped",
-     "evidence": "botui/ui/suite/chat/modules/77_camera*.js; turn_hooks/media.rs"
+     "evidence": "botui/ui/suite/chat/modules/77_camera*.js; turn_hooks/media.rs",
+     "group": "converse"
     },
     {
      "name": "Web search with dated sources",
      "description": "When Web is on, answers can include dated source chips and citations; when it is off, the page does not imply web grounding.",
      "status": "shipped",
-     "evidence": "modules/45_web_search_toggle.js; modules/30_citations.js; core/bot/pipeline/web_sources.rs"
+     "evidence": "modules/45_web_search_toggle.js; modules/30_citations.js; core/bot/pipeline/web_sources.rs",
+     "group": "research"
     },
     {
      "name": "Configured model tiers",
      "description": "Auto, Fast, Balanced and Quality are configured choices, not benchmark claims; the model picker discloses where the model runs.",
      "status": "shipped",
-     "evidence": "chat_handlers.rs::handle_chat_models; botui/ui/suite/chat/chat-model-picker.js"
+     "evidence": "chat_handlers.rs::handle_chat_models; botui/ui/suite/chat/chat-model-picker.js",
+     "group": "engine"
     },
     {
      "name": "Response-format switchers",
      "description": "Switch answers between table, infographic, cards, list, comparison, timeline, Markdown and chart modes where the runtime registers them.",
      "status": "shipped",
-     "evidence": "botui/ui/suite/chat/chat-switchers.js; BotBook “Response Format Switchers”"
+     "evidence": "botui/ui/suite/chat/chat-switchers.js; BotBook “Response Format Switchers”",
+     "group": "create"
     },
     {
      "name": "Rich Markdown, math and code",
      "description": "Render formatted Markdown, math and code blocks with copy affordances; model markup is sanitized rather than trusted.",
      "status": "shipped",
-     "evidence": "chat-render.js; chat-math.js; chat-code-ux.js; messages/30_sanitize.js"
+     "evidence": "chat-render.js; chat-math.js; chat-code-ux.js; messages/30_sanitize.js",
+     "group": "create"
     },
     {
      "name": "Allowlist sanitization and sandboxed artifacts",
      "description": "Model markup passes a fixed-point allowlist, and interactive artifact HTML runs in a sandbox without same-origin access.",
      "status": "shipped",
-     "evidence": "chat-sanitize.js; sanitize-manifest.json; chat-artifacts.js"
+     "evidence": "chat-sanitize.js; sanitize-manifest.json; chat-artifacts.js",
+     "group": "oversight"
     },
     {
      "name": "Artifact preview and Drive save",
      "description": "Detect Markdown, code, HTML and SVG artifacts, then copy, download, save to Drive or open SVG in Canvas.",
      "status": "shipped",
-     "evidence": "chat-artifacts.js; chat-artifact-overlay.js; core/bot/pipeline/output_publish/"
+     "evidence": "chat-artifacts.js; chat-artifact-overlay.js; core/bot/pipeline/output_publish/",
+     "group": "create"
     },
     {
      "name": "Document and media output choices",
      "description": "Request inline, document, image, audio, video or analysis output; Auto lets the engine decide where that output is supported.",
      "status": "shipped",
-     "evidence": "botui/ui/suite/chat/modules/46_chat_controls.js::MEDIA_TYPES"
+     "evidence": "botui/ui/suite/chat/modules/46_chat_controls.js::MEDIA_TYPES",
+     "group": "create"
     },
     {
      "name": "Agent work with visible consent",
      "description": "Agent work surfaces attachment, Drive, knowledge, API and tool steps, and pauses for an Allow or Deny decision where required.",
      "status": "shipped",
-     "evidence": "core/bot/pipeline/agent_turn.rs; crates/botconsent/src/api.rs; assistant-parity/06_consent_vm.js"
+     "evidence": "core/bot/pipeline/agent_turn.rs; crates/botconsent/src/api.rs; assistant-parity/06_consent_vm.js",
+     "group": "oversight"
     },
     {
      "name": "Per-person memory with an on/off switch",
      "description": "List, edit, delete or clear per-person memory and switch it off; values are sealed per person, with a local browser cache.",
      "status": "shipped",
-     "evidence": "crates/botsettings/src/settings_memory.rs; modules/50_memory.js"
+     "evidence": "crates/botsettings/src/settings_memory.rs; modules/50_memory.js",
+     "group": "control"
     },
     {
      "name": "Entity mentions and app actions",
      "description": "Reference people, records and apps in a turn and invoke registered actions that the caller’s role permits.",
      "status": "shipped",
-     "evidence": "chat-mentions.js; core/bot/pipeline/mentions.rs; api_catalog/"
+     "evidence": "chat-mentions.js; core/bot/pipeline/mentions.rs; api_catalog/",
+     "group": "research"
     },
     {
      "name": "Mobile intake sheet",
      "description": "At compact widths one + control opens Camera, Photos, File and Voice rows, and optional desktop panels are deferred.",
      "status": "shipped",
-     "evidence": "partials/chat.html #gbIntakeSheet; modules/79_intake_sheet.js; mobile_viewport.js"
+     "evidence": "partials/chat.html #gbIntakeSheet; modules/79_intake_sheet.js; mobile_viewport.js",
+     "group": "control"
     },
     {
      "name": "Keyboard and assistive technology",
      "description": "A message log, live status regions, labeled controls and roving tabindex support keyboard and screen-reader use.",
      "status": "shipped",
-     "evidence": "partials/chat.html role=log; modules/20_tabs.js"
+     "evidence": "partials/chat.html role=log; modules/20_tabs.js",
+     "group": "control"
     },
     {
      "name": "Local answer feedback",
      "description": "Votes and comments are stored in browser localStorage in this implementation; they are not sent to an analytics service.",
      "status": "shipped",
-     "evidence": "botui/ui/suite/chat/chat-feedback.js"
+     "evidence": "botui/ui/suite/chat/chat-feedback.js",
+     "group": "control"
     }
    ],
    "routes": [
@@ -20137,7 +20159,58 @@
    ],
    "partial_count": 0,
    "shipped_count": 22,
-   "overview": "Chat is the conversation surface of the suite: the assistant answers over a WebSocket connection, keeps conversation history and exposes tool and suggestion buttons as the turn proceeds."
+   "overview": "Chat is the conversation surface of the suite: the assistant answers over a WebSocket connection, keeps conversation history and exposes tool and suggestion buttons as the turn proceeds.",
+   "groups": [
+    {
+     "id": "converse",
+     "title": "Converse"
+    },
+    {
+     "id": "research",
+     "title": "Research and understand"
+    },
+    {
+     "id": "engine",
+     "title": "Choose the engine"
+    },
+    {
+     "id": "create",
+     "title": "Create and deliver"
+    },
+    {
+     "id": "oversight",
+     "title": "Act with oversight"
+    },
+    {
+     "id": "control",
+     "title": "Return and control"
+    }
+   ],
+   "hero_image": "/img/apps/chat/chat-conversation.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/chat/chat-conversation.webp",
+     "caption": "Sourced answer with dated source chips and inline citations",
+     "alt": "Chat conversation with a cited answer and source chips"
+    },
+    {
+     "image": "/img/apps/chat/chat-artifacts.webp",
+     "caption": "Two staged files and the artifact preview panel",
+     "alt": "Chat with two staged attachments and an artifact preview panel"
+    },
+    {
+     "image": "/img/apps/chat/chat-consent.webp",
+     "caption": "Agent activity and the workspace permission card",
+     "alt": "Chat showing workspace tool activity and a permission request card"
+    },
+    {
+     "image": "/img/apps/chat/chat-mobile-360.webp",
+     "caption": "Compact composer and the 360 px Camera/Photos/File/Voice sheet",
+     "alt": "Chat compact composer and intake sheet at 360 pixels"
+    }
+   ],
+   "gallery_note": "Four states captured from the shipped Chat client. Sample conversation, attachment, artifact and permission data are synthetic; source chips point to audited Rust and BotBook evidence.",
+   "screens_lead": "Four distinct states from the shipped Chat client: a sourced answer, staged files with an artifact preview, agent activity with a permission decision, and the 360 px intake sheet. Sample conversation data is synthetic."
   },
   {
    "number": 74,

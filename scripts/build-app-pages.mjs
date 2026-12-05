@@ -262,12 +262,15 @@ function page(app) {
   const metaDesc = add(`${key}.meta_description`, `${app.title}: ${app.shipped_count} shipped and ${app.partial_count} partial capabilities, with workflows, configuration, API routes, accessibility and limits for ${app.title} in General Bots.`);
   const ogDesc = EN[metaDesc];
   const statusLabel = app.status.startsWith('Supported') ? common('supported') : common('preview');
+  const customGroups = Array.isArray(app.groups) && app.groups.length ? app.groups : null;
   const groups = {};
   app.features.forEach((feature) => {
-    const group = classify(feature);
+    const group = customGroups && feature.group ? feature.group : classify(feature);
     (groups[group] ||= []).push(feature);
   });
-  const groupOrder = ['core', 'ai', 'collab', 'config', 'interop', 'governance'].filter((g) => groups[g]);
+  const groupOrder = customGroups
+    ? customGroups.map((g) => g.id).filter((g) => groups[g])
+    : ['core', 'ai', 'collab', 'config', 'interop', 'governance'].filter((g) => groups[g]);
   const featuredNames = app.features.slice(0, 3).map((f) => f.name);
   const config = configFeatures(app);
   const partial = app.features.filter((f) => f.status === 'partial');
@@ -305,8 +308,13 @@ function page(app) {
   ];
   const screenAlt = add(`${key}.screen_alt`, `${app.title} interface in the General Bots suite`);
   const routeCountText = add(`${key}.route_count`, app.routes.length ? `${app.routes.length} Rust-registered routes are documented for this app.` : 'No app-specific public Rust route was found for this app in the audited registrations.');
-  const screenshot = `/img/apps/${app.id}/screen.webp`;
+  const screenshot = app.hero_image || `/img/apps/${app.id}/screen.webp`;
   const ogImage = `/img/apps/${app.id}/og.webp`;
+  const gallery = Array.isArray(app.gallery) && app.gallery.length ? app.gallery : null;
+  const galleryNoteKey = app.gallery_note ? add(`${key}.gallery_note`, app.gallery_note) : 'app_page.screen_note';
+  const galleryNote = app.gallery_note || EN['app_page.screen_note'];
+  const screensLeadKey = app.screens_lead ? add(`${key}.screens_lead`, app.screens_lead) : 'app_page.screens_lead';
+  const screensLead = app.screens_lead || EN['app_page.screens_lead'];
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -332,7 +340,7 @@ function page(app) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.min.css?v=8">
 <link rel="stylesheet" href="/css/design-system.css">
-<link rel="stylesheet" href="/css/app-page.css?v=2">
+<link rel="stylesheet" href="/css/app-page.css?v=3">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
 <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/${app.id}/">
 ${LANGS.filter((l) => l !== 'pt' || true).map((l) => `<link rel="alternate" hreflang="${l}" href="https://standard.generalbots.org/${l}/${app.id}/">`).join('\n')}
@@ -410,15 +418,19 @@ ${[
 </section>
 <section class="app-section app-section--alt" id="screens">
 <div class="container">
-<div class="app-section-head"><div><p class="app-kicker" ${commonAttr('screens_kicker')}>${esc(EN['app_page.screens_kicker'])}</p>${h2(app.id, EN['app_page.screens_title'], 'screens_title', 'screens-title')}</div><p data-i18n="app_page.screens_lead">${esc(EN['app_page.screens_lead'])}</p></div>
-<div class="app-gallery">
-<figure class="app-shot"><img src="/img/apps/${app.id}/screen.webp" alt="${esc(app.title)}" data-i18n-attr="alt:${screenAlt}" width="1440" height="900" loading="lazy" decoding="async"><figcaption>${common('screen_primary')}</figcaption></figure>
+<div class="app-section-head"><div><p class="app-kicker" ${commonAttr('screens_kicker')}>${esc(EN['app_page.screens_kicker'])}</p>${h2(app.id, EN['app_page.screens_title'], 'screens_title', 'screens-title')}</div><p data-i18n="${screensLeadKey}">${esc(screensLead)}</p></div>
+<div class="${gallery ? 'app-gallery app-gallery--states' : 'app-gallery'}">
+${gallery ? gallery.map((item, i) => {
+  const ck = add(`${key}.gallery_${i}_caption`, item.caption);
+  const ak = add(`${key}.gallery_${i}_alt`, item.alt);
+  return `<figure class="app-shot"><img src="${esc(item.image)}" alt="${esc(item.alt)}" data-i18n-attr="alt:${ak}" width="1440" height="900" loading="lazy" decoding="async"><figcaption data-i18n="${ck}">${esc(item.caption)}</figcaption></figure>`;
+}).join('') : `<figure class="app-shot"><img src="/img/apps/${app.id}/screen.webp" alt="${esc(app.title)}" data-i18n-attr="alt:${screenAlt}" width="1440" height="900" loading="lazy" decoding="async"><figcaption>${common('screen_primary')}</figcaption></figure>
 <div class="app-gallery-stack">
 <figure class="app-shot"><img src="/img/apps/${app.id}/screen-detail-1.webp" alt="${esc(app.title)}" data-i18n-attr="alt:${screenAlt}" width="960" height="600" loading="lazy" decoding="async"><figcaption>${common('screen_nav')}</figcaption></figure>
 <figure class="app-shot"><img src="/img/apps/${app.id}/screen-detail-2.webp" alt="${esc(app.title)}" data-i18n-attr="alt:${screenAlt}" width="960" height="600" loading="lazy" decoding="async"><figcaption>${common('screen_content')}</figcaption></figure>
+</div>`}
 </div>
-</div>
-<p class="app-gallery-note" data-i18n="app_page.screen_note">${esc(EN['app_page.screen_note'])}</p>
+<p class="app-gallery-note" data-i18n="${galleryNoteKey}">${esc(galleryNote)}</p>
 </div>
 </section>
 <section class="app-section" id="capabilities">
@@ -432,11 +444,16 @@ ${[
 </div>
 <p class="app-empty-filter" id="capabilityEmpty" hidden data-i18n="app_page.no_matches">${esc(EN['app_page.no_matches'])}</p>
 <div class="app-capability-groups">
-${groupOrder.map((g) => `<section class="app-cap-group" data-cap-group aria-labelledby="cap-${g}"><header><h3 id="cap-${g}" data-i18n="${GROUP[g][0]}">${esc(GROUP[g][1])}</h3><span class="app-count">${esc(String(groups[g].length))}</span></header><div class="app-cap-list">${groups[g].map((f, i) => {
+${groupOrder.map((g) => {
+  const meta = customGroups ? customGroups.find((x) => x.id === g) : null;
+  const gk = meta ? add(`${key}.group_${g}`, meta.title) : GROUP[g][0];
+  const gt = meta ? meta.title : GROUP[g][1];
+  return `<section class="app-cap-group" data-cap-group aria-labelledby="cap-${g}"><header><h3 id="cap-${g}" data-i18n="${gk}">${esc(gt)}</h3><span class="app-count">${esc(String(groups[g].length))}</span></header><div class="app-cap-list">${groups[g].map((f, i) => {
   const nk = add(`${key}.feature_${slug(f.name)}`, f.name);
   const dk = add(`${key}.feature_${slug(f.name)}_desc`, f.description);
   return `<article class="app-cap" role="listitem" data-capability><h4><span data-i18n="${nk}">${esc(EN[nk])}</span><span class="app-state${f.status === 'partial' ? ' app-state--partial' : ''}" data-i18n="app_page.state_${f.status}">${esc(EN[`app_page.state_${f.status}`])}</span></h4><p data-i18n="${dk}">${esc(EN[dk])}</p></article>`;
-}).join('')}</div></section>`).join('')}
+}).join('')}</div></section>`;
+}).join('')}
 </div>
 </div>
 </section>
@@ -586,7 +603,7 @@ function directoryPage() {
 <link rel="icon" type="image/svg+xml" href="/logo.svg">
 <link rel="stylesheet" href="/css/site.min.css?v=8">
 <link rel="stylesheet" href="/css/design-system.css">
-<link rel="stylesheet" href="/css/app-page.css?v=2">
+<link rel="stylesheet" href="/css/app-page.css?v=3">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
 </head>
 <body class="app-page">
