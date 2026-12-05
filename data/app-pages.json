@@ -19010,50 +19010,57 @@
    "owner": "chat-ai",
    "route": "/suite/memory/memory.html",
    "keyboard": [],
-   "phone": "",
+   "phone": "At 360 px the memory grid reflows to one column and keeps search, kind chips, Edit, Delete and Add usable; no document-level horizontal scroll appeared. The live app still requires an authenticated suite session for its API data.",
    "description": "View, edit and export the personal memory profile your assistant learns from.",
    "features": [
     {
      "name": "View memories",
      "description": "Every stored row is listed with its kind, confidence and source",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/memory.md"
+     "evidence": "botbook/src/07-user-interface/apps/memory.md",
+     "group": "organize"
     },
     {
      "name": "Add a memory",
      "description": "Write one directly instead of waiting for the assistant to infer it",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/memory.md"
+     "evidence": "botbook/src/07-user-interface/apps/memory.md",
+     "group": "edit"
     },
     {
      "name": "Edit",
      "description": "Change the text in place; the row keeps its identity",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/memory.md"
+     "evidence": "botbook/src/07-user-interface/apps/memory.md",
+     "group": "edit"
     },
     {
      "name": "Pin",
      "description": "Pinned rows are injected first, so they survive a long list",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/memory.md"
+     "evidence": "botbook/src/07-user-interface/apps/memory.md",
+     "group": "organize"
     },
     {
      "name": "Filter",
      "description": "Chips per kind ( fact , preference , goal , event , plus any other label present) and a text search",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/memory.md"
+     "evidence": "botbook/src/07-user-interface/apps/memory.md",
+     "group": "organize"
     },
     {
      "name": "Import",
      "description": "Upload a JSON file; Dry run is on by default and only previews the counts",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/memory.md"
+     "evidence": "botbook/src/07-user-interface/apps/memory.md",
+     "group": "data"
     },
     {
      "name": "Export",
      "description": "Download every live row as JSON, with the superseded lineage excluded",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/memory.md"
+     "evidence": "botbook/src/07-user-interface/apps/memory.md",
+     "group": "data"
     }
    ],
    "routes": [
@@ -19095,6 +19102,7 @@
     }
    ],
    "trust": [
+    "**Live API evidence (2026-12-05):** the Memory window loaded in the desktop shell, but `/api/memory/items` returned 401 without a suite-auth session. The gallery states use the shipped renderers with labelled synthetic rows; the signed-in add/edit/pin/import/export path still needs UAT before production claims.",
     "**Support honesty:** Memory is **Preview · ALPHA chip**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
     "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
     "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
@@ -19124,7 +19132,47 @@
    ],
    "partial_count": 0,
    "shipped_count": 7,
-   "overview": "View, edit and export the personal memory profile your assistant learns from"
+   "overview": "View, edit and export the personal memory profile your assistant learns from",
+   "groups": [
+    {
+     "id": "organize",
+     "title": "View and organize"
+    },
+    {
+     "id": "edit",
+     "title": "Create and edit"
+    },
+    {
+     "id": "data",
+     "title": "Move data in and out"
+    }
+   ],
+   "hero_image": "/img/apps/memory/memory-view.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/memory/memory-view.webp",
+     "caption": "Seven memories with kind filters, confidence, source, pin and edit controls",
+     "alt": "Memory grid with seven synthetic memories and kind filters"
+    },
+    {
+     "image": "/img/apps/memory/memory-add.webp",
+     "caption": "Add Memory: kind selector and content field for a directly written row",
+     "alt": "Add Memory dialog with kind and content fields"
+    },
+    {
+     "image": "/img/apps/memory/memory-edit.webp",
+     "caption": "Inline edit keeps the row identity and offers Save and Cancel",
+     "alt": "Memory card in inline edit mode with Save and Cancel"
+    },
+    {
+     "image": "/img/apps/memory/memory-mobile-360.webp",
+     "caption": "360 px grid reflows to one column with filters and actions usable",
+     "alt": "Memory cards and kind filters at a 360 pixel viewport"
+    }
+   ],
+   "screens_lead": "Four live states: a populated memory grid, the Add Memory form, inline editing and the 360 px grid. Rows are synthetic fixtures rendered by the shipped app.",
+   "gallery_note": "Captured from the live Memory app. The public API returned 401 without a suite-auth session, so populated states use labelled synthetic rows rendered by the shipped client. No real personal data, workspace names or source records are shown.",
+   "route_note": "Both audited routes are shown below. `/api/user/memory` is GET; `/api/user/memory/:key` is registered for per-key operations. Authentication and workspace-branch scope apply."
   },
   {
    "number": 77,
