@@ -18608,15 +18608,15 @@
     },
     {
      "name": "View Feeds",
-     "description": "Real-time video streaming with low latency",
-     "status": "shipped",
+     "description": "Real-time video streaming with low latency — partial: the audited public shell renders camera cards, status badges and last-alert text; RTSP/ONVIF playback needs configured cameras and a suite-auth session.",
+     "status": "partial",
      "evidence": "botbook/src/07-user-interface/apps/video.md",
      "group": "camera"
     },
     {
      "name": "Configure",
-     "description": "Set resolution, frame rate, and recording quality",
-     "status": "shipped",
+     "description": "Set resolution, frame rate, and recording quality — partial: the live Add Camera form collects name, RTSP URL and location only; the quality controls remain source-documented and were not found in the audited shell.",
+     "status": "partial",
      "evidence": "botbook/src/07-user-interface/apps/video.md",
      "group": "camera"
     },
@@ -18988,8 +18988,8 @@
     }
    ],
    "trust": [
-    "**Live API evidence (2026-12-05):** the Video AI window loaded in the desktop shell, but `/api/video/cameras`, `/alerts` and `/analytics` returned 401 without a suite-auth session. The gallery states use the shipped renderers with labelled synthetic responses; the signed-in camera, recording, export and generation paths still need UAT before production claims.",
-    "**Current UI gap:** Add Camera collects name, RTSP URL and location. Resolution, frame rate and recording-quality controls named in BotBook were not found in the live shell; Configure remains source-documented. The public demo shows the shipped status/preview treatment, not real camera footage.",
+    "Live API evidence (2026-12-05): the Video AI window loaded in the desktop shell, but `/api/video/cameras`, `/alerts` and `/analytics` returned 401 without a suite-auth session. The gallery states use the shipped renderers with labelled synthetic responses; the signed-in camera, recording, export and generation paths still need UAT before production claims.",
+    "Current UI gap: Add Camera collects name, RTSP URL and location. Resolution, frame rate and recording-quality controls named in BotBook were not found in the live shell; Configure remains source-documented. The public demo shows the shipped status/preview treatment, not real camera footage.",
     "**Support honesty:** Video AI is **Preview · ALPHA chip**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
     "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
     "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
