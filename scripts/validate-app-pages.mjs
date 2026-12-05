@@ -1,0 +1,104 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-pages.json'), 'utf8'));
+const LANGS = ['en', 'pt', 'es', 'fr', 'de', 'ja', 'zh-cn', 'it', 'ko', 'ru'];
+const catalogs = Object.fromEntries(LANGS.map((lang) => [lang, JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', `${lang}.json`), 'utf8'))]));
+const en = catalogs.en;
+const errors = [];
+const warnings = [];
+const requiredSections = ['overview', 'screens', 'capabilities', 'workflows', 'settings', 'api', 'accessibility', 'mobile', 'limits', 'compare', 'related', 'faq'];
+const knownRoutes = new Set(['/hosting/', '/apps/', '/contact/', '/privacy/', '/terms/', '/security/', '/general-bots/']);
+let totalKeys = 0;
+let totalLinks = 0;
+
+function error(app, message) { errors.push(`${app || 'global'}: ${message}`); }
+function warning(app, message) { warnings.push(`${app || 'global'}: ${message}`); }
+
+for (const app of DATA.apps) {
+  const file = path.join(ROOT, app.id, 'index.html');
+  if (!fs.existsSync(file)) { error(app.id, 'page is missing'); continue; }
+  const html = fs.readFileSync(file, 'utf8');
+  const h1 = [...html.matchAll(/<h1\b/g)].length;
+  if (h1 !== 1) error(app.id, `expected one h1, found ${h1}`);
+  for (const id of requiredSections) {
+    if (!new RegExp(`id="${id}"`).test(html)) error(app.id, `missing section #${id}`);
+  }
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  const duplicate = ids.filter((id, i) => ids.indexOf(id) !== i);
+  if (duplicate.length) error(app.id, `duplicate ids: ${[...new Set(duplicate)].join(', ')}`);
+  if (!/<main\b/.test(html)) error(app.id, 'missing main landmark');
+  if (!/rel="canonical"/.test(html)) error(app.id, 'missing canonical');
+  if (!/application\/ld\+json/.test(html)) error(app.id, 'missing JSON-LD');
+  const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  if (jsonLd) {
+    try { JSON.parse(jsonLd[1]); } catch (e) { error(app.id, `invalid JSON-LD: ${e.message}`); }
+  }
+  if (/<script[^>]+src="https?:/i.test(html)) error(app.id, 'external script');
+  if (/<link[^>]+rel="stylesheet"[^>]+href="https?:/i.test(html)) error(app.id, 'external stylesheet');
+  for (const [, key] of html.matchAll(/data-i18n(?:-html)?="([^"]+)"/g)) {
+    totalKeys += 1;
+    for (const lang of LANGS) if (!(key in catalogs[lang])) error(app.id, `${lang} missing i18n key ${key}`);
+  }
+  for (const [, spec] of html.matchAll(/data-i18n-attr="([^"]+)"/g)) {
+    for (const pair of spec.split(',')) {
+      const parts = pair.split(':');
+      const key = parts.slice(1).join(':').trim();
+      if (key) for (const lang of LANGS) if (!(key in catalogs[lang])) error(app.id, `${lang} missing attr key ${key}`);
+    }
+  }
+  for (const [, src] of html.matchAll(/<img[^>]+src="([^"]+)"/g)) {
+    if (src.startsWith('/') && !fs.existsSync(path.join(ROOT, src.replace(/^\//, '')))) error(app.id, `missing image ${src}`);
+  }
+  for (const [, href] of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
+    totalLinks += 1;
+    if (href === '#') error(app.id, 'placeholder link #');
+    if (href.startsWith('/') && !href.startsWith('#') && !href.startsWith('/img/')) {
+      const clean = href.split('#')[0].split('?')[0];
+      if (clean === '/') continue;
+      if (knownRoutes.has(clean)) continue;
+      const candidate = path.join(ROOT, clean.replace(/^\//, ''), 'index.html');
+      const direct = path.join(ROOT, clean.replace(/^\//, ''));
+      if (!fs.existsSync(candidate) && !fs.existsSync(direct)) error(app.id, `broken internal link ${href}`);
+    }
+  }
+  for (const competitor of app.competitors) {
+    if (!html.includes(competitor)) warning(app.id, `competitor not shown: ${competitor}`);
+  }
+  if (!/width="1440"\s+height="900"/.test(html)) error(app.id, 'hero image dimensions missing');
+  if (!/loading="lazy"/.test(html)) error(app.id, 'gallery images are not lazy loaded');
+}
+
+// Catalog parity and English leakage in translated values.
+const keys = Object.keys(en);
+const pageKeys = Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-page-keys.json'), 'utf8')).keys);
+for (const lang of LANGS) {
+  const catalog = catalogs[lang];
+  const missing = keys.filter((key) => !(key in catalog));
+  const extra = Object.keys(catalog).filter((key) => !(key in en));
+  if (missing.length) error('catalog', `${lang} missing ${missing.length} keys (${missing.slice(0, 3).join(', ')})`);
+  if (extra.length) error('catalog', `${lang} has ${extra.length} extra keys`);
+  for (const key of pageKeys) {
+    const source = en[key] || '';
+    const tokens = source.match(/%[A-Za-z_]+%/g) || [];
+    for (const token of tokens) {
+      if (!String(catalog[key] || '').includes(token)) error('catalog', `${lang} lost placeholder ${token} in ${key}`);
+    }
+    if (lang !== 'en' && source.length > 50 && catalog[key] === source && /[A-Za-z]{4}/.test(source)) {
+      error('catalog', `${lang} still English in ${key}`);
+    }
+  }
+}
+
+const pagesWithNoRoute = DATA.apps.filter((app) => !app.routes.length).map((app) => app.id);
+console.log(`validated pages=${DATA.apps.length} languages=${LANGS.length} i18n_refs=${totalKeys} links=${totalLinks}`);
+console.log(`routes=${DATA.apps.reduce((n, app) => n + app.routes.length, 0)} no_app_specific_route=${pagesWithNoRoute.join(',') || 'none'}`);
+console.log(`catalog_keys=${keys.length} warnings=${warnings.length} errors=${errors.length}`);
+if (warnings.length) console.log(`warnings:\n${warnings.slice(0, 20).join('\n')}`);
+if (errors.length) {
+  console.error(`errors:\n${errors.slice(0, 80).join('\n')}`);
+  process.exit(1);
+}
