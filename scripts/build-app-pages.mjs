@@ -307,7 +307,7 @@ function page(app) {
     [add(`${key}.faq_phone_q`, `Does ${app.title} work on a phone?`), 'app_page.faq_phone_a'],
   ];
   const screenAlt = add(`${key}.screen_alt`, `${app.title} interface in the General Bots suite`);
-  const routeCountText = add(`${key}.route_count`, app.routes.length ? `${app.routes.length} Rust-registered routes are documented for this app.` : 'No app-specific public Rust route was found for this app in the audited registrations.');
+  const routeCountText = app.route_note ? add(`${key}.route_note`, app.route_note) : add(`${key}.route_count`, app.routes.length ? `${app.routes.length} Rust-registered routes are documented for this app.` : 'No app-specific public Rust route was found for this app in the audited registrations.');
   const screenshot = app.hero_image || `/img/apps/${app.id}/screen.webp`;
   const ogImage = `/img/apps/${app.id}/og.webp`;
   const gallery = Array.isArray(app.gallery) && app.gallery.length ? app.gallery : null;

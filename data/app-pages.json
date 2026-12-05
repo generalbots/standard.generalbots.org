@@ -19391,104 +19391,120 @@
    "owner": "chat-ai",
    "route": "/suite/partials/vibe.html",
    "keyboard": [],
-   "phone": "",
+   "phone": "At 360 px the current Vibe window is wider than the viewport and clips its toolbar, so authoring remains desktop-only. The marketing page itself reflows at 360 px. Chat and the separate Canvas app can still be opened on a smaller screen.",
    "description": "Generative agentic workspace for building and running assistants.",
    "features": [
     {
      "name": "Chat-Driven Development",
      "description": "Type a request in the chat panel. Mantis 1 classifies the intent via POST /api/autotask/classify , generates a plan, and creates task nodes on the canvas.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vibe.md"
+     "evidence": "botbook/src/07-user-interface/apps/vibe.md",
+     "group": "core"
     },
     {
      "name": "Canvas (Task Nodes)",
      "description": "Each task is represented as a node on the horizontal canvas showing:",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vibe.md"
+     "evidence": "botbook/src/07-user-interface/apps/vibe.md",
+     "group": "core"
     },
     {
      "name": "Ribbon Toolbar",
      "description": "Commands are grouped by pipeline stage so each tab shows only the actions that apply to that phase:",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vibe.md"
+     "evidence": "botbook/src/07-user-interface/apps/vibe.md",
+     "group": "core"
     },
     {
      "name": "New file",
      "description": "Opens editor panel",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vibe.md"
+     "evidence": "botbook/src/07-user-interface/apps/vibe.md",
+     "group": "create"
     },
     {
      "name": "Open terminal",
      "description": "Opens terminal panel",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vibe.md"
+     "evidence": "botbook/src/07-user-interface/apps/vibe.md",
+     "group": "automate"
     },
     {
      "name": "Git status",
      "description": "Opens git panel",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vibe.md"
+     "evidence": "botbook/src/07-user-interface/apps/vibe.md",
+     "group": "collaborate"
     },
     {
      "name": "Database schema",
      "description": "Opens database panel",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vibe.md"
+     "evidence": "botbook/src/07-user-interface/apps/vibe.md",
+     "group": "create"
     },
     {
      "name": "Clear canvas",
      "description": "Removes all task nodes",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vibe.md"
+     "evidence": "botbook/src/07-user-interface/apps/vibe.md",
+     "group": "core"
     },
     {
      "name": "Deploy",
      "description": "Triggers deployment",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vibe.md"
+     "evidence": "botbook/src/07-user-interface/apps/vibe.md",
+     "group": "ship"
     },
     {
      "name": "Monaco Editor",
      "description": "Full code editor with:",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vibe.md"
+     "evidence": "botbook/src/07-user-interface/apps/vibe.md",
+     "group": "create"
     },
     {
      "name": "Terminal",
      "description": "Embedded xterm.js terminal connected via WebSocket → /api/terminal/ws .",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vibe.md"
+     "evidence": "botbook/src/07-user-interface/apps/vibe.md",
+     "group": "automate"
     },
     {
      "name": "Database Tool",
      "description": "ER diagram of all tables",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vibe.md"
+     "evidence": "botbook/src/07-user-interface/apps/vibe.md",
+     "group": "create"
     },
     {
      "name": "Git Integration",
      "description": "Status and diff viewer → GET /api/git/status , GET /api/git/diff/:file",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vibe.md"
+     "evidence": "botbook/src/07-user-interface/apps/vibe.md",
+     "group": "collaborate"
     },
     {
      "name": "VM Hosting (incus)",
      "description": "Projects can be hosted on a real container: the vm/instances API creates an incus container per project (tier → CPU/RAM: small 1cpu/1GiB, medium 2/2, large 4/4) with VIBE PROJECT=1 set. Workspace files are copied in and the app runs on port 80 — GET /api/vm/instances reports real incus state",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vibe.md"
+     "evidence": "botbook/src/07-user-interface/apps/vibe.md",
+     "group": "automate"
     },
     {
      "name": "Deployment",
      "description": "Click Deploy to package the project workspace and push it to the self-hosted Forgejo (ALM) instance. The publish path ( /api/deployment/deploy ) now sends the actual workspace files (skipping .git , node modules , target , etc.) so ForgejoClient::push app commits real source — not an empty app",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vibe.md"
+     "evidence": "botbook/src/07-user-interface/apps/vibe.md",
+     "group": "ship"
     },
     {
      "name": "Project Templates",
      "description": "Starter content for a new project is owned by the codebase itself ( botvibe/src/templates.rs ): a calculator project is seeded with a working arithmetic service ( calc.js , index.js , test.js , package.json ) and any other project gets a minimal README starter. Seeding never clobbers existing work…",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vibe.md"
+     "evidence": "botbook/src/07-user-interface/apps/vibe.md",
+     "group": "create"
     }
    ],
    "routes": [
@@ -19750,6 +19766,7 @@
     }
    ],
    "trust": [
+    "**Live build drift (2026-12-05):** the current Vibe shell exposes the VB-style toolbar and project actions, but not the legacy task-node canvas or in-window chat panel described in BotBook. Chat opens the shared Chat app; Canvas opens the separate Canvas app after a project is selected. Treat the corresponding documented rows as source-documented until the running build exposes them.",
     "**Support honesty:** Vibe is **Preview · ALPHA chip**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
     "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
     "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
@@ -19792,7 +19809,55 @@
    ],
    "partial_count": 0,
    "shipped_count": 16,
-   "overview": "Vibe is the integrated development environment inside General Bots Suite. Describe what you want to build in plain language and Mantis AI agents generate task nodes, write code, run commands, and deploy — all from a single interface."
+   "overview": "Vibe is the integrated development environment inside General Bots Suite. Describe what you want to build in plain language and Mantis AI agents generate task nodes, write code, run commands, and deploy — all from a single interface.",
+   "groups": [
+    {
+     "id": "core",
+     "title": "Core work"
+    },
+    {
+     "id": "create",
+     "title": "Creation and editing"
+    },
+    {
+     "id": "automate",
+     "title": "Automation and execution"
+    },
+    {
+     "id": "collaborate",
+     "title": "Collaboration and administration"
+    },
+    {
+     "id": "ship",
+     "title": "Integration and delivery"
+    }
+   ],
+   "hero_image": "/img/apps/vibe/vibe-toolbar.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/vibe/vibe-chat-driven.webp",
+     "caption": "Chat-driven request with the plan returned in the shared Chat surface",
+     "alt": "Chat window with a synthetic Vibe calculator request and plan"
+    },
+    {
+     "image": "/img/apps/vibe/vibe-toolbar.webp",
+     "caption": "Current Vibe shell: VB-style toolbar, project and branch selectors",
+     "alt": "Vibe shell with Run, Deploy and project command toolbar"
+    },
+    {
+     "image": "/img/apps/vibe/vibe-new-project.webp",
+     "caption": "New Project: bot, website and runtime-app templates with source control and VM tier",
+     "alt": "Vibe New Project dialog with bot website and apps options"
+    },
+    {
+     "image": "/img/apps/vibe/vibe-mobile-360.webp",
+     "caption": "360 px boundary: the current Vibe window clips instead of reflowing",
+     "alt": "Vibe toolbar clipped at a 360 pixel viewport"
+    }
+   ],
+   "screens_lead": "Four live states: a chat-driven plan, the current toolbar and empty shell, the New Project dialog, and the 360 px clipping boundary. The request and plan text is a synthetic sample.",
+   "gallery_note": "Captured from the current live suite. Chat and plan content is synthetic. The current Vibe shell does not mount the legacy task-node canvas or stage ribbon; Canvas opens the separate Canvas app after a project is selected. The 360 px state records the current clipping rather than hiding it.",
+   "route_note": "24 representative routes are shown below. The audit found 108 app-related route paths; the remaining 84 are listed in the generated API reference and the named Rust modules. Inclusion does not imply anonymous access."
   },
   {
    "number": 75,
