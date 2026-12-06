@@ -12579,75 +12579,99 @@
    "status": "Preview · ALPHA chip",
    "owner": "office",
    "route": "/suite/o365/o365.html",
-   "keyboard": [],
-   "phone": "",
+   "keyboard": [
+    {
+     "keys": "← / →",
+     "action": "Move focus between the SP, Calendar, Drive and Settings tabs"
+    },
+    {
+     "keys": "Home / End",
+     "action": "Jump to the first or last tab"
+    },
+    {
+     "keys": "—",
+     "action": "No other keyboard shortcuts are registered in o365.js."
+    }
+   ],
+   "phone": "At 360 px the SP site cards stack in one column and the tabs remain reachable; there is no page-level horizontal overflow. Connecting an account, creating a meeting and opening/downloading files still require an authenticated connection.",
    "description": "Unified office productivity integration: SP, Calendar, Drive and mail.",
    "features": [
     {
      "name": "Sites",
-     "description": "Browse accessible SP sites",
+     "description": "Browse accessible SP sites as cards with site name, list name, item count and last-modified date.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/o365.md"
+     "evidence": "botbook/src/07-user-interface/apps/o365.md",
+     "group": "sp"
     },
     {
      "name": "Lists",
-     "description": "View lists and item counts",
+     "description": "Each site card names its list and shows the item count.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/o365.md"
+     "evidence": "botbook/src/07-user-interface/apps/o365.md",
+     "group": "sp"
     },
     {
      "name": "Items",
-     "description": "Inspect documents and list items",
+     "description": "Inspect the documents and list items behind a site/list; the cards expose counts and the list name.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/o365.md"
+     "evidence": "botbook/src/07-user-interface/apps/o365.md",
+     "group": "sp"
     },
     {
      "name": "Events",
-     "description": "View upcoming calendar events",
+     "description": "Calendar panel lists upcoming events with subject, start, end, location and attendee count.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/o365.md"
+     "evidence": "botbook/src/07-user-interface/apps/o365.md",
+     "group": "calendar"
     },
     {
      "name": "Meetings",
-     "description": "Create meetings with subject, start, end, attendees",
+     "description": "Create Meeting modal with subject, start, end and attendees; the Create action was not executed.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/o365.md"
+     "evidence": "botbook/src/07-user-interface/apps/o365.md",
+     "group": "calendar"
     },
     {
      "name": "Status",
-     "description": "Track event status",
+     "description": "Documented event-status tracking; no status field or filter was visible in the calendar cards.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/o365.md"
+     "evidence": "botbook/src/07-user-interface/apps/o365.md",
+     "group": "calendar"
     },
     {
      "name": "Files",
-     "description": "Browse, upload, and download files",
+     "description": "Drive table lists folders and files with type, modified date, size and Open/Download actions.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/o365.md"
+     "evidence": "botbook/src/07-user-interface/apps/o365.md",
+     "group": "drive"
     },
     {
      "name": "Folders",
-     "description": "Navigate folder hierarchy",
+     "description": "Folder rows use the folder badge and Open action; navigation was not executed.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/o365.md"
+     "evidence": "botbook/src/07-user-interface/apps/o365.md",
+     "group": "drive"
     },
     {
      "name": "Breadcrumb",
-     "description": "Deep folder navigation with breadcrumbs",
+     "description": "Drive exposes a Root breadcrumb and is designed for deeper folder navigation.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/o365.md"
+     "evidence": "botbook/src/07-user-interface/apps/o365.md",
+     "group": "drive"
     },
     {
      "name": "Connect",
-     "description": "Authenticate and connect o365 account",
+     "description": "Settings shows account status and a Connect/Sync surface; the public session was not connected.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/o365.md"
+     "evidence": "botbook/src/07-user-interface/apps/o365.md",
+     "group": "settings"
     },
     {
      "name": "Sync",
-     "description": "Manual sync + per-service frequency",
+     "description": "Settings exposes Sync Now plus independent Calendar and Drive frequency selects (5/15/30/60 minutes).",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/o365.md"
+     "evidence": "botbook/src/07-user-interface/apps/o365.md",
+     "group": "settings"
     }
    ],
    "routes": [
@@ -12885,27 +12909,30 @@
    ],
    "workflows": [
     {
-     "title": "Primary job — o365",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Sites, Lists, Items, Events** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Browse SP sites and lists",
+     "body": "Open o365 through the desktop shell and read the SP panel. **Observed 2026-12-06:** three synthetic site cards rendered with list name, item count and last-modified date; the SP/Calendar/Drive/Settings tabs and four counters rendered. No account data was fetched."
     },
     {
-     "title": "Interoperability — Files",
-     "body": "precondition: use only non-sensitive fixtures and configure any required provider first. Demonstrate **Files** end to end and inspect the resulting file, record, share, deployment or response. Evidence: botbook/src/07-user-interface/apps/o365.md. Expected: the output is real and usable; a simulated/local preview is labeled as such."
+     "title": "Read the calendar and open Create Meeting",
+     "body": "Switch to Calendar and open Create Meeting. **Observed 2026-12-06:** three events rendered with start/end, location and attendee count; the modal rendered subject, start, end and attendees. No meeting was created and no event status was visible."
     },
     {
-     "title": "Failure and permission path",
-     "body": "repeat the primary action with a missing prerequisite or insufficient permission, then retry with the prerequisite restored. Expected: a useful error/recovery state and no silent success claim."
+     "title": "Browse Drive and settings",
+     "body": "Switch to Drive and Settings. **Observed 2026-12-06:** Drive rendered a Root breadcrumb and five folder/file rows with type, modified, size and Open/Download; Settings rendered connected account, last sync, Sync Now and Calendar/Drive frequencies. No navigation, download, connect or sync was executed."
     },
     {
      "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "body": "Resize to 360 px and read the chrome. **Observed 2026-12-06:** SP cards stacked in one column and tabs remained reachable with no page overflow; the app is English while German/Russian marketing pages translate the gallery. No o365 keyboard shortcut beyond tab navigation is wired."
     }
    ],
    "trust": [
-    "**Support honesty:** o365 is **Preview · ALPHA chip**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**No account data in the public session (2026-12-06):** the shell, counters and tabs rendered, but the app stayed on Loading with zero counters and no API request was sent without an authenticated o365 connection. The gallery sites, events, files and connection values are synthetic content injected into the shipped DOM.",
+    "**Connect, sync and create were not executed:** Settings shows the connection surface and sync frequencies, but Connect/Sync Now were not run; the Create Meeting modal rendered but no meeting was created. Folder navigation, upload and download were not exercised.",
+    "**Event status is not visible:** the calendar cards show subject, start, end, location and attendee count, but no event-status field or filter. The inventory's Status row is documented only.",
+    "**API namespaces are aliases:** `/api/o365/*` resolves to the same botm365 handlers as `/api/m365/*` (`m365_sharepoint_items`, `m365_calendar_events`, `m365_onedrive_files`, `oauth_microsoft_settings`). The page names both in the API section.",
+    "**Tab controls are keyboard-navigable:** the delegated handler supports ←/→ and Home/End on the SP/Calendar/Drive/Settings tabs; no other shortcuts are registered.",
+    "**Preview status:** the registry marks o365 **Preview · ALPHA chip** and BotBook labels it 🟡 PREVIEW — Unified Office Productivity; the app is gated behind Preview mode. Standing statuses show 'Not connected' in the public session.",
+    "**Evidence safety:** every site, list, event, file and account value is synthetic. No real tenant, mailbox, file or organization data is shown."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/o365.md",
@@ -12921,8 +12948,8 @@
     "Google Workspace",
     "Zoho Workplace"
    ],
-   "hero_title": "o365 inside one governed workspace.",
-   "lead": "o365 is the unified office productivity integration for SP, Calendar, Drive and mail.",
+   "hero_title": "One office integration surface for SP, Calendar, Drive and settings.",
+   "lead": "o365 is the unified office productivity integration: SP sites and lists, calendar events and meetings, Drive files and folders, and connection/sync settings.",
    "related": [
     "mail",
     "calendar",
@@ -12930,13 +12957,67 @@
     "docs"
    ],
    "audiences": [
-    "Knowledge workers",
-    "Team leads",
+    "Microsoft 365 administrators",
+    "Operations teams",
     "Workspace administrators"
    ],
    "partial_count": 0,
    "shipped_count": 11,
-   "overview": "o365 is the unified office productivity integration app. It merges the former M365 and Office 365 apps into a single interface backed by one real backend (botm365). Terms are vendor-neutral: SP instead of SharePoint, Drive instead of OneDrive, and o365 instead of Microsoft 365. Connect once and access your office resources without switching between applications."
+   "overview": "o365 merges the former M365 and Office 365 apps into a single interface backed by one real backend (botm365). Terms are vendor-neutral: SP for SharePoint, Drive for OneDrive and o365 for Microsoft 365. The app opens on SP with site cards that show the list name, item count and last-modified date; Calendar shows upcoming events and a Create Meeting modal with subject, start, end and attendees; Drive shows a breadcrumb, folders/files with type/modified/size and Open/Download actions; Settings shows account status, last sync and independent calendar/Drive sync frequencies. The BotBook inventory lists 11 app-specific capabilities, all “documented shipped”: Sites, Lists, Items, Events, Meetings, Status, Files, Folders, Breadcrumb, Connect and Sync. The audit confirmed the SP, Calendar, Drive and Settings surfaces render, but the public session did not fetch the account data and the app stayed on Loading with zero counters; Connect, Sync, Create Meeting, folder navigation, upload/download and event-status tracking were not executed. o365 is a Preview application gated behind Preview mode; BotBook labels it 🟡 PREVIEW — Unified Office Productivity.",
+   "groups": [
+    {
+     "id": "sp",
+     "title": "SP sites, lists and items"
+    },
+    {
+     "id": "calendar",
+     "title": "Calendar and meetings"
+    },
+    {
+     "id": "drive",
+     "title": "Drive files and folders"
+    },
+    {
+     "id": "settings",
+     "title": "Connection and sync"
+    }
+   ],
+   "hero_image": "/img/apps/o365/o365-sp.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/o365/o365-sp.webp",
+     "caption": "SP panel: three site cards with list name, item count and last-modified date, plus the SP/Calendar/Drive/Settings tabs and counters.",
+     "alt": "o365 SP panel with three site cards"
+    },
+    {
+     "image": "/img/apps/o365/o365-calendar.webp",
+     "caption": "Calendar panel: three upcoming meetings with start/end, location and attendee count, plus Create Meeting.",
+     "alt": "o365 calendar panel with three upcoming meetings"
+    },
+    {
+     "image": "/img/apps/o365/o365-drive.webp",
+     "caption": "Drive panel: Root breadcrumb and five rows with folder/file type, modified date, size and Open/Download actions.",
+     "alt": "o365 Drive table with folders and files"
+    },
+    {
+     "image": "/img/apps/o365/o365-settings.webp",
+     "caption": "Settings: connected account, last sync, Sync Now and independent Calendar (15 min) and Drive (30 min) frequencies.",
+     "alt": "o365 settings panel with connection and sync frequencies"
+    },
+    {
+     "image": "/img/apps/o365/o365-meeting.webp",
+     "caption": "Create Meeting modal: subject, start, end and attendees fields with Cancel/Create.",
+     "alt": "o365 Create Meeting dialog"
+    },
+    {
+     "image": "/img/apps/o365/o365-mobile-360.webp",
+     "caption": "360 px viewport: SP site cards stack in one column; tabs remain reachable with no page-level overflow.",
+     "alt": "o365 SP panel at a 360 pixel viewport"
+    }
+   ],
+   "screens_lead": "Six states from the shipped o365 window: SP sites, Calendar events, Drive files, Settings, the Create Meeting modal and the 360 px layout. The sites, events, files and account values are labelled synthetic content injected into the shipped renderers; no o365 account was connected.",
+   "gallery_note": "Captured from the live o365 app through the desktop shell with Preview mode enabled. The public session did not fetch account data and stayed on Loading with zero counters, so the gallery injects synthetic sites, events, files and connection values into the shipped DOM. No account was connected and no meeting/file action was written.",
+   "route_note": "24 representative routes are shown below. The audit found 27 app-related route paths; the remaining three are covered by the named o365 modules and the generated API reference. Inclusion does not imply anonymous access."
   },
   {
    "number": 94,
