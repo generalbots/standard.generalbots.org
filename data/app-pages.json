@@ -12949,142 +12949,143 @@
    "route": "/suite/timeclock/timeclock.html",
    "keyboard": [
     {
-     "keys": "Ctrl + I",
-     "action": "Clock in"
+     "keys": "← / →",
+     "action": "Move focus between tabs"
     },
     {
-     "keys": "Ctrl + O",
-     "action": "Clock out"
-    },
-    {
-     "keys": "Ctrl + B",
-     "action": "Start/end break"
-    },
-    {
-     "keys": "Ctrl + R",
-     "action": "View records"
-    },
-    {
-     "keys": "Ctrl + H",
-     "action": "Request overtime"
-    },
-    {
-     "keys": "Ctrl + P",
-     "action": "Generate payroll report"
-    },
-    {
-     "keys": "Ctrl + F",
-     "action": "Filter records"
+     "keys": "Home / End",
+     "action": "Jump to the first or last tab"
     },
     {
      "keys": "Esc",
-     "action": "Close current view"
+     "action": "Close the open modal"
+    },
+    {
+     "keys": "—",
+     "action": "The documented Ctrl+I/O/B/R/H/P/F clock shortcuts are not registered in timeclock.js."
     }
    ],
-   "phone": "",
+   "phone": "At 360 px the tab labels overlap and the KPI labels/values run together; the quick-action rail is hidden and the layout remains desktop-first. Clocking in, requesting overtime and approving entries still require an authenticated session.",
    "description": "Time tracking and attendance with overtime forms.",
    "features": [
     {
      "name": "Clock In",
-     "description": "Start work session with GPS verification",
+     "description": "Start a work session with GPS verification from the dashboard quick action.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/timeclock.md"
+     "evidence": "botbook/src/07-user-interface/apps/timeclock.md",
+     "group": "clock"
     },
     {
      "name": "Clock Out",
-     "description": "End work session",
+     "description": "End the work session and close the open record.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/timeclock.md"
+     "evidence": "botbook/src/07-user-interface/apps/timeclock.md",
+     "group": "clock"
     },
     {
      "name": "Break",
-     "description": "Start/end break periods",
+     "description": "Start and end break periods; the dashboard exposes both actions.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/timeclock.md"
+     "evidence": "botbook/src/07-user-interface/apps/timeclock.md",
+     "group": "clock"
     },
     {
      "name": "GPS Tracking",
-     "description": "Location verification on clock events",
+     "description": "Documented location verification on clock events; no map, coordinate or verification state was visible in the audited dashboard.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/timeclock.md"
+     "evidence": "botbook/src/07-user-interface/apps/timeclock.md",
+     "group": "clock"
     },
     {
      "name": "Geofence",
-     "description": "Configurable work zone boundaries",
+     "description": "Documented configurable work-zone boundaries; no geofence editor or boundary state was visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/timeclock.md"
+     "evidence": "botbook/src/07-user-interface/apps/timeclock.md",
+     "group": "clock"
     },
     {
      "name": "History",
-     "description": "Complete work session history",
+     "description": "Records table with date, clock-in, clock-out, hours and complete/overtime/open/absent status.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/timeclock.md"
+     "evidence": "botbook/src/07-user-interface/apps/timeclock.md",
+     "group": "records"
     },
     {
      "name": "Edit",
-     "description": "Manager corrections with notes",
+     "description": "Documented manager corrections with notes; no edit action was visible on the records table.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/timeclock.md"
+     "evidence": "botbook/src/07-user-interface/apps/timeclock.md",
+     "group": "records"
     },
     {
      "name": "Filters",
-     "description": "Filter by date, employee, or status",
+     "description": "Documented date/employee/status filters; no filter controls were visible in the audited records fragment.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/timeclock.md"
+     "evidence": "botbook/src/07-user-interface/apps/timeclock.md",
+     "group": "records"
     },
     {
      "name": "Export",
-     "description": "CSV and Excel export",
+     "description": "Documented CSV and Excel export; no export action was visible in the records or reports fragments.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/timeclock.md"
+     "evidence": "botbook/src/07-user-interface/apps/timeclock.md",
+     "group": "records"
     },
     {
      "name": "Request",
-     "description": "Employee overtime requests",
+     "description": "Overtime request form with date, hours, reason and employee; the modal is present but its hidden state is broken.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/timeclock.md"
+     "evidence": "botbook/src/07-user-interface/apps/timeclock.md",
+     "group": "overtime"
     },
     {
      "name": "Approve",
-     "description": "Manager approval workflow",
+     "description": "Pending overtime rows expose an Approve action; approved/rejected rows show their state.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/timeclock.md"
+     "evidence": "botbook/src/07-user-interface/apps/timeclock.md",
+     "group": "overtime"
     },
     {
      "name": "Policies",
-     "description": "Configurable overtime rules",
+     "description": "Documented configurable overtime rules; no policy editor was visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/timeclock.md"
+     "evidence": "botbook/src/07-user-interface/apps/timeclock.md",
+     "group": "overtime"
     },
     {
      "name": "Tracking",
-     "description": "Cumulative overtime tracking",
+     "description": "Cumulative overtime appears as the dashboard bank-balance KPI and in overtime/report rows.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/timeclock.md"
+     "evidence": "botbook/src/07-user-interface/apps/timeclock.md",
+     "group": "overtime"
     },
     {
      "name": "Hours",
-     "description": "Total hours worked per period",
+     "description": "Dashboard KPI plus records and report totals per period.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/timeclock.md"
+     "evidence": "botbook/src/07-user-interface/apps/timeclock.md",
+     "group": "reports"
     },
     {
      "name": "Attendance",
-     "description": "Absence and presence tracking",
+     "description": "Team tab shows online/break/absent presence; no separate attendance report was rendered.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/timeclock.md"
+     "evidence": "botbook/src/07-user-interface/apps/timeclock.md",
+     "group": "reports"
     },
     {
      "name": "Payroll",
-     "description": "Payroll-ready summary reports",
+     "description": "Reports table summarises total/overtime hours and employee counts per period.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/timeclock.md"
+     "evidence": "botbook/src/07-user-interface/apps/timeclock.md",
+     "group": "reports"
     },
     {
      "name": "Analytics",
-     "description": "Trend analysis and dashboards",
+     "description": "Documented trend analysis/dashboards; only the KPI cards and summary report table were visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/timeclock.md"
+     "evidence": "botbook/src/07-user-interface/apps/timeclock.md",
+     "group": "reports"
     }
    ],
    "routes": [
@@ -13211,27 +13212,32 @@
    ],
    "workflows": [
     {
-     "title": "Primary job — Time Clock",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Clock In, Clock Out, Break, GPS Tracking** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Clock in, break and clock out",
+     "body": "Open Time Clock through the desktop shell and use the dashboard quick actions. **Observed 2026-12-06:** the live clock, date/timezone, four KPIs, today timeline and Registrar entrada/Iniciar pausa/Encerrar pausa/Registrar saída actions rendered. The overtime modal overlays the page until force-hidden; no clock event was written."
     },
     {
-     "title": "Interoperability — Export",
-     "body": "precondition: use only non-sensitive fixtures and configure any required provider first. Demonstrate **Export** end to end and inspect the resulting file, record, share, deployment or response. Evidence: botbook/src/07-user-interface/apps/timeclock.md. Expected: the output is real and usable; a simulated/local preview is labeled as such."
+     "title": "Review records and overtime",
+     "body": "Open Records and Overtime. **Observed 2026-12-06:** records rendered date, in/out, hours and complete/overtime/open/absent status; overtime rendered pending/approved/rejected rows with an Approve action. No edit, filter or export control was visible."
     },
     {
-     "title": "Failure and permission path",
-     "body": "repeat the primary action with a missing prerequisite or insufficient permission, then retry with the prerequisite restored. Expected: a useful error/recovery state and no silent success claim."
+     "title": "Check team and reports",
+     "body": "Open Team and Reports. **Observed 2026-12-06:** five team members rendered with online/break/absent presence; the report table rendered period, total/overtime hours, employee count and date. No dedicated attendance or payroll detail view was present."
     },
     {
      "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "body": "Resize to 360 px and read the chrome. **Observed 2026-12-06:** tab labels overlapped and KPI text ran together; the runtime remained Portuguese while German/Russian marketing pages translate the gallery. Only arrow/Home/End/Esc keys are wired."
     }
    ],
    "trust": [
-    "**Support honesty:** Time Clock is **Preview · ALPHA chip**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**Authenticated fragments (2026-12-06):** `/suite/timeclock/fragments/dashboard` answered 401 in the public session. The gallery intercepts the shipped fragment routes with synthetic records, overtime, team and report data; no clock event, overtime request or approval was written.",
+    "**Hidden overtime modal blocks the app:** `#tc-ot-modal` carries `hidden`, but `.tc-modal` sets `display:flex`, so the Request Overtime dialog overlays the workspace on load and intercepts pointer events. It was force-hidden for the gallery; the underlying CSS/attribute conflict is a real defect.",
+    "**Fragment/CSS mismatch:** the dashboard fragment uses `tc-kpi-grid`/`tc-kpi`/`tc-kpi-label`/`tc-kpi-value` and `tc-timeline`/`tc-tl-*`, while the stylesheet defines `tc-stats`/`tc-stat-card` and styles the timeline through `tc-today-events`. KPI labels and values run together and the timeline is partially unstyled. Records/overtime use `gb-table` rather than the app's `tc-table`.",
+    "**Documented capabilities not evidenced:** GPS/geofence have no visible map, coordinate or boundary state; records show no Edit, Filters or Export controls; overtime has no policy editor; attendance/payroll/analytics are summary tables/KPIs only. Clock-in/out and break actions were not executed.",
+    "**Keyboard shortcuts corrected:** only ←/→, Home/End and Esc are wired. The documented Ctrl+I/O/B/R/H/P/F bindings are absent from `timeclock.js`.",
+    "**Mixed runtime language:** the dashboard and tabs are Portuguese (`Horas hoje`, `Saldo banco`, `Férias disponíveis`, `Pendências`, `Registrar entrada`, `Iniciar pausa`, `Encerrar pausa`, `Registrar saída`, `Justificativas`). Marketing translations do not localize the suite runtime.",
+    "**Mobile clipping:** at 360 px tabs overlap and KPI text runs together; no page-level horizontal scroll is reported, but the layout is not usable as a phone view.",
+    "**Preview status:** the registry marks Time Clock **Preview · ALPHA chip** and BotBook labels it 🟡 PREVIEW — Time Tracking; the app is gated behind Preview mode.",
+    "**Evidence safety:** every record, overtime request, team member and report row is synthetic. No real employee, location or organization data is shown."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/timeclock.md",
@@ -13245,8 +13251,8 @@
     "Clockify",
     "Toggl Track"
    ],
-   "hero_title": "Employee Time Tracking",
-   "lead": "Time Clock tracks time and attendance with overtime forms.",
+   "hero_title": "Employee time tracking — with the overlay and styling defects in view.",
+   "lead": "Time Clock is the employee time and attendance surface: clock in/out, breaks, GPS/geofence, records, overtime requests and payroll-ready reports.",
    "related": [
     "hr",
     "tasks",
@@ -13254,13 +13260,67 @@
     "analytics"
    ],
    "audiences": [
-    "Knowledge workers",
+    "Operations and HR teams",
     "Team leads",
     "Workspace administrators"
    ],
    "partial_count": 0,
    "shipped_count": 17,
-   "overview": "Timeclock provides accurate employee time tracking with GPS verification, overtime management, and comprehensive attendance reports. Employees can clock in/out, request overtime, and managers can approve entries and generate payroll-ready reports."
+   "overview": "Time Clock provides employee time tracking with GPS verification, overtime management and attendance reports. The workspace has a running clock, a dashboard of hours today, bank balance, available holiday and pending items, and quick actions for clock-in, break start/end and clock-out. Below it are tabs for Records, Overtime, Justifications, Schedule, Holidays, Team, Audit and Reports. Records carry date, in/out time, hours and status; overtime requests carry date, hours, reason and pending/approved/rejected state; the team tab shows who is online, on break or absent; reports summarise total and overtime hours per period. The BotBook inventory lists 17 app-specific capabilities, all “documented shipped”: clock in/out, break, GPS, geofence, history, edits, filters, export, overtime request/approval/policies/tracking, hours, attendance, payroll and analytics. The audit found serious UI defects: the overtime modal is visible despite its `hidden` attribute and blocks clicks; the dashboard fragment uses `tc-kpi`/`tc-timeline` classes that the stylesheet does not define; records/overtime tables use `gb-table` rather than the app’s `tc-table`; and GPS/geofence, filters, edit, export, policies and dedicated attendance/payroll/analytics views were not evidenced. Time Clock is a Preview application gated behind Preview mode; BotBook labels it 🟡 PREVIEW — Time Tracking.",
+   "groups": [
+    {
+     "id": "clock",
+     "title": "Clock and location"
+    },
+    {
+     "id": "records",
+     "title": "Records and corrections"
+    },
+    {
+     "id": "overtime",
+     "title": "Overtime"
+    },
+    {
+     "id": "reports",
+     "title": "Hours, attendance and reports"
+    }
+   ],
+   "hero_image": "/img/apps/timeclock/timeclock-dashboard.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/timeclock/timeclock-dashboard.webp",
+     "caption": "Dashboard: live clock, date/timezone, hours-today/bank/holiday/pending KPIs, today timeline and clock-in/break/clock-out actions. KPI labels and values run together because the fragment classes do not match the CSS.",
+     "alt": "Time Clock dashboard with clock, KPIs and quick actions"
+    },
+    {
+     "image": "/img/apps/timeclock/timeclock-records.webp",
+     "caption": "Records: five synthetic rows with date, clock-in/out, hours and complete/overtime/open/absent status.",
+     "alt": "Time Clock records table with five rows"
+    },
+    {
+     "image": "/img/apps/timeclock/timeclock-overtime.webp",
+     "caption": "Overtime: pending, approved and rejected requests with date, hours, reason and an Approve action.",
+     "alt": "Time Clock overtime table with pending and approved requests"
+    },
+    {
+     "image": "/img/apps/timeclock/timeclock-team.webp",
+     "caption": "Team: five synthetic members with online, break and absent presence in Portuguese.",
+     "alt": "Time Clock team presence list"
+    },
+    {
+     "image": "/img/apps/timeclock/timeclock-reports.webp",
+     "caption": "Reports: period, total hours, overtime hours, employee count and generation date.",
+     "alt": "Time Clock reports table with hours and overtime"
+    },
+    {
+     "image": "/img/apps/timeclock/timeclock-mobile-360.webp",
+     "caption": "360 px viewport: tab labels overlap and KPI text runs together; a real responsive pass is needed.",
+     "alt": "Time Clock at a 360 pixel viewport with overlapping tabs"
+    }
+   ],
+   "screens_lead": "Six states from the shipped Time Clock workspace: dashboard, records, overtime, team, reports and the 360 px layout. The records, overtime requests, team members and report rows are labelled synthetic content injected through the shipped fragment markup; no clock event or overtime request was written.",
+   "gallery_note": "Captured from the live Time Clock app through the desktop shell with Preview mode enabled. Public fragments answer 401, so the gallery intercepts the shipped fragment routes with synthetic HTML. The overtime modal was force-hidden for the captures because its hidden state is broken; the defect is recorded in the trust notes.",
+   "route_note": "All 12 app-related route paths are shown below; the table's 24-row limit is not reached. Inclusion does not imply anonymous access."
   },
   {
    "number": 93,
