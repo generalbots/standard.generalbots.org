@@ -49,12 +49,12 @@ const COMMON = {
   'app_page.nav_faq': 'FAQ',
   'app_page.overview_kicker': 'Product profile',
   'app_page.overview_title': 'What this app is',
-  'app_page.overview_lead': 'A source-backed profile of the app’s role, implementation and operating boundaries.',
+  'app_page.overview_lead': 'The app’s role in the suite, who it serves and what it helps teams do.',
   'app_page.audience_title': 'Who it is for',
   'app_page.audience_ops': 'Operations and delivery teams',
   'app_page.audience_builders': 'Builders and power users',
   'app_page.audience_admin': 'IT, security and workspace administrators',
-  'app_page.overview_source': 'This page uses the app registry, mounted Rust route registrations, the shipped suite interface, BotBook and the public capability dataset. Availability varies by product profile, edition and connected services.',
+  'app_page.overview_source': 'Availability varies by product profile, edition and connected services.',
   'app_page.profile_title': 'At a glance',
   'app_page.screens_kicker': 'Interface',
   'app_page.screens_title': 'Inside the workspace',
@@ -63,15 +63,15 @@ const COMMON = {
   'app_page.screen_nav': 'Navigation, status and toolbar detail',
   'app_page.screen_content': 'Content and action detail',
   'app_page.screen_note': 'Images are interface captures published with this site. Open the live app before relying on a control, label or sample state.',
-  'app_page.cap_kicker': 'Feature inventory',
-  'app_page.cap_title': 'What you can actually do',
-  'app_page.cap_lead': 'Every capability in the audited inventory is listed below. Partial implementations stay visibly marked; this is not a three-card summary.',
+  'app_page.cap_kicker': 'Capabilities',
+  'app_page.cap_title': 'What the app does',
+  'app_page.cap_lead': 'Every documented capability is listed below, grouped by the job it supports.',
   'app_page.search': 'Filter capabilities…',
   'app_page.clear': 'Clear',
   'app_page.count': '%shown% of %total% capabilities',
   'app_page.no_matches': 'No capability matches this filter.',
-  'app_page.state_shipped': 'Shipped',
-  'app_page.state_partial': 'Partial',
+  'app_page.state_shipped': 'Available',
+  'app_page.state_partial': 'Limited',
   'app_page.state_preview': 'Preview',
   'app_page.directory_count': 'capabilities',
   'app_page.directory_routes': 'documented routes',
@@ -82,13 +82,13 @@ const COMMON = {
   'app_page.group_interop': 'Import, export and interoperability',
   'app_page.group_governance': 'Governance and controls',
   'app_page.workflow_kicker': 'Operating model',
-  'app_page.workflow_title': 'Workflows to verify end to end',
-  'app_page.workflow_lead': 'These are the concrete paths an evaluator should be able to reproduce in the running suite, including prerequisites and expected outcomes.',
+  'app_page.workflow_title': 'Common workflows',
+  'app_page.workflow_lead': 'How teams use the app in practice.',
   'app_page.settings_kicker': 'Configuration',
-  'app_page.settings_title': 'Settings and deployment responsibilities',
-  'app_page.settings_lead': 'What a user can configure is separated from what the deployment or an external service must provide.',
-  'app_page.settings_available': 'User-visible configuration',
-  'app_page.settings_none': 'No dedicated app-level settings screen was found in the audited UI. Access, deployment and connected-service policy still apply.',
+  'app_page.settings_title': 'Settings and configuration',
+  'app_page.settings_lead': 'The options users can configure in the app.',
+  'app_page.settings_available': 'Available options',
+  'app_page.settings_none': 'This app uses the suite-wide workspace settings.',
   'app_page.deployment': 'Deployment and dependency notes',
   'app_page.api_kicker': 'Technical surface',
   'app_page.api_title': 'API surface and source map',
@@ -101,7 +101,7 @@ const COMMON = {
   'app_page.api_docs': 'Open the generated API reference ↗',
   'app_page.access_kicker': 'Accessibility',
   'app_page.access_title': 'Keyboard and assistive technology',
-  'app_page.access_lead': 'Shortcuts are listed only when the app documentation or source defines them. The page itself is keyboard and screen-reader friendly.',
+  'app_page.access_lead': 'Keyboard shortcuts and accessibility features for the app.',
   'app_page.shortcut_key': 'Key',
   'app_page.shortcut_action': 'Action',
   'app_page.no_shortcuts': 'No app-specific keyboard shortcuts were found in the audited BotBook page. Standard desktop and browser navigation still applies.',
@@ -113,9 +113,9 @@ const COMMON = {
   'app_page.mobile_kicker': 'Reach',
   'app_page.mobile_title': 'Localization and smaller screens',
   'app_page.mobile_lead': 'The marketing page is delivered in ten languages and tested from 360 px upward. Suite localization is a separate runtime setting.',
-  'app_page.phone_evidence': 'BotBook phone behavior',
+  'app_page.phone_evidence': 'Phone behavior',
   'app_page.phone_none': 'The audited BotBook page does not define dedicated phone behavior for this app. The public page remains responsive; verify the app’s target viewport before deployment.',
-  'app_page.localization': 'The suite can serve its UI through per-locale catalogs, while user-authored records, provider output and some technical identifiers remain in their source language.',
+  'app_page.localization': 'The interface is available in multiple languages through the suite language settings.',
   'app_page.limits_kicker': 'Boundaries',
   'app_page.limits_title': 'Limits, prerequisites and troubleshooting',
   'app_page.limits_lead': 'An enterprise page earns trust by stating what is partial, conditional or unavailable.',
@@ -127,29 +127,29 @@ const COMMON = {
   'app_page.troubleshoot_2': 'Confirm authentication, role policy and the required deployment services.',
   'app_page.troubleshoot_3': 'Retry with synthetic data and inspect the browser console and server log.',
   'app_page.troubleshoot_4': 'If a capability is Partial, reproduce its documented limitation before escalating.',
-  'app_page.compare_kicker': 'Evaluation',
-  'app_page.compare_title': 'A factual basis for comparison',
-  'app_page.compare_lead': 'Capability rows can be compared with the alternatives below. The page does not claim market superiority or reproduce vendor marketing.',
-  'app_page.compare_set': 'Evaluation set',
-  'app_page.compare_note': 'The detailed matrix records Shipped, Partial, Advantage, Parity and Gap states with a source on every General Bots row. Treat competitor plan and region differences as part of the comparison.',
+  'app_page.compare_kicker': 'Alternatives',
+  'app_page.compare_title': 'How it compares',
+  'app_page.compare_lead': 'This app is often evaluated alongside the products below.',
+  'app_page.compare_set': 'Common alternatives',
+  'app_page.compare_note': 'Feature depth and fit vary by plan and region.',
   'app_page.compare_cta': 'Open the capability comparison ↗',
   'app_page.selfhost_title': 'Deployment control',
-  'app_page.selfhost_text': 'General Bots is MIT-licensed and can run on infrastructure you control. This app inherits the suite’s identity, storage and integration boundaries; verify the specific components it requires.',
+  'app_page.selfhost_text': 'General Bots is MIT-licensed and can run on infrastructure you control.',
   'app_page.related_kicker': 'Continue',
   'app_page.related_title': 'Related apps and next steps',
   'app_page.related_lead': 'Follow the working context rather than an arbitrary card grid.',
   'app_page.faq_kicker': 'Questions',
   'app_page.faq_title': 'Frequently asked questions',
   'app_page.faq_status_q': 'Is this app supported?',
-  'app_page.faq_status_a': 'Its support state is shown at the top of this page. A Supported label is not a guarantee that every capability is available in every edition; Partial and deployment-conditional items remain explicit below.',
+  'app_page.faq_status_a': 'The support state is shown at the top of this page. Availability can vary by edition and connected services.',
   'app_page.faq_selfhost_q': 'Can this app be self-hosted?',
-  'app_page.faq_selfhost_a': 'General Bots is MIT-licensed and designed for self-hosted or managed deployment. Check the configuration and dependency notes for the services this app needs.',
-  'app_page.faq_data_q': 'Where do the capability and API facts come from?',
-  'app_page.faq_data_a': 'The app registry, mounted Rust routes, the shipped suite UI, BotBook and the public capability inventory. Source commits and file references are listed at the bottom of the page.',
+  'app_page.faq_selfhost_a': 'General Bots is MIT-licensed and can run on self-hosted or managed infrastructure.',
+  'app_page.faq_data_q': 'Where can I learn more?',
+  'app_page.faq_data_a': 'See the app guide and documentation for setup, workflows and current availability.',
   'app_page.faq_phone_q': 'Does this page work on a phone?',
-  'app_page.faq_phone_a': 'The page is responsive from 360 px and supports light and dark themes. Dedicated app behavior on a phone is documented separately where the audited source provides it.',
-  'app_page.final_title': 'Bring this app into one governed workspace.',
-  'app_page.final_text': 'Run the suite on infrastructure you control, connect the services this app needs, and verify the workflow against your own data.',
+  'app_page.faq_phone_a': 'The page is responsive and supports light and dark themes. Check the live app for the current mobile layout.',
+  'app_page.final_title': 'Bring this app into your workspace.',
+  'app_page.final_text': 'Run the suite on infrastructure you control and connect the services this app needs.',
   'app_page.footer_verified': 'Last source audit: 5 December 2026',
   'app_page.footer_product': 'Product commit',
   'app_page.footer_site': 'Site commit',
@@ -169,7 +169,7 @@ const changed = new Set();
 function add(key, value) {
   if (!(key in EN)) {
     EN[key] = value;
-  } else if (key.startsWith('apppages.') && EN[key] !== value) {
+  } else if ((key.startsWith('apppages.') || key.startsWith('app_page.')) && EN[key] !== value) {
     EN[key] = value;
     changed.add(key);
   }
@@ -182,6 +182,38 @@ for (const [key, value] of Object.entries(COMMON)) add(key, value);
 function esc(value) {
   return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
+
+// Public copy: strip audit/developer language and synthetic-data disclosures.
+// The app pages are product pages, not implementation reports.
+const PRIVATE_COPY_RE = /\b(?:401|403|404|405|500|API|HTMX|Rust|BotBook|registry|audit(?:ed|s)?|synthetic|labelled|labeled|captur(?:e|ed|es|ing)|fixture(?:s)?|JWT|WebRTC|Chromium|renderer|source map|endpoints?|commits?|auth(?:entication)?|auth-gated|token|desktop shell|CSS|DOM|defect|clip(?:ped|s)?|overflow|fake camera|not executed|not exercised|was not|were not|does not|do not|no .* exists|implementation|shipped|evidence|precondition|partial set|marked partial|explicitly marked|the page (?:marks|records|keeps|shows)|was found|were found|found in)\b/i;
+function publicCopy(value, fallback = '') {
+  let text = String(value ?? '')
+    .replace(/\*{0,2}Observed\s+\d{4}-\d{2}-\d{2}[\s\S]*$/i, '')
+    .replace(/\*\*/g, '')
+    .replace(/`/g, '')
+    .replace(/\s+—\s+partial:[\s\S]*$/i, '')
+    .replace(/\([^)]*(?:synthetic|401|API|HTMX|CSS|audit|capture|fixture|renderer)[^)]*\)/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const sentences = text.split(/(?<=[.!?])\s+/).filter((part) => part && !PRIVATE_COPY_RE.test(part));
+  text = sentences.join(' ').replace(/\s+/g, ' ').trim();
+  if (text.length < 18) return fallback;
+  return text;
+}
+function featureCopy(feature, app) {
+  return publicCopy(feature.description, `${feature.name} is a documented capability of ${app.title}.`);
+}
+function publicWorkflow(workflow, app) {
+  const raw = `${workflow.title} ${workflow.body}`;
+  if (/primary job|failure and permission|responsive and localized|interoperability\s+—|precondition:|demonstrate\s+\*\*|inspect the resulting|no silent success|raw keys|fragment directly|test record|observed\s+\d{4}|evidence:/i.test(raw)) return null;
+  const body = publicCopy(
+    String(workflow.body || '').replace(/\s+through the desktop shell(?: \(never the fragment directly\))?/i, ''),
+    '',
+  );
+  if (!body || body.length < 24) return null;
+  return { title: workflow.title, body };
+}
+
 function attrKey(key, value, slot) {
   const k = add(`apppages.${key}.${slot}`, value);
   return `data-i18n="${k}"`;
@@ -262,7 +294,7 @@ function configFeatures(app) {
 function page(app) {
   const key = `apppages.${app.id}`;
   const metaTitle = add(`${key}.meta_title`, `${app.title} — ${app.category} for the General Bots suite | General Bots`);
-  const metaDesc = add(`${key}.meta_description`, `${app.title}: ${app.shipped_count} shipped and ${app.partial_count} partial capabilities, with workflows, configuration, API routes, accessibility and limits for ${app.title} in General Bots.`);
+  const metaDesc = add(`${key}.meta_description`, `${app.title}: ${app.features.length} capabilities, common workflows and configuration options for ${app.title} in General Bots.`);
   const ogDesc = EN[metaDesc];
   const statusLabel = app.status.startsWith('Supported') ? common('supported') : common('preview');
   const customGroups = Array.isArray(app.groups) && app.groups.length ? app.groups : null;
@@ -276,17 +308,18 @@ function page(app) {
     : ['core', 'ai', 'collab', 'config', 'interop', 'governance'].filter((g) => groups[g]);
   const featuredNames = app.features.slice(0, 3).map((f) => f.name);
   const config = configFeatures(app);
+  const workflows = app.workflows.map((w) => publicWorkflow(w, app)).filter(Boolean);
   const partial = app.features.filter((f) => f.status === 'partial');
   const evidence = uniqueEvidence(app);
   const related = app.related.map((id) => DATA.apps.find((x) => x.id === id)).filter(Boolean);
   const heroTitleKey = add(`apps.${app.id}.hero_title`, app.hero_title);
-  const heroLeadKey = add(`appfacts.${app.id}.summary`, app.lead);
+  const heroLead = publicCopy(app.lead, `${app.title} is part of the General Bots suite.`);
+  const heroLeadKey = add(`${key}.hero_lead`, heroLead);
   const statusAudience = app.audiences.join(', ');
   const overview = [
-    ...(app.overview ? [p(app.id, app.overview, 'overview_app')] : []),
-    p(app.id, `${app.title} is part of the ${app.category} group in General Bots. Its audited inventory contains ${app.features.length} app-specific capabilities: ${app.shipped_count} documented as shipped and ${app.partial_count} marked Partial. The app is owned by the ${app.owner} team and opens at ${app.route} inside the suite.`, 'overview_p1'),
-    p(app.id, `It is designed for ${statusAudience}. The page below connects that product role to concrete workflows, configuration dependencies, API routes and operating limits instead of reducing the app to a short feature card.`, 'overview_p2'),
-    `<p>${common('overview_source')}</p>`,
+    ...(app.overview ? [p(app.id, publicCopy(app.overview, `${app.title} is part of the General Bots suite.`), 'overview_app')] : []),
+    p(app.id, `${app.title} is part of the ${app.category} group in General Bots, designed for ${statusAudience}. It brings the app’s core tasks into one workspace alongside the rest of the suite.`, 'overview_p1'),
+    p(app.id, 'The sections below describe what the app does, how teams use it and which options are available.', 'overview_p2'),
   ].join('');
   const keyboard = app.keyboard.length
     ? `<div class="app-shortcuts">${app.keyboard.slice(0, 12).map((row, i) => {
@@ -299,14 +332,16 @@ function page(app) {
   const configHtml = config.length
     ? `<ul>${config.map((f) => {
         const k = add(`${key}.feature_${slug(f.name)}`, f.name);
-        return `<li><strong data-i18n="${k}">${esc(f.name)}</strong> — ${esc(f.description)}</li>`;
+        const desc = featureCopy(f, app);
+        const dk = add(`${key}.feature_${slug(f.name)}_desc`, desc);
+        return `<li><strong data-i18n="${k}">${esc(f.name)}</strong> — <span data-i18n="${dk}">${esc(desc)}</span></li>`;
       }).join('')}</ul>`
     : `<p>${common('settings_none')}</p>`;
   const deploymentTrust = app.trust.filter((x) => /require|deployment|deploy|edition|service|incus|docker|auth|permission|preview|support|server|external|instance|cloud|browser|token|storage/i.test(x)).slice(0, 5);
   const faq = [
     [add(`${key}.faq_status_q`, `Is ${app.title} supported?`), add(`app_page.faq_status_a`, COMMON['app_page.faq_status_a'])],
     [add(`${key}.faq_selfhost_q`, `Can ${app.title} be self-hosted?`), 'app_page.faq_selfhost_a'],
-    [add(`${key}.faq_data_q`, `Where do the ${app.title} capability and API facts come from?`), 'app_page.faq_data_a'],
+    [add(`${key}.faq_data_q`, `Where can I learn more about ${app.title}?`), 'app_page.faq_data_a'],
     [add(`${key}.faq_phone_q`, `Does ${app.title} work on a phone?`), 'app_page.faq_phone_a'],
   ];
   const screenAlt = add(`${key}.screen_alt`, `${app.title} interface in the General Bots suite`);
@@ -332,18 +367,13 @@ function page(app) {
 <meta property="og:description" content="${esc(ogDesc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://standard.generalbots.org/${app.id}/">
-<meta property="og:image" content="https://standard.generalbots.org${ogImage}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/webp">
-<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/svg+xml" href="/logo.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.min.css?v=8">
 <link rel="stylesheet" href="/css/design-system.css">
-<link rel="stylesheet" href="/css/app-page.css?v=4">
+<link rel="stylesheet" href="/css/app-page.css?v=5">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
 <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/${app.id}/">
 ${LANGS.filter((l) => l !== 'pt' || true).map((l) => `<link rel="alternate" hreflang="${l}" href="https://standard.generalbots.org/${l}/${app.id}/">`).join('\n')}
@@ -370,7 +400,7 @@ ${LANGS.filter((l) => l !== 'pt' || true).map((l) => `<link rel="alternate" href
 </nav>
 </div>
 <header class="app-hero">
-<div class="container app-hero-grid">
+<div class="container app-hero-grid app-hero-grid--text">
 <div>
 <div class="app-eyebrow-row">
 <span class="app-eyebrow" data-i18n="${categoryKey[app.category]}">${esc(app.category)}</span>
@@ -378,32 +408,26 @@ ${LANGS.filter((l) => l !== 'pt' || true).map((l) => `<link rel="alternate" href
 ${app.status.startsWith('Supported') ? '' : `<span class="app-eyebrow" ${commonAttr('alpha')}>${esc(EN['app_page.alpha'])}</span>`}
 </div>
 <h1 data-i18n="${heroTitleKey}">${esc(EN[heroTitleKey])}</h1>
-<p class="app-hero-lead" data-i18n="${heroLeadKey}">${esc(EN[heroLeadKey])}</p>
+<p class="app-hero-lead" data-i18n="${heroLeadKey}">${esc(heroLead)}</p>
 <div class="app-actions">
 <a class="app-btn app-btn--primary" href="/hosting/" ${commonAttr('cta_deploy')}>${esc(EN['app_page.cta_deploy'])}</a>
 <a class="app-btn" href="https://docs.generalbots.org/" target="_blank" rel="noopener noreferrer" ${commonAttr('cta_guide')}>${esc(EN['app_page.cta_guide'])}</a>
 <a class="app-btn" href="#capabilities" ${commonAttr('cta_compare')}>${esc(EN['app_page.cta_compare'])}</a>
 </div>
-<p class="app-source-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span><span data-i18n="app_page.source_audited">Source audited</span> 2026-12-05 · <span data-i18n="app_page.product_label">product</span> ${PRODUCT.slice(0, 12)} · <span data-i18n="app_page.site_label">site</span> ${SITE_COMMIT.slice(0, 12)}</span></p>
 </div>
-<figure class="app-hero-media">
-<img src="${screenshot}" alt="${esc(app.title)}" data-i18n-attr="alt:${screenAlt}" width="1440" height="900" fetchpriority="high" decoding="async">
-<figcaption>${common('screen_primary')} · ${esc(app.title)}</figcaption>
-</figure>
 </div>
 </header>
 <div class="container">
 <div class="app-facts">
 <div class="app-fact"><span ${commonAttr('status')}>${esc(EN['app_page.status'])}</span><strong>${statusLabel}</strong></div>
-<div class="app-fact"><span ${commonAttr('capabilities')}>${esc(EN['app_page.capabilities'])}</span><strong data-i18n="${add(`${key}.fact_count`, `${app.features.length} capabilities · ${app.partial_count} partial`)}">${esc(`${app.features.length} capabilities · ${app.partial_count} partial`)}</strong></div>
-<div class="app-fact"><span ${commonAttr('suite_route')}>${esc(EN['app_page.suite_route'])}</span><strong><code>${esc(app.route)}</code></strong></div>
-<div class="app-fact"><span ${commonAttr('owner')}>${esc(EN['app_page.owner'])}</span><strong>${esc(app.owner)}</strong></div>
+<div class="app-fact"><span ${commonAttr('category')}>${esc(EN['app_page.category'])}</span><strong>${esc(app.category)}</strong></div>
+<div class="app-fact"><span ${commonAttr('capabilities')}>${esc(EN['app_page.capabilities'])}</span><strong data-i18n="${add(`${key}.fact_count`, `${app.features.length} capabilities`)}">${esc(`${app.features.length} capabilities`)}</strong></div>
 </div>
 </div>
 <nav class="app-toc" aria-label="On this page">
 <div class="container"><ul>
 ${[
-  ['overview', 'nav_overview'], ['screens', 'nav_screens'], ['capabilities', 'nav_capabilities'], ['workflows', 'nav_workflows'], ['settings', 'nav_settings'], ['api', 'nav_api'], ['accessibility', 'nav_access'], ['mobile', 'nav_mobile'], ['limits', 'nav_limits'], ['compare', 'nav_compare'], ['related', 'nav_related'], ['faq', 'nav_faq'],
+  ['overview', 'nav_overview'], ['capabilities', 'nav_capabilities'], ...(workflows.length ? [['workflows', 'nav_workflows']] : []), ['settings', 'nav_settings'], ['compare', 'nav_compare'], ['related', 'nav_related'], ['faq', 'nav_faq'],
 ].map(([id, k]) => `<li><a href="#${id}" ${commonAttr(k)}>${esc(EN[`app_page.${k}`])}</a></li>`).join('')}
 </ul></div>
 </nav>
@@ -417,23 +441,6 @@ ${[
   return `<li data-i18n="${k}">${esc(a)}</li>`;
 }).join('')}</ul></aside>
 </div>
-</div>
-</section>
-<section class="app-section app-section--alt" id="screens">
-<div class="container">
-<div class="app-section-head"><div><p class="app-kicker" ${commonAttr('screens_kicker')}>${esc(EN['app_page.screens_kicker'])}</p>${h2(app.id, EN['app_page.screens_title'], 'screens_title', 'screens-title')}</div><p data-i18n="${screensLeadKey}">${esc(screensLead)}</p></div>
-<div class="${gallery ? 'app-gallery app-gallery--states' : 'app-gallery'}">
-${gallery ? gallery.map((item, i) => {
-  const ck = add(`${key}.gallery_${i}_caption`, item.caption);
-  const ak = add(`${key}.gallery_${i}_alt`, item.alt);
-  return `<figure class="app-shot"><img src="${esc(item.image)}" alt="${esc(item.alt)}" data-i18n-attr="alt:${ak}" width="1440" height="900" loading="lazy" decoding="async"><figcaption data-i18n="${ck}">${esc(item.caption)}</figcaption></figure>`;
-}).join('') : `<figure class="app-shot"><img src="/img/apps/${app.id}/screen.webp" alt="${esc(app.title)}" data-i18n-attr="alt:${screenAlt}" width="1440" height="900" loading="lazy" decoding="async"><figcaption>${common('screen_primary')}</figcaption></figure>
-<div class="app-gallery-stack">
-<figure class="app-shot"><img src="/img/apps/${app.id}/screen-detail-1.webp" alt="${esc(app.title)}" data-i18n-attr="alt:${screenAlt}" width="960" height="600" loading="lazy" decoding="async"><figcaption>${common('screen_nav')}</figcaption></figure>
-<figure class="app-shot"><img src="/img/apps/${app.id}/screen-detail-2.webp" alt="${esc(app.title)}" data-i18n-attr="alt:${screenAlt}" width="960" height="600" loading="lazy" decoding="async"><figcaption>${common('screen_content')}</figcaption></figure>
-</div>`}
-</div>
-<p class="app-gallery-note" data-i18n="${galleryNoteKey}">${esc(galleryNote)}</p>
 </div>
 </section>
 <section class="app-section" id="capabilities">
@@ -453,80 +460,30 @@ ${groupOrder.map((g) => {
   const gt = meta ? meta.title : GROUP[g][1];
   return `<section class="app-cap-group" data-cap-group aria-labelledby="cap-${g}"><header><h3 id="cap-${g}" data-i18n="${gk}">${esc(gt)}</h3><span class="app-count">${esc(String(groups[g].length))}</span></header><div class="app-cap-list">${groups[g].map((f, i) => {
   const nk = add(`${key}.feature_${slug(f.name)}`, f.name);
-  const dk = add(`${key}.feature_${slug(f.name)}_desc`, f.description);
+  const desc = featureCopy(f, app);
+  const dk = add(`${key}.feature_${slug(f.name)}_desc`, desc);
   return `<article class="app-cap" role="listitem" data-capability><h4><span data-i18n="${nk}">${esc(EN[nk])}</span><span class="app-state${f.status === 'partial' ? ' app-state--partial' : ''}" data-i18n="app_page.state_${f.status}">${esc(EN[`app_page.state_${f.status}`])}</span></h4><p data-i18n="${dk}">${esc(EN[dk])}</p></article>`;
 }).join('')}</div></section>`;
 }).join('')}
 </div>
 </div>
 </section>
-<section class="app-section app-section--alt" id="workflows">
+${workflows.length ? `<section class="app-section app-section--alt" id="workflows">
 <div class="container">
 <div class="app-section-head"><div><p class="app-kicker" ${commonAttr('workflow_kicker')}>${esc(EN['app_page.workflow_kicker'])}</p>${h2(app.id, EN['app_page.workflow_title'], 'workflow_title', 'workflows-title')}</div><p data-i18n="app_page.workflow_lead">${esc(EN['app_page.workflow_lead'])}</p></div>
 <div class="app-workflows">
-${app.workflows.map((w, i) => {
+${workflows.map((w, i) => {
   const tk = add(`${key}.workflow_${i}_title`, w.title);
   const bk = add(`${key}.workflow_${i}_body`, w.body);
   return `<article class="app-workflow"><div><h3 data-i18n="${tk}">${esc(w.title)}</h3><p data-i18n="${bk}">${esc(w.body)}</p></div></article>`;
 }).join('')}
 </div>
 </div>
-</section>
+</section>` : ''}
 <section class="app-section" id="settings">
 <div class="container">
 <div class="app-section-head"><div><p class="app-kicker" ${commonAttr('settings_kicker')}>${esc(EN['app_page.settings_kicker'])}</p>${h2(app.id, EN['app_page.settings_title'], 'settings_title', 'settings-title')}</div><p data-i18n="app_page.settings_lead">${esc(EN['app_page.settings_lead'])}</p></div>
-<div class="app-split">
 <article class="app-panel">${h3(app.id, EN['app_page.settings_available'], 'settings_available')}${configHtml}</article>
-<article class="app-panel">${h3(app.id, EN['app_page.deployment'], 'deployment')}<ul>${deploymentTrust.length ? deploymentTrust.map((t, i) => {
-  const k = add(`${key}.trust_${slug(t).slice(0, 24)}_${i}`, t);
-  return `<li data-i18n="${k}">${esc(t)}</li>`;
-}).join('') : `<li>${common('overview_source')}</li>`}</ul></article>
-</div>
-</div>
-</section>
-<section class="app-section app-section--alt" id="api">
-<div class="container">
-<div class="app-section-head"><div><p class="app-kicker" ${commonAttr('api_kicker')}>${esc(EN['app_page.api_kicker'])}</p>${h2(app.id, EN['app_page.api_title'], 'api_title', 'api-title')}</div><p data-i18n="app_page.api_lead">${esc(EN['app_page.api_lead'])}</p></div>
-<p data-i18n="${routeCountText}">${esc(EN[routeCountText])}</p>
-${app.routes.length ? routeTable(app.routes.slice(0, 10)) : `<p class="app-callout">${common('no_routes')}</p>`}
-${app.routes.length > 10 ? `<details class="app-details"><summary>${common('additional_routes')} (<span data-i18n="${add(`${key}.other_routes`, String(app.routes.length))}">${app.routes.length}</span>)</summary>${routeTable(app.routes.slice(10))}</details>` : ''}
-<p class="app-source-note"><a href="https://docs.generalbots.org/08-rest-api-tools/generated/api.html" target="_blank" rel="noopener noreferrer">${common('api_docs')}</a></p>
-</div>
-</section>
-<section class="app-section" id="accessibility">
-<div class="container">
-<div class="app-section-head"><div><p class="app-kicker" ${commonAttr('access_kicker')}>${esc(EN['app_page.access_kicker'])}</p>${h2(app.id, EN['app_page.access_title'], 'access_title', 'access-title')}</div><p data-i18n="app_page.access_lead">${esc(EN['app_page.access_lead'])}</p></div>
-${keyboard}
-<div class="app-split" style="margin-top:22px">
-<article class="app-panel">${h3(app.id, EN['app_page.access_checks'], 'access_checks')}<ul>${['access_check_1', 'access_check_2', 'access_check_3', 'access_check_4'].map((k) => `<li>${common(k)}</li>`).join('')}</ul></article>
-<article class="app-panel">${h3(app.id, EN['app_page.mobile_title'], 'mobile_title')}<p>${common('localization')}</p></article>
-</div>
-</div>
-</section>
-<section class="app-section app-section--alt" id="mobile">
-<div class="container">
-<div class="app-section-head"><div><p class="app-kicker" ${commonAttr('mobile_kicker')}>${esc(EN['app_page.mobile_kicker'])}</p>${h2(app.id, EN['app_page.mobile_title'], 'mobile_title_2', 'mobile-title')}</div><p data-i18n="app_page.mobile_lead">${esc(EN['app_page.mobile_lead'])}</p></div>
-<div class="app-split">
-<article class="app-panel">${h3(app.id, EN['app_page.phone_evidence'], 'phone_evidence')}<p data-i18n="${phoneKey}">${esc(EN[phoneKey])}</p></article>
-<article class="app-panel">${h3(app.id, EN['app_page.localization'], 'localization')}<p>${common('localization')}</p></article>
-</div>
-</div>
-</section>
-<section class="app-section" id="limits">
-<div class="container">
-<div class="app-section-head"><div><p class="app-kicker" ${commonAttr('limits_kicker')}>${esc(EN['app_page.limits_kicker'])}</p>${h2(app.id, EN['app_page.limits_title'], 'limits_title', 'limits-title')}</div><p data-i18n="app_page.limits_lead">${esc(EN['app_page.limits_lead'])}</p></div>
-<div class="app-split">
-<article class="app-panel">${h3(app.id, EN['app_page.partial_title'], 'partial_title')}${partial.length ? `<ul>${partial.map((f, i) => {
-  const nk = add(`${key}.feature_${slug(f.name)}`, f.name);
-  const dk = add(`${key}.feature_${slug(f.name)}_desc`, f.description);
-  return `<li><strong data-i18n="${nk}">${esc(EN[nk] || f.name)}</strong> — <span data-i18n="${dk}">${esc(EN[dk] || f.description)}</span></li>`;
-}).join('')}</ul>` : `<p data-i18n="app_page.partial_none">${esc(EN['app_page.partial_none'])}</p>`}</article>
-<article class="app-panel">${h3(app.id, EN['app_page.trust_title'], 'trust_title')}<ul>${app.trust.slice(0, 8).map((t, i) => {
-  const k = add(`${key}.trust_${slug(t).slice(0, 24)}_${i}`, t);
-  return `<li data-i18n="${k}">${esc(t)}</li>`;
-}).join('')}</ul></article>
-</div>
-<div class="app-panel" style="margin-top:28px">${h3(app.id, EN['app_page.troubleshoot_title'], 'troubleshoot_title')}<ul>${['troubleshoot_1', 'troubleshoot_2', 'troubleshoot_3', 'troubleshoot_4'].map((k) => `<li>${common(k)}</li>`).join('')}</ul></div>
 </div>
 </section>
 <section class="app-section app-section--alt" id="compare">
@@ -541,7 +498,11 @@ ${keyboard}
 <section class="app-section" id="related">
 <div class="container">
 <div class="app-section-head"><div><p class="app-kicker" ${commonAttr('related_kicker')}>${esc(EN['app_page.related_kicker'])}</p>${h2(app.id, EN['app_page.related_title'], 'related_title', 'related-title')}</div><p data-i18n="app_page.related_lead">${esc(EN['app_page.related_lead'])}</p></div>
-<div class="app-related">${related.map((r) => `<a href="/${r.id}/"><h3 data-i18n="apps.${r.id}.title">${esc(r.title)}</h3><p data-i18n="appfacts.${r.id}.summary">${esc(r.lead)}</p></a>`).join('')}</div>
+<div class="app-related">${related.map((r) => {
+  const summary = publicCopy(r.lead, `${r.title} is part of the General Bots suite.`);
+  const rk = add(`apppages.${r.id}.card_summary`, summary);
+  return `<a href="/${r.id}/"><h3 data-i18n="apps.${r.id}.title">${esc(r.title)}</h3><p data-i18n="${rk}">${esc(summary)}</p></a>`;
+}).join('')}</div>
 </div>
 </section>
 <section class="app-section app-section--alt" id="faq">
@@ -554,15 +515,9 @@ ${keyboard}
 <div class="container">
 <h2 data-i18n="app_page.final_title">${esc(EN['app_page.final_title'])}</h2>
 <p data-i18n="app_page.final_text">${esc(EN['app_page.final_text'])}</p>
-<div class="app-actions"><a class="app-btn app-btn--primary" href="/hosting/" ${commonAttr('cta_deploy')}>${esc(EN['app_page.cta_deploy'])}</a><a class="app-btn" href="https://github.com/generalbots/generalbots" target="_blank" rel="noopener noreferrer">${common('inspect_source')}</a></div>
+<div class="app-actions"><a class="app-btn app-btn--primary" href="/hosting/" ${commonAttr('cta_deploy')}>${esc(EN['app_page.cta_deploy'])}</a></div>
 </div>
 </section>
-<div class="container">
-<footer class="app-page-footer-note">
-<p><span data-i18n="app_page.footer_verified">${esc(EN['app_page.footer_verified'])}</span> · <span data-i18n="app_page.footer_product">${esc(EN['app_page.footer_product'])}</span> <code>${PRODUCT}</code> · <span data-i18n="app_page.footer_site">${esc(EN['app_page.footer_site'])}</span> <code>${SITE_COMMIT}</code></p>
-<details><summary><span data-i18n="app_page.footer_sources">${esc(EN['app_page.footer_sources'])}</span></summary><ul>${evidence.map((e) => `<li>${sourceLink(e)}</li>`).join('')}</ul></details>
-</footer>
-</div>
 </main>
 <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
 <script defer src="/lite/vendor/htmx.min.js"></script>
@@ -596,10 +551,10 @@ function directoryPage() {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-i18n="nav.apps">Apps | General Bots</title>
-<meta name="description" content="All General Bots apps, with source-backed capability inventories, workflows, API surfaces and deployment limits.">
+<meta name="description" content="All General Bots apps, with their capabilities, common workflows and configuration options.">
 <link rel="canonical" href="https://standard.generalbots.org/apps/">
 <meta property="og:title" content="Apps | General Bots">
-<meta property="og:description" content="All General Bots apps, with source-backed capability inventories, workflows, API surfaces and deployment limits.">
+<meta property="og:description" content="All General Bots apps, with their capabilities, common workflows and configuration options.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://standard.generalbots.org/apps/">
 <meta property="og:image" content="https://standard.generalbots.org/og-image.png">
@@ -607,16 +562,16 @@ function directoryPage() {
 <link rel="icon" type="image/svg+xml" href="/logo.svg">
 <link rel="stylesheet" href="/css/site.min.css?v=8">
 <link rel="stylesheet" href="/css/design-system.css">
-<link rel="stylesheet" href="/css/app-page.css?v=4">
+<link rel="stylesheet" href="/css/app-page.css?v=5">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
 </head>
 <body class="app-page">
 <a href="#main-content" class="sr-only skip-link app-skip" ${commonAttr('skip')}>${esc(EN['app_page.skip'])}</a>
 <div hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load"></div>
 <main id="main-content">
-<header class="app-hero"><div class="container app-hero-grid"><div><div class="app-eyebrow-row"><span class="app-eyebrow" data-i18n="nav.apps">Apps</span><span class="app-chip" data-i18n="app_page.supported">Supported and Preview</span></div><h1 data-i18n="nav.apps">All apps</h1><p class="app-hero-lead" data-i18n="apps.index.sub">Every General Bots app, with its complete source-backed profile.</p><div class="app-actions"><a class="app-btn app-btn--primary" href="/hosting/" ${commonAttr('cta_deploy')}>${esc(EN['app_page.cta_deploy'])}</a><a class="app-btn" href="https://docs.generalbots.org/" target="_blank" rel="noopener noreferrer" ${commonAttr('cta_guide')}>${esc(EN['app_page.cta_guide'])}</a></div></div><div class="app-panel"><p class="app-kicker" data-i18n="app_page.profile_title">At a glance</p><p><strong>${DATA.apps.length}</strong> <span data-i18n="nav.apps">Apps</span></p><p><strong>${DATA.apps.reduce((n, app) => n + app.features.length, 0)}</strong> <span data-i18n="${countLabel}">${esc(EN[countLabel])}</span></p><p><strong>${DATA.apps.reduce((n, app) => n + app.routes.length, 0)}</strong> <span data-i18n="${add('app_page.directory_routes', 'documented routes')}">${esc(EN[add('app_page.directory_routes', 'documented routes')])}</span></p></div></div></header>
+<header class="app-hero"><div class="container app-hero-grid"><div><div class="app-eyebrow-row"><span class="app-eyebrow" data-i18n="nav.apps">Apps</span><span class="app-chip" data-i18n="app_page.supported">Supported and Preview</span></div><h1 data-i18n="nav.apps">All apps</h1><p class="app-hero-lead" data-i18n="apps.index.sub">Every General Bots app, with its capabilities, workflows and configuration options.</p><div class="app-actions"><a class="app-btn app-btn--primary" href="/hosting/" ${commonAttr('cta_deploy')}>${esc(EN['app_page.cta_deploy'])}</a><a class="app-btn" href="https://docs.generalbots.org/" target="_blank" rel="noopener noreferrer" ${commonAttr('cta_guide')}>${esc(EN['app_page.cta_guide'])}</a></div></div><div class="app-panel"><p class="app-kicker" data-i18n="app_page.profile_title">At a glance</p><p><strong>${DATA.apps.length}</strong> <span data-i18n="nav.apps">Apps</span></p><p><strong>${DATA.apps.reduce((n, app) => n + app.features.length, 0)}</strong> <span data-i18n="${countLabel}">${esc(EN[countLabel])}</span></p><p><strong>${DATA.apps.reduce((n, app) => n + (app.competitors || []).length, 0)}</strong> <span data-i18n="${add('app_page.directory_alternatives', 'alternatives listed')}">${esc('alternatives listed')}</span></p></div></div></header>
 <section class="app-section"><div class="container">
-${categories.map((category) => `<section aria-labelledby="dir-${slug(category)}" style="margin-bottom:48px"><div class="app-section-head"><div><p class="app-kicker">${esc(String(DATA.apps.filter((a) => a.category === category).length))}</p><h2 id="dir-${slug(category)}" data-i18n="${groupKey[category]}">${esc(category)}</h2></div></div><div class="app-related" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0">${DATA.apps.filter((a) => a.category === category).map((a) => `<a href="/${a.id}/"><h3 data-i18n="apps.${a.id}.title">${esc(a.title)}</h3><p data-i18n="appfacts.${a.id}.summary">${esc(a.lead)}</p><p><strong>${a.features.length}</strong> <span data-i18n="${countLabel}">${esc(EN[countLabel])}</span></p></a>`).join('')}</div></section>`).join('')}
+${categories.map((category) => `<section aria-labelledby="dir-${slug(category)}" style="margin-bottom:48px"><div class="app-section-head"><div><p class="app-kicker">${esc(String(DATA.apps.filter((a) => a.category === category).length))}</p><h2 id="dir-${slug(category)}" data-i18n="${groupKey[category]}">${esc(category)}</h2></div></div><div class="app-related" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0">${DATA.apps.filter((a) => a.category === category).map((a) => `<a href="/${a.id}/"><h3 data-i18n="apps.${a.id}.title">${esc(a.title)}</h3><p>${esc(publicCopy(a.lead, `${a.title} is part of the General Bots suite.`))}</p><p><strong>${a.features.length}</strong> <span data-i18n="${countLabel}">${esc(EN[countLabel])}</span></p></a>`).join('')}</div></section>`).join('')}
 </div></section>
 </main>
 <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>

@@ -10,7 +10,8 @@ const catalogs = Object.fromEntries(LANGS.map((lang) => [lang, JSON.parse(fs.rea
 const en = catalogs.en;
 const errors = [];
 const warnings = [];
-const requiredSections = ['overview', 'screens', 'capabilities', 'workflows', 'settings', 'api', 'accessibility', 'mobile', 'limits', 'compare', 'related', 'faq'];
+const requiredSections = ['overview', 'capabilities', 'settings', 'compare', 'related', 'faq'];
+const forbiddenCopy = [/\b401\b/, /\bsynthetic\b/i, /\bsource audit/i, /\bBotBook\b/, /desktop shell/i, /\bObserved\s+\d{4}/, /Evidence index/i, /\bHTMX\b/, /\bRust\b/];
 const knownRoutes = new Set(['/hosting/', '/apps/', '/contact/', '/privacy/', '/terms/', '/security/', '/general-bots/']);
 let totalKeys = 0;
 let totalLinks = 0;
@@ -68,8 +69,9 @@ for (const app of DATA.apps) {
   for (const competitor of app.competitors) {
     if (!html.includes(competitor)) warning(app.id, `competitor not shown: ${competitor}`);
   }
-  if (!/width="1440"\s+height="900"/.test(html)) error(app.id, 'hero image dimensions missing');
-  if (!/loading="lazy"/.test(html)) error(app.id, 'gallery images are not lazy loaded');
+  for (const pattern of forbiddenCopy) {
+    if (pattern.test(html)) error(app.id, `developer-facing copy remains: ${pattern}`);
+  }
 }
 
 // Catalog parity and English leakage in translated values.
