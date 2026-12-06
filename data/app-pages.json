@@ -13273,132 +13273,124 @@
    "route": "/suite/minutes/minutes.html",
    "keyboard": [
     {
-     "keys": "Ctrl + U",
-     "action": "Show upcoming meetings"
-    },
-    {
-     "keys": "Ctrl + T",
-     "action": "Open transcript view"
-    },
-    {
-     "keys": "Ctrl + M",
-     "action": "Generate minutes"
-    },
-    {
-     "keys": "Ctrl + S",
-     "action": "Request signature"
-    },
-    {
-     "keys": "Ctrl + F",
-     "action": "Search transcripts"
-    },
-    {
-     "keys": "Ctrl + E",
-     "action": "Export minutes"
-    },
-    {
-     "keys": "Esc",
-     "action": "Close current view"
+     "keys": "—",
+     "action": "No keyboard shortcuts are registered in the Minutes UI; the documented Ctrl+U/T/M/S/F/E bindings were not found in minutes.js."
     }
    ],
-   "phone": "",
+   "phone": "At 360 px the header actions and tab strip overlap and the meeting cards clip; the workspace does not reflow into a supported phone layout. Creating a meeting, generating minutes and signing still require an authenticated session.",
    "description": "Meeting minutes with action items and summaries.",
    "features": [
     {
      "name": "Meetings List",
-     "description": "View all scheduled and upcoming meetings",
+     "description": "Upcoming meeting cards with date, time, duration, location, participants and start/attendance actions.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/minutes.md"
+     "evidence": "botbook/src/07-user-interface/apps/minutes.md",
+     "group": "upcoming"
     },
     {
      "name": "Calendar Sync",
-     "description": "Syncs with M365/Google Calendar",
+     "description": "Documented as syncing with M365/Google Calendar; no connected-calendar status or visible sync control was found in the audited UI.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/minutes.md"
+     "evidence": "botbook/src/07-user-interface/apps/minutes.md",
+     "group": "upcoming"
     },
     {
      "name": "Reminders",
-     "description": "Notifications before meetings start",
+     "description": "Documented notification before meetings; no reminder setting or notification state was visible in the audited UI.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/minutes.md"
+     "evidence": "botbook/src/07-user-interface/apps/minutes.md",
+     "group": "upcoming"
     },
     {
      "name": "Quick Join",
-     "description": "One-click join to video conferencing",
+     "description": "Documented one-click video join; the audited meeting cards expose Iniciar and Presença, not a join link for Zoom/Meet/Teams.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/minutes.md"
+     "evidence": "botbook/src/07-user-interface/apps/minutes.md",
+     "group": "upcoming"
     },
     {
      "name": "AI Transcription",
-     "description": "Automatic speech-to-text conversion",
+     "description": "Automatic speech-to-text; the transcript cards render stored text, but no transcription upload or trigger was exercised.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/minutes.md"
+     "evidence": "botbook/src/07-user-interface/apps/minutes.md",
+     "group": "transcripts"
     },
     {
      "name": "Speaker Detection",
-     "description": "Identifies and labels different speakers",
+     "description": "Transcripts label each line with a speaker name.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/minutes.md"
+     "evidence": "botbook/src/07-user-interface/apps/minutes.md",
+     "group": "transcripts"
     },
     {
      "name": "Timestamps",
-     "description": "Linked to audio/video source",
+     "description": "Transcript lines carry offsets such as [00:00:12] linked to the recording timeline.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/minutes.md"
+     "evidence": "botbook/src/07-user-interface/apps/minutes.md",
+     "group": "transcripts"
     },
     {
      "name": "Search",
-     "description": "Full-text search across all transcripts",
+     "description": "Full-text search input above the transcript cards; filtering was not exercised against a live corpus.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/minutes.md"
+     "evidence": "botbook/src/07-user-interface/apps/minutes.md",
+     "group": "transcripts"
     },
     {
      "name": "Auto-Generated",
-     "description": "AI summarizes key points and decisions",
+     "description": "Documented AI summary of key points and decisions; no generated-minutes preview was rendered from a transcript in this audit.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/minutes.md"
+     "evidence": "botbook/src/07-user-interface/apps/minutes.md",
+     "group": "generation"
     },
     {
      "name": "Action Items",
-     "description": "Extracts tasks and assignments",
+     "description": "A Ações tab and action table are documented; action extraction from minutes was not exercised.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/minutes.md"
+     "evidence": "botbook/src/07-user-interface/apps/minutes.md",
+     "group": "generation"
     },
     {
      "name": "Templates",
-     "description": "Customizable minute templates",
+     "description": "Template gallery with Stand-up, 1:1, Retrospective and Board meeting cards and Use template actions.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/minutes.md"
+     "evidence": "botbook/src/07-user-interface/apps/minutes.md",
+     "group": "generation"
     },
     {
      "name": "Export",
-     "description": "PDF, DOCX, and plain text formats",
+     "description": "Transcripts expose Exportar CSV; the documented PDF/DOCX minute export was not visible in the audited tab.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/minutes.md"
+     "evidence": "botbook/src/07-user-interface/apps/minutes.md",
+     "group": "generation"
     },
     {
      "name": "Approve",
-     "description": "Review and approve minutes",
+     "description": "Minutes table exposes Editar and Aprovar actions and draft/signed status badges.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/minutes.md"
+     "evidence": "botbook/src/07-user-interface/apps/minutes.md",
+     "group": "signatures"
     },
     {
      "name": "Digital Sign",
-     "description": "Electronic signature collection",
+     "description": "Signature modal and signature table exist; no signature was submitted.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/minutes.md"
+     "evidence": "botbook/src/07-user-interface/apps/minutes.md",
+     "group": "signatures"
     },
     {
      "name": "Status Tracking",
-     "description": "Track who has signed",
+     "description": "Minutes rows show draft/signed status; the signature table records signer and signed-at.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/minutes.md"
+     "evidence": "botbook/src/07-user-interface/apps/minutes.md",
+     "group": "signatures"
     },
     {
      "name": "Audit Trail",
-     "description": "Complete signing history",
+     "description": "The signature table lists document, signer, status and signed-at; a full chronological audit view was not rendered.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/minutes.md"
+     "evidence": "botbook/src/07-user-interface/apps/minutes.md",
+     "group": "signatures"
     }
    ],
    "routes": [
@@ -13560,27 +13552,31 @@
    ],
    "workflows": [
     {
-     "title": "Primary job — Minutes",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Meetings List, Calendar Sync, Reminders, Quick Join** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Read upcoming meetings",
+     "body": "Enable Preview mode, open Minutes through the desktop shell and scan the upcoming list. **Observed 2026-12-06:** three meeting cards rendered with date, time, duration, location and participants. The cards were unstyled and full-width because the fragment markup does not match the app CSS; no calendar sync, reminder or quick-join state was visible."
     },
     {
-     "title": "Interoperability — Calendar Sync",
-     "body": "precondition: use only non-sensitive fixtures and configure any required provider first. Demonstrate **Calendar Sync** end to end and inspect the resulting file, record, share, deployment or response. Evidence: botbook/src/07-user-interface/apps/minutes.md. Expected: the output is real and usable; a simulated/local preview is labeled as such."
+     "title": "Review transcripts",
+     "body": "Open Transcrições and read or search a transcript. **Observed 2026-12-06:** two transcript cards rendered speaker-labelled, timestamped lines plus a search field and Export CSV. No live corpus or transcription job was exercised."
     },
     {
-     "title": "Failure and permission path",
-     "body": "repeat the primary action with a missing prerequisite or insufficient permission, then retry with the prerequisite restored. Expected: a useful error/recovery state and no silent success claim."
+     "title": "Approve and sign minutes",
+     "body": "Open Minutes and Signatures, then approve or sign a document. **Observed 2026-12-06:** the minutes table rendered draft/signed rows with Edit/Approve actions; the signature table rendered document, signer, status and signed-at. No approval or signature was submitted."
     },
     {
      "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "body": "Resize to 360 px and read the chrome. **Observed 2026-12-06:** header actions and tabs overlapped and cards clipped; the UI remains Portuguese while German/Russian marketing pages translate the gallery. No app keyboard handler responds to the documented shortcuts."
     }
    ],
    "trust": [
-    "**Support honesty:** Minutes is **Preview · ALPHA chip**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**Authenticated fragments (2026-12-06):** `/suite/minutes/fragments/upcoming` answered 401 in the public session. The gallery intercepts the shipped fragment routes with synthetic meetings, transcripts, minutes and signatures; no meeting, transcript, action or signature was written.",
+    "**Fragment/CSS mismatch:** the upcoming fragment uses `min-meeting-grid`, `<header><h4>`, `<dl><dt><dd>` and `min-participant-list`, while the stylesheet targets `min-grid`, `min-card-header`, `min-card-title`, `min-card-body` and `min-card-row`. Cards render unstyled and full-width; the minutes/signature tables use `gb-table` classes that are not styled by this app.",
+    "**Documented capabilities not evidenced in the UI:** Calendar Sync, Reminders and Quick Join have no connected-calendar, reminder or join-link state; AI transcription, speaker detection, timestamps, auto-generation and action extraction were not exercised; Export exposes CSV in transcripts, not the documented PDF/DOCX; the signature table is the only audit view.",
+    "**Keyboard shortcuts are not wired:** the documented Ctrl+U/T/M/S/F/E bindings are absent from `minutes.js`; the page replaces the old shortcut table with that finding.",
+    "**Mixed runtime language:** the toolbar and tabs are Portuguese (`Agendar`, `Nova Ação`, `Presença`, `Ata`, `Assinatura`, `Próximas`, `Em andamento`, `Transcrições`, `Ações`, `Assinaturas`). Marketing translations do not localize the suite runtime.",
+    "**Mobile clipping:** at 360 px the header actions and tabs overlap and cards clip; no page-level horizontal scroll was reported, but the layout is not usable as a phone view.",
+    "**Preview status:** the registry marks Minutes **Preview · ALPHA chip** and BotBook labels it 🟡 PREVIEW — Meeting Minutes; the app is gated behind Preview mode.",
+    "**Evidence safety:** every meeting, participant, transcript line, minute and signature is synthetic. No real meeting, person, recording or organization data is shown."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/minutes.md",
@@ -13594,8 +13590,8 @@
     "Fireflies.ai",
     "Granola"
    ],
-   "hero_title": "Meetings on autopilot, minutes that write themselves.",
-   "lead": "Minutes is the meeting-record workspace: upcoming meetings, transcripts, written minutes and signatures.",
+   "hero_title": "Meetings, transcripts, minutes and signatures — with the UI gaps in view.",
+   "lead": "Minutes is the meeting-record workspace: upcoming meetings, transcripts with speakers and timestamps, AI-generated minutes, action items, templates, approvals and digital signatures.",
    "related": [
     "meet",
     "tasks",
@@ -13603,13 +13599,67 @@
     "calendar"
    ],
    "audiences": [
-    "Knowledge workers",
+    "Meeting organizers",
     "Team leads",
     "Workspace administrators"
    ],
    "partial_count": 0,
    "shipped_count": 16,
-   "overview": "Minutes transforms meeting recordings into structured, actionable notes using AI transcription. Track upcoming meetings, review transcripts, generate minutes automatically, and collect digital signatures for approval — all from a single interface."
+   "overview": "Minutes turns meeting recordings into structured notes. The workspace is organised as tabs — Próximas, In progress, Transcrições, Minutes, Ações, Templates and Signatures — over a meeting list, transcript cards, generated minutes, action items, reusable templates and signature records. Meeting cards carry date, time, duration, location, participants and a start/attendance action; transcripts retain speaker labels and timestamps and expose full-text search; minutes move through draft, approved and signed states; signatures record document, signer and signed-at rows. The BotBook inventory lists 16 app-specific capabilities, all “documented shipped”: meetings list, calendar sync, reminders, quick join, transcription, speaker detection, timestamps, search, auto-generated minutes, action items, templates, export, approve, digital signing, status tracking and audit trail. The audit found that the shipped UI demonstrates the meeting, transcript, minutes and signature surfaces but does not expose calendar sync, reminders or quick-join state; the documented keyboard shortcuts are not wired; and the upcoming cards are unstyled because the fragment markup and the CSS class names diverge. Minutes is a Preview application gated behind Preview mode; BotBook labels it 🟡 PREVIEW — Meeting Minutes.",
+   "groups": [
+    {
+     "id": "upcoming",
+     "title": "Upcoming meetings"
+    },
+    {
+     "id": "transcripts",
+     "title": "Transcripts"
+    },
+    {
+     "id": "generation",
+     "title": "Minutes, actions and templates"
+    },
+    {
+     "id": "signatures",
+     "title": "Approval and signatures"
+    }
+   ],
+   "hero_image": "/img/apps/minutes/minutes-transcripts.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/minutes/minutes-upcoming.webp",
+     "caption": "Upcoming meetings: three synthetic cards with date, time, duration, location, participants and start/attendance actions. The cards render unstyled because the fragment markup and CSS class names diverge.",
+     "alt": "Minutes upcoming meetings with three meeting cards"
+    },
+    {
+     "image": "/img/apps/minutes/minutes-live.webp",
+     "caption": "In-progress meeting: title, recording dot, elapsed timer, transcript placeholder and participant list.",
+     "alt": "Minutes in-progress meeting with timer and participants"
+    },
+    {
+     "image": "/img/apps/minutes/minutes-transcripts.webp",
+     "caption": "Transcripts: full-text search, Export CSV and two transcript cards with speaker names and timestamped lines.",
+     "alt": "Minutes transcript cards with speaker names and timestamps"
+    },
+    {
+     "image": "/img/apps/minutes/minutes-documents.webp",
+     "caption": "Minutes table: title, version, draft/signed status, updated time and Edit/Approve actions.",
+     "alt": "Minutes document table with status and approval actions"
+    },
+    {
+     "image": "/img/apps/minutes/minutes-signatures.webp",
+     "caption": "Signatures: document, signer, signed status and signed-at rows for two approvers.",
+     "alt": "Minutes signature table with two signers"
+    },
+    {
+     "image": "/img/apps/minutes/minutes-mobile-360.webp",
+     "caption": "360 px viewport: header actions and tabs overlap and meeting cards clip; a real responsive pass is needed.",
+     "alt": "Minutes workspace at a 360 pixel viewport with overlapping controls"
+    }
+   ],
+   "screens_lead": "Six states from the shipped Minutes workspace: upcoming meetings, an in-progress meeting, transcripts, the minutes table, signatures and the 360 px layout. The meetings, transcripts, minutes and signatures are labelled synthetic content injected through the shipped fragment markup; no meeting, minute or signature was created.",
+   "gallery_note": "Captured from the live Minutes app through the desktop shell with Preview mode enabled. The public fragments answer 401, so the gallery intercepts the shipped fragment routes and returns synthetic HTML matching the server markup. No API write or signature was performed.",
+   "route_note": "All 16 app-related route paths are shown below; the table's 24-row limit is not reached. Inclusion does not imply anonymous access."
   },
   {
    "number": 92,
