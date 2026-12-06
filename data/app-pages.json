@@ -14334,100 +14334,102 @@
    "route": "/suite/tasks/tasks.html",
    "keyboard": [
     {
+     "keys": "Esc",
+     "action": "Deselect the current task"
+    },
+    {
+     "keys": "Ctrl/Cmd+K",
+     "action": "Focus the task search"
+    },
+    {
+     "keys": "↑ / ↓",
+     "action": "Move through the task list"
+    },
+    {
      "keys": "Enter",
-     "action": "Add new task"
+     "action": "Submit the selected decision"
     },
     {
-     "keys": "Space",
-     "action": "Toggle task complete"
+     "keys": "1–5",
+     "action": "Select a status filter pill"
     },
     {
-     "keys": "Delete",
-     "action": "Delete selected task"
-    },
-    {
-     "keys": "S",
-     "action": "Star/unstar task"
-    },
-    {
-     "keys": "E",
-     "action": "Edit task"
-    },
-    {
-     "keys": "P",
-     "action": "Set priority"
-    },
-    {
-     "keys": "D",
-     "action": "Set due date"
-    },
-    {
-     "keys": "/",
-     "action": "Search tasks"
+     "keys": "Enter",
+     "action": "Run the quick-intent input"
     }
    ],
-   "phone": "",
+   "phone": "At 360 px the filter row keeps its own horizontal scroll, the task cards and status badges stack in one column and the detail pane is hidden. The layout has no page-level horizontal overflow. Selecting a task, creating an intent and running it still require an authenticated session.",
    "description": "Task management with AI autotask execution.",
    "features": [
     {
      "name": "Natural Language App Creation",
-     "description": "Describe your application in plain English:",
+     "description": "Describe the app in plain English; the assistant returns a plan with tables, UI and automation, then executes after confirmation.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tasks.md"
+     "evidence": "botbook/src/07-user-interface/apps/tasks.md",
+     "group": "create"
     },
     {
      "name": "Intent Classification",
-     "description": "The system automatically classifies your request and routes it appropriately:",
+     "description": "Classifies the request as APP_CREATE, TODO, MONITOR, ACTION, SCHEDULE, GOAL or TOOL and routes it to the matching generator.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tasks.md"
+     "evidence": "botbook/src/07-user-interface/apps/tasks.md",
+     "group": "create"
     },
     {
      "name": "Completed",
-     "description": "✓ Step finished successfully",
+     "description": "✓ Step finished successfully.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tasks.md"
+     "evidence": "botbook/src/07-user-interface/apps/tasks.md",
+     "group": "status"
     },
     {
      "name": "Running",
-     "description": "◐ Currently executing",
+     "description": "◐ Currently executing.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tasks.md"
+     "evidence": "botbook/src/07-user-interface/apps/tasks.md",
+     "group": "status"
     },
     {
      "name": "Pending",
-     "description": "○ Waiting to start",
+     "description": "○ Waiting to start.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tasks.md"
+     "evidence": "botbook/src/07-user-interface/apps/tasks.md",
+     "group": "status"
     },
     {
      "name": "Attention",
-     "description": "⚠ Needs user input",
+     "description": "⚠ Needs user input.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tasks.md"
+     "evidence": "botbook/src/07-user-interface/apps/tasks.md",
+     "group": "status"
     },
     {
      "name": "Failed",
-     "description": "✕ Error occurred",
+     "description": "✕ Error occurred.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tasks.md"
+     "evidence": "botbook/src/07-user-interface/apps/tasks.md",
+     "group": "status"
     },
     {
      "name": "Automatic",
-     "description": "Executes all steps without confirmation Trusted, simple tasks",
+     "description": "Executes all steps without confirmation; for trusted, simple tasks.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tasks.md"
+     "evidence": "botbook/src/07-user-interface/apps/tasks.md",
+     "group": "modes"
     },
     {
      "name": "Supervised",
-     "description": "Asks approval before each step Learning, reviewing changes",
+     "description": "Asks approval before each step; for learning and reviewing changes.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tasks.md"
+     "evidence": "botbook/src/07-user-interface/apps/tasks.md",
+     "group": "modes"
     },
     {
      "name": "Dry Run",
-     "description": "Shows what would happen without executing Testing, validation",
+     "description": "Documented as showing what would happen without executing. The shipped Create New Intent select offers Automatic, Supervised and Manual Approval instead; no Dry Run option was found.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tasks.md"
+     "evidence": "botbook/src/07-user-interface/apps/tasks.md",
+     "group": "modes"
     }
    ],
    "routes": [
@@ -14661,27 +14663,29 @@
    ],
    "workflows": [
     {
-     "title": "Primary job — Tasks",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Natural Language App Creation, Intent Classification, Completed, Running** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Describe an app and read the plan",
+     "body": "Enable Preview mode, open Tasks through the desktop shell, type an app request into Create & Run and inspect the generated task/plan. **Observed 2026-12-06:** the dashboard rendered status filters, an APP_CREATE detail with type, priority and description, five task cards across running/completed/pending/attention/failed, and an AutoTask bar with matching statuses. The cards and items are synthetic; no request was sent."
     },
     {
-     "title": "Suite continuity",
-     "body": "start in Chat or the desktop launcher, open Tasks through its registered deep link, complete the primary action, and return without losing state. Expected: no direct-fragment bootstrap error and no invented cross-app integration."
+     "title": "Choose how much control to give",
+     "body": "Open Create New Intent, set priority and pick an execution mode before running. **Observed 2026-12-06:** the dialog rendered its description field, priority select and execution-mode select showing Automatic; Supervised and Manual Approval are the other options. Dry Run, which the documentation lists, was absent."
     },
     {
-     "title": "Failure and permission path",
-     "body": "repeat the primary action with a missing prerequisite or insufficient permission, then retry with the prerequisite restored. Expected: a useful error/recovery state and no silent success claim."
+     "title": "Watch progress and decisions",
+     "body": "Use the floating progress panel for the current step, percentage, completed-step log and streamed planning output; use the detail pane for missing information, goal progress or scheduler/monitor metadata. **Observed 2026-12-06:** the panel rendered its 65% bar, current step and log, but the loaded show/close/minimize functions are no-ops, so it was populated manually for the capture and no live run was observed."
     },
     {
      "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "body": "Repeat the dashboard at 360 px and read the app chrome. **Observed 2026-12-06:** the filter row scrolls horizontally, cards stack in one column and the detail pane hides, with no page-level overflow. German and Russian marketing pages translate the gallery, groups and phone copy; the suite runtime keeps its own English labels."
     }
    ],
    "trust": [
-    "**Support honesty:** Tasks is **Supported**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**Public session cannot load tasks (2026-12-06):** the Tasks window rendered its shell and filters, but the task list reported “Sign in to load tasks.” and the AutoTask bar was empty. The gallery cards, items and progress log are synthetic content injected into the shipped DOM; no task, intent or AutoTask was created.",
+    "**Execution-mode mismatch:** BotBook and the inventory list **Dry Run**, but the shipped Create New Intent select offers **Automatic**, **Supervised** and **Manual Approval**. No Dry Run option was found; the page preserves the documented row and records the mismatch.",
+    "**Progress panel is not wired in this build:** the floating progress panel markup and status classes render, but the loaded `showFloatingProgress`, `closeFloatingProgress` and `minimizeFloatingProgress` functions are no-ops. The gallery panel was populated manually; no live generation progress was observed.",
+    "**Keyboard table corrected:** the previous sheet listed S/E/P/D shortcuts that are not in the shipped handler. The actual bindings are Esc, Ctrl/Cmd+K, ↑/↓, Enter on a decision, 1–5 for status pills and Enter in the quick-intent input.",
+    "**Status discrepancy:** the registry ownership matrix marks Tasks **Supported**, while `botbook/src/07-user-interface/apps/tasks.md` labels it 🟡 PREVIEW — Autonomous App Builder and the app is gated behind Preview mode. The hero shows the registry state and preserves the BotBook label.",
+    "**Evidence safety:** every task title, AutoTask item, progress step and timing is synthetic. No real task, customer, generated app or organization data is shown."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/tasks.md",
@@ -14698,8 +14702,8 @@
     "Jira",
     "monday.com"
    ],
-   "hero_title": "Describe what you need, the app builds itself.",
-   "lead": "Tasks is task management with AI autotask execution.",
+   "hero_title": "Describe what you need, watch the plan become an app — with the runtime gaps stated.",
+   "lead": "Tasks is the suite’s autonomous app builder and task runner: describe an app or action in plain language, and it classifies the intent, plans the steps and runs them with status, progress and decision controls.",
    "related": [
     "project",
     "plan",
@@ -14707,13 +14711,53 @@
     "calendar"
    ],
    "audiences": [
-    "Knowledge workers",
-    "Team leads",
+    "Operations and support teams",
+    "Founders and app builders",
     "Workspace administrators"
    ],
    "partial_count": 0,
    "shipped_count": 10,
-   "overview": "Tasks is the command center for autonomous application creation in General Bots Suite. Instead of coding, you describe what you need in plain language, and the system builds complete, working applications with databases, UI, and automation. This is not a simple to-do list—it's an AI-powered development environment that understands intent and executes multi-step plans to create real applications."
+   "overview": "Tasks is the command centre for autonomous application creation in General Bots Suite. A request such as “Create a CRM for my cellphone repair shop” is classified into an intent — APP_CREATE, TODO, MONITOR, ACTION, SCHEDULE, GOAL or TOOL — and turned into a multi-step plan with tables, UI and automation. The plan is then executed in Automatic or Supervised mode, with generated items appearing in the AutoTask bar and a task card showing status and progress. This is not a simple to-do list: the same surface also records reminders, recurring schedulers, event monitors, immediate actions and goal loops, and each task carries a type, priority, description, decision state and optional scheduler/monitor metadata. The detail pane exposes the current status, missing-information form, goal progress and scheduler or monitor fields. Tasks is gated behind Preview mode and BotBook labels it 🟡 PREVIEW — Autonomous App Builder even though the registry ownership matrix marks it Supported. The audit found two runtime gaps: the documented Dry Run mode is not in the shipped execution-mode select (it offers Automatic, Supervised and Manual Approval), and the floating progress panel’s show/close/minimize functions are no-ops in the loaded build.",
+   "groups": [
+    {
+     "id": "create",
+     "title": "Create and classify"
+    },
+    {
+     "id": "status",
+     "title": "Execution status"
+    },
+    {
+     "id": "modes",
+     "title": "Execution modes"
+    }
+   ],
+   "hero_image": "/img/apps/tasks/tasks-dashboard.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/tasks/tasks-dashboard.webp",
+     "caption": "Task command centre: status filters, Create & Run input, AutoTask items with completed/running/pending/attention/failed states, five task cards and an APP_CREATE detail pane.",
+     "alt": "Tasks dashboard with task cards, autotask statuses and a selected task"
+    },
+    {
+     "image": "/img/apps/tasks/tasks-new-intent.webp",
+     "caption": "Create New Intent: description, priority and execution-mode select (Automatic, Supervised, Manual Approval).",
+     "alt": "Tasks Create New Intent dialog with priority and execution mode"
+    },
+    {
+     "image": "/img/apps/tasks/tasks-progress.webp",
+     "caption": "Floating progress panel: 65% bar, current step, completed-step log and streamed planning output over the task dashboard.",
+     "alt": "Tasks floating progress panel with a 65 percent bar and step log"
+    },
+    {
+     "image": "/img/apps/tasks/tasks-mobile-360.webp",
+     "caption": "360 px viewport: filter row keeps its own horizontal scroll, task cards and statuses stack in one column, detail pane hidden.",
+     "alt": "Tasks dashboard at a 360 pixel viewport with stacked task cards"
+    }
+   ],
+   "screens_lead": "Four states from the shipped Tasks window: the command centre with five task statuses and an APP_CREATE detail, the Create New Intent dialog, the floating progress panel and the 360 px layout. The tasks, AutoTask items and progress log are labelled synthetic content injected into the shipped DOM; no task was created or executed.",
+   "gallery_note": "Captured from the live Tasks app through the desktop shell with Preview mode enabled. The public session shows “Sign in to load tasks.” and the task/AutoTask APIs need auth, so the gallery uses synthetic cards, items and progress content injected into the shipped structure. The dashboard, dialog, status classes and progress panel are the shipped UI; no API write or task run was performed.",
+   "route_note": "24 representative routes are shown below. The audit found 26 app-related route paths; the remaining two are covered by the named task modules and the generated API reference. Inclusion does not imply anonymous access."
   },
   {
    "number": 89,
