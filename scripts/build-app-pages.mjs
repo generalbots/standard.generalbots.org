@@ -514,8 +514,9 @@ ${keyboard}
 <div class="app-section-head"><div><p class="app-kicker" ${commonAttr('limits_kicker')}>${esc(EN['app_page.limits_kicker'])}</p>${h2(app.id, EN['app_page.limits_title'], 'limits_title', 'limits-title')}</div><p data-i18n="app_page.limits_lead">${esc(EN['app_page.limits_lead'])}</p></div>
 <div class="app-split">
 <article class="app-panel">${h3(app.id, EN['app_page.partial_title'], 'partial_title')}${partial.length ? `<ul>${partial.map((f, i) => {
-  const k = add(`${key}.partial_${slug(f.name)}`, f.name);
-  return `<li><strong data-i18n="${k}">${esc(f.name)}</strong> — ${esc(f.description)}</li>`;
+  const nk = add(`${key}.feature_${slug(f.name)}`, f.name);
+  const dk = add(`${key}.feature_${slug(f.name)}_desc`, f.description);
+  return `<li><strong data-i18n="${nk}">${esc(EN[nk] || f.name)}</strong> — <span data-i18n="${dk}">${esc(EN[dk] || f.description)}</span></li>`;
 }).join('')}</ul>` : `<p data-i18n="app_page.partial_none">${esc(EN['app_page.partial_none'])}</p>`}</article>
 <article class="app-panel">${h3(app.id, EN['app_page.trust_title'], 'trust_title')}<ul>${app.trust.slice(0, 8).map((t, i) => {
   const k = add(`${key}.trust_${slug(t).slice(0, 24)}_${i}`, t);
