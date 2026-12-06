@@ -10686,248 +10686,351 @@
    "route": "/suite/lists/lists.html",
    "keyboard": [
     {
+     "keys": "G then L",
+     "action": "Documented “Go to Lists” — no keydown handler registers it."
+    },
+    {
      "keys": "N",
-     "action": "Create new list"
+     "action": "Documented “Create new list” — not wired; New List is an inline IIFE-scoped handler."
     },
     {
      "keys": "I",
-     "action": "Import CSV"
+     "action": "Documented “Import CSV” — not wired."
     },
     {
      "keys": "E",
-     "action": "Export list"
+     "action": "Documented “Export list” — not wired."
     },
     {
      "keys": "/",
-     "action": "Focus search"
+     "action": "Documented “Focus search” — not wired."
     },
     {
      "keys": "Ctrl+A",
-     "action": "Select all contacts"
+     "action": "Documented “Select all contacts” — no selection model exists."
     },
     {
      "keys": "Del",
-     "action": "Remove selected"
+     "action": "Documented “Remove selected” — no selection model exists."
     },
     {
      "keys": "Esc",
-     "action": "Close modal"
+     "action": "Documented “Close modal” — not wired; modals close by button/overlay."
     }
    ],
-   "phone": "",
+   "phone": "At 360 px Import and Export clip at the right edge, the tabs and search remain reachable and the list cards stack in one column. There is no page-level horizontal overflow. Saving, importing or exporting still requires an authenticated session.",
    "description": "Structured lists and data collections.",
    "features": [
     {
      "name": "Create",
-     "description": "Build new contact lists",
+     "description": "New List opens a modal with name and static/dynamic type; dynamic lists reveal a query field and Segment builder. The header New List inline handler is inert because showListModal is IIFE-scoped; the captured modal was force-shown. No list was saved.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "crud"
     },
     {
      "name": "Edit",
-     "description": "Modify list properties and members",
+     "description": "Each list card's Edit action opens the same modal populated with name, type and query. The captured Enterprise accounts edit is synthetic; no change was saved.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "crud"
     },
     {
      "name": "Delete",
-     "description": "Remove unused lists",
+     "description": "Each card's Delete action opens a confirmation dialog and DELETE /api/crm/lists/:id is registered. The captured confirmation is synthetic; no list was deleted.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "crud"
     },
     {
      "name": "Clone",
-     "description": "Duplicate lists for similar segments",
+     "description": "No clone/duplicate action is visible on list cards.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "crud"
     },
     {
      "name": "Merge",
-     "description": "Combine multiple lists into one",
+     "description": "No merge-lists control is visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "crud"
     },
     {
      "name": "Manual Add",
-     "description": "Add contacts one by one",
+     "description": "The members modal has a contact search and Add button that POST to /api/crm/lists/:id/members, but that route is not registered in the Rust inventory.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "static"
     },
     {
      "name": "Bulk Add",
-     "description": "Select multiple contacts",
+     "description": "No multi-select or bulk member picker is visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "static"
     },
     {
      "name": "Remove",
-     "description": "Remove specific contacts",
+     "description": "The members modal can remove a contact via DELETE /api/crm/lists/:id/members/:contactId, but that route is not registered.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "static"
     },
     {
      "name": "Sort",
-     "description": "Order by name, date, or custom field",
+     "description": "No sort control (name, date or custom field) is visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "static"
     },
     {
      "name": "Filter",
-     "description": "Find contacts within list",
+     "description": "The Static/Dynamic tabs and search are inline handlers inside the IIFE, so they are inert; no working filter was demonstrated.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "static"
     },
     {
      "name": "Rules-Based",
-     "description": "Define inclusion criteria",
+     "description": "The Segment builder exposes Field, Operator and Value condition rows over contact fields.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "dynamic"
     },
     {
      "name": "Auto-Update",
-     "description": "Contacts added/removed automatically",
+     "description": "The API registers /api/crm/lists/:id/refresh, but the window exposes no refresh/auto-update control.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "dynamic"
     },
     {
      "name": "Complex Logic",
-     "description": "AND/OR conditions",
+     "description": "The builder supports All conditions (AND), Any condition (OR), nested groups and multiple condition rows.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "dynamic"
     },
     {
      "name": "Real-Time",
-     "description": "Instant segment updates",
+     "description": "The preview is explicitly labelled “SAMPLE DATA — OFFLINE ESTIMATE (not from server)”; no live segment refresh was demonstrated.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "dynamic"
     },
     {
      "name": "Preview",
-     "description": "See matching contacts before saving",
+     "description": "The builder preview reports matched and suppressed recipients from local sample data, not the live segment endpoint.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "dynamic"
     },
     {
      "name": "Structured segment builder",
-     "description": "Dynamic lists are authored as nested AND/OR conditions over contact fields, tags, owner, lifecycle, deal data, consent per channel and list membership. The preview reports matched and suppressed recipients; when the preview endpoint is absent the result is labelled as an offline sample estimate, not live data",
+     "description": "The full-screen Segment builder renders AND/OR match, Field/Operator/Value conditions, nested groups, a matched/suppressed preview table and Save as list. The captured 12 matched contacts are local sample data.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "dynamic"
     },
     {
      "name": "Upload",
-     "description": "Drag-and-drop or file picker",
+     "description": "The Import Contacts to List modal exposes a CSV file picker and an Import button.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "import"
     },
     {
      "name": "Column Mapping",
-     "description": "Match CSV columns to fields",
+     "description": "No column-mapping step is visible after choosing a CSV.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "import"
     },
     {
      "name": "Validation",
-     "description": "Check data before import",
+     "description": "No pre-import validation or row-level error review is visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "import"
     },
     {
      "name": "Duplicate Handling",
-     "description": "Skip, update, or merge duplicates",
+     "description": "No skip/update/merge duplicate policy is visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "import"
     },
     {
      "name": "Progress",
-     "description": "Real-time import progress",
+     "description": "No progress bar or import job status is visible; the import loops row by row in the browser.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "import"
     },
     {
      "name": "Full Export",
-     "description": "Download entire list",
+     "description": "Export builds a CSV from the list metadata (name, type, member count), not the full member records.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "export"
     },
     {
      "name": "Filtered Export",
-     "description": "Export based on criteria",
+     "description": "No filtered export control is visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "export"
     },
     {
      "name": "Custom Fields",
-     "description": "Select specific columns",
+     "description": "No column-selection UI is visible for export.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "export"
     },
     {
      "name": "Schedule",
-     "description": "Automated export schedules",
+     "description": "No scheduled export control is visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "export"
     },
     {
      "name": "Format",
-     "description": "CSV, Excel, or JSON",
+     "description": "Export is CSV only; Excel and JSON formats are not offered.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "export"
     },
     {
      "name": "Create Segment",
-     "description": "Define audience segments",
+     "description": "The builder's Save as list is designed to create a dynamic list; no segment was saved.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "segments"
     },
     {
      "name": "Combine",
-     "description": "Union/intersection of lists",
+     "description": "No union/intersection control for combining lists is visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "segments"
     },
     {
      "name": "Exclude",
-     "description": "Remove contacts from segments",
+     "description": "No exclude-contacts control is visible in the builder or list modal.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "segments"
     },
     {
      "name": "Track",
-     "description": "Monitor segment changes",
+     "description": "No segment-change history or tracking view is visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "segments"
     },
     {
      "name": "Analytics",
-     "description": "Segment performance metrics",
+     "description": "No segment performance or analytics panel is visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/lists.md"
+     "evidence": "botbook/src/07-user-interface/apps/lists.md",
+     "group": "segments"
     }
    ],
-   "routes": [],
+   "routes": [
+    {
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "path": "/api/crm/lists",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/lists/segment/fields",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/segments/preview",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "DELETE",
+      "GET",
+      "PUT"
+     ],
+     "path": "/api/crm/lists/:id",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/lists/:id/preview",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/lists/:id/refresh",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    }
+   ],
    "workflows": [
     {
-     "title": "Primary job — Lists",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Create, Edit, Delete, Clone** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Create, edit and delete a list",
+     "body": "Open Marketing Lists through the desktop shell and click New List. **Observed 2026-12-06:** the inline New List handler is undefined, so the modal was force-shown for the gallery. The create dialog rendered name/type; the edit dialog rendered Enterprise accounts with its query; Delete showed a confirmation. The form inputs have no borders because the template omits crm-form classes; no list was saved or deleted."
     },
     {
-     "title": "Interoperability — Structured segment builder",
-     "body": "precondition: use only non-sensitive fixtures and configure any required provider first. Demonstrate **Structured segment builder** end to end and inspect the resulting file, record, share, deployment or response. Evidence: botbook/src/07-user-interface/apps/lists.md. Expected: the output is real and usable; a simulated/local preview is labeled as such."
+     "title": "Build a dynamic segment",
+     "body": "Open Segment builder. **Observed 2026-12-06:** the full-screen builder rendered AND/OR match, a Field/Operator/Value condition row, nested-group action, a 12-matched/0-suppressed preview and Save as list. The preview was marked “SAMPLE DATA — OFFLINE ESTIMATE (not from server)”; no segment was saved."
     },
     {
-     "title": "Failure and permission path",
-     "body": "repeat the primary action with a missing prerequisite or insufficient permission, then retry with the prerequisite restored. Expected: a useful error/recovery state and no silent success claim."
+     "title": "Import and export contacts",
+     "body": "Open Import and Export. **Observed 2026-12-06:** the import dialog rendered a target-list select and CSV picker, but Import posts to the unregistered /api/crm/lists/:id/members route. Export builds a client-side CSV of list name, type and member count only. No file was imported or downloaded."
     },
     {
-     "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "title": "Failure, keyboard and responsive pass",
+     "body": "Read the unauthenticated and 360 px states. **Observed 2026-12-06:** /api/crm/lists answered 401 and the grid showed “Failed to load lists. Retry”; the header tabs/search/Import/Export/New List are inert. At 360 px Import and Export clip while cards stack in one column. Only the Segment dialog has a keydown listener; the documented shortcuts are not wired."
     }
    ],
    "trust": [
-    "**Support honesty:** Lists is **Preview · ALPHA chip**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**No CRM base stylesheet:** lists.html uses crm-container, crm-tabs, crm-modal and the list grid, but loads only lists.css. The header renders as a giant plain heading with bare tabs until /suite/crm/crm-pipeline.css and the detail-form CSS are injected for the gallery.",
+    "**Most header controls are inert:** filterLists, searchLists, showListModal, importLists and exportLists are scoped inside the lists.js IIFE, so the inline All/Static/Dynamic tabs, search, Import, Export and New List controls call undefined functions. Only the id-bound Segment builder and card listeners work after a list loads.",
+    "**Shared API, missing member/import routes:** there is no /api/lists prefix. The UI calls /api/crm/lists (six routes in botmarketing), but /api/crm/lists/:id/members and /api/crm/lists/:id/members/:contactId are not registered, so Manual Add, Remove and CSV import cannot complete. Public lists/segments requests answer 401.",
+    "**The Segment builder is sample-backed:** it renders nested AND/OR conditions, a matched/suppressed preview and Save as list, but the preview is explicitly “SAMPLE DATA — OFFLINE ESTIMATE (not from server)”. The live /api/crm/segments/preview endpoint was not exercised.",
+    "**Export is metadata-only:** Export builds a CSV of list name, type and member count on the client; it does not download the member records. Filtered export, column selection, schedules and Excel/JSON formats are absent.",
+    "**Twenty-one rows have no visible path:** Clone, Merge, Manual Add, Bulk Add, Remove, Sort, Filter, Auto-Update, Real-Time, Column Mapping, Validation, Duplicate Handling, Progress, Filtered Export, Custom Fields, Schedule, Format, Combine, Exclude, Track and Analytics.",
+    "**No keyboard shortcuts are wired:** G then L, N, I, E, /, Ctrl+A, Del and Esc appear in BotBook; the only keydown listener is the Segment dialog's focus trap.",
+    "**Preview status and mobile clipping:** the registry marks Lists **Preview · ALPHA chip** and BotBook labels it 🟡 PREVIEW — Marketing Lists. At 360 px Import and Export clip at the right edge, though there is no document-level overflow."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/lists.md"
@@ -10937,8 +11040,8 @@
     "HubSpot",
     "Airtable"
    ],
-   "hero_title": "Target the right contacts every time.",
-   "lead": "Lists is the audience workspace: static lists, dynamic lists built with a segment builder, and CSV import.",
+   "hero_title": "Static lists and rules-based segments — with the shared-API and wiring gaps exposed.",
+   "lead": "Lists is the audience workspace: static lists, dynamic segments built with a nested AND/OR builder, CSV import and metadata export.",
    "related": [
     "people",
     "campaigns",
@@ -10946,13 +11049,80 @@
     "templates"
    ],
    "audiences": [
+    "Marketing and communications teams",
     "Business operators",
-    "Department leaders",
-    "Risk and compliance teams"
+    "Workspace administrators"
    ],
    "partial_count": 0,
    "shipped_count": 31,
-   "overview": "Lists is a contact management and segmentation system within General Bots Suite. Create, manage, and segment contact lists for marketing campaigns, communications, and analytics. Lists supports both static manual lists and dynamic rules-based segments for automated contact management."
+   "overview": "Lists is the contact management and segmentation system in General Bots Suite. It keeps both static manual lists and dynamic rules-based segments for campaigns, communications and analytics. The shipped window is titled Marketing Lists and has All Lists, Static and Dynamic tabs, a search box, Import, Export, Segment builder and New List. The grid shows each list's name, static/dynamic badge, member count and Edit/Export/Delete actions. The create/edit modal carries a name, a static/dynamic type and a query field for dynamic lists; the structured Segment builder dialog composes nested AND/OR conditions over contact fields, tags, consent, owner, lifecycle and list membership, then previews matched and suppressed recipients before saving. The BotBook inventory lists 31 app-specific capabilities, all “documented shipped”: Create, Edit, Delete, Clone, Merge, Manual Add, Bulk Add, Remove, Sort, Filter, Rules-Based, Auto-Update, Complex Logic, Real-Time, Preview, Structured segment builder, Upload, Column Mapping, Validation, Duplicate Handling, Progress, Full Export, Filtered Export, Custom Fields, Schedule, Format, Create Segment, Combine, Exclude, Track and Analytics. The audit found the list grid, create/edit/delete/import modals and the structured Segment builder render, but the page ships without the CRM base stylesheet and most header controls are inert because their functions are scoped inside an IIFE. There is no `/api/lists` prefix; the UI calls six shared `/api/crm/lists` routes, while the `/members` and `/import` calls have no registered route. The segment preview is labelled as offline sample data, and export is a client-side metadata CSV. Lists is a Preview application gated behind Preview mode; BotBook labels it 🟡 PREVIEW — Marketing Lists.",
+   "groups": [
+    {
+     "id": "crud",
+     "title": "List management"
+    },
+    {
+     "id": "static",
+     "title": "Static list members"
+    },
+    {
+     "id": "dynamic",
+     "title": "Dynamic segments"
+    },
+    {
+     "id": "import",
+     "title": "CSV import"
+    },
+    {
+     "id": "export",
+     "title": "Export"
+    },
+    {
+     "id": "segments",
+     "title": "Segments"
+    }
+   ],
+   "hero_image": "/img/apps/lists/lists-grid.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/lists/lists-grid.webp",
+     "caption": "Marketing Lists: six synthetic lists with static/dynamic badges, member counts and Edit/Export/Delete, plus the All/Static/Dynamic tabs, search and Import/Export/Segment builder/New List toolbar.",
+     "alt": "Marketing Lists grid with six synthetic lists"
+    },
+    {
+     "image": "/img/apps/lists/lists-create.webp",
+     "caption": "Create List: name and type fields. The input borders are missing because the form omits crm-form-input classes; the close control overlaps the title. No list was saved.",
+     "alt": "Create List dialog with Newsletter subscribers"
+    },
+    {
+     "image": "/img/apps/lists/lists-edit.webp",
+     "caption": "Edit List: Enterprise accounts (dynamic) with its free-text query and Segment builder entry. The structured builder, not the query field, is the supported path.",
+     "alt": "Edit List dialog for Enterprise accounts"
+    },
+    {
+     "image": "/img/apps/lists/lists-delete.webp",
+     "caption": "Confirm Delete: “Are you sure you want to delete Enterprise accounts? This action cannot be undone.” No list was deleted.",
+     "alt": "Delete list confirmation dialog"
+    },
+    {
+     "image": "/img/apps/lists/lists-import.webp",
+     "caption": "Import Contacts to List: target-list select and CSV file picker. Import posts to /api/crm/lists/:id/members, which has no registered Rust route.",
+     "alt": "Import Contacts to List dialog with CSV picker"
+    },
+    {
+     "image": "/img/apps/lists/lists-segment.webp",
+     "caption": "Structured Segment builder: AND/OR match, Field/Operator/Value condition, nested groups, matched/suppressed preview and Save as list. The 12 matched contacts are labelled sample/offline data.",
+     "alt": "Structured Segment builder with sample preview"
+    },
+    {
+     "image": "/img/apps/lists/lists-mobile-360.webp",
+     "caption": "360 px viewport: Import and Export clip at the right edge while the list cards stack in one column.",
+     "alt": "Marketing Lists at a 360 pixel viewport"
+    }
+   ],
+   "screens_lead": "Seven states from the shipped Marketing Lists window: the list grid, Create, Edit, Delete confirmation, CSV import, the structured Segment builder and the 360 px layout. The lists and preview rows are labelled synthetic content; the base CRM stylesheet is force-injected because the page omits it. No list, member or segment was saved.",
+   "gallery_note": "Captured from the live Lists app through the desktop shell with Preview mode enabled. The page ships without the CRM base stylesheet, so /suite/crm/crm-pipeline.css and the detail-form CSS were injected. Public /api/crm/lists routes answer 401; the grids, modals and preview rows are synthetic. No list, member, import or export was written.",
+   "route_note": "No app-specific /api/lists prefix exists. The UI calls six shared /api/crm/lists routes registered in botmarketing; those six are shown below. The UI's /members and /import calls have no matching Rust registration, and public requests answer 401."
   },
   {
    "number": 100,
