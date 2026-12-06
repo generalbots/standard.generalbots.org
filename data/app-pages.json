@@ -8673,163 +8673,183 @@
    "keyboard": [
     {
      "keys": "F1",
-     "action": "Open product search"
+     "action": "Documented “Open product search” — no keydown handler."
     },
     {
      "keys": "F2",
-     "action": "Focus cart"
+     "action": "Documented “Focus cart” — not wired."
     },
     {
      "keys": "F3",
-     "action": "Process payment"
+     "action": "Documented “Process payment” — not wired."
     },
     {
      "keys": "F4",
-     "action": "Print receipt"
+     "action": "Documented “Print receipt” — not wired; no print action exists."
     },
     {
      "keys": "F5",
-     "action": "Clear cart"
+     "action": "Documented “Clear cart” — not wired."
     },
     {
      "keys": "F9",
-     "action": "Apply discount"
+     "action": "Documented “Apply discount” — not wired; no discount control exists."
     },
     {
      "keys": "F12",
-     "action": "Complete transaction"
+     "action": "Documented “Complete transaction” — not wired."
     },
     {
      "keys": "Del",
-     "action": "Remove selected item from cart"
+     "action": "Documented “Remove selected item” — not wired."
     },
     {
      "keys": "Esc",
-     "action": "Cancel current operation"
+     "action": "Documented “Cancel current operation” — not wired."
     }
    ],
-   "phone": "",
+   "phone": "At 360 px the search input clips at the right edge and the cart begins over the product grid, covering the lower product cards. Products stack in two columns; totals and payment methods render below. There is no document-level horizontal scroll.",
    "description": "Point of sale with orders and products.",
    "features": [
     {
      "name": "Browse",
-     "description": "View all products with images and prices",
+     "description": "The product grid renders 12 synthetic items with image, name, price and stock. At desktop width the cart renders below the first product row and covers the price/stock line because .gb-app forces flex-direction:column.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "products"
     },
     {
      "name": "Search",
-     "description": "Quick search by name, SKU, or barcode",
+     "description": "Typing ‘cof’ filters the grid client-side to four Coffee SKUs (Espresso, Latte, Cappuccino, Mocha). Search works through addEventListener; it is the only reliable control on the page.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "products"
     },
     {
      "name": "Details",
-     "description": "Product information, stock levels, and variants",
+     "description": "No product-detail panel, stock drawer or variant view exists. Clicking a card is meant to add it to the cart, but the inline onclick cannot see the closure-scoped PosApp.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "products"
     },
     {
      "name": "Favorites",
-     "description": "Pin frequently sold products",
+     "description": "No pin/favorite control or persisted favorites list exists.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "products"
     },
     {
      "name": "Add Items",
-     "description": "Add products with quantity selection",
+     "description": "Card clicks do nothing because onclick=\"PosApp.addToCart(...)\" cannot resolve the closure-scoped PosApp. The cart capture is a labelled synthetic DOM state.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "cart"
     },
     {
      "name": "Remove Items",
-     "description": "Remove or adjust quantities",
+     "description": "The remove and quantity buttons render in the cart markup but their inline handlers cannot reach PosApp; no item can be removed or adjusted.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "cart"
     },
     {
      "name": "Clear Cart",
-     "description": "Reset cart for new transaction",
+     "description": "The Clear Cart button is present but its inline handler is inert.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "cart"
     },
     {
      "name": "Discounts",
-     "description": "Apply item or cart-level discounts",
+     "description": "No item-level or cart-level discount control exists.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "cart"
     },
     {
      "name": "Cash",
-     "description": "Cash payment with change calculation",
+     "description": "Cash is selectable visually and renders as the default payment button; setPayment is inline and inert. No tendered amount or change calculation exists.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "payment"
     },
     {
      "name": "Card",
-     "description": "Credit and debit card processing",
+     "description": "Card renders as a payment button only; there is no card capture, terminal or gateway flow.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "payment"
     },
     {
      "name": "Pix",
-     "description": "Brazilian instant payment (QR code)",
+     "description": "PIX renders as a payment button only; there is no QR generation or status flow.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "payment"
     },
     {
      "name": "Split",
-     "description": "Split payment across multiple methods",
+     "description": "No split-payment UI or multi-method allocation exists.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "payment"
     },
     {
      "name": "Partial",
-     "description": "payment with remaining balance",
+     "description": "The inventory marks this Partial. No partial-payment control or remaining-balance UI exists in the shipped window.",
      "status": "partial",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "payment"
     },
     {
      "name": "Filter",
-     "description": "Filter products by category",
+     "description": "Category chips are built from product categories, but clicking one leaves all 12 products because filterCategory is inline and inert.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "categories"
     },
     {
      "name": "Tags",
-     "description": "Custom tags for product organization",
+     "description": "No tags field, tag filter or tag management control exists; categories are the only grouping.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "categories"
     },
     {
      "name": "Quick Access",
-     "description": "Category shortcuts for fast navigation",
+     "description": "All, Coffee, Food, Beverages and Merch chips render as shortcuts but do not respond to clicks.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "categories"
     },
     {
      "name": "Generate",
-     "description": "Automatic receipt creation",
+     "description": "No receipt preview, receipt record or generation endpoint exists; confirming an order posts only to /api/pos/orders.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "receipts"
     },
     {
      "name": "Print",
-     "description": "Thermal printer support",
+     "description": "No thermal-printer action or print layout exists.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "receipts"
     },
     {
      "name": "Email",
-     "description": "Send receipt via email",
+     "description": "No email-receipt action or endpoint exists.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "receipts"
     },
     {
      "name": "History",
-     "description": "Browse past receipts and transactions",
+     "description": "No receipt or order-history view exists in the POS window.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/pos.md"
+     "evidence": "botbook/src/07-user-interface/apps/pos.md",
+     "group": "receipts"
     }
    ],
    "routes": [
@@ -8888,27 +8908,36 @@
    ],
    "workflows": [
     {
-     "title": "Primary job — POS",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Browse, Search, Details, Favorites** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Browse and search products",
+     "body": "Open POS through the desktop shell. **Observed 2026-12-06:** 12 synthetic products rendered across four categories with name, price and stock; typing “cof” filtered to four Coffee SKUs. The cart rendered under the first product row and covered price/stock because of the .gb-app column override."
     },
     {
-     "title": "Suite continuity",
-     "body": "start in Chat or the desktop launcher, open POS through its registered deep link, complete the primary action, and return without losing state. Expected: no direct-fragment bootstrap error and no invented cross-app integration."
+     "title": "Build a cart and choose payment",
+     "body": "Click a product card and choose Cash/Card/Pix. **Observed 2026-12-06:** clicks did nothing because the inline PosApp handlers cannot see the closure-scoped object; category chips were also inert. The cart capture reconstructs three line items and $22.55 total in the shipped markup and labels it synthetic."
     },
     {
-     "title": "Boundary proof",
-     "body": "exercise **Partial** and capture its actual Partial/local/experimental behavior. Expected: the public page states the same boundary and does not show an idealized success that the build cannot reproduce."
+     "title": "Exercise the Partial payment boundary",
+     "body": "Look for split/partial payment. **Observed 2026-12-06:** the window exposes only Cash, Card and Pix buttons; there is no split allocation, tendered amount, change calculation or remaining-balance control. The Partial row stays Partial and is not promoted."
     },
     {
-     "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "title": "Failure, keyboard and responsive pass",
+     "body": "Read the unauthenticated and 360 px states. **Observed 2026-12-06:** /api/pos/* returned 401; no keyboard shortcut is wired; at 360 px the search clips and the cart overlaps the product grid."
     }
    ],
    "trust": [
-    "**Support honesty:** POS is **Preview · ALPHA chip**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Partial features:** explicitly cover Partial. Explain local-only/experimental/not-implemented aspects from their evidence instead of hiding them or calling them enterprise-complete.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**Preview, not GA:** the registry and BotBook both mark POS as Preview — the registry adds the ALPHA chip. The page keeps the Preview · ALPHA state.",
+    "**Authenticated APIs answer 401 (2026-12-06):** /api/pos/products, /orders, /sales and /sales/validate-stock returned 401. The 12 products are labelled synthetic; no order was created.",
+    "**The desktop layout is broken by the shared .gb-app rule.** .pos-container asks for a row, but mindfulness.css sets .gb-app to flex-direction:column, so the 360 px cart renders below the product grid and covers the price/stock line. This happens at 1360 px, not just on mobile.",
+    "**All inline handlers are inert.** pos.js keeps PosApp inside an IIFE, while the markup calls onclick=\"PosApp.*\". Add/Remove/Clear/Payment/Confirm and category filtering therefore do nothing; only the addEventListener search works.",
+    "**The cart capture is synthetic.** Because add-to-cart cannot run from the UI, the cart line items, totals and enabled Confirm button were reconstructed in the shipped markup and labelled as synthetic.",
+    "**No product-detail, favorite or tag UI exists.** Details, Favorites and Tags are documented but have no panel, control or persisted store in the window.",
+    "**Payment is button-only.** Cash, Card and Pix render but have no change calculation, terminal, gateway or QR flow. Split and Partial have no UI at all; the inventory’s Partial row remains visibly limited.",
+    "**No discount control exists.** There is no item-level or cart-level discount input, and F9 is not wired.",
+    "**No receipt workflow exists.** Generate, Print, Email and History have no UI or endpoints; confirming an order only posts /api/pos/orders.",
+    "**Keyboard shortcuts are documented but not wired.** No keydown handler exists for F1–F5, F9, F12, Del or Esc.",
+    "**The route map is much smaller than BotBook.** BotBook lists product search/detail, cart CRUD, discount, payments and receipt routes; Rust registers only 5 paths (7 registrations) under /api/pos.",
+    "**Mobile clipping:** the search input clips and the cart overlaps the product grid; totals and payment methods remain visible and there is no document-level horizontal scroll.",
+    "**Integration claims stay bounded.** Chat add-to-cart/payment prompts and Products/Billing links are documented but were not exercised against live data."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/pos.md",
@@ -8937,7 +8966,60 @@
    ],
    "partial_count": 1,
    "shipped_count": 19,
-   "overview": "POS provides a complete retail checkout experience with product browsing, cart management, multi-payment support, and automatic receipt generation. Designed for speed and simplicity, it handles daily retail operations efficiently."
+   "overview": "POS provides a complete retail checkout experience with product browsing, cart management, multi-payment support, and automatic receipt generation. Designed for speed and simplicity, it handles daily retail operations efficiently. The catalog carries products with name, SKU, category, price and stock; the cart adds quantities, removes lines, clears the sale and calculates a 10% tax and total. Payment is cash, card or PIX, with split and partial payments documented. Categories provide shortcuts, and receipts cover generation, thermal print, email and history. The window is a two-pane checkout: product search and category chips above a product grid, and a cart with quantity controls, subtotal/tax/total, three payment buttons, Confirm Order and Clear Cart. POS is also reachable through chat for add-to-cart and payment prompts.",
+   "groups": [
+    {
+     "id": "products",
+     "title": "Product browsing"
+    },
+    {
+     "id": "cart",
+     "title": "Cart"
+    },
+    {
+     "id": "payment",
+     "title": "Payment"
+    },
+    {
+     "id": "categories",
+     "title": "Categories"
+    },
+    {
+     "id": "receipts",
+     "title": "Receipts"
+    }
+   ],
+   "hero_image": "/img/apps/pos/pos-browse.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/pos/pos-browse.webp",
+     "caption": "Browse (dark): 12 synthetic products across Coffee, Food, Beverages and Merch with category chips, names, prices and stock. The cart renders below the first product row because .gb-app forces a column layout.",
+     "alt": "POS product grid with twelve synthetic products"
+    },
+    {
+     "image": "/img/apps/pos/pos-search.webp",
+     "caption": "Search (light): typing “cof” filters the grid to Espresso, Latte, Cappuccino and Mocha. Search is wired through addEventListener and works.",
+     "alt": "POS search filtered to four coffee products"
+    },
+    {
+     "image": "/img/apps/pos/pos-cart.webp",
+     "caption": "Cart (synthetic state): three line items with quantities and line totals, subtotal $20.50, 10% tax and $22.55 total, plus Cash/Card/Pix and Confirm Order. The cart is reconstructed because the inline add/remove handlers cannot reach PosApp.",
+     "alt": "POS cart with three synthetic line items and totals"
+    },
+    {
+     "image": "/img/apps/pos/pos-category.webp",
+     "caption": "Category click (light): choosing Food leaves all 12 products and the All chip active because filterCategory is an inline handler that cannot reach PosApp.",
+     "alt": "POS category click leaving all products unchanged"
+    },
+    {
+     "image": "/img/apps/pos/pos-mobile-360.webp",
+     "caption": "360 px viewport: the search input clips and the cart starts over the two-column product grid; payment buttons and totals render below.",
+     "alt": "POS at a 360 pixel viewport with clipped search and overlapping cart"
+    }
+   ],
+   "screens_lead": "Five states from the shipped POS window: product browse, search, the cart, a category click and the 360 px layout. Products are labelled synthetic API data; the cart is a labelled synthetic DOM state because the shipped inline handlers are inert.",
+   "gallery_note": "Captured from the live POS app through the desktop shell with Preview mode enabled. /api/pos/products answers 401, so products are synthetic. The inline onclick handlers (PosApp.*) cannot see the closure-scoped object, so Add/Remove/Clear/Payment/Confirm do not run; the cart capture reconstructs that state and labels it.",
+   "route_note": "All 5 /api/pos route paths are published below (7 method+path registrations) after checking botpos/src/routes.rs and botproducts/src/routes.rs. Every endpoint answers 401. BotBook’s cart, payment, receipt, search and product-detail routes are not registered."
   },
   {
    "number": 106,
