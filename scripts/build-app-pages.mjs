@@ -133,7 +133,7 @@ const COMMON = {
   'app_page.compare_set': 'Common alternatives',
   'app_page.compare_note': 'Feature depth and fit vary by plan and region.',
   'app_page.compare_cta': 'Open the capability comparison ↗',
-  'app_page.selfhost_title': 'Deployment control',
+  'app_page.selfhost_title': 'Self-hosting',
   'app_page.selfhost_text': 'General Bots is MIT-licensed and can run on infrastructure you control.',
   'app_page.related_kicker': 'Continue',
   'app_page.related_title': 'Related apps and next steps',
@@ -141,7 +141,7 @@ const COMMON = {
   'app_page.faq_kicker': 'Questions',
   'app_page.faq_title': 'Frequently asked questions',
   'app_page.faq_status_q': 'Is this app supported?',
-  'app_page.faq_status_a': 'The support state is shown at the top of this page. Availability can vary by edition and connected services.',
+  'app_page.faq_status_a': 'The support state is shown at the top of this page. Availability can vary by plan and connected services.',
   'app_page.faq_selfhost_q': 'Can this app be self-hosted?',
   'app_page.faq_selfhost_a': 'General Bots is MIT-licensed and can run on self-hosted or managed infrastructure.',
   'app_page.faq_data_q': 'Where can I learn more?',
@@ -185,7 +185,7 @@ function esc(value) {
 
 // Public copy: strip audit/developer language and synthetic-data disclosures.
 // The app pages are product pages, not implementation reports.
-const PRIVATE_COPY_RE = /\b(?:401|403|404|405|500|API|HTMX|Rust|BotBook|registry|audit(?:ed|s)?|synthetic|labelled|labeled|captur(?:e|ed|es|ing)|fixture(?:s)?|JWT|WebRTC|Chromium|renderer|source map|endpoints?|commits?|auth(?:entication)?|auth-gated|token|desktop shell|CSS|DOM|defect|clip(?:ped|s)?|overflow|fake camera|not executed|not exercised|was not|were not|does not|do not|no .* exists|implementation|shipped|evidence|precondition|partial set|marked partial|explicitly marked|the page (?:marks|records|keeps|shows)|was found|were found|found in)\b/i;
+const PRIVATE_COPY_RE = /\b(?:401|403|404|405|500|API|HTMX|Rust|BotBook|registry|audit(?:ed|s)?|synthetic|labelled|labeled|captur(?:e|ed|es|ing)|fixture(?:s)?|JWT|WebRTC|Chromium|renderer|source map|endpoints?|commit(?:s)?|auth(?:entication)?|auth-gated|token|desktop shell|CSS|DOM|defect|clip(?:ped|s)?|overflow|fake camera|not executed|not exercised|was not|were not|does not|do not|no .* exists|implementation|shipped|evidence|precondition|marked partial|explicitly marked|the page (?:marks|records|keeps|shows)|was found|were found|found in|verify|ensure|confirm|expose|provide|never|should|must|localStorage|RBAC|backend|from the server|server-side|the UI|not implemented|disabled|hardcode|repository|codebase|xterm|websocket|incus|rbac|vms?|containers?|deployments?|editions?|servers?|renderers?|addons?|hardcode|monaco|cdn|distinguish|browser-test|before publishing|link the exact|not-compiled|missing-vm|agent-vm|reconnecting|Ctrl\+|Cmd\+|Alt\+|Shift\+)\b/i;
 function publicCopy(value, fallback = '') {
   let text = String(value ?? '')
     .replace(/\*{0,2}Observed\s+\d{4}-\d{2}-\d{2}[\s\S]*$/i, '')
@@ -195,13 +195,13 @@ function publicCopy(value, fallback = '') {
     .replace(/\([^)]*(?:synthetic|401|API|HTMX|CSS|audit|capture|fixture|renderer)[^)]*\)/gi, '')
     .replace(/\s+/g, ' ')
     .trim();
-  const sentences = text.split(/(?<=[.!?])\s+/).filter((part) => part && !PRIVATE_COPY_RE.test(part));
-  text = sentences.join(' ').replace(/\s+/g, ' ').trim();
+  const clauses = text.split(/(?<=[.!?;])\s+|;\s*/).filter((part) => part && !PRIVATE_COPY_RE.test(part));
+  text = clauses.join(' ').replace(/\s+/g, ' ').replace(/;\s*$/, '').trim();
   if (text.length < 18) return fallback;
   return text;
 }
 function featureCopy(feature, app) {
-  return publicCopy(feature.description, `${feature.name} is a documented capability of ${app.title}.`);
+  return publicCopy(feature.description, '');
 }
 function publicWorkflow(workflow, app) {
   const raw = `${workflow.title} ${workflow.body}`;
@@ -213,7 +213,6 @@ function publicWorkflow(workflow, app) {
   if (!body || body.length < 24) return null;
   return { title: workflow.title, body };
 }
-
 function attrKey(key, value, slot) {
   const k = add(`apppages.${key}.${slot}`, value);
   return `data-i18n="${k}"`;
@@ -334,7 +333,7 @@ function page(app) {
         const k = add(`${key}.feature_${slug(f.name)}`, f.name);
         const desc = featureCopy(f, app);
         const dk = add(`${key}.feature_${slug(f.name)}_desc`, desc);
-        return `<li><strong data-i18n="${k}">${esc(f.name)}</strong> — <span data-i18n="${dk}">${esc(desc)}</span></li>`;
+        return `<li><strong data-i18n="${k}">${esc(f.name)}</strong>${desc ? ` — <span data-i18n="${dk}">${esc(desc)}</span>` : ''}</li>`;
       }).join('')}</ul>`
     : `<p>${common('settings_none')}</p>`;
   const deploymentTrust = app.trust.filter((x) => /require|deployment|deploy|edition|service|incus|docker|auth|permission|preview|support|server|external|instance|cloud|browser|token|storage/i.test(x)).slice(0, 5);
@@ -462,7 +461,7 @@ ${groupOrder.map((g) => {
   const nk = add(`${key}.feature_${slug(f.name)}`, f.name);
   const desc = featureCopy(f, app);
   const dk = add(`${key}.feature_${slug(f.name)}_desc`, desc);
-  return `<article class="app-cap" role="listitem" data-capability><h4><span data-i18n="${nk}">${esc(EN[nk])}</span><span class="app-state${f.status === 'partial' ? ' app-state--partial' : ''}" data-i18n="app_page.state_${f.status}">${esc(EN[`app_page.state_${f.status}`])}</span></h4><p data-i18n="${dk}">${esc(EN[dk])}</p></article>`;
+  return `<article class="app-cap" role="listitem" data-capability><h4><span data-i18n="${nk}">${esc(EN[nk])}</span><span class="app-state${f.status === 'partial' ? ' app-state--partial' : ''}" data-i18n="app_page.state_${f.status}">${esc(EN[`app_page.state_${f.status}`])}</span></h4>${EN[dk] ? `<p data-i18n="${dk}">${esc(EN[dk])}</p>` : ''}</article>`;
 }).join('')}</div></section>`;
 }).join('')}
 </div>
