@@ -11812,55 +11812,65 @@
    "keyboard": [
     {
      "keys": "N",
-     "action": "New lead (when in CRM)"
+     "action": "Documented “New lead (when in CRM)” — no CRM-specific keydown handler registers it."
     },
     {
      "keys": "Escape",
-     "action": "Close modal"
+     "action": "Documented “Close modal” — the modal closes by button/overlay; no Escape handler was verified."
     },
     {
      "keys": "/",
-     "action": "Focus search"
+     "action": "Documented “Focus search” — no key handler wires the search input."
+    },
+    {
+     "keys": "Tab / Enter",
+     "action": "Native focus order reaches the toolbar, tabs and row actions; no custom focus trap was found."
     }
    ],
-   "phone": "",
+   "phone": "At 360 px the tab strip overlaps, History and the search box wrap, and only part of the Lead column is visible; the pipeline scrolls horizontally inside the window. Creating, qualifying or converting records still requires an authenticated CRM session.",
    "description": "Customer relationship management with pipeline and deals.",
    "features": [
     {
      "name": "Pipeline View (Kanban)",
-     "description": "The default view shows your sales pipeline as a Kanban board with drag-and-drop functionality:",
+     "description": "Six default stages — Lead, Qualified, Proposal, Negotiation, Won, Lost — with drag-and-drop cards, per-stage counts, Add Stage/Add Lead and summary metrics. The captures place eight synthetic deals across all six columns; drag, qualify and convert were not executed.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/crm.md"
+     "evidence": "botbook/src/07-user-interface/apps/crm.md",
+     "group": "pipeline"
     },
     {
      "name": "Leads Management",
-     "description": "Track and qualify incoming prospects:",
+     "description": "Track prospects with name, company, email, phone, source and status (New, Contacted, Qualified). The current UI calls the tab Deals and backs it with data-entity=\"lead\" and /api/crm/leads; five synthetic deal rows render with stage, probability, close date and owner.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/crm.md"
+     "evidence": "botbook/src/07-user-interface/apps/crm.md",
+     "group": "sales"
     },
     {
      "name": "Opportunities",
-     "description": "Manage active sales deals:",
+     "description": "Manage qualified deals with name, value, stage, probability, expected close, source, status and owner. The table renders five synthetic opportunities; the toolbar exposes Set stage, Mark won, Mark lost, Export CSV, Import CSV and Delete, which were not executed.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/crm.md"
+     "evidence": "botbook/src/07-user-interface/apps/crm.md",
+     "group": "sales"
     },
     {
      "name": "Accounts",
-     "description": "Company records for your customers:",
+     "description": "Company records with account name, industry, phone, city, annual revenue and deal count. Four synthetic accounts render with View/Edit/Delete actions; no account was created or edited.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/crm.md"
+     "evidence": "botbook/src/07-user-interface/apps/crm.md",
+     "group": "customers"
     },
     {
      "name": "Contacts",
-     "description": "People at your customer accounts:",
+     "description": "People at customer accounts with name, account, title, email, phone and owner. Five synthetic contacts render; the documented contact drawer carries a KYC & compliance panel loaded from /api/kyc/contacts/{contact_id}, which was not opened in the public session.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/crm.md"
+     "evidence": "botbook/src/07-user-interface/apps/crm.md",
+     "group": "customers"
     }
    ],
    "routes": [
     {
      "methods": [
-      "GET"
+      "GET",
+      "POST"
      ],
      "path": "/api/crm/accounts",
      "sources": [
@@ -11870,159 +11880,9 @@
     },
     {
      "methods": [
-      "GET"
-     ],
-     "path": "/api/crm/activities",
-     "sources": [
-      "botserver/crates/botcontacts/src/routes.rs",
-      "crates/botcontacts/src/routes.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/crm/audit",
-     "sources": [
-      "botserver/crates/botcontacts/src/routes.rs",
-      "crates/botcontacts/src/routes.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/crm/campaigns",
-     "sources": [
-      "botserver/crates/botmarketing/src/routes.rs",
-      "crates/botmarketing/src/routes.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/crm/contacts",
-     "sources": [
-      "botserver/crates/botcontacts/src/routes.rs",
-      "crates/botcontacts/src/routes.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/crm/count",
-     "sources": [
-      "botserver/crates/botcontacts/src/routes.rs",
-      "crates/botcontacts/src/routes.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/crm/deals",
-     "sources": [
-      "botserver/crates/botcontacts/src/routes.rs",
-      "crates/botcontacts/src/routes.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/crm/leads",
-     "sources": [
-      "botserver/crates/botcontacts/src/routes.rs",
-      "crates/botcontacts/src/routes.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/crm/lists",
-     "sources": [
-      "botserver/crates/botmarketing/src/routes.rs",
-      "crates/botmarketing/src/routes.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/crm/opportunities",
-     "sources": [
-      "botserver/crates/botcontacts/src/routes.rs",
-      "crates/botcontacts/src/routes.rs"
-     ]
-    },
-    {
-     "methods": [
       "GET",
-      "POST"
-     ],
-     "path": "/api/crm/orders",
-     "sources": [
-      "botserver/crates/botsales/src/routes.rs",
-      "crates/botsales/src/routes.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/crm/pipeline",
-     "sources": [
-      "botserver/crates/botcontacts/src/routes.rs",
-      "crates/botcontacts/src/routes.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET",
-      "POST"
-     ],
-     "path": "/api/crm/quotes",
-     "sources": [
-      "botserver/crates/botsales/src/routes.rs",
-      "crates/botsales/src/routes.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/crm/search",
-     "sources": [
-      "botserver/crates/botcontacts/src/routes.rs",
-      "crates/botcontacts/src/routes.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/crm/stats",
-     "sources": [
-      "botserver/crates/botcontacts/src/routes.rs",
-      "crates/botcontacts/src/routes.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/crm/templates",
-     "sources": [
-      "botserver/crates/botmarketing/src/routes.rs",
-      "crates/botmarketing/src/routes.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
+      "PUT",
+      "DELETE"
      ],
      "path": "/api/crm/accounts/:id",
      "sources": [
@@ -12035,6 +11895,17 @@
       "GET"
      ],
      "path": "/api/crm/accounts/search",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "path": "/api/crm/activities",
      "sources": [
       "botserver/crates/botcontacts/src/routes.rs",
       "crates/botcontacts/src/routes.rs"
@@ -12056,7 +11927,8 @@
      ],
      "path": "/api/crm/ai/image",
      "sources": [
-      "botserver/crates/botmarketing/src/routes.rs"
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
      ]
     },
     {
@@ -12073,6 +11945,29 @@
      "methods": [
       "GET"
      ],
+     "path": "/api/crm/audit",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "path": "/api/crm/campaigns",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "PUT",
+      "DELETE"
+     ],
      "path": "/api/crm/campaigns/:id",
      "sources": [
       "botserver/crates/botmarketing/src/routes.rs",
@@ -12081,7 +11976,100 @@
     },
     {
      "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/campaigns/:id/approval",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/campaigns/:id/control/:action",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
       "GET"
+     ],
+     "path": "/api/crm/campaigns/:id/events",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/campaigns/:id/publish",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/campaigns/:id/recipients",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/campaigns/:id/send",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/campaigns/worker/:action",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/contact/by-email/:email",
+     "sources": [
+      "botserver/crates/botemail/src/routes.rs",
+      "crates/botemail/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "path": "/api/crm/contacts",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "PUT",
+      "DELETE"
      ],
      "path": "/api/crm/contacts/:id",
      "sources": [
@@ -12098,31 +12086,564 @@
       "botserver/crates/botcontacts/src/routes.rs",
       "crates/botcontacts/src/routes.rs"
      ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/contacts/export",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/contacts/import",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/contacts/search",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/contacts/suggestions",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/count",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "path": "/api/crm/deals",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "PUT",
+      "DELETE"
+     ],
+     "path": "/api/crm/deals/:id",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/email/send",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/email/track/open",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "path": "/api/crm/leads",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "PUT",
+      "DELETE"
+     ],
+     "path": "/api/crm/leads/:id",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/leads/:id/convert",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "PUT"
+     ],
+     "path": "/api/crm/leads/:id/stage",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/leads/bulk",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/leads/export",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/leads/import",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "path": "/api/crm/lists",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "PUT",
+      "DELETE"
+     ],
+     "path": "/api/crm/lists/:id",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/lists/:id/preview",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/lists/:id/refresh",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/lists/segment/fields",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/metrics/aggregate",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/metrics/campaign/:id",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/metrics/campaign/:id/channels",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/metrics/campaign/:id/timeseries/:interval",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "path": "/api/crm/opportunities",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "PUT",
+      "DELETE"
+     ],
+     "path": "/api/crm/opportunities/:id",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "path": "/api/crm/opportunities/:id/attachments",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "DELETE"
+     ],
+     "path": "/api/crm/opportunities/:id/attachments/:attachment_id",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/opportunities/:id/close",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/opportunities/search",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "path": "/api/crm/orders",
+     "sources": [
+      "botserver/crates/botsales/src/routes.rs",
+      "crates/botsales/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/orders/:id/approve",
+     "sources": [
+      "botserver/crates/botsales/src/routes.rs",
+      "crates/botsales/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/pipeline",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/pipeline/stages",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "PUT",
+      "DELETE"
+     ],
+     "path": "/api/crm/pipeline/stages/:id",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "path": "/api/crm/quotes",
+     "sources": [
+      "botserver/crates/botsales/src/routes.rs",
+      "crates/botsales/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/quotes/:id/approve",
+     "sources": [
+      "botserver/crates/botsales/src/routes.rs",
+      "crates/botsales/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/revenue/attribution",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/revenue/contacts/:id/bridge",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/revenue/contacts/:id/timeline",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/search",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/segments/preview",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/stats",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/stats/avg-deal",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/stats/conversion-rate",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/stats/pipeline-value",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/stats/won-month",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "path": "/api/crm/templates",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "PUT",
+      "DELETE"
+     ],
+     "path": "/api/crm/templates/:id",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/whatsapp/send",
+     "sources": [
+      "botserver/crates/botmarketing/src/routes.rs",
+      "crates/botmarketing/src/routes.rs"
+     ]
     }
    ],
    "workflows": [
     {
-     "title": "Primary job — CRM",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Pipeline View (Kanban), Leads Management, Opportunities, Accounts** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Drag a deal through the pipeline",
+     "body": "Open CRM through the desktop shell and read the Kanban board. **Observed 2026-12-06:** six default stages rendered with Add Stage/Add Lead, per-stage counts and a board toolbar. /api/crm/pipeline returned 401, so the counts stayed 0 and eight synthetic cards were injected for the gallery. Drag-to-change-stage, Qualify and Convert were not executed."
     },
     {
-     "title": "Suite continuity",
-     "body": "start in Chat or the desktop launcher, open CRM through its registered deep link, complete the primary action, and return without losing state. Expected: no direct-fragment bootstrap error and no invented cross-app integration."
+     "title": "Review leads, deals and opportunities",
+     "body": "Open Deals and Opportunities. **Observed 2026-12-06:** Deals exposed filter chips and five synthetic rows with title, value, stage, contact, account, probability, close date and owner; Opportunities exposed five synthetic rows and Set stage/Mark won/Mark lost/CSV actions. No record was created, edited or exported."
     },
     {
-     "title": "Failure and permission path",
-     "body": "repeat the primary action with a missing prerequisite or insufficient permission, then retry with the prerequisite restored. Expected: a useful error/recovery state and no silent success claim."
+     "title": "Review accounts and contacts",
+     "body": "Open Accounts and Contacts. **Observed 2026-12-06:** Accounts rendered four synthetic companies with industry, phone, city, revenue and deal count; Contacts rendered five synthetic people with account, title, email, phone and owner. The documented KYC & compliance drawer on a contact was not opened because the public APIs answer 401."
     },
     {
-     "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "title": "Failure, keyboard and responsive pass",
+     "body": "Read the unauthenticated and 360 px states. **Observed 2026-12-06:** all /api/crm data requests returned 401 with no error banner; N and / are not wired; at 360 px tabs overlapped and History/search wrapped while the board scrolled inside the window. The runtime is English while German/Russian marketing pages translate the gallery."
     }
    ],
    "trust": [
-    "**Support honesty:** CRM is **Supported**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**Public CRM APIs answer 401 and the data is synthetic (2026-12-06):** /api/crm/pipeline, /leads, /opportunities, /accounts, /contacts, /count and /stats all returned 401. The board fell back to six empty stages and the tables showed only headers/toolbars. Every deal, opportunity, account and contact in the gallery is labelled synthetic; no record was created, dragged, qualified or converted.",
+    "**Supported chip versus BotBook Preview label:** the registry marks CRM **Supported**, but the BotBook page still labels it 🟡 PREVIEW — Customer Relationship Management. The page keeps the registry's Supported state and records the inconsistency instead of promoting or hiding either signal.",
+    "**Nomenclature mismatch:** BotBook documents tabs Pipeline, Leads, Opportunities, Accounts, Contacts. The shipped window uses Pipeline, Deals, Opportunities, Accounts, Contacts, Campaigns and Quotes & Orders; Deals is backed by data-entity=\"lead\" and /api/crm/leads.",
+    "**Failed loads leave silent empty states:** the pipeline rendered six fallback columns with 0 counts, the summary read “—” and “0%”, and the tables showed headers and bulk-action toolbars with no error banner. A user cannot tell an empty tenant from a failed 401 request.",
+    "**Documented keyboard shortcuts are not wired:** N (new lead), / (focus search) and Escape (close modal) appear in BotBook, but no CRM-specific keydown handler exists; modal close is button/overlay based.",
+    "**Board width needs horizontal scrolling:** at 1440 px only four full stages and part of Won are visible; the desktop gallery used 1980 px to show all six columns. At 360 px only the Lead column partly fits.",
+    "**72-route API surface:** the page publishes all 72 /api/crm paths with botcontacts, botmarketing and botsales sources, plus the 12 /api/ui/crm fragment routes and KYC routes in the named modules. All public requests answer 401.",
+    "**Mobile and evidence safety:** at 360 px tabs overlap and History/search wrap, though there is no document-level overflow. Every captured record is synthetic; no real customer, email, phone, revenue or KYC data is shown."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/crm.md",
@@ -12140,7 +12661,7 @@
     "HubSpot",
     "Pipedrive"
    ],
-   "hero_title": "Customer Relationship Management",
+   "hero_title": "Customer relationship management — pipeline to close, with the data gate in view.",
    "lead": "CRM is the sales workspace: a pipeline of deals plus leads, opportunities, accounts, contacts and quotes.",
    "related": [
     "people",
@@ -12149,13 +12670,63 @@
     "billing"
    ],
    "audiences": [
-    "Business operators",
+    "Sales and business development teams",
     "Department leaders",
-    "Risk and compliance teams"
+    "Risk and compliance reviewers"
    ],
    "partial_count": 0,
    "shipped_count": 5,
-   "overview": "CRM is your complete sales management solution following Microsoft Dynamics nomenclature. Track leads through qualification, manage opportunities in a visual pipeline, and convert them to accounts and contacts when deals close."
+   "overview": "CRM is the General Bots sales management workspace, following Microsoft Dynamics nomenclature. It tracks leads through qualification, manages opportunities in a visual pipeline, and converts them to accounts and contacts when deals close. The domain flow is Lead → (qualify) → Opportunity → (convert) → Account + Contact, with activities, quotes, orders, campaigns and KYC records attached to the same customer data. The window opens on Pipeline, a Kanban board with six default stages (Lead, Qualified, Proposal, Negotiation, Won, Lost), drag-and-drop cards, per-stage counts, Add Stage/Add Lead and a summary row for total pipeline value, conversion rate, average deal size and won this month. The other tabs are Deals, Opportunities, Accounts, Contacts, Campaigns and Quotes & Orders. Deals and opportunities expose filters, bulk stage actions, CSV import/export and row-level View/Edit/Delete; accounts and contacts expose their own tables and contact drawers, including the documented KYC & compliance panel. The BotBook inventory lists 5 app-specific capabilities, all “documented shipped”: Pipeline View (Kanban), Leads Management, Opportunities, Accounts and Contacts. The audit found the pipeline and all five table/toolbar surfaces render, but every public CRM API answers 401, so the board used the six offline fallback columns with zero counts and the tables showed only headers and toolbars. The captures inject labelled synthetic deals, opportunities, accounts and contacts; no record was created, dragged, qualified or converted. The registry marks CRM **Supported**, while the BotBook page still carries a 🟡 PREVIEW label; the page keeps the Supported chip and records the discrepancy.",
+   "groups": [
+    {
+     "id": "pipeline",
+     "title": "Pipeline"
+    },
+    {
+     "id": "sales",
+     "title": "Leads and opportunities"
+    },
+    {
+     "id": "customers",
+     "title": "Accounts and contacts"
+    }
+   ],
+   "hero_image": "/img/apps/crm/crm-pipeline.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/crm/crm-pipeline.webp",
+     "caption": "Pipeline: six stages (Lead, Qualified, Proposal, Negotiation, Won, Lost) with eight synthetic deals, per-stage counts, Add Stage/Add Lead and the board toolbar. Public /api/crm/pipeline answers 401; these are labelled synthetic cards.",
+     "alt": "CRM Kanban pipeline with six stages and synthetic deals"
+    },
+    {
+     "image": "/img/apps/crm/crm-deals.webp",
+     "caption": "Deals: filter chips, New Deal, and five synthetic rows with title, value, stage, contact, account, probability, close date, owner and View/Edit/Delete. The tab is backed by /api/crm/leads.",
+     "alt": "CRM Deals table with five synthetic rows"
+    },
+    {
+     "image": "/img/apps/crm/crm-opportunities.webp",
+     "caption": "Opportunities: five synthetic rows with value, stage, probability, expected close, source, status and owner, plus Set stage, Mark won/lost and CSV actions.",
+     "alt": "CRM Opportunities table with five synthetic rows"
+    },
+    {
+     "image": "/img/apps/crm/crm-accounts.webp",
+     "caption": "Accounts: four synthetic company records with industry, phone, city, annual revenue, deal count and row actions.",
+     "alt": "CRM Accounts table with four synthetic companies"
+    },
+    {
+     "image": "/img/apps/crm/crm-contacts.webp",
+     "caption": "Contacts: five synthetic people with account, title, email, phone, owner and row actions; the documented KYC drawer was not opened.",
+     "alt": "CRM Contacts table with five synthetic people"
+    },
+    {
+     "image": "/img/apps/crm/crm-mobile-360.webp",
+     "caption": "360 px viewport: tabs overlap, History and search wrap, and only the Lead column partly fits; horizontal scrolling stays inside the pipeline.",
+     "alt": "CRM pipeline at a 360 pixel viewport with overlapping tabs"
+    }
+   ],
+   "screens_lead": "Six states from the shipped CRM workspace: the Kanban pipeline, Deals, Opportunities, Accounts, Contacts and the 360 px layout. The deals, opportunities, accounts and contacts are labelled synthetic content injected into the shipped table and card markup; no CRM record was created or changed.",
+   "gallery_note": "Captured from the live CRM app through the desktop shell with Preview mode enabled. Public /api/crm/* requests answer 401, so the board uses its six offline fallback columns and the gallery injects labelled synthetic deals, opportunities, accounts and contacts. The desktop captures use a 1980 px viewport so all six pipeline columns fit; at 1440 px the Won and Lost columns require horizontal scrolling.",
+   "route_note": "All 72 /api/crm route paths are published below: 10 in the main table and 62 in the expandable details. Every row links a botcontacts, botmarketing or botsales registration; public requests answer 401. Inclusion does not imply anonymous access."
   },
   {
    "number": 97,
