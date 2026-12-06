@@ -14746,78 +14746,93 @@
      "action": "Open the command menu"
     },
     {
+     "keys": "Ctrl+Z / Ctrl+Y",
+     "action": "Undo / redo (browser editing commands)"
+    },
+    {
      "keys": "Tab",
-     "action": "Indent (browser default inside the editable area)"
+     "action": "Indent inside the editable area (browser default)"
     }
    ],
-   "phone": "",
+   "phone": "At 360 px Paper becomes a single-column editor and the sidebar collapses, but the status bar leaks raw i18n placeholders such as “{ $count } words” and “{ $count } characters”. That is a real localization defect, not a marketing translation gap. Saving, AI requests and exports still require an authenticated document and a configured LLM.",
    "description": "Rich notes and documents with AI writing assistance.",
    "features": [
     {
      "name": "Creating a New Document",
-     "description": "Method 1: Click New Document",
+     "description": "Click + New Doc, start typing and save with Ctrl/Cmd+S; the status bar reports Saving… then Saved. Quick Start opens Blank, Meeting, To-Do and Research templates; report and letter templates are registered on the server without sidebar buttons.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/paper.md"
+     "evidence": "botbook/src/07-user-interface/apps/paper.md",
+     "group": "create"
     },
     {
      "name": "Bold, italic, underline, strikethrough, highlight",
-     "description": "inline formatting on the selection",
+     "description": "Inline formatting on the current selection from the toolbar or Ctrl/Cmd+B, I and U.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/paper.md"
+     "evidence": "botbook/src/07-user-interface/apps/paper.md",
+     "group": "format"
     },
     {
      "name": "Text colour",
-     "description": "colour picker in the toolbar",
+     "description": "Colour picker in the toolbar applies a text colour to the selection.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/paper.md"
+     "evidence": "botbook/src/07-user-interface/apps/paper.md",
+     "group": "format"
     },
     {
      "name": "Align left / centre / right",
-     "description": "paragraph alignment",
+     "description": "Paragraph alignment controls in the toolbar.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/paper.md"
+     "evidence": "botbook/src/07-user-interface/apps/paper.md",
+     "group": "format"
     },
     {
      "name": "Bullet, numbered, to-do list",
-     "description": "list styles",
+     "description": "Three list styles, including a checkbox to-do list.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/paper.md"
+     "evidence": "botbook/src/07-user-interface/apps/paper.md",
+     "group": "format"
     },
     {
      "name": "Link, image, table, code block, quote",
-     "description": "insert a block",
+     "description": "Insert a link, image, table, code block or quote at the cursor.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/paper.md"
+     "evidence": "botbook/src/07-user-interface/apps/paper.md",
+     "group": "blocks"
     },
     {
      "name": "/ menu",
-     "description": "headings 1-3, lists, quote, code, divider, callout, table and image",
+     "description": "Type / in the editor for headings 1–3, lists, quote, code, divider, callout, table and image.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/paper.md"
+     "evidence": "botbook/src/07-user-interface/apps/paper.md",
+     "group": "blocks"
     },
     {
      "name": "AI Writing Assistant ✨",
-     "description": "Paper's AI panel offers write, summarize, expand, improve and translate on the current selection, plus a tone list ( paper-ai- keys in botlib/locales/en/ui-productivity.ftl:150-169 ). The panel posts to /api/ui/paper/ai/{summarize,expand,improve,simplify} and needs a configured LLM; without one the…",
+     "description": "AI panel offers summarize, expand, improve, simplify, tone changes and translate on the current selection; it needs a configured LLM and leaves the text unchanged on failure.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/paper.md"
+     "evidence": "botbook/src/07-user-interface/apps/paper.md",
+     "group": "ai"
     },
     {
      "name": "Document Organization",
-     "description": "The sidebar lists the account's documents and has a search box that queries GET /api/ui/paper/search as you type ( botui/ui/suite/paper/partials/01 sidebar.html:33-40 ). The editor has no folder tree and no drag-and-drop: documents are flat and identified by title.",
+     "description": "Flat document list with a title search backed by GET /api/ui/paper/search. No folder tree, drag-and-drop or nested organization.",
      "status": "partial",
-     "evidence": "botbook/src/07-user-interface/apps/paper.md"
+     "evidence": "botbook/src/07-user-interface/apps/paper.md",
+     "group": "create"
     },
     {
      "name": "Export",
-     "description": "The Export button opens a modal with five formats ( botui/ui/suite/paper/partials/07 export modal.html ):",
+     "description": "Export modal lists PDF, Word (.docx), Markdown, HTML and Plain Text. PDF and Word are placeholders; the buttons do not send the document id and use hx-swap=none, so a click produces no file and no visible feedback. Markdown/HTML/TXT write to the Drive exports/ folder.",
      "status": "partial",
-     "evidence": "botbook/src/07-user-interface/apps/paper.md"
+     "evidence": "botbook/src/07-user-interface/apps/paper.md",
+     "group": "export"
     },
     {
      "name": "Version history",
-     "description": "The Paper editor has no version-history panel. Its saves write straight to the object store instead of going through the Files API, so the 20-revision history described in File versions does not cover Paper documents. The Quick Note surface keeps a local history in",
+     "description": "The Paper editor has no version-history panel; saves write straight to the object store, so the Files API's 20-revision history does not cover Paper documents. Quick Note keeps browser-local history only.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/paper.md"
+     "evidence": "botbook/src/07-user-interface/apps/paper.md",
+     "group": "create"
     }
    ],
    "routes": [
@@ -15040,27 +15055,30 @@
    ],
    "workflows": [
     {
-     "title": "Primary job — Paper",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Creating a New Document, Bold, italic, underline, strikethrough, highlight, Text colour, Align left / centre / right** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Primary job — create, write and format",
+     "body": "Enable Preview mode, open Paper through the desktop shell, start a new document, write a title and body, then use headings, bold/italic/underline/strikethrough/highlight, text colour, alignment, lists, links, tables, code and quotes. **Observed 2026-12-06:** the shipped editor rendered a synthetic product brief with all of those blocks, the sidebar listed four synthetic documents and Quick Start showed Blank/Meeting/To-Do/Research. Saves and AI requests were not executed."
     },
     {
-     "title": "Interoperability — AI Writing Assistant ✨",
-     "body": "precondition: use only non-sensitive fixtures and configure any required provider first. Demonstrate **AI Writing Assistant ✨** end to end and inspect the resulting file, record, share, deployment or response. Evidence: botbook/src/07-user-interface/apps/paper.md. Expected: the output is real and usable; a simulated/local preview is labeled as such."
+     "title": "Slash commands and AI assistance",
+     "body": "Type / to open the command menu, or select text and open the AI Assistant to summarize, expand, improve, simplify, change tone or translate. **Observed 2026-12-06:** the slash menu opened with headings and list commands; the AI panel rendered its four quick actions, four tones, language picker, custom prompt and Generate. No AI request ran because no LLM is configured in the public session."
     },
     {
-     "title": "Boundary proof",
-     "body": "exercise **Document Organization** and capture its actual Partial/local/experimental behavior. Expected: the public page states the same boundary and does not show an idealized success that the build cannot reproduce."
+     "title": "Export boundary",
+     "body": "Open Export and choose PDF, Word, Markdown, HTML or Plain Text. **Observed 2026-12-06:** the modal rendered all five options. PDF and Word are placeholder alerts; the id-less buttons and hx-swap=none mean a click gives no file and no visible feedback. No export file was produced."
     },
     {
      "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "body": "Repeat the primary flow at 360 px and read the app chrome. **Observed 2026-12-06:** Paper reflows to one column and collapses the sidebar, but the status bar leaks raw `{ $count }` placeholders. German and Russian marketing pages translate the gallery, groups, partials and phone copy; the app chrome itself is not fully localized."
     }
    ],
    "trust": [
-    "**Support honesty:** Paper is **Supported**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Partial features:** explicitly cover Document Organization, Export. Explain local-only/experimental/not-implemented aspects from their evidence instead of hiding them or calling them enterprise-complete.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**The editor loads, but the account surface does not (2026-12-06):** the static Paper partials rendered in the public session, while the document list, search, save and AI endpoints need an authenticated account or a configured LLM. The gallery document and sidebar entries are synthetic content injected into the shipped editor; no save or AI request was written.",
+    "**Export is Partial and currently broken:** the modal offers PDF, Word, Markdown, HTML and Plain Text, but PDF and Word return placeholder alerts and write nothing; the buttons do not send the document id and use `hx-swap=none`, so Markdown/HTML/TXT also produce no visible feedback. The three writing handlers place files in the Drive `exports/` folder, not the browser download folder.",
+    "**Document Organization is Partial:** documents are a flat, title-searchable list; there is no folder tree, drag-and-drop or nested organization.",
+    "**Version history contradiction:** the inventory lists Version history as documented, but the BotBook evidence says the Paper editor has no version-history panel; saves bypass the Files API and Quick Note only keeps a local browser history. The page states the gap.",
+    "**Mobile leaks raw keys:** at 360 px the editor reflows to one column, but the status bar shows “{ $count } words” and “{ $count } characters” instead of localized values.",
+    "**Status discrepancy:** the registry ownership matrix marks Paper **Supported**, while `botbook/src/07-user-interface/apps/paper.md` labels it 🟡 PREVIEW — AI Writing and the app is gated behind Preview mode. The hero shows the registry state and preserves the BotBook label.",
+    "**Evidence safety:** the document, sidebar titles, dates and formatting sample are synthetic. No real document, author, account or organization data is shown."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/paper.md",
@@ -15072,8 +15090,8 @@
     "Google Docs",
     "Coda"
    ],
-   "hero_title": "Paper inside one governed workspace.",
-   "lead": "Paper is a rich note and document editor with AI writing assistance.",
+   "hero_title": "A focused AI writing surface, with the export and history boundary in plain sight.",
+   "lead": "Paper is the suite’s AI writing app: a paginated rich-text editor with headings, lists, tables, links, code, quotes, inline formatting and an AI assistant for summarize, expand, improve and translate.",
    "related": [
     "docs",
     "notes",
@@ -15081,13 +15099,66 @@
     "drive"
    ],
    "audiences": [
-    "Knowledge workers",
-    "Team leads",
+    "Writers and editors",
+    "Product and project teams",
     "Workspace administrators"
    ],
    "partial_count": 2,
    "shipped_count": 9,
-   "overview": "Paper is the AI-powered writing app in General Bots Suite. Create documents, reports, letters, and more with help from your AI assistant. Paper understands context, suggests improvements, and helps you write faster and better."
+   "overview": "Paper is the suite’s AI-powered writing surface. A document is a flat object in the account’s Drive namespace, edited in a paginated page with a separate title and a contenteditable body. The toolbar covers paragraph/heading style, bold/italic/underline/strikethrough/highlight, text colour, alignment, bullet/numbered/to-do lists, links, images, tables, code blocks and quotes. Typing `/` opens a command menu for the same block types, and a side rail lists documents by title with a live search. The AI Assistant works on the current selection: summarize, expand, improve, simplify, change tone and translate. Those actions post to `/api/ui/paper/ai/*` and need a configured LLM; without one the request fails and the text is unchanged. Paper is gated behind Preview mode and BotBook labels it 🟡 PREVIEW — AI Writing even though the registry ownership matrix marks it Supported. The gap to a full document suite is real: organization is a flat searchable list, export is a modal whose PDF and Word buttons are placeholders and whose buttons do not send the document id, and the editor has no version-history panel. The page marks Document Organization and Export Partial and records the version-history contradiction.",
+   "groups": [
+    {
+     "id": "create",
+     "title": "Create and organize"
+    },
+    {
+     "id": "format",
+     "title": "Format text"
+    },
+    {
+     "id": "blocks",
+     "title": "Blocks and commands"
+    },
+    {
+     "id": "ai",
+     "title": "AI writing"
+    },
+    {
+     "id": "export",
+     "title": "Export"
+    }
+   ],
+   "hero_image": "/img/apps/paper/paper-editor.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/paper/paper-editor.webp",
+     "caption": "Editor: synthetic Q1 brief with headings, bold/italic/underline/strikethrough/highlight, blue text colour, quote, list, table, link and inline code; sidebar documents, search and Quick Start.",
+     "alt": "Paper editor with a formatted product brief and document sidebar"
+    },
+    {
+     "image": "/img/apps/paper/paper-slash.webp",
+     "caption": "Slash command menu opened at the cursor: headings 1–3, bullet/numbered/to-do lists and block commands.",
+     "alt": "Paper slash command menu with heading and list commands"
+    },
+    {
+     "image": "/img/apps/paper/paper-ai.webp",
+     "caption": "AI Assistant panel: Summarize, Expand, Improve, Make Shorter, Professional/Casual/Friendly/Formal tones, language picker, custom prompt and Generate.",
+     "alt": "Paper AI Assistant panel with writing actions and tone controls"
+    },
+    {
+     "image": "/img/apps/paper/paper-export.webp",
+     "caption": "Export Document modal: PDF, Word (.docx), Markdown, HTML and Plain Text; the PDF/Word placeholders and id-less buttons are recorded as Partial.",
+     "alt": "Paper export modal with five document formats"
+    },
+    {
+     "image": "/img/apps/paper/paper-mobile-360.webp",
+     "caption": "360 px viewport: single-column editor with the sidebar collapsed; the status bar leaks raw “{ $count } words” i18n placeholders.",
+     "alt": "Paper editor at a 360 pixel viewport with raw i18n placeholders"
+    }
+   ],
+   "screens_lead": "Five states from the shipped Paper window: a formatted document with the document sidebar, the slash command menu, the AI Assistant panel, the Export modal and the 360 px viewport. The document, sidebar titles and dates are synthetic; no real document or account data is shown.",
+   "gallery_note": "Captured from the live Paper app through the desktop shell with Preview mode enabled. The document body and sidebar list are labelled synthetic content injected into the shipped Paper DOM; the slash menu, AI panel and Export modal are the shipped controls. No save, AI request or export was written.",
+   "route_note": "24 representative routes are shown below. The audit found 25 app-related route paths; the remaining one is covered by the named paper modules and the generated API reference. Inclusion does not imply anonymous access."
   },
   {
    "number": 88,
