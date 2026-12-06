@@ -10285,97 +10285,110 @@
    "keyboard": [
     {
      "keys": "N",
-     "action": "New invoice (when in Billing)"
+     "action": "Documented “New invoice” — no Billing keydown handler registers it."
     },
     {
      "keys": "Escape",
-     "action": "Close modal"
+     "action": "Close the billing modal; wired in billing.html."
     },
     {
      "keys": "/",
-     "action": "Focus search"
+     "action": "Documented “Focus search” — not wired."
     }
    ],
-   "phone": "",
+   "phone": "At 360 px the six tabs overlap and the last tabs clip, New Invoice clips at the right edge, and the summary cards stack in one column. The invoice table remains below the summary; no page-level horizontal overflow is reported. Creating or recording documents still requires an authenticated session.",
    "description": "Invoices, quotes, payments and subscriptions.",
    "features": [
     {
      "name": "Invoices Management",
-     "description": "Track all your billing documents:",
+     "description": "The invoice table lists number, account, date, due date, amount and status with status/period filters and Export. Six synthetic invoices were injected across all five statuses; the public invoices API answers 401 and no invoice was created or sent.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/billing.md"
+     "evidence": "botbook/src/07-user-interface/apps/billing.md",
+     "group": "invoices"
     },
     {
      "name": "Draft",
-     "description": "Invoice being prepared, not yet sent",
+     "description": "A DRAFT badge renders on an invoice row. The synthetic INV-2026-001 is a draft; no draft was created.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/billing.md"
+     "evidence": "botbook/src/07-user-interface/apps/billing.md",
+     "group": "invoices"
     },
     {
      "name": "Sent",
-     "description": "Invoice delivered to customer",
+     "description": "A SENT badge renders on an invoice row. The synthetic INV-2026-002 is sent; no send was executed.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/billing.md"
+     "evidence": "botbook/src/07-user-interface/apps/billing.md",
+     "group": "invoices"
     },
     {
      "name": "Paid",
-     "description": "Payment received in full",
+     "description": "PAID badges render on invoice and payment rows. Synthetic INV-2026-004/005 and the five payment rows are paid; no payment was recorded.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/billing.md"
+     "evidence": "botbook/src/07-user-interface/apps/billing.md",
+     "group": "invoices"
     },
     {
      "name": "Overdue",
-     "description": "Past due date, unpaid",
+     "description": "An OVERDUE badge renders on the synthetic INV-2026-003, and the Overdue summary card shows $18,400. The overdue endpoint was not exercised.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/billing.md"
+     "evidence": "botbook/src/07-user-interface/apps/billing.md",
+     "group": "invoices"
     },
     {
      "name": "Cancelled",
-     "description": "Invoice voided",
+     "description": "A CANCELLED badge renders on the synthetic INV-2026-006. No invoice was voided.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/billing.md"
+     "evidence": "botbook/src/07-user-interface/apps/billing.md",
+     "group": "invoices"
     },
     {
      "name": "Payments",
-     "description": "Record and track incoming payments:",
+     "description": "The payments table lists payment ID, invoice, account, date, amount, method and actions, with a method filter and Record Payment. Five synthetic payments were injected; no payment was recorded.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/billing.md"
+     "evidence": "botbook/src/07-user-interface/apps/billing.md",
+     "group": "payments"
     },
     {
      "name": "Bank Transfer",
-     "description": "Wire/ACH transfer",
+     "description": "Renders as a method in the payments table and the Record Payment method select.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/billing.md"
+     "evidence": "botbook/src/07-user-interface/apps/billing.md",
+     "group": "payments"
     },
     {
      "name": "Credit Card",
-     "description": "Card payment",
+     "description": "Renders as a method in the payments table and the Record Payment method select.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/billing.md"
+     "evidence": "botbook/src/07-user-interface/apps/billing.md",
+     "group": "payments"
     },
     {
      "name": "PIX",
-     "description": "Brazilian instant payment",
+     "description": "Renders as a method in the payments table and the Record Payment method select.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/billing.md"
+     "evidence": "botbook/src/07-user-interface/apps/billing.md",
+     "group": "payments"
     },
     {
      "name": "Boleto",
-     "description": "Brazilian bank slip",
+     "description": "Renders as a method in the payments table and the Record Payment method select.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/billing.md"
+     "evidence": "botbook/src/07-user-interface/apps/billing.md",
+     "group": "payments"
     },
     {
      "name": "Cash",
-     "description": "Cash payment",
+     "description": "Renders as a method in the payments table and the Record Payment method select.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/billing.md"
+     "evidence": "botbook/src/07-user-interface/apps/billing.md",
+     "group": "payments"
     },
     {
      "name": "Quotes",
-     "description": "Create proposals for potential deals:",
+     "description": "The quotes table lists quote number, account, opportunity, date, valid-until, amount, status and actions. Five synthetic quotes render across Draft/Sent/Accepted/Rejected/Expired; the row action is View only, so accept/reject/convert is not surfaced.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/billing.md"
+     "evidence": "botbook/src/07-user-interface/apps/billing.md",
+     "group": "quotes"
     }
    ],
    "routes": [
@@ -10386,7 +10399,7 @@
      "path": "/api/billing/accept-offer",
      "sources": [
       "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
-      "crates/botbilling/src/billing_admin.rs"
+      "crates/botbilling/src/billing_admin/bd_to_f64.rs"
      ]
     },
     {
@@ -10396,7 +10409,7 @@
      "path": "/api/billing/address",
      "sources": [
       "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
-      "crates/botbilling/src/billing_admin.rs"
+      "crates/botbilling/src/billing_admin/bd_to_f64.rs"
      ]
     },
     {
@@ -10406,207 +10419,30 @@
      "path": "/api/billing/cancel",
      "sources": [
       "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
-      "crates/botbilling/src/billing_admin.rs"
+      "crates/botbilling/src/billing_admin/bd_to_f64.rs"
      ]
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "POST"
      ],
      "path": "/api/billing/invoices",
      "sources": [
       "botserver/crates/botbilling/src/api/accept_quote.rs",
-      "crates/botbilling/src/api.rs"
+      "crates/botbilling/src/api/accept_quote.rs"
      ]
     },
     {
      "methods": [
-      "POST"
-     ],
-     "path": "/api/billing/pause",
-     "sources": [
-      "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
-      "crates/botbilling/src/billing_admin.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/billing/payment-methods",
-     "sources": [
-      "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
-      "crates/botbilling/src/billing_admin.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/billing/payments",
-     "sources": [
-      "botserver/crates/botbilling/src/api/accept_quote.rs",
-      "crates/botbilling/src/api.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/billing/quotes",
-     "sources": [
-      "botserver/crates/botbilling/src/api/accept_quote.rs",
-      "crates/botbilling/src/api.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/billing/recurring",
-     "sources": [
-      "botserver/crates/botbilling/src/api/accept_quote.rs",
-      "crates/botbilling/src/api.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/billing/retention-offers",
-     "sources": [
-      "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
-      "crates/botbilling/src/billing_admin.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/billing/stats",
-     "sources": [
-      "botserver/crates/botbilling/src/api/accept_quote.rs",
-      "crates/botbilling/src/api.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/billing/tax-rates",
-     "sources": [
-      "botserver/crates/botbilling/src/api/accept_quote.rs",
-      "crates/botbilling/src/api.rs"
-     ]
-    },
-    {
-     "methods": [
-      "POST"
-     ],
-     "path": "/api/billing/upgrade",
-     "sources": [
-      "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
-      "crates/botbilling/src/billing_admin.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/billing/usage",
-     "sources": [
-      "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
-      "crates/botbilling/src/billing_admin.rs"
-     ]
-    },
-    {
-     "methods": [
-      "POST"
-     ],
-     "path": "/api/billing/webhook",
-     "sources": [
-      "botserver/crates/botcloud/src/webhook/configure_webhook_routes.rs",
-      "crates/botcloud/src/webhook.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
+      "GET",
+      "PUT",
+      "DELETE"
      ],
      "path": "/api/billing/invoices/:id",
      "sources": [
       "botserver/crates/botbilling/src/api/accept_quote.rs",
-      "crates/botbilling/src/api.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/billing/invoices/export",
-     "sources": [
-      "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
-      "crates/botbilling/src/billing_admin.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/billing/invoices/overdue",
-     "sources": [
-      "botserver/crates/botbilling/src/api/accept_quote.rs",
-      "crates/botbilling/src/api.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/billing/invoices/unpaid",
-     "sources": [
-      "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
-      "crates/botbilling/src/billing_admin.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/billing/payments/:id",
-     "sources": [
-      "botserver/crates/botbilling/src/api/accept_quote.rs",
-      "crates/botbilling/src/api.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/billing/quotes/:id",
-     "sources": [
-      "botserver/crates/botbilling/src/api/accept_quote.rs",
-      "crates/botbilling/src/api.rs"
-     ]
-    },
-    {
-     "methods": [
-      "POST"
-     ],
-     "path": "/api/billing/subscription/cancel",
-     "sources": [
-      "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
-      "crates/botbilling/src/billing_admin.rs"
-     ]
-    },
-    {
-     "methods": [
-      "POST"
-     ],
-     "path": "/api/billing/subscription/upgrade",
-     "sources": [
-      "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
-      "crates/botbilling/src/billing_admin.rs"
+      "crates/botbilling/src/api/accept_quote.rs"
      ]
     },
     {
@@ -10616,33 +10452,250 @@
      "path": "/api/billing/invoices/:id/send",
      "sources": [
       "botserver/crates/botbilling/src/api/accept_quote.rs",
-      "crates/botbilling/src/api.rs"
+      "crates/botbilling/src/api/accept_quote.rs"
+     ]
+    },
+    {
+     "methods": [
+      "PUT"
+     ],
+     "path": "/api/billing/invoices/:id/void",
+     "sources": [
+      "botserver/crates/botbilling/src/api/accept_quote.rs",
+      "crates/botbilling/src/api/accept_quote.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/billing/invoices/export",
+     "sources": [
+      "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
+      "crates/botbilling/src/billing_admin/bd_to_f64.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/billing/invoices/overdue",
+     "sources": [
+      "botserver/crates/botbilling/src/api/accept_quote.rs",
+      "crates/botbilling/src/api/accept_quote.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/billing/invoices/unpaid",
+     "sources": [
+      "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
+      "crates/botbilling/src/billing_admin/bd_to_f64.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/billing/pause",
+     "sources": [
+      "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
+      "crates/botbilling/src/billing_admin/bd_to_f64.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/billing/payment-methods",
+     "sources": [
+      "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
+      "crates/botbilling/src/billing_admin/bd_to_f64.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "path": "/api/billing/payments",
+     "sources": [
+      "botserver/crates/botbilling/src/api/accept_quote.rs",
+      "crates/botbilling/src/api/accept_quote.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/billing/payments/:id",
+     "sources": [
+      "botserver/crates/botbilling/src/api/accept_quote.rs",
+      "crates/botbilling/src/api/accept_quote.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "path": "/api/billing/quotes",
+     "sources": [
+      "botserver/crates/botbilling/src/api/accept_quote.rs",
+      "crates/botbilling/src/api/accept_quote.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "DELETE"
+     ],
+     "path": "/api/billing/quotes/:id",
+     "sources": [
+      "botserver/crates/botbilling/src/api/accept_quote.rs",
+      "crates/botbilling/src/api/accept_quote.rs"
+     ]
+    },
+    {
+     "methods": [
+      "PUT"
+     ],
+     "path": "/api/billing/quotes/:id/accept",
+     "sources": [
+      "botserver/crates/botbilling/src/api/accept_quote.rs",
+      "crates/botbilling/src/api/accept_quote.rs"
+     ]
+    },
+    {
+     "methods": [
+      "PUT"
+     ],
+     "path": "/api/billing/quotes/:id/reject",
+     "sources": [
+      "botserver/crates/botbilling/src/api/accept_quote.rs",
+      "crates/botbilling/src/api/accept_quote.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/billing/recurring",
+     "sources": [
+      "botserver/crates/botbilling/src/api/accept_quote.rs",
+      "crates/botbilling/src/api/accept_quote.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/billing/retention-offers",
+     "sources": [
+      "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
+      "crates/botbilling/src/billing_admin/bd_to_f64.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/billing/stats",
+     "sources": [
+      "botserver/crates/botbilling/src/api/accept_quote.rs",
+      "crates/botbilling/src/api/accept_quote.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/billing/subscription/cancel",
+     "sources": [
+      "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
+      "crates/botbilling/src/billing_admin/bd_to_f64.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/billing/subscription/upgrade",
+     "sources": [
+      "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
+      "crates/botbilling/src/billing_admin/bd_to_f64.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/billing/tax-rates",
+     "sources": [
+      "botserver/crates/botbilling/src/api/accept_quote.rs",
+      "crates/botbilling/src/api/accept_quote.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/billing/upgrade",
+     "sources": [
+      "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
+      "crates/botbilling/src/billing_admin/bd_to_f64.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/billing/usage",
+     "sources": [
+      "botserver/crates/botbilling/src/billing_admin/bd_to_f64.rs",
+      "crates/botbilling/src/billing_admin/bd_to_f64.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/billing/webhook",
+     "sources": [
+      "botserver/crates/botcloud/src/webhook/configure_webhook_routes.rs",
+      "crates/botcloud/src/webhook/configure_webhook_routes.rs"
      ]
     }
    ],
    "workflows": [
     {
-     "title": "Primary job — Billing",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Invoices Management, Draft, Sent, Paid** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Review invoices and statuses",
+     "body": "Open Billing through the desktop shell and read the Invoices tab. **Observed 2026-12-06:** four summary cards, status/period filters, Export and a six-row synthetic invoice table rendered across DRAFT, SENT, OVERDUE, PAID and CANCELLED. The public API answers 401; no invoice was created or sent."
     },
     {
-     "title": "Suite continuity",
-     "body": "start in Chat or the desktop launcher, open Billing through its registered deep link, complete the primary action, and return without losing state. Expected: no direct-fragment bootstrap error and no invented cross-app integration."
+     "title": "Create an invoice",
+     "body": "Click New Invoice. **Observed 2026-12-06:** the modal rendered customer/contact selects, invoice and due dates, Net 30 terms, USD, one line item, subtotal/tax/total and notes. Account and contact options were empty because CRM search answers 401; no invoice was saved."
     },
     {
-     "title": "Failure and permission path",
-     "body": "repeat the primary action with a missing prerequisite or insufficient permission, then retry with the prerequisite restored. Expected: a useful error/recovery state and no silent success claim."
+     "title": "Record a payment and review quotes",
+     "body": "Open Payments and Quotes. **Observed 2026-12-06:** five synthetic payments rendered across Bank Transfer, Credit Card, PIX, Boleto and Cash; Record Payment opened a second modal with invoice, date, amount, method, reference and notes. Quotes rendered five synthetic rows across Draft/Sent/Accepted/Rejected/Expired with View only; no accept/reject/convert action was surfaced."
     },
     {
-     "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "title": "Failure, keyboard and responsive pass",
+     "body": "Read the unauthenticated and 360 px states. **Observed 2026-12-06:** all billing/UI APIs returned 401; Escape closes the modal but N and / are not wired; at 360 px the tabs overlap, New Invoice clips and the summary cards stack. The runtime is English while German/Russian marketing pages translate the gallery."
     }
    ],
    "trust": [
-    "**Support honesty:** Billing is **Supported**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**Supported chip versus BotBook Preview label:** the registry marks Billing **Supported**, but the BotBook page still labels it 🟡 PREVIEW — Invoices, Payments & Quotes. The page keeps the registry's Supported state and records the inconsistency.",
+    "**Public APIs answer 401 and all records are synthetic (2026-12-06):** /api/billing/invoices, /payments, /quotes and /stats returned 401, as did the /api/ui/billing fragments. The summary cards, invoice/payment/quote rows and form selects are synthetic; no invoice, payment or quote was created, sent or recorded.",
+    "**UI fragments are a separate surface:** the window loads /api/ui/billing/invoices, /payments, /quotes, /stats/* and /search, while the 27 published routes are the /api/billing JSON API. The table shape also differs: the UI renders seven invoice columns, while the server fragment includes a balance column.",
+    "**New Invoice cannot resolve a customer:** the Account and Contact selects load from /api/crm/accounts/search, which answers 401; only “Select account…” / “Select contact…” render. No invoice was saved.",
+    "**Quote conversion is not surfaced:** the quotes table exposes only View. The PUT /api/billing/quotes/:id/accept and /reject routes exist, but no Accept/Reject/Convert-to-invoice action is visible.",
+    "**Keyboard is mostly undocumented in code:** Escape closes the billing modal, but N and / appear in BotBook and no keydown handler supports them.",
+    "**Extra surfaces are outside the 13 rows:** Inventory, GL and Procurement tabs are visible but not counted in the inventory; their fragment endpoints are not part of the 27 /api/billing routes.",
+    "**Mobile clipping:** at 360 px the six tabs overlap, New Invoice clips at the right edge and the summary cards stack; the invoice table sits below the cards. No document-level overflow is reported."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/billing.md",
@@ -10658,8 +10711,8 @@
     "Stripe",
     "Zoho Workplace"
    ],
-   "hero_title": "Quotes, invoices, payments. One clean workflow.",
-   "lead": "Billing is the invoicing workspace: invoices, recorded payments, quotes and the related accounting views.",
+   "hero_title": "Quotes, invoices and payments — with the data gate and form gaps in view.",
+   "lead": "Billing is the invoicing workspace: quotes, invoices, recorded payments and the summary and accounting views around them.",
    "related": [
     "products",
     "banking",
@@ -10667,13 +10720,63 @@
     "crm"
    ],
    "audiences": [
+    "Finance and billing teams",
     "Business operators",
-    "Department leaders",
-    "Risk and compliance teams"
+    "Workspace administrators"
    ],
    "partial_count": 0,
    "shipped_count": 13,
-   "overview": "Billing is your complete invoicing solution following Microsoft Dynamics nomenclature. Create quotes for opportunities, convert them to invoices, and track payments through to completion."
+   "overview": "Billing is the invoicing solution in General Bots Suite, following Microsoft Dynamics nomenclature. A quote is sent to a prospect, accepted into an invoice, and settled by a payment: Quote → (accept) → Invoice → (pay) → Payment. The window is titled Billing and opens on Invoices with four summary cards (Pending, Overdue, Paid This Month, Revenue This Month), status and period filters, an Export action and a table of invoice number, account, date, due date, amount, status and actions. The other tabs are Payments, Quotes, Inventory, GL and Procurement. Payments expose a method filter and a Record Payment dialog; Quotes expose a quote table with status; New Invoice loads a form with customer/contact selects, invoice and due dates, payment terms, currency, line items, totals and notes. The BotBook inventory lists 13 app-specific capabilities, all “documented shipped”: Invoices Management, Draft, Sent, Paid, Overdue, Cancelled, Payments, Bank Transfer, Credit Card, PIX, Boleto, Cash and Quotes. The audit found the invoice, payment and quote tables, the New Invoice form, the Record Payment form and all five payment methods render, but every public billing/UI API answers 401 and the captures inject labelled synthetic records. No invoice, payment or quote was created, sent or recorded. The registry marks Billing **Supported**, while the BotBook page still carries a 🟡 PREVIEW label; the page keeps the Supported chip and records the discrepancy.",
+   "groups": [
+    {
+     "id": "invoices",
+     "title": "Invoices and statuses"
+    },
+    {
+     "id": "payments",
+     "title": "Payments and methods"
+    },
+    {
+     "id": "quotes",
+     "title": "Quotes"
+    }
+   ],
+   "hero_image": "/img/apps/billing/billing-invoices.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/billing/billing-invoices.webp",
+     "caption": "Invoices: six synthetic invoices across DRAFT, SENT, OVERDUE, PAID and CANCELLED, with Pending/Overdue/Paid/Revenue cards, status and period filters and Export.",
+     "alt": "Billing invoices table with six synthetic invoices"
+    },
+    {
+     "image": "/img/apps/billing/billing-new-invoice.webp",
+     "caption": "New Invoice: customer/contact selects, invoice and due dates, payment terms Net 30, USD, line items, totals and notes. Account/contact options are empty because CRM search answers 401; no invoice was saved.",
+     "alt": "New Invoice form with line items and totals"
+    },
+    {
+     "image": "/img/apps/billing/billing-payments.webp",
+     "caption": "Payments: five synthetic payments with Bank Transfer, Credit Card, PIX, Boleto and Cash methods, plus the method filter and Record Payment.",
+     "alt": "Billing payments table with five payment methods"
+    },
+    {
+     "image": "/img/apps/billing/billing-quotes.webp",
+     "caption": "Quotes: five synthetic quotes across Draft, Sent, Accepted, Rejected and Expired with amount, validity and View. Accept/reject/convert is not surfaced.",
+     "alt": "Billing quotes table with five synthetic quotes"
+    },
+    {
+     "image": "/img/apps/billing/billing-record-payment.webp",
+     "caption": "Record Payment: invoice select, payment date, amount, method, reference and notes. The invoice select is empty because the public API answers 401; no payment was recorded.",
+     "alt": "Record Payment dialog with payment fields"
+    },
+    {
+     "image": "/img/apps/billing/billing-mobile-360.webp",
+     "caption": "360 px viewport: the six tabs overlap and New Invoice clips at the right edge while the summary cards stack.",
+     "alt": "Billing at a 360 pixel viewport with overlapping tabs"
+    }
+   ],
+   "screens_lead": "Six states from the shipped Billing window: the invoice table, New Invoice, payments, quotes, Record Payment and the 360 px layout. The invoices, payments and quotes are labelled synthetic content injected into the shipped tables; no invoice, payment or quote was created or sent.",
+   "gallery_note": "Captured from the live Billing app through the desktop shell with Preview mode enabled. The public billing and UI APIs answer 401, so the tables, summary cards and form selects are synthetic. No invoice, payment or quote was created, sent or recorded.",
+   "route_note": "All 27 /api/billing route paths are published below: 10 in the main table and 17 in the expandable details. The UI's /api/ui/billing/* fragments are separate; public requests answer 401. Inclusion does not imply anonymous access."
   },
   {
    "number": 101,
