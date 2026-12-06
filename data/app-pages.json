@@ -12291,156 +12291,180 @@
    "route": "/suite/templates/templates.html",
    "keyboard": [
     {
+     "keys": "G then T",
+     "action": "Documented “Go to Templates” chord — no key handler is registered in templates.js."
+    },
+    {
      "keys": "N",
-     "action": "Create new template"
+     "action": "Documented create shortcut — not wired."
     },
     {
      "keys": "E",
-     "action": "Edit selected template"
+     "action": "Documented edit shortcut — not wired."
     },
     {
      "keys": "D",
-     "action": "Duplicate template"
+     "action": "Documented duplicate shortcut — not wired."
     },
     {
      "keys": "/",
-     "action": "Focus search"
+     "action": "Documented search focus — the search input has no key handler."
     },
     {
      "keys": "Ctrl+S",
-     "action": "Save template"
+     "action": "Documented save shortcut — not wired."
     },
     {
      "keys": "Ctrl+P",
-     "action": "Preview template"
+     "action": "Documented preview shortcut — not wired."
     },
     {
      "keys": "Esc",
-     "action": "Close preview"
+     "action": "Documented close-preview shortcut — not wired."
     }
    ],
-   "phone": "",
+   "phone": "At 360 px the channel tabs overlap and clip, New Template wraps onto two lines and the search/Export/Import row is cut off; horizontal scrolling is confined to the window. Creating, editing or previewing still requires an authenticated session.",
    "description": "Channel message templates for email, WhatsApp, social, bot and notifications.",
    "features": [
     {
      "name": "Create",
-     "description": "Build new templates from scratch or presets",
+     "description": "Open the Create Template dialog with name, channel, subject, body, AI prompt and variable chips. The New Template control is inert in the shipped window.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "core"
     },
     {
      "name": "Edit",
-     "description": "Modify existing template content",
+     "description": "Open a populated Edit Template dialog for an existing card with Save Changes. The card Edit control is inert in the shipped window.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "core"
     },
     {
      "name": "Clone",
-     "description": "Duplicate templates for variations",
+     "description": "Duplicate action is designed to copy a template with a “(Copy)” suffix; a cloned card renders in the synthetic state.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "core"
     },
     {
      "name": "Delete",
-     "description": "Remove unused templates",
+     "description": "Delete action on every card is intended to remove the template after confirmation; it was not executed.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "core"
     },
     {
      "name": "Organize",
-     "description": "Categorize by type or purpose",
+     "description": "Channel tabs filter the catalog by Email, WhatsApp, Social, Bot or Notification; All restores the full list.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "core"
     },
     {
      "name": "Dynamic Fields",
-     "description": "Insert placeholder variables",
+     "description": "Clickable {{contact.name}}, {{contact.email}}, {{company}}, {{date}}, {{bot.name}} and {{user.name}} chips insert placeholders, and preview substitutes sample values.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "vars"
     },
     {
      "name": "Conditionals",
-     "description": "Show/hide content based on conditions",
+     "description": "Documented show/hide content based on conditions; no condition editor, syntax or rendered conditional was visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "vars"
     },
     {
      "name": "Loops",
-     "description": "Iterate over collections",
+     "description": "Documented iteration over collections; no loop syntax, editor or rendered example was visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "vars"
     },
     {
      "name": "Default Values",
-     "description": "Fallback when variable is missing",
+     "description": "Documented fallback when a variable is missing; preview replaces unknown placeholders with “[variable]” rather than applying defaults.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "vars"
     },
     {
      "name": "Validation",
-     "description": "Check variable syntax before sending",
+     "description": "Documented syntax checking before send; preview silently substitutes values and exposes no validation error state.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "vars"
     },
     {
      "name": "Import JSON",
-     "description": "Load templates from JSON files",
+     "description": "Import opens a file picker, parses a JSON array and POSTs each template to /api/crm/templates. The control is inert and no file was imported.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "interop"
     },
     {
      "name": "Export JSON",
-     "description": "Save templates as JSON",
+     "description": "Export downloads the in-memory template array as templates-export.json. The control is inert and no file was written during the audit.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "interop"
     },
     {
      "name": "Import CSV",
-     "description": "Bulk create from spreadsheet",
+     "description": "Documented bulk create from a spreadsheet; no CSV control, parser or endpoint was visible in the window.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "interop"
     },
     {
      "name": "Export CSV",
-     "description": "Export for spreadsheet editing",
+     "description": "Documented spreadsheet export; no CSV action was visible in the toolbar or cards.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "interop"
     },
     {
      "name": "API Sync",
-     "description": "Sync with external systems",
+     "description": "Documented sync with external systems; no sync control, provider setup or status surface was visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "interop"
     },
     {
      "name": "Live Preview",
-     "description": "See rendered template in real-time",
+     "description": "The create/edit dialog renders substituted body text as you type; captured with contact, company, date, bot and user values filled in.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "preview"
     },
     {
      "name": "Mobile Preview",
-     "description": "View on mobile device dimensions",
+     "description": "Documented phone-dimension preview; no viewport switcher or device frame exists in the dialog.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "preview"
     },
     {
      "name": "Send Test",
-     "description": "Send test to email/phone",
+     "description": "Documented test send to email or phone; no test-send control or result feedback was visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "preview"
     },
     {
      "name": "Version History",
-     "description": "View previous template versions",
+     "description": "Documented previous-version list; no history action, timeline or version selector was visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "preview"
     },
     {
      "name": "Compare",
-     "description": "Diff between template versions",
+     "description": "Documented diff between versions; no compare view or diff control was visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/templates.md"
+     "evidence": "botbook/src/07-user-interface/apps/templates.md",
+     "group": "preview"
     }
    ],
    "routes": [
@@ -12517,27 +12541,31 @@
    ],
    "workflows": [
     {
-     "title": "Primary job — Message Templates",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Create, Edit, Clone, Delete** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Create, edit, clone and delete a template",
+     "body": "Open Message Templates through the desktop shell and click New Template. **Observed 2026-12-06:** the window rendered the toolbar, tabs and empty/401 state, but the click produced no dialog because showTemplateModal is undefined outside the IIFE. The Create/Edit/Clone cards were rendered for the gallery by forcing the shipped dialogs and injecting labelled records; no template was created, edited, cloned or deleted."
     },
     {
-     "title": "Interoperability — Import JSON",
-     "body": "precondition: use only non-sensitive fixtures and configure any required provider first. Demonstrate **Import JSON** end to end and inspect the resulting file, record, share, deployment or response. Evidence: botbook/src/07-user-interface/apps/templates.md. Expected: the output is real and usable; a simulated/local preview is labeled as such."
+     "title": "Create with personalization and preview",
+     "body": "Open the Create dialog, insert variable chips and read the live preview. **Observed 2026-12-06:** the shipped dialog markup rendered name, channel, subject, body, AI prompt and six variable chips, and the preview panel rendered substituted John Doe, Acme Corp, date, Support Bot and Admin User values. The capture was force-displayed; no save was attempted."
     },
     {
-     "title": "Failure and permission path",
-     "body": "repeat the primary action with a missing prerequisite or insufficient permission, then retry with the prerequisite restored. Expected: a useful error/recovery state and no silent success claim."
+     "title": "Import or export JSON",
+     "body": "Click Import or Export. **Observed 2026-12-06:** neither control responded. Source inspection shows Export builds a templates-export.json Blob from the in-memory array; Import opens a JSON file picker and POSTs each parsed item to /api/crm/templates. No file was imported or exported during the audit."
     },
     {
-     "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "title": "Failure, responsive and localized pass",
+     "body": "Read the public and 360 px states. **Observed 2026-12-06:** the unauthenticated API returned 401 and the grid showed a plain HTTP 401 notice; at 360 px tabs overlapped, New Template wrapped and header controls were clipped. The runtime is English while German/Russian marketing pages translate the gallery; no keyboard shortcut is wired."
     }
    ],
    "trust": [
-    "**Support honesty:** Message Templates is **Preview · ALPHA chip**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**Public API answers 401 and the catalog is synthetic (2026-12-06):** /api/crm/templates returned HTTP 401 in the public session and the window showed “Could not load message templates”. The gallery injects five labelled templates into the shipped card renderer; no template, import, export, clone or delete was written.",
+    "**Every inline control is inert:** templates.js wraps its functions in an IIFE, so inline onclick handlers such as showTemplateModal(), filterTemplates(), saveTemplate(), duplicateTemplate() and exportTemplates() resolve to undefined. Clicking New Template does nothing; the gallery dialogs were force-displayed.",
+    "**Eleven capabilities have no visible or executable path:** Conditionals, Loops, Default Values, Validation, Import CSV, Export CSV, API Sync, Mobile Preview, Send Test, Version History and Compare appear in BotBook but not in the window or the shipped JavaScript.",
+    "**No keyboard shortcuts are implemented:** BotBook documents G then T, N, E, D, /, Ctrl+S, Ctrl+P and Esc, but templates.js registers no keydown handler.",
+    "**API surface is split:** the window consumes /api/crm/templates (GET/POST/PUT/DELETE) from botmarketing; bottemplates registers /api/templates/list, /api/templates/preview/:id and /api/templates/deploy/:id, which this window does not call. botemail exposes a third template route.",
+    "**Modal chrome is mispositioned:** in the force-displayed Create/Edit dialog the close control renders at the left edge over the Template Name label instead of the header's right side.",
+    "**Mobile clipping:** at 360 px the channel tabs overlap and clip, New Template wraps and the search/Export/Import row is cut off; no document-level overflow is reported because scrolling stays inside the window.",
+    "**Preview status:** the registry marks Message Templates **Preview · ALPHA chip** and BotBook labels it 🟡 PREVIEW — Content; the app is gated behind Preview mode."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/templates.md",
@@ -12553,8 +12581,8 @@
     "Mailchimp",
     "HubSpot"
    ],
-   "hero_title": "Reusable, branded messages, for every channel.",
-   "lead": "Message Templates is the channel message template catalog for email, WhatsApp, social, bot and notifications.",
+   "hero_title": "Reusable, branded messages for every channel — with the control wiring exposed.",
+   "lead": "Message Templates is the channel template catalog for email, WhatsApp, social, bot and notification messages: create, edit, clone, preview and export reusable content.",
    "related": [
     "campaigns",
     "mail",
@@ -12562,13 +12590,67 @@
     "chat"
    ],
    "audiences": [
-    "Knowledge workers",
-    "Team leads",
+    "Marketing and communications teams",
+    "Support and operations teams",
     "Workspace administrators"
    ],
    "partial_count": 0,
    "shipped_count": 20,
-   "overview": "Templates is a content management system within General Bots Suite that enables creation and management of reusable message templates for email, WhatsApp, social media, and bot responses. Templates streamline communication workflows by providing consistent, branded content across all channels."
+   "overview": "Templates is a content management system inside General Bots Suite for creating and managing reusable message templates for email, WhatsApp, social media, bot responses and notifications. It keeps branded, consistent content in one catalog instead of rewriting the same message per channel. The window opens on All with channel tabs (Email, WhatsApp, Social, Bot, Notification), a search box, Export and Import buttons and New Template. Each card shows the template name, a channel badge, a 120-character body excerpt and Edit, Duplicate, Preview and Delete actions. The create/edit dialog carries name, channel, subject (email only), body with {{variable}} syntax, an optional AI prompt and clickable variable chips; a live preview substitutes the sample contact, company, bot and user values. A separate preview dialog renders the full body. The BotBook inventory lists 20 app-specific capabilities, all “documented shipped”: Create, Edit, Clone, Delete, Organize, Dynamic Fields, Conditionals, Loops, Default Values, Validation, Import JSON, Export JSON, Import CSV, Export CSV, API Sync, Live Preview, Mobile Preview, Send Test, Version History and Compare. The audit found that the catalog and dialogs render, but the public session is answered with HTTP 401 and every inline onclick handler is inert because the functions are scoped inside an IIFE; the New Template, filter, search, card and modal controls do not respond. Eleven capabilities have no visible or executable path. Message Templates is a Preview application gated behind Preview mode; BotBook labels it 🟡 PREVIEW — Content.",
+   "groups": [
+    {
+     "id": "core",
+     "title": "Core template work"
+    },
+    {
+     "id": "vars",
+     "title": "Personalization and logic"
+    },
+    {
+     "id": "interop",
+     "title": "Import, export and sync"
+    },
+    {
+     "id": "preview",
+     "title": "Preview and versioning"
+    }
+   ],
+   "hero_image": "/img/apps/templates/templates-all.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/templates/templates-all.webp",
+     "caption": "All templates: five channel cards with EMAIL, WHATSAPP, BOT, SOCIAL and NOTIFICATION badges, body excerpts, Edit/Duplicate/Preview/Delete, channel tabs, search and New Template. Synthetic catalog injected into the shipped card renderer.",
+     "alt": "Message Templates catalog with five channel cards"
+    },
+    {
+     "image": "/img/apps/templates/templates-create.webp",
+     "caption": "Create Template: name, channel, subject, body, AI prompt, variable chips and a live preview substituting John Doe, Acme Corp, date and Admin User. Modal force-displayed because New Template is inert.",
+     "alt": "Create Template dialog with live preview"
+    },
+    {
+     "image": "/img/apps/templates/templates-edit.webp",
+     "caption": "Edit Template: Welcome Email populated with channel, subject, body and Save Changes. Modal force-displayed because the card Edit control is inert.",
+     "alt": "Edit Template dialog populated with Welcome Email"
+    },
+    {
+     "image": "/img/apps/templates/templates-clone.webp",
+     "caption": "Clone: a sixth card, Welcome Email (Copy), with the same body and EMAIL badge as the source. Synthetic post-clone state.",
+     "alt": "Template catalog after cloning Welcome Email"
+    },
+    {
+     "image": "/img/apps/templates/templates-preview.webp",
+     "caption": "Template Preview: rendered Welcome Email body with sample contact, company and bot values substituted.",
+     "alt": "Template Preview dialog with rendered email body"
+    },
+    {
+     "image": "/img/apps/templates/templates-mobile-360.webp",
+     "caption": "360 px viewport: tabs overlap and clip, the New Template label wraps and Export/Import/search are cut off; horizontal scrolling stays inside the window.",
+     "alt": "Message Templates at a 360 pixel viewport with clipped header controls"
+    }
+   ],
+   "screens_lead": "Six states from the shipped Message Templates window: the catalog, Create, Edit, the cloned card, the preview dialog and the 360 px layout. The five templates are labelled synthetic content injected into the shipped card markup; the dialogs were force-displayed because the app's inline controls are inert.",
+   "gallery_note": "Captured from the live Message Templates app through the desktop shell with Preview mode enabled. The public API answers 401 and the window's inline onclick handlers are undefined, so the catalog is synthetic and the dialogs were force-displayed for the captures. No template, import, export or delete was written.",
+   "route_note": "All 7 app-related route paths are shown below; the 10-row table limit is not reached. The window calls /api/crm/templates; the bottemplates list/preview/deploy routes are registered separately. Inclusion does not imply anonymous access."
   },
   {
    "number": 95,
