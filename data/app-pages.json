@@ -14104,45 +14104,56 @@
    "status": "Preview · ALPHA chip",
    "owner": "office",
    "route": "/suite/plan/plan.html",
-   "keyboard": [],
-   "phone": "",
+   "keyboard": [
+    {
+     "keys": "Tab / Enter",
+     "action": "Move focus and activate toolbar buttons (browser default)"
+    }
+   ],
+   "phone": "At 360 px one Kanban column is visible at a time and the board keeps its own horizontal scroll; there is no page-level horizontal overflow. The toolbar keeps Kanban and part of the next control visible, while the comments and collaboration controls remain auth-dependent.",
    "description": "Strategic planning with OKRs and roadmap boards.",
    "features": [
     {
      "name": "Planning board",
-     "description": "A plan containing its work items",
+     "description": "A plan containing its work items, shown as Kanban, Gantt or List; cards carry status, priority, owner, dates, tags and progress.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/plan.md"
+     "evidence": "botbook/src/07-user-interface/apps/plan.md",
+     "group": "board"
     },
     {
      "name": "Status",
-     "description": "Items move through stages — in progress, in review, completed",
+     "description": "Items move through A Fazer, Em Andamento, Em Revisão and Concluído via the card/list/editor status field.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/plan.md"
+     "evidence": "botbook/src/07-user-interface/apps/plan.md",
+     "group": "fields"
     },
     {
      "name": "Priority",
-     "description": "Items are ranked, including an urgent level",
+     "description": "Items are ranked Baixa, Média, Alta or Urgente; the card's left stripe uses the priority colour.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/plan.md"
+     "evidence": "botbook/src/07-user-interface/apps/plan.md",
+     "group": "fields"
     },
     {
      "name": "Responsibility",
-     "description": "Each item has an owner",
+     "description": "Each item has an owner, shown as an avatar initial on the card and by name in the list/editor.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/plan.md"
+     "evidence": "botbook/src/07-user-interface/apps/plan.md",
+     "group": "fields"
     },
     {
      "name": "Progress",
-     "description": "Items carry start information and a completion percentage",
+     "description": "Items carry start and end dates plus a completion percentage shown on the card, list and editor.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/plan.md"
+     "evidence": "botbook/src/07-user-interface/apps/plan.md",
+     "group": "fields"
     },
     {
      "name": "Comments",
-     "description": "Discussion attached to the item rather than to a separate thread",
+     "description": "Discussion is attached to the item rather than to a separate thread; it uses the shared collaboration comments panel and needs an authenticated plan.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/plan.md"
+     "evidence": "botbook/src/07-user-interface/apps/plan.md",
+     "group": "collab"
     }
    ],
    "routes": [
@@ -14273,27 +14284,29 @@
    ],
    "workflows": [
     {
-     "title": "Primary job — Plan",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Planning board, Status, Priority, Responsibility** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Open the planning board",
+     "body": "Enable Preview mode, open Plan through the desktop shell and read the Kanban board. **Observed 2026-12-06:** the shell rendered its title, Kanban/Gantt/List tabs and toolbar, but the board stayed empty because the boot listener never ran after the fragment loaded. Initializing the shipped store manually rendered seven seed items. This is recorded as a defect, not a successful deep-link flow."
     },
     {
-     "title": "Suite continuity",
-     "body": "start in Chat or the desktop launcher, open Plan through its registered deep link, complete the primary action, and return without losing state. Expected: no direct-fragment bootstrap error and no invented cross-app integration."
+     "title": "Read status, priority, ownership and progress",
+     "body": "Use the Kanban columns or the List view to scan the plan. **Observed 2026-12-06:** four columns held seven items; cards showed priority stripes, owner initials, dates, tags and progress. The List view showed Tarefa, Status, Prioridade, Responsável, Início, Prazo and Progresso columns for the same items."
     },
     {
-     "title": "Failure and permission path",
-     "body": "repeat the primary action with a missing prerequisite or insufficient permission, then retry with the prerequisite restored. Expected: a useful error/recovery state and no silent success claim."
+     "title": "Edit an item",
+     "body": "Click a card to open Edit Task; change title, status, priority, owner, start, deadline, progress or tags and save. **Observed 2026-12-06:** the dialog rendered all fields with the selected item's values. No save was written to a server plan."
     },
     {
-     "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "title": "Gantt and responsive boundary",
+     "body": "Switch to Gantt for the timeline, or resize to 360 px. **Observed 2026-12-06:** Gantt threw a TypeError and left the content empty; at 360 px one Kanban column is visible with the board's own horizontal scroll and no page-level overflow. German and Russian marketing pages translate the gallery/phone copy, but the app chrome remains Portuguese."
     }
    ],
    "trust": [
-    "**Support honesty:** Plan is **Preview · ALPHA chip**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**Deep-linked board boots empty (2026-12-06):** the shell and view tabs render, but the Plan modules load after DOMContentLoaded and `04_boot.js` only listens for that event, so the store never initializes. The gallery initializes the shipped store manually and uses Plan's built-in synthetic seed tasks; no server plan was created.",
+    "**Gantt view is broken:** clicking Gantt clears the board and renders nothing. `renderGantt` throws `TypeError: parameter 1 is not of type 'Node'` because the day number is passed to `appendChild` as a number. Kanban and List render normally.",
+    "**Partial runtime localization:** statuses and priorities are Portuguese (`A Fazer`, `Em Andamento`, `Em Revisão`, `Concluído`, `Baixa`, `Média`, `Alta`, `Urgente`) and the toolbar still says `Meu Plano de Projeto`, `Nova Tarefa`, `Exportar` and `Importar`. BotBook explicitly notes that localization has not landed.",
+    "**Comments need an authenticated plan:** the Comments button opens the shared collaboration panel against the current plan id, which is `default` in the public session. No comment was written or loaded.",
+    "**Preview status:** the registry marks Plan **Preview · ALPHA chip** and BotBook labels it 🟡 PREVIEW; the app is gated behind Preview mode. The hero shows the registry state.",
+    "**Evidence safety:** the seven task titles, owners, dates, tags and progress values are Plan's synthetic seed records. No real plan, person or organization data is shown."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/plan.md",
@@ -14306,8 +14319,8 @@
     "Productboard",
     "Jira"
    ],
-   "hero_title": "Plan projects visually, watch them deliver.",
-   "lead": "Plan supports strategic planning with OKRs and roadmap boards.",
+   "hero_title": "Plan work in flight by status, priority and owner — with the Gantt gap stated.",
+   "lead": "Plan is a preview board for work in flight: Kanban, list and Gantt views over items with status, priority, owner, dates, progress and item-level comments.",
    "related": [
     "goals",
     "project",
@@ -14315,13 +14328,53 @@
     "analytics"
    ],
    "audiences": [
-    "Knowledge workers",
+    "Product and project teams",
     "Team leads",
     "Workspace administrators"
    ],
    "partial_count": 0,
    "shipped_count": 6,
-   "overview": "Strategic planning with OKRs and roadmap boards"
+   "overview": "Plan is a board for tracking work in flight: what is being done, by whom, at what priority and how far along. A plan contains work items; each item carries a title, one of four statuses (A Fazer, Em Andamento, Em Revisão, Concluído), one of four priorities including Urgente, an owner, start and end dates, tags, a completion percentage and item-level comments. The same plan can be read as a Kanban board, a Gantt timeline or a sortable list. Cards show the priority stripe, owner initial, date, tags and progress; the list exposes status, priority, owner, start, deadline and progress columns; the editor exposes all fields in one dialog. Comments are attached to the item rather than to a separate thread and use the shared collaboration comments panel. Plan is a Preview application gated behind Preview mode; BotBook labels it 🟡 PREVIEW and says it is not yet part of the supported surface. The audit found two concrete runtime gaps: opening Plan through the desktop shell leaves the board empty because the boot listener runs after DOMContentLoaded, and the Gantt tab throws a TypeError and renders nothing. Kanban and List work once the store is initialized.",
+   "groups": [
+    {
+     "id": "board",
+     "title": "Planning board"
+    },
+    {
+     "id": "fields",
+     "title": "Status, priority, ownership and progress"
+    },
+    {
+     "id": "collab",
+     "title": "Comments"
+    }
+   ],
+   "hero_image": "/img/apps/plan/plan-kanban.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/plan/plan-kanban.webp",
+     "caption": "Kanban board: four status columns with seven items, priority stripes, owner initials, dates, tags and completion percentages.",
+     "alt": "Plan Kanban board with four status columns and task cards"
+    },
+    {
+     "image": "/img/apps/plan/plan-list.webp",
+     "caption": "List view: Tarefa, Status, Prioridade, Responsável, Início, Prazo and Progresso columns for the same seven items.",
+     "alt": "Plan list view with status, priority, owner and progress columns"
+    },
+    {
+     "image": "/img/apps/plan/plan-editor.webp",
+     "caption": "Edit Task dialog: title, status, priority, owner, start, deadline, progress and tags in one form.",
+     "alt": "Plan edit task dialog with status, priority and progress fields"
+    },
+    {
+     "image": "/img/apps/plan/plan-mobile-360.webp",
+     "caption": "360 px viewport: one Kanban column visible; the board keeps its own horizontal scroll, no page-level overflow.",
+     "alt": "Plan Kanban board at a 360 pixel viewport"
+    }
+   ],
+   "screens_lead": "Four states from the shipped Plan window: the Kanban board, the list view, the Edit Task dialog and the 360 px layout. The seven items are Plan's own synthetic seed records; no real plan or customer data is shown.",
+   "gallery_note": "Captured from the live Plan app through the desktop shell with Preview mode enabled. The deep-linked board booted empty because the Plan modules load after DOMContentLoaded; the gallery initializes the shipped Plan store and renders its built-in synthetic seed tasks. No server plan was created and no collaboration was connected.",
+   "route_note": "All 13 app-related route paths are shown below; the table's 24-row limit is not reached. Inclusion does not imply anonymous access."
   },
   {
    "number": 90,
