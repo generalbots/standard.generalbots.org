@@ -11354,177 +11354,189 @@
    "keyboard": [
     {
      "keys": "N",
-     "action": "Create new contact"
+     "action": "Documented “Create new contact” — no keydown handler registers it in the People modules."
     },
     {
      "keys": "E",
-     "action": "Edit selected contact"
+     "action": "Documented “Edit selected contact” — not wired."
     },
     {
      "keys": "G",
-     "action": "Create new group"
+     "action": "Documented “Create new group” — not wired and no create-group control exists."
     },
     {
      "keys": "F",
-     "action": "Focus search"
+     "action": "Documented “Focus search” — not wired."
     },
     {
      "keys": "I",
-     "action": "Import contacts"
+     "action": "Documented “Import contacts” — not wired."
     },
     {
      "keys": "/",
-     "action": "Focus search"
+     "action": "Documented “Focus search” — not wired."
     },
     {
      "keys": "?",
-     "action": "Show shortcuts"
+     "action": "Documented “Show shortcuts” — not wired."
     }
    ],
-   "phone": "",
+   "phone": "At 360 px the Contacts/Groups/Directory/Recent tabs overlap and the last tabs clip; the contact list stays one column and Add Contact remains reachable. The advanced filter grid stacks, but no page-level horizontal overflow is reported. Contacts, groups and imports still require an authenticated session.",
    "description": "Contact and lead management.",
    "features": [
     {
      "name": "Add Contact",
-     "description": "Create contact with name, email, phone, company",
+     "description": "Open the Add Contact dialog with first name, last name, email, phone, company, title and notes. The captured dialog is labelled Add Contact; the title field label incorrectly reads “People” because the people-title i18n key is reused for the app heading.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "contacts"
     },
     {
      "name": "Edit Contact",
-     "description": "Update profile information and details",
+     "description": "Open a populated Edit Contact dialog with the contact's name, email, phone, company, title and notes. The captured dialog shows Alice Johnson; no save was written.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "contacts"
     },
     {
      "name": "Merge Contacts",
-     "description": "Combine duplicate contact records",
+     "description": "window.mergeContacts(id1, id2) exists in people-io.js and PUTs a mergeInto payload, but no visible button, menu item or dialog exposes it.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "contacts"
     },
     {
      "name": "Import Contacts",
-     "description": "Bulk import from CSV, vCard, or Excel",
+     "description": "Import CSV opens a hidden .csv file picker and posts to /api/crm/contacts/import. The UI exposes CSV only; vCard, Excel, JSON and LDIF imports were not visible and no file was imported.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "contacts"
     },
     {
      "name": "Export Contacts",
-     "description": "Download contacts in various formats",
+     "description": "Export CSV calls /api/people/export.csv; Export pack (ZIP) calls /api/people/export.zip. vCard, Excel, JSON and LDIF exports were not visible and no file was downloaded during the audit.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "contacts"
     },
     {
      "name": "Create Group",
-     "description": "Define group with name and description",
+     "description": "The Groups tab lists team cards from /api/people/teams. No create-group button, form or name/description dialog was visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "groups"
     },
     {
      "name": "Add to Group",
-     "description": "Assign contacts to groups",
+     "description": "No control assigns a contact to a group; the registered POST /api/people/teams/:id/members endpoint is not surfaced in the window.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "groups"
     },
     {
      "name": "Remove from Group",
-     "description": "Remove contacts while keeping the contact",
+     "description": "No membership list or remove action was visible; DELETE /api/people/teams/:team_id/members/:person_id is registered but not exposed.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "groups"
     },
     {
      "name": "Group Permissions",
-     "description": "Set visibility and access controls",
+     "description": "No visibility or access-control editor was visible for groups.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "groups"
     },
     {
      "name": "Smart Groups",
-     "description": "Auto-populate based on criteria",
+     "description": "No criteria builder or auto-populating group was visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "groups"
     },
     {
      "name": "Full-Text Search",
-     "description": "Search across all contact fields",
+     "description": "The header search filters the loaded contact list by name, and the advanced form adds email, company, title, tags and source fields. The public directory API answers 401, so the captured list is synthetic; no search was executed.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "directory"
     },
     {
      "name": "Advanced Filters",
-     "description": "Filter by company, role, location, etc.",
+     "description": "The filter form exposes name, email, company, job title, tags and source with Search/Clear. It occupies the first screen at 1400 px and pushes the contact list below the fold; no filter run was executed.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "directory"
     },
     {
      "name": "Org Chart",
-     "description": "Visual organization hierarchy",
+     "description": "No organization chart or reporting-line visualization was visible; the Directory tab is a flat list.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "directory"
     },
     {
      "name": "Department View",
-     "description": "Browse by department or team",
+     "description": "Directory entries carry a title and department in their meta line, but there is no department tree, selector or grouped view.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "directory"
     },
     {
      "name": "Recent Contacts",
-     "description": "Quick access to frequently contacted",
+     "description": "The Recent tab renders the newest contacts from /api/people (sorted by created_at, capped at 10). The captured six-row list is synthetic; the public API answers 401.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "directory"
     },
     {
      "name": "Import/Export",
-     "description": "Bulk operations for contact data management.",
+     "description": "The advanced-search toolbar exposes Import CSV, Export CSV and Export pack (ZIP). The broader BotBook format matrix (vCard, Excel, JSON, LDIF) is not present in this window.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "interop"
     },
     {
      "name": "Emails",
-     "description": "Record of email communications",
+     "description": "The contact card has an email action, but sendEmail() shows “E-mail actions are disabled”; no email history or timeline was visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "activity"
     },
     {
      "name": "Meetings",
-     "description": "Scheduled and completed meetings",
+     "description": "No meeting history was visible; the code can redirect to /#calendar?contact=… but no meeting was scheduled or listed.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "activity"
     },
     {
      "name": "Calls",
-     "description": "Phone call logs and notes",
+     "description": "No call log, notes or dialer control was visible.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "activity"
     },
     {
      "name": "Notes",
-     "description": "Internal notes and comments",
+     "description": "Notes render in the contact detail drawer and in the Add/Edit form. The captured Alice Johnson drawer shows the synthetic partner-summit note.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "activity"
     },
     {
      "name": "Files",
-     "description": "Shared documents and attachments",
+     "description": "No shared-files or attachments panel was visible in the contact drawer or tabs.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/people.md"
+     "evidence": "botbook/src/07-user-interface/apps/people.md",
+     "group": "activity"
     }
    ],
    "routes": [
     {
      "methods": [
-      "GET"
-     ],
-     "path": "/api/people",
-     "sources": [
-      "botserver/crates/botpeople/src/list_time_off.rs",
-      "crates/botpeople/src/lib.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
+      "GET",
+      "POST"
      ],
      "path": "/api/crm/accounts",
      "sources": [
@@ -11534,123 +11546,9 @@
     },
     {
      "methods": [
-      "GET"
-     ],
-     "path": "/api/crm/contacts",
-     "sources": [
-      "botserver/crates/botcontacts/src/routes.rs",
-      "crates/botcontacts/src/routes.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/crm/leads",
-     "sources": [
-      "botserver/crates/botcontacts/src/routes.rs",
-      "crates/botcontacts/src/routes.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/people/:id",
-     "sources": [
-      "botserver/crates/botpeople/src/list_time_off.rs",
-      "crates/botpeople/src/lib.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/people/departments",
-     "sources": [
-      "botserver/crates/botpeople/src/list_time_off.rs",
-      "crates/botpeople/src/lib.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/people/directory",
-     "sources": [
-      "botserver/crates/botpeople/src/list_time_off.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/people/export",
-     "sources": [
-      "botserver/crates/botpeople/src/list_time_off.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/people/export.csv",
-     "sources": [
-      "botserver/crates/botpeople/src/list_time_off.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/people/export.zip",
-     "sources": [
-      "botserver/crates/botpeople/src/list_time_off.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/people/skills",
-     "sources": [
-      "botserver/crates/botpeople/src/list_time_off.rs",
-      "crates/botpeople/src/lib.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/people/stats",
-     "sources": [
-      "botserver/crates/botpeople/src/list_time_off.rs",
-      "crates/botpeople/src/lib.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/people/teams",
-     "sources": [
-      "botserver/crates/botpeople/src/list_time_off.rs",
-      "crates/botpeople/src/lib.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
-     ],
-     "path": "/api/people/time-off",
-     "sources": [
-      "botserver/crates/botpeople/src/list_time_off.rs",
-      "crates/botpeople/src/lib.rs"
-     ]
-    },
-    {
-     "methods": [
-      "GET"
+      "GET",
+      "PUT",
+      "DELETE"
      ],
      "path": "/api/crm/accounts/:id",
      "sources": [
@@ -11670,7 +11568,20 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "POST"
+     ],
+     "path": "/api/crm/contacts",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "PUT",
+      "DELETE"
      ],
      "path": "/api/crm/contacts/:id",
      "sources": [
@@ -11714,7 +11625,8 @@
      ],
      "path": "/api/crm/contacts/search",
      "sources": [
-      "botserver/crates/botcontacts/src/routes.rs"
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
      ]
     },
     {
@@ -11723,14 +11635,48 @@
      ],
      "path": "/api/crm/contacts/suggestions",
      "sources": [
-      "botserver/crates/botcontacts/src/routes.rs"
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
      ]
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "POST"
+     ],
+     "path": "/api/crm/leads",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "PUT",
+      "DELETE"
      ],
      "path": "/api/crm/leads/:id",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/leads/:id/convert",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "PUT"
+     ],
+     "path": "/api/crm/leads/:id/stage",
      "sources": [
       "botserver/crates/botcontacts/src/routes.rs",
       "crates/botcontacts/src/routes.rs"
@@ -11745,31 +11691,233 @@
       "botserver/crates/botcontacts/src/routes.rs",
       "crates/botcontacts/src/routes.rs"
      ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/crm/leads/export",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/crm/leads/import",
+     "sources": [
+      "botserver/crates/botcontacts/src/routes.rs",
+      "crates/botcontacts/src/routes.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "path": "/api/people",
+     "sources": [
+      "botserver/crates/botpeople/src/list_time_off.rs",
+      "crates/botpeople/src/lib.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "PUT",
+      "DELETE"
+     ],
+     "path": "/api/people/:id",
+     "sources": [
+      "botserver/crates/botpeople/src/list_time_off.rs",
+      "crates/botpeople/src/lib.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/people/:id/reports",
+     "sources": [
+      "botserver/crates/botpeople/src/list_time_off.rs",
+      "crates/botpeople/src/lib.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/people/:id/skills",
+     "sources": [
+      "botserver/crates/botpeople/src/list_time_off.rs",
+      "crates/botpeople/src/lib.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "path": "/api/people/departments",
+     "sources": [
+      "botserver/crates/botpeople/src/list_time_off.rs",
+      "crates/botpeople/src/lib.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/people/directory",
+     "sources": [
+      "botserver/crates/botpeople/src/list_time_off.rs",
+      "crates/botpeople/src/lib.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/people/export",
+     "sources": [
+      "botserver/crates/botpeople/src/list_time_off.rs",
+      "crates/botpeople/src/lib.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/people/export.csv",
+     "sources": [
+      "botserver/crates/botpeople/src/list_time_off.rs",
+      "crates/botpeople/src/lib.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/people/export.zip",
+     "sources": [
+      "botserver/crates/botpeople/src/list_time_off.rs",
+      "crates/botpeople/src/lib.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "path": "/api/people/skills",
+     "sources": [
+      "botserver/crates/botpeople/src/list_time_off.rs",
+      "crates/botpeople/src/lib.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET"
+     ],
+     "path": "/api/people/stats",
+     "sources": [
+      "botserver/crates/botpeople/src/list_time_off.rs",
+      "crates/botpeople/src/lib.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "path": "/api/people/teams",
+     "sources": [
+      "botserver/crates/botpeople/src/list_time_off.rs",
+      "crates/botpeople/src/lib.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "DELETE"
+     ],
+     "path": "/api/people/teams/:id",
+     "sources": [
+      "botserver/crates/botpeople/src/list_time_off.rs",
+      "crates/botpeople/src/lib.rs"
+     ]
+    },
+    {
+     "methods": [
+      "POST"
+     ],
+     "path": "/api/people/teams/:id/members",
+     "sources": [
+      "botserver/crates/botpeople/src/list_time_off.rs",
+      "crates/botpeople/src/lib.rs"
+     ]
+    },
+    {
+     "methods": [
+      "DELETE"
+     ],
+     "path": "/api/people/teams/:team_id/members/:person_id",
+     "sources": [
+      "botserver/crates/botpeople/src/list_time_off.rs",
+      "crates/botpeople/src/lib.rs"
+     ]
+    },
+    {
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "path": "/api/people/time-off",
+     "sources": [
+      "botserver/crates/botpeople/src/list_time_off.rs",
+      "crates/botpeople/src/lib.rs"
+     ]
+    },
+    {
+     "methods": [
+      "PUT"
+     ],
+     "path": "/api/people/time-off/:id/approve",
+     "sources": [
+      "botserver/crates/botpeople/src/list_time_off.rs",
+      "crates/botpeople/src/lib.rs"
+     ]
     }
    ],
    "workflows": [
     {
-     "title": "Primary job — People",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Add Contact, Edit Contact, Merge Contacts, Import Contacts** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Add and edit a contact",
+     "body": "Open People through the desktop shell and click Add Contact. **Observed 2026-12-06:** the dialog rendered first/last name, email, phone, company, a field labelled “People” (should be Title) and Notes. The Edit path opened the same dialog populated with Alice Johnson. No contact was saved; /api/crm/contacts answers 401."
     },
     {
-     "title": "Interoperability — Import Contacts",
-     "body": "precondition: use only non-sensitive fixtures and configure any required provider first. Demonstrate **Import Contacts** end to end and inspect the resulting file, record, share, deployment or response. Evidence: botbook/src/07-user-interface/apps/people.md. Expected: the output is real and usable; a simulated/local preview is labeled as such."
+     "title": "Open a contact and read notes",
+     "body": "Select Alice Johnson from the synthetic list. **Observed 2026-12-06:** the drawer rendered title, email, phone, company, a partner-summit note and vip/partner tags, plus Edit/Delete icons. The drawer clipped its right edge at 1400 px; mergeContacts exists only as a global function and no Merge action is shown."
     },
     {
-     "title": "Failure and permission path",
-     "body": "repeat the primary action with a missing prerequisite or insufficient permission, then retry with the prerequisite restored. Expected: a useful error/recovery state and no silent success claim."
+     "title": "Browse groups, directory and recent",
+     "body": "Switch through Groups, Directory and Recent. **Observed 2026-12-06:** four synthetic group cards rendered, the Directory showed eight flat name/title/department rows, and Recent showed six synthetic contacts. No create-group, membership, permissions, smart-group, org-chart or department-grouping control was visible."
     },
     {
-     "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "title": "Import/export, keyboard and responsive pass",
+     "body": "Read the toolbar and 360 px state. **Observed 2026-12-06:** Import CSV, Export CSV and Export pack (ZIP) render; vCard/Excel/JSON/LDIF are absent. N, E, G, F, I, / and ? are not wired. At 360 px the tabs overlap and the last tabs clip, with the list still one column. The runtime is English while German/Russian marketing pages translate the gallery."
     }
    ],
    "trust": [
-    "**Support honesty:** People is **Preview · ALPHA chip**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**Public APIs answer 401 and every record is synthetic (2026-12-06):** /api/people/directory, /api/people, /api/people/teams and /api/crm/contacts all returned 401. The window showed a “Contacts could not be loaded” error with a retry. The gallery contacts, groups, directory entries and recent rows are labelled synthetic; no contact was created, edited, merged, imported or exported.",
+    "**The Title field is mislabelled “People”:** the Add/Edit dialog label for title uses the same people-title i18n key as the app heading, so it renders “People” instead of “Title” in every locale. The app heading is correct; the form label is not.",
+    "**The contact drawer clips at 1400 px:** Alice Johnson's drawer runs past the right edge, cutting long notes and the panel border. The advanced filter form also fills the first screen and pushes the contact list below the fold, while Import CSV clips at the right.",
+    "**Twelve capabilities have no visible path:** Merge, Create Group, Add to Group, Remove from Group, Group Permissions, Smart Groups, Org Chart, Department View, Emails, Meetings, Calls and Files. Merge exists only as window.mergeContacts(); the group member and team APIs are registered but not surfaced; the email action says “E-mail actions are disabled”.",
+    "**No keyboard shortcuts are wired:** N, E, G, F, I, / and ? appear in BotBook, but the People modules register no keydown handler.",
+    "**BotBook API names differ from Rust:** the BotBook reference lists /api/contacts and /api/groups, while the shipped code uses /api/crm/contacts for CRUD and /api/people/* for directory, teams and exports. The 34-route table follows the Rust registrations.",
+    "**Import/export format matrix is narrower than BotBook:** the window exposes CSV import, CSV export and ZIP export. vCard, Excel, JSON and LDIF import/export are documented but not present in the toolbar.",
+    "**Preview status and mobile clipping:** the registry marks People **Preview · ALPHA chip** and BotBook labels it 🟡 PREVIEW — Contacts. At 360 px the four tabs overlap and the last tabs clip, though there is no document-level overflow."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/people.md",
@@ -11783,8 +11931,8 @@
     "Outlook People",
     "HubSpot"
    ],
-   "hero_title": "People inside one governed workspace.",
-   "lead": "People manages contacts and leads; the shipped UI is Contacts, Groups & Directory.",
+   "hero_title": "Contact management and directory — with the action and API gaps in view.",
+   "lead": "People is the contact and directory workspace: contacts, groups, a searchable directory, recent activity and CSV/ZIP import-export.",
    "related": [
     "crm",
     "mail",
@@ -11793,12 +11941,80 @@
    ],
    "audiences": [
     "Business operators",
-    "Department leaders",
-    "Risk and compliance teams"
+    "Sales and support teams",
+    "Workspace administrators"
    ],
    "partial_count": 0,
    "shipped_count": 21,
-   "overview": "People is the contact management and directory module in General Bots Suite. Maintain a comprehensive directory of contacts with groups, activity tracking, and advanced search. People helps teams stay connected and organized with all their professional relationships."
+   "overview": "People is the contact management and directory module in General Bots Suite. It maintains a directory of contacts with groups, activity context and advanced search, so teams can find and act on professional relationships from one place. The shipped window has four tabs — Contacts, Groups, Directory and Recent — plus a header search, an Add Contact button and an advanced filter form with name, email, company, job title, tags and source. Contacts render as letter-grouped cards with avatar, name, email/phone and chat/email actions; selecting one opens a detail drawer with title, company, notes and tags plus Edit and Delete. The Add/Edit dialog covers first name, last name, email, phone, company, title and notes. The BotBook inventory lists 21 app-specific capabilities, all “documented shipped”: Add Contact, Edit Contact, Merge Contacts, Import Contacts, Export Contacts, Create Group, Add to Group, Remove from Group, Group Permissions, Smart Groups, Full-Text Search, Advanced Filters, Org Chart, Department View, Recent Contacts, Import/Export, Emails, Meetings, Calls, Notes and Files. The audit found the contact list, detail drawer, Add/Edit dialogs, Groups, Directory, Recent, CSV/ZIP export and CSV import controls render, but every public People/CRM API answers 401 and the data is synthetic. Merge is implemented only as a global function with no visible control; group creation/membership/permissions/smart groups, org chart, department grouping and the activity timeline have no visible path. People is a Preview application gated behind Preview mode; BotBook labels it 🟡 PREVIEW — Contacts.",
+   "groups": [
+    {
+     "id": "contacts",
+     "title": "Contacts"
+    },
+    {
+     "id": "groups",
+     "title": "Groups"
+    },
+    {
+     "id": "directory",
+     "title": "Directory"
+    },
+    {
+     "id": "interop",
+     "title": "Bulk operations"
+    },
+    {
+     "id": "activity",
+     "title": "Activity timeline"
+    }
+   ],
+   "hero_image": "/img/apps/people/people-contacts.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/people/people-contacts.webp",
+     "caption": "Contacts: eight synthetic contacts grouped by last-name initial, with avatar, email, chat/email actions, header search and Add Contact. The advanced filter form fills the first screen; the list is scrolled into view.",
+     "alt": "People contacts list with eight synthetic contacts"
+    },
+    {
+     "image": "/img/apps/people/people-detail.webp",
+     "caption": "Contact drawer: Alice Johnson with title, email, phone, company, notes and vip/partner tags, plus Edit/Delete actions. The drawer clips its right edge at 1400 px; Merge has no visible control.",
+     "alt": "People contact detail drawer for Alice Johnson"
+    },
+    {
+     "image": "/img/apps/people/people-add.webp",
+     "caption": "Add Contact dialog with first/last name, email, phone, company, the mislabelled “People” field (should be Title) and Notes. No contact was saved.",
+     "alt": "People Add Contact dialog"
+    },
+    {
+     "image": "/img/apps/people/people-edit.webp",
+     "caption": "Edit Contact dialog populated with Alice Johnson’s profile and notes. The title field again reads “People”; no save was written.",
+     "alt": "People Edit Contact dialog populated with Alice Johnson"
+    },
+    {
+     "image": "/img/apps/people/people-groups.webp",
+     "caption": "Groups: four synthetic group cards (Leadership, Partners, Customers, Vendors). The tab lists groups only; no create, membership, permissions or smart-group controls are present.",
+     "alt": "People Groups tab with four synthetic groups"
+    },
+    {
+     "image": "/img/apps/people/people-directory.webp",
+     "caption": "Directory: eight synthetic entries with title and department meta in a flat list. There is no org chart, department tree or department selector.",
+     "alt": "People Directory tab with eight flat entries"
+    },
+    {
+     "image": "/img/apps/people/people-recent.webp",
+     "caption": "Recent: six synthetic contacts ordered as the newest entries. The tab works, but the public /api/people feed answers 401 and the list is synthetic.",
+     "alt": "People Recent tab with six synthetic contacts"
+    },
+    {
+     "image": "/img/apps/people/people-mobile-360.webp",
+     "caption": "360 px viewport: Contacts/Groups/Directory/Recent tabs overlap and clip, while the contact list stays one column and Add Contact remains reachable.",
+     "alt": "People contacts at a 360 pixel viewport with overlapping tabs"
+    }
+   ],
+   "screens_lead": "Eight states from the shipped People window: the contacts list, contact drawer, Add and Edit dialogs, Groups, Directory, Recent and the 360 px layout. The contacts, groups, directory entries and recent rows are labelled synthetic content injected into the shipped markup; no contact was created, edited, merged, imported or exported.",
+   "gallery_note": "Captured from the live People app through the desktop shell with Preview mode enabled. The public People and CRM APIs answer 401, so the gallery injects labelled synthetic contacts, groups, directory entries and recent rows. The advanced filter form and contact list are scrolled for the captures; no save, merge, import or export was written.",
+   "route_note": "All 34 app-related route paths are published below: 10 in the main table and 24 in the expandable details. The page links botpeople, botcontacts and the duplicate crates/ registrations; public requests answer 401. Inclusion does not imply anonymous access."
   },
   {
    "number": 98,
