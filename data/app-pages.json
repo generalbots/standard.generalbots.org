@@ -8507,45 +8507,64 @@
    "status": "Preview · ALPHA chip",
    "owner": "business",
    "route": "/suite/retail/retail.html",
-   "keyboard": [],
-   "phone": "",
+   "keyboard": [
+    {
+     "keys": "← / →",
+     "action": "Move between Retail tabs; wired in retail.js."
+    },
+    {
+     "keys": "Home / End",
+     "action": "Jump to the first/last tab; wired in retail.js."
+    },
+    {
+     "keys": "Escape",
+     "action": "Close a modal — no handler was found."
+    }
+   ],
+   "phone": "At 360 px the six tabs overlap each other and Refresh clips at the right edge. The stat cards and dashboard panels stack in one column and remain readable. There is no document-level horizontal scroll; the header clips internally.",
    "description": "Retail operations and inventory.",
    "features": [
     {
      "name": "Branches",
-     "description": "Store branches with their own identifiers (for example BR-01 ) and performance figures",
+     "description": "Store Branches renders a seven-column table with code, name, address, manager, stock value, Active/Inactive and Edit. Three synthetic branches render. New Branch/Edit open the branch modal, but POST /api/retail/branches is not registered and PUT /branches/:id answers 401.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/retail.md"
+     "evidence": "botbook/src/07-user-interface/apps/retail.md",
+     "group": "operations"
     },
     {
      "name": "Stock alerts",
-     "description": "Items that need attention, surfaced rather than searched for",
+     "description": "The dashboard surfaces low/out-of-stock rows rather than requiring a search: Cappuccino 4 left, Caesar Salad 0 left, Tote Bag 3 left. The Stock tab adds the full 6-row table with SKU, product, branch, on-hand, reserved, available, min and status.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/retail.md"
+     "evidence": "botbook/src/07-user-interface/apps/retail.md",
+     "group": "operations"
     },
     {
      "name": "Top products",
-     "description": "Best-performing items by branch",
+     "description": "Top Products lists five synthetic items by revenue (Latte $24,500 through Ceramic Mug $4,200). The dashboard’s Today’s Revenue and Orders cards stay $0.00/— because loadTopProducts() never calls updateStats().",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/retail.md"
+     "evidence": "botbook/src/07-user-interface/apps/retail.md",
+     "group": "operations"
     },
     {
      "name": "Promotions",
-     "description": "Active promotions and the pricing rules behind them",
+     "description": "Active Promotions renders name, type, discount, validity and status for three synthetic promotions. New Promotion opens a modal, but POST /api/retail/promotions is not registered.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/retail.md"
+     "evidence": "botbook/src/07-user-interface/apps/retail.md",
+     "group": "merch"
     },
     {
      "name": "Suppliers",
-     "description": "Supplier records associated with the branch",
+     "description": "Suppliers renders CNPJ, name, contact, email, lead time and a 0–5 star rating for three synthetic suppliers. New Supplier opens a modal, but POST /api/retail/suppliers is not registered.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/retail.md"
+     "evidence": "botbook/src/07-user-interface/apps/retail.md",
+     "group": "merch"
     },
     {
      "name": "Product search",
-     "description": "Find an item by SKU or product name",
+     "description": "The Stock tab search filters the rendered rows client-side by SKU or product name. There is no global product search across the app.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/retail.md"
+     "evidence": "botbook/src/07-user-interface/apps/retail.md",
+     "group": "search"
     }
    ],
    "routes": [
@@ -8611,27 +8630,35 @@
    ],
    "workflows": [
     {
-     "title": "Primary job — Retail",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Branches, Stock alerts, Top products, Promotions** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Read the retail dashboard",
+     "body": "Open Retail through the desktop shell. **Observed 2026-12-06:** four stat cards rendered; Top Products listed five synthetic items, Branch Performance listed three branches and Stock Alerts listed three low/out SKUs. Revenue and Orders stayed at $0.00/— despite the Top Products amounts."
     },
     {
-     "title": "Suite continuity",
-     "body": "start in Chat or the desktop launcher, open Retail through its registered deep link, complete the primary action, and return without losing state. Expected: no direct-fragment bootstrap error and no invented cross-app integration."
+     "title": "Review branches and stock",
+     "body": "Open Branches and Stock. **Observed 2026-12-06:** the branches table rendered three synthetic branches with code, address, manager, stock value and status; Stock rendered six rows with on-hand/reserved/available/min and IN/LOW/OUT badges. The stock search field filters rows client-side."
     },
     {
-     "title": "Failure and permission path",
-     "body": "repeat the primary action with a missing prerequisite or insufficient permission, then retry with the prerequisite restored. Expected: a useful error/recovery state and no silent success claim."
+     "title": "Review promotions and suppliers",
+     "body": "Open Promotions and Suppliers. **Observed 2026-12-06:** three promotions rendered with percent/BOGO type, discount, validity and status; three suppliers rendered with CNPJ, contact, email, lead time and star rating. New Promotion/Supplier modals open, but no POST route is registered to save them."
     },
     {
-     "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "title": "Failure, keyboard and responsive pass",
+     "body": "Read the unauthenticated and 360 px states. **Observed 2026-12-06:** all /api/retail endpoints returned 401; only arrow/Home/End tab navigation is wired; at 360 px the six tabs overlap and Refresh clips."
     }
    ],
    "trust": [
-    "**Support honesty:** Retail is **Preview · ALPHA chip**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**Preview, not GA:** the registry and BotBook both mark Retail as Preview — the registry adds the ALPHA chip. The page keeps the Preview · ALPHA state.",
+    "**Authenticated APIs answer 401 (2026-12-06):** /api/retail/branches, /stock, /promotions, /suppliers and /top-products all returned 401. All branches, stock, promotions, suppliers and top products are labelled synthetic.",
+    "**Revenue and Orders are stale.** Top Products shows five revenue values, but Today’s Revenue stays $0.00 and Orders stays “—” because loadTopProducts() only calls renderDashboard(), not updateStats().",
+    "**Branch Performance shows stock value.** The panel title says performance, but the renderer prints each branch’s stock_value, not revenue, orders or margin.",
+    "**Create flows cannot save.** New Branch, New Promotion and New Supplier post to /api/retail/branches, /promotions and /suppliers, but only GET routes (plus PUT /branches/:id) are registered. The modals open; the save calls have no route.",
+    "**Tab active state can lag.** The Stock panel rendered while the Dashboard chip kept the active underline in the capture; Promotions and Suppliers moved correctly.",
+    "**The stock search is client-side only.** It hides non-matching rendered rows; there is no server search or global product search.",
+    "**Pricing depends on branch pricing_rules.** The Pricing tab renders rules embedded in branch records and shows an empty state when none exist; there is no pricing-rule editor.",
+    "**The branch filter is only partly wired.** Changing it reloads stock and re-renders the dashboard, but updateStats() still sums the global top-products list rather than the filtered branch.",
+    "**Keyboard support is limited to tab navigation.** Arrow/Home/End move between tabs; Escape is not wired for the modals.",
+    "**360 px clipping:** the six tabs overlap and Refresh clips. Dashboard cards stack and remain readable.",
+    "**Integration claims stay bounded.** Retail is documented as a reporting layer over Products and POS; this audit did not exercise those upstream flows."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/retail.md",
@@ -8659,7 +8686,57 @@
    ],
    "partial_count": 0,
    "shipped_count": 6,
-   "overview": "Retail operations and inventory"
+   "overview": "Retail is the operations view for shops that hold stock in more than one place: branch performance, promotions, suppliers and stock alerts in one screen. It reads the catalog and pricing configured in Products and the sales recorded through POS; it is a reporting and operations layer over those, not a separate inventory system. A branch carries a code (for example BR-01), name, address, manager, stock value, status and optional pricing rules. Stock carries SKU, product, branch, on-hand, reserved, available and minimum. Promotions carry name, type (percent/fixed/BOGO), discount, validity and status; suppliers carry CNPJ, contact, lead time and rating. Top products rank items by revenue per branch. The window has a Dashboard (four stat cards, Top Products, Branch Performance, Stock Alerts), then Branches, Stock, Pricing, Promotions and Suppliers tabs, with a branch filter, Refresh, stock search and create/edit modals.",
+   "groups": [
+    {
+     "id": "operations",
+     "title": "Store operations"
+    },
+    {
+     "id": "merch",
+     "title": "Merchandising"
+    },
+    {
+     "id": "search",
+     "title": "Search"
+    }
+   ],
+   "hero_image": "/img/apps/retail/retail-dashboard.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/retail/retail-dashboard.webp",
+     "caption": "Dashboard (dark): four stat cards, Top Products for five synthetic items, Branch Performance for three branches and Stock Alerts for three low/out SKUs. Revenue and Orders stay at $0.00/— despite the Top Products amounts.",
+     "alt": "Retail dashboard with top products, branch performance and stock alerts"
+    },
+    {
+     "image": "/img/apps/retail/retail-branches.webp",
+     "caption": "Branches (light): three synthetic branches with code, name, address, manager, stock value, Active/Inactive and Edit, plus New Branch.",
+     "alt": "Retail store branches table with three branches"
+    },
+    {
+     "image": "/img/apps/retail/retail-stock.webp",
+     "caption": "Stock (dark): six synthetic stock rows across three branches with SKU, product, on-hand, reserved, available, minimum and IN/LOW/OUT badges, plus the search field.",
+     "alt": "Retail stock table with six rows and stock status badges"
+    },
+    {
+     "image": "/img/apps/retail/retail-promotions.webp",
+     "caption": "Promotions (light): three synthetic promotions with percent/BOGO type, discount, validity and Active/Inactive status.",
+     "alt": "Retail promotions table with three promotions"
+    },
+    {
+     "image": "/img/apps/retail/retail-suppliers.webp",
+     "caption": "Suppliers (light): three synthetic suppliers with CNPJ, contact, email, lead time and 0–5 star rating.",
+     "alt": "Retail suppliers table with three suppliers"
+    },
+    {
+     "image": "/img/apps/retail/retail-mobile-360.webp",
+     "caption": "360 px viewport: the six tabs overlap each other, Refresh clips, and the dashboard cards stack in one column.",
+     "alt": "Retail at a 360 pixel viewport with overlapping tabs"
+    }
+   ],
+   "screens_lead": "Six states from the shipped Retail window: the dashboard, branches, stock, promotions, suppliers and the 360 px layout. Branches, stock, promotions, suppliers and top products are labelled synthetic API responses; no branch, promotion or supplier was created.",
+   "gallery_note": "Captured from the live Retail app through the desktop shell with Preview mode enabled. The authenticated /api/retail/* endpoints answer 401, so the captures intercept them with labelled synthetic JSON and the app's own renderers produce the tables and cards.",
+   "route_note": "All 6 /api/retail route paths are published below (6 method+path registrations) after checking botretail/src/lib.rs and src/retail/mod.rs. Every endpoint answers 401. The create modals post to /branches, /promotions and /suppliers, but no POST route is registered for them."
   },
   {
    "number": 107,
