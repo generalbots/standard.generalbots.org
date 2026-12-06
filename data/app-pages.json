@@ -16646,104 +16646,120 @@
      "action": "Exit fullscreen"
     }
    ],
-   "phone": "",
+   "phone": "At 360 px the lobby stacks the Meet header, New Meeting/Join Meeting actions and the room sections without document-level horizontal scrolling. The in-call room was not usable at this width: it rendered a mostly blank panel with only Leave/More visible, so the mobile gallery shows the lobby rather than a fabricated room.",
    "description": "Video meetings with screen sharing and collaborative whiteboards.",
    "features": [
     {
      "name": "Mute",
      "description": "Toggle microphone",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/meet.md"
+     "evidence": "botbook/src/07-user-interface/apps/meet.md",
+     "group": "controls"
     },
     {
      "name": "Video",
      "description": "Toggle camera",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/meet.md"
+     "evidence": "botbook/src/07-user-interface/apps/meet.md",
+     "group": "controls"
     },
     {
      "name": "Share",
-     "description": "Share screen",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/meet.md"
+     "description": "Share screen — partial: the Share control and getDisplayMedia handler exist, but screen sharing was not exercised and the bottom control bar is clipped in the audited window.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/meet.md",
+     "group": "controls"
     },
     {
      "name": "Raise Hand",
-     "description": "Get attention",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/meet.md"
+     "description": "Get attention — partial: no dedicated raise-hand button appears in the audited control bar; the reactions popup has a ✋ emoji but no queue state.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/meet.md",
+     "group": "controls"
     },
     {
      "name": "Chat",
      "description": "In-meeting chat",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/meet.md"
+     "evidence": "botbook/src/07-user-interface/apps/meet.md",
+     "group": "controls"
     },
     {
      "name": "Participants",
      "description": "View attendees",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/meet.md"
+     "evidence": "botbook/src/07-user-interface/apps/meet.md",
+     "group": "controls"
     },
     {
      "name": "Settings",
-     "description": "Audio/video settings",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/meet.md"
+     "description": "Audio/video settings — partial: no settings button or device-selection panel was found in the audited window.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/meet.md",
+     "group": "controls"
     },
     {
      "name": "Leave",
      "description": "End call",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/meet.md"
+     "evidence": "botbook/src/07-user-interface/apps/meet.md",
+     "group": "controls"
     },
     {
      "name": "Screen Sharing",
-     "description": "Share your entire screen or specific window",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/meet.md"
+     "description": "Share your entire screen or specific window — partial: the handler exists but no share was started; the control bar is clipped in the audited room.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/meet.md",
+     "group": "features"
     },
     {
      "name": "Recording",
-     "description": "Record meetings for later review",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/meet.md"
+     "description": "Record meetings for later review — partial: the Record button and Recordings panel render, but no recording was produced; capture depends on the LiveKit/storage backend.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/meet.md",
+     "group": "features"
     },
     {
-     "name": "Chat",
+     "name": "Chat messages",
      "description": "Send messages during the meeting",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/meet.md"
+     "evidence": "botbook/src/07-user-interface/apps/meet.md",
+     "group": "features"
     },
     {
      "name": "Reactions",
      "description": "Quick emoji reactions",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/meet.md"
+     "evidence": "botbook/src/07-user-interface/apps/meet.md",
+     "group": "features"
     },
     {
-     "name": "Raise Hand",
-     "description": "Queue to speak",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/meet.md"
+     "name": "Hand queue",
+     "description": "Queue to speak — partial: no hand-queue control or queue view exists beyond the ✋ reaction.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/meet.md",
+     "group": "features"
     },
     {
      "name": "Breakout Rooms",
-     "description": "Split into smaller groups",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/meet.md"
+     "description": "Split into smaller groups — partial: no breakout-room control or panel was found in the audited window.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/meet.md",
+     "group": "features"
     },
     {
      "name": "AI Notes",
-     "description": "Automatic meeting notes",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/meet.md"
+     "description": "Automatic meeting notes — partial: the Create Meeting form has an AI-assistant checkbox, but no notes panel or generated notes were found.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/meet.md",
+     "group": "features"
     },
     {
      "name": "Transcription",
-     "description": "Live captions",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/meet.md"
+     "description": "Live captions — partial: the Transcribe toggle only shows a notification; no caption or transcript text was rendered.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/meet.md",
+     "group": "features"
     }
    ],
    "routes": [
@@ -16972,28 +16988,30 @@
    ],
    "workflows": [
     {
-     "title": "Primary job — Meet",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Mute, Video, Share, Raise Hand** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Create or join a meeting",
+     "body": "Open Meet through the desktop shell. New Meeting opens Share Meeting with title, description and transcription/recording/AI-assistant/waiting-room options; Join Meeting opens the name, meeting-code, join-with-video/audio form and preview. **Observed 2026-12-05:** both dialogs rendered and accepted a synthetic meeting; Create & Join / Join Meeting are auth-gated and were not submitted."
     },
     {
-     "title": "Interoperability — Share",
-     "body": "precondition: use only non-sensitive fixtures and configure any required provider first. Demonstrate **Share** end to end and inspect the resulting file, record, share, deployment or response. Evidence: botbook/src/07-user-interface/apps/meet.md. Expected: the output is real and usable; a simulated/local preview is labeled as such."
+     "title": "In-call controls and participants",
+     "body": "Enter the room with a media stream, then use the mic, camera and share controls; open Participants for the attendee rail and Invite/Mute All. **Observed 2026-12-05:** a fake camera produced a local tile, the mic and camera buttons toggled their muted state, and the participant rail rendered four synthetic members. Share, invite and mute-all writes were not executed."
     },
     {
-     "title": "Failure and permission path",
-     "body": "repeat the primary action with a missing prerequisite or insufficient permission, then retry with the prerequisite restored. Expected: a useful error/recovery state and no silent success claim."
+     "title": "Chat and reactions",
+     "body": "Open Chat for the message rail and input, or Reactions for the emoji popup. **Observed 2026-12-05:** the chat rail rendered three synthetic messages and the input, and the reactions popup listed seven emoji. Messages and reactions are WebSocket-driven and were not sent."
     },
     {
-     "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "title": "Failure and responsive pass",
+     "body": "Without auth the lobby room list stays on its loading spinner and the scheduled/recent sections stay empty; there is no persistent error or retry state. At 360 px the lobby stacks without document overflow, but the in-call room is mostly blank. The German and Russian marketing pages translate the gallery, groups, partials and phone copy; the window itself is English in the audited session."
     }
    ],
    "trust": [
-    "**Support honesty:** Meet is **Preview · ALPHA chip**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
-    "**Provision prerequisite:** the registry wraps this app in requiring(...) (AppRequirement::MAIL / AppRequirement::MEET). Explain the required mail/LiveKit service and unavailable fallback; do not imply the laptop-only image includes it.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**Live API evidence (2026-12-05):** the Meet window opened in the desktop shell, but the room, scheduled, recent and participant HTMX endpoints require a suite-auth session and returned 401. The lobby stayed on “Loading rooms…”, and the room panels use labelled synthetic participants and messages. Real signaling, WebRTC, recording and transcription still need signed-in infrastructure.",
+    "**Room layout clips at the audited window:** the in-call room is taller than the 990 px window; the “Meeting Room” header and the bottom mic/camera/share bar are clipped, while the top controls remain visible. The room is not presentation-ready at this size.",
+    "**Raw i18n placeholder:** the participants rail header renders `{ $count -> [one] { $count } participant *[other] { $count } participants }` instead of “4 participants”, a shipped localization defect.",
+    "**Mobile room is broken:** at 360 px the in-call room renders a mostly blank panel with only Leave and More visible; the mobile gallery therefore shows the lobby. The room was not claimed to be responsive.",
+    "**Keyboard shortcuts are documented, not implemented as a set:** BotBook lists M/V/S/H/C/P/R/Space/Escape, but the audited modules have no global keydown handler; only input-level handlers exist. The mic and camera buttons were toggled with the mouse in the fake-media session.",
+    "**Capability boundary:** screen share, recording, transcription, AI notes, breakout rooms, settings and a hand queue have no working control or output in the audited window; they remain Partial. The Create Meeting form exposes transcription/recording/AI-assistant checkboxes, but the corresponding room features were not produced.",
+    "**Evidence safety:** the captures use Chromium’s fake camera, synthetic participant names and synthetic chat messages. No real meetings, faces, links or credentials are shown."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/meet.md",
@@ -17008,8 +17026,8 @@
     "Microsoft Teams",
     "Google Meet"
    ],
-   "hero_title": "Self-Hosted Video Conferencing",
-   "lead": "Meet is the meeting surface: rooms, invitations, in-call controls, recordings and a voice-session panel.",
+   "hero_title": "Rooms, controls and in-call panels for self-hosted meetings.",
+   "lead": "Meet is the suite’s video-meeting surface: create or join a room, mute/camera/share controls, participants, in-meeting chat, reactions, recordings and transcription.",
    "related": [
     "minutes",
     "calendar",
@@ -17023,7 +17041,53 @@
    ],
    "partial_count": 0,
    "shipped_count": 16,
-   "overview": "Meet is the video conferencing app in General Bots Suite. Host video calls, share your screen, collaborate in real-time, and let the AI take notes for you. Meet integrates seamlessly with Calendar so joining meetings is just one click away."
+   "overview": "Meet is a LiveKit-backed meeting client. The lobby lists Active Rooms, Scheduled Meetings and Recent Meetings; New Meeting and Join Meeting open the room flow. A room carries a local video tile, remote tiles, a timer, connection status, top controls for recording, recordings, transcription, participants, chat and leave, and a bottom bar for mic, camera, screen share, leave, reactions and more. Participants, chat and transcription live in a right-hand rail; a recordings panel lists saved meetings. The room settings cover transcription, recording, an AI assistant and a waiting room. Signaling runs over a WebSocket and media over WebRTC; recordings and notes depend on the deployed LiveKit/storage services, and invitations go out through the Meet API. The window is a client over that infrastructure, not a standalone encoder.",
+   "groups": [
+    {
+     "id": "controls",
+     "title": "Meeting controls"
+    },
+    {
+     "id": "features",
+     "title": "Meeting features"
+    }
+   ],
+   "hero_image": "/img/apps/meet/meet-lobby.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/meet/meet-lobby.webp",
+     "caption": "Lobby: Meet header, New Meeting and Join Meeting buttons, Active Rooms, Scheduled Meetings and Recent Meetings. The room list stays on “Loading rooms…” after the public 401.",
+     "alt": "Meet lobby with New Meeting and Join Meeting actions"
+    },
+    {
+     "image": "/img/apps/meet/meet-create.webp",
+     "caption": "Share Meeting form: title, description, live transcription, recording, AI assistant and waiting-room options, with Create & Join.",
+     "alt": "Meet create meeting dialog with title description and meeting options"
+    },
+    {
+     "image": "/img/apps/meet/meet-join.webp",
+     "caption": "Join Meeting form: display name, meeting code, join-with-video/audio and the preview area with Test Audio/Test Video.",
+     "alt": "Meet join meeting dialog with name code and preview"
+    },
+    {
+     "image": "/img/apps/meet/meet-room.webp",
+     "caption": "In-call room: fake-camera local tile, participants rail with four members and Invite/Mute All; the header and bottom control bar clip at this window size.",
+     "alt": "Meet in-call room with local video and participants panel"
+    },
+    {
+     "image": "/img/apps/meet/meet-chat.webp",
+     "caption": "In-meeting chat: three synthetic messages, message input and send action beside the local video tile.",
+     "alt": "Meet in-meeting chat panel with messages"
+    },
+    {
+     "image": "/img/apps/meet/meet-mobile-360.webp",
+     "caption": "360 px lobby: Meet header, New Meeting and Join Meeting actions, Active Rooms and the scheduled/recent headings stack without document overflow.",
+     "alt": "Meet lobby at a 360 pixel viewport"
+    }
+   ],
+   "screens_lead": "Six states from the shipped Meet window: the lobby, the create and join dialogs, the in-call room, in-meeting chat and the 360 px lobby. The room uses a Chromium fake camera and labelled synthetic participants/messages; no real people, media or meeting links are shown.",
+   "gallery_note": "Captured from the live Meet app through the desktop shell. The room list, scheduled/recent lists and participants HTMX endpoints returned 401 without a suite-auth session, so the lobby shows its loading state and the in-call panels use labelled synthetic rows. The fake camera is Chromium’s test device, not a real webcam. The clipped room header/footer and raw participant-count placeholder are shipped defects, not capture artifacts.",
+   "route_note": "24 representative routes are shown below. The audit found 49 app-related route paths; the remaining 25 are covered by the named meeting modules and the generated API reference. Inclusion does not imply anonymous access."
   },
   {
    "number": 84,
