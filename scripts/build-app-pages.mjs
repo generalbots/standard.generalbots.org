@@ -169,7 +169,7 @@ const changed = new Set();
 function add(key, value) {
   if (!(key in EN)) {
     EN[key] = value;
-  } else if ((key.startsWith('apppages.') || key.startsWith('app_page.')) && EN[key] !== value) {
+  } else if ((key.startsWith('apppages.') || key.startsWith('app_page.') || /^apps\..+\.hero_title$/.test(key)) && EN[key] !== value) {
     EN[key] = value;
     changed.add(key);
   }
