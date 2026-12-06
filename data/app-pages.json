@@ -12166,39 +12166,89 @@
    "status": "Preview · ALPHA chip",
    "owner": "office",
    "route": "/suite/designer.html",
-   "keyboard": [],
-   "phone": "",
+   "keyboard": [
+    {
+     "keys": "Ctrl/Cmd + S",
+     "action": "Save the dialog. Wired in designer-inline-nodes.js."
+    },
+    {
+     "keys": "Ctrl/Cmd + O",
+     "action": "Open the file dialog; the dialog adds .visible while CSS expects .show, so it does not display."
+    },
+    {
+     "keys": "Ctrl/Cmd + Z",
+     "action": "Undo the last in-memory snapshot."
+    },
+    {
+     "keys": "Ctrl/Cmd + Shift + Z",
+     "action": "Redo the last undone snapshot."
+    },
+    {
+     "keys": "Ctrl/Cmd + Y",
+     "action": "Redo, alternate binding."
+    },
+    {
+     "keys": "Ctrl/Cmd + C",
+     "action": "Copy the selected node to the in-memory clipboard."
+    },
+    {
+     "keys": "Ctrl/Cmd + V",
+     "action": "Paste the clipboard node offset by 40 px; status bar is not refreshed."
+    },
+    {
+     "keys": "Ctrl/Cmd + M",
+     "action": "Open the Magic panel (implemented in code)."
+    },
+    {
+     "keys": "Ctrl/Cmd + F",
+     "action": "Open node search (implemented in code)."
+    },
+    {
+     "keys": "Delete",
+     "action": "Delete the selected node."
+    },
+    {
+     "keys": "Esc",
+     "action": "Deselect and close the context menu."
+    }
+   ],
+   "phone": "At 360 px only the toolbox and the Properties column fit; the canvas and most toolbar actions are clipped off-screen. Horizontal scrolling is confined to the window and there is no document-level overflow. Saving, deploying and opening files still require an authenticated session.",
    "description": "Low-code app and page designer.",
    "features": [
     {
      "name": "Nodes",
-     "description": "The toolbox exposes exactly these node types, in five groups ( botui/ui/suite/designer.html , nodeTemplates in botui/ui/suite/designer/01 state.js:23-155 ):",
+     "description": "The toolbox exposes 16 BASIC statements in five groups — Conversation (TALK, HEAR, WAIT), Logic (IF, SWITCH, FOR EACH), Data (SET, GET, SAVE), Actions (SEND MAIL, CALL, POST) and Memory (SET/GET BOT/USER MEMORY). Four synthetic nodes were placed on the canvas; connections do not draw because the renderer looks for a missing #connections-svg.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
+     "evidence": "botbook/src/07-user-interface/apps/designer.md",
+     "group": "canvas"
     },
     {
      "name": "Files",
-     "description": "Open, Save, Validate and Export map to GET /api/ui/designer/files , GET /api/ui/designer/load , POST /api/ui/designer/save , POST /api/ui/designer/validate and GET /api/ui/designer/export ; the Magic panel posts to /api/ui/designer/magic . The full route inventory, the router that mounts it and the…",
+     "description": "New, Open, Save, Validate, Export, Deploy and Edit Text. Open maps to GET /api/ui/designer/files and load; save, validate and export use their own endpoints; deploy writes BASIC to /api/files/write. The public endpoints answer 401 and the Open dialog never displays because JS adds .visible while CSS expects .show.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
+     "evidence": "botbook/src/07-user-interface/apps/designer.md",
+     "group": "files"
     },
     {
      "name": "Keyboard",
-     "description": "The handler implements Ctrl/Cmd + S (save), O (open), Z (undo, with Shift for redo), Y (redo), C (copy node), V (paste node) ( botui/ui/suite/designer/05 history keyboard.js:48-80 ). Undo and redo work on an in-memory snapshot stack, so history does not survive a reload.",
+     "description": "Ctrl/Cmd+S (save), O (open), Z (undo, Shift+Z redo), Y (redo), C (copy node) and V (paste node), plus Delete and Esc. Ctrl+C/V created a fifth node in the audit, but the status bar stayed at 4 because paste does not call updateStatusBar; undo/redo are in-memory only.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
+     "evidence": "botbook/src/07-user-interface/apps/designer.md",
+     "group": "canvas"
     },
     {
      "name": "Magic",
-     "description": "The Magic panel sends the current node types, fields, connection count and file name to POST /api/ui/designer/magic and renders the returned suggestions; when the endpoint does not answer with 2xx the panel falls back to local suggestions ( botui/ui/suite/designer/designer-magic.js:11-45 ).",
+     "description": "The AI Improvements panel sends node types, fields, connection count and filename to POST /api/designer/magic and renders suggestions; on a non-2xx answer it falls back to local suggestions. The captured fallback shows “Check Connections” and “Use Clear Language”.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
+     "evidence": "botbook/src/07-user-interface/apps/designer.md",
+     "group": "ai"
     },
     {
      "name": "Version history",
-     "description": "The History button opens a panel that lists the saved versions of the current file and loads them from the drive copy; it refuses to list versions for a graph that has never been saved ( botui/ui/suite/designer-inline-search.js:98-130 ).",
+     "description": "The History button lists saved versions from /api/files/versions and restores a selected version. It refuses to list versions for a graph that has never been saved. The public endpoint answered 401; the captured v1–v3 list is synthetic.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/designer.md"
+     "evidence": "botbook/src/07-user-interface/apps/designer.md",
+     "group": "files"
     }
    ],
    "routes": [
@@ -12232,27 +12282,31 @@
    ],
    "workflows": [
     {
-     "title": "Primary job — Designer",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Nodes, Files, Keyboard, Magic** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Build a dialog graph",
+     "body": "Open Designer through the desktop shell and place TALK, HEAR, IF and SEND MAIL nodes on the canvas. **Observed 2026-12-06:** four synthetic nodes rendered with editable fields and the status bar reported 4 nodes. Connections did not draw because updateConnections targets a missing #connections-svg; selecting a node threw because #properties-empty is missing. The stylesheet was force-injected; no dialog was saved."
     },
     {
-     "title": "Interoperability — Files",
-     "body": "precondition: use only non-sensitive fixtures and configure any required provider first. Demonstrate **Files** end to end and inspect the resulting file, record, share, deployment or response. Evidence: botbook/src/07-user-interface/apps/designer.md. Expected: the output is real and usable; a simulated/local preview is labeled as such."
+     "title": "Open and inspect files",
+     "body": "Click Open and read the file dialog. **Observed 2026-12-06:** showModal added .visible, but the stylesheet reveals only .modal-overlay.show, so nothing appeared. The dialog was force-shown with .show and populated with synthetic support.bas, onboarding.bas and sales-qualify.bas. /api/ui/designer/files answered 401; no file was loaded."
     },
     {
-     "title": "Failure and permission path",
-     "body": "repeat the primary action with a missing prerequisite or insufficient permission, then retry with the prerequisite restored. Expected: a useful error/recovery state and no silent success claim."
+     "title": "Use Magic and version history",
+     "body": "Open Magic and History. **Observed 2026-12-06:** the Magic panel posted /api/designer/magic, received a non-2xx answer and rendered the local “Check Connections” and “Use Clear Language” suggestions. History called /api/files/versions, answered 401, and showed “Could not load versions”; the captured v1–v3 list is synthetic. No version was restored."
     },
     {
-     "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "title": "Keyboard and responsive pass",
+     "body": "Copy and paste a node with Ctrl/Cmd+C and V, then resize to 360 px. **Observed 2026-12-06:** a fifth IF node pasted 40 px down-right, while the status bar stayed at 4 nodes. At 360 px only the toolbox and Properties column fit; the canvas and toolbar clipped, with no document-level overflow. The runtime is English while German/Russian marketing pages translate the gallery."
     }
    ],
    "trust": [
-    "**Support honesty:** Designer is **Preview · ALPHA chip**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**The shipped page has no stylesheet:** designer.html contains no link to /suite/designer/designer.css. Unstyled, the header measured 1300 px and the logo 1025 px, stacking the whole app vertically. The gallery force-injects the stylesheet; the raw shell state is a blocking presentation defect.",
+    "**The Open dialog cannot display:** showModal() adds the .visible class, but the stylesheet only reveals .modal-overlay.show. The dialog stays hidden; it was force-shown with .show for the gallery. The file rows are synthetic.",
+    "**Selecting a node throws:** updatePropertiesPanel() reads #properties-empty, but the HTML only has class=\"properties-empty\" with no id. selectNode() throws a null style error, so editable node properties never render.",
+    "**Connections cannot draw:** updateConnections() targets #connections-svg, while the HTML ships #connections-layer. The renderer throws on the missing element, so node edges never appear and the connection count stays 0.",
+    "**Public designer APIs answer 401 and the gallery is synthetic:** /api/ui/designer/files, /load and /export, /api/designer/magic and /api/files/versions all returned 401. The captured files and v1–v3 versions are labelled synthetic; no save, export or deploy was executed.",
+    "**Keyboard is partly wired:** Ctrl/Cmd+C and V created a fifth node, but the status bar stayed at 4 nodes because the paste path skips updateStatusBar. Undo and redo use an in-memory snapshot stack and do not survive reload.",
+    "**Magic and version endpoints differ from BotBook:** the code posts to /api/designer/magic, while BotBook documents /api/ui/designer/magic; version history calls /api/files/versions. Both were 401, so Magic used its local fallback and history was empty.",
+    "**Preview status and layout overflow:** the registry marks Designer **Preview · ALPHA chip** and BotBook labels it 🟡 PREVIEW — Visual Builder. At 1400 px the Magic toolbar button and the Memory toolbox section clip; at 360 px only the toolbox and Properties fit."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/designer.md",
@@ -12263,8 +12317,8 @@
     "Framer",
     "Webflow"
    ],
-   "hero_title": "Build AI bots without code. Drag, drop, deploy.",
-   "lead": "Designer is a low-code builder: a component library, a canvas and properties for each node, with deploy and export actions.",
+   "hero_title": "A node-graph BASIC editor — with the shipped layout and wiring defects exposed.",
+   "lead": "Designer is a node-graph editor for bot dialogs: 16 BASIC statement nodes on a canvas, a properties panel, open/save/export files and deploy to .bas.",
    "related": [
     "canvas",
     "vibe",
@@ -12272,13 +12326,63 @@
     "preview"
    ],
    "audiences": [
-    "Knowledge workers",
-    "Team leads",
+    "Bot builders and dialog authors",
+    "Automation and operations teams",
     "Workspace administrators"
    ],
    "partial_count": 0,
    "shipped_count": 5,
-   "overview": "Designer is the suite app with id designer (botserver/src/apps/registry/entries.rs, \"Low-code app and page designer\", /suite/designer.html). It edits a bot dialog as a graph of BASIC statements: each node is one statement, connections carry the execution order, and the graph is exported to .bas source. The page is titled Dialog Designer and its header comment names it a .bas Visual Editor (botui/ui/suite/designer.html:1-2). There is no separate flow language — the artifact is the BASIC script."
+   "overview": "Designer is the suite app with id designer (botserver/src/apps/registry/entries.rs, “Low-code app and page designer”, /suite/designer.html). It edits a bot dialog as a graph of BASIC statements: each node is one statement, connections carry the execution order, and the graph is exported to .bas source. The page is titled Dialog Designer and its header comment names it a .bas Visual Editor; there is no separate flow language — the artifact is the BASIC script. The interface has a toolbar (New, Open, Save, Undo, Redo, Validate, Export, Search, Deploy, Magic, History, Edit Text), a toolbox of 16 statement nodes in five groups, a canvas with a connection layer and minimap, a properties panel, a Magic panel and a status bar with node/connection counts, zoom and save state. Nodes are dragged from the toolbox and connected from output to input ports. Deploy is separate from save: it generates BASIC from the graph and posts it to POST /api/files/write for a named bot bucket, so the dialog becomes a script in that bot's .gbdialog. Edit Text opens the same dialog in the suite text editor. The BotBook inventory lists 5 app-specific capabilities, all “documented shipped”: Nodes, Files, Keyboard, Magic and Version history. The audit found the graph editor, toolbox, Magic fallback and keyboard copy/paste render, but the live page omits its stylesheet (a 1025 px logo and 1300 px header), the Open dialog adds .visible while CSS expects .show, the properties panel looks for a missing #properties-empty id, connections look for #connections-svg while the DOM ships #connections-layer, and the public API answers 401. Designer is a Preview application gated behind Preview mode; BotBook labels it 🟡 PREVIEW — Visual Builder.",
+   "groups": [
+    {
+     "id": "canvas",
+     "title": "Canvas and keyboard"
+    },
+    {
+     "id": "files",
+     "title": "Files and version history"
+    },
+    {
+     "id": "ai",
+     "title": "AI assistance"
+    }
+   ],
+   "hero_image": "/img/apps/designer/designer-canvas.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/designer/designer-canvas.webp",
+     "caption": "Dialog Designer with the 16-node toolbox, four synthetic statement nodes (TALK, HEAR, IF, SEND MAIL) and the status bar. Connections do not draw because JS looks for #connections-svg while the DOM ships #connections-layer; selecting a node also throws because #properties-empty is missing.",
+     "alt": "Dialog Designer canvas with four statement nodes"
+    },
+    {
+     "image": "/img/apps/designer/designer-files.webp",
+     "caption": "Open Dialog File force-shown with synthetic support.bas, onboarding.bas and sales-qualify.bas. The Open control adds .visible but CSS expects .show, so the dialog never appears normally.",
+     "alt": "Designer Open Dialog File with three synthetic files"
+    },
+    {
+     "image": "/img/apps/designer/designer-magic.webp",
+     "caption": "AI Improvements panel with the local fallback suggestions “Check Connections” and “Use Clear Language”, shown when /api/designer/magic answers non-2xx.",
+     "alt": "Designer AI Improvements panel with two suggestions"
+    },
+    {
+     "image": "/img/apps/designer/designer-history.webp",
+     "caption": "Version History panel with synthetic v1–v3 entries. The public /api/files/versions endpoint answered 401; the panel normally refuses an unsaved graph with “No file saved yet.”",
+     "alt": "Designer Version History panel with three synthetic versions"
+    },
+    {
+     "image": "/img/apps/designer/designer-keyboard.webp",
+     "caption": "After Ctrl/Cmd+C and Ctrl/Cmd+V: a fifth IF node pasted 40 px down-right. The status bar still reads 4 nodes because the paste path does not call updateStatusBar.",
+     "alt": "Designer canvas after keyboard copy and paste with five nodes"
+    },
+    {
+     "image": "/img/apps/designer/designer-mobile-360.webp",
+     "caption": "360 px viewport: only the toolbox and Properties column fit; the canvas and toolbar are clipped off-screen and horizontal scrolling stays inside the window.",
+     "alt": "Dialog Designer at a 360 pixel viewport with clipped canvas"
+    }
+   ],
+   "screens_lead": "Six states from the shipped Dialog Designer: the canvas with synthetic nodes, the Open file dialog, the Magic fallback, Version History, a keyboard copy/paste result and the 360 px layout. The stylesheet is force-injected for the captures because the shipped page omits it; file and version rows are synthetic.",
+   "gallery_note": "Captured from /suite/designer.html inside the desktop shell with Preview mode enabled. The page ships no stylesheet link, so /suite/designer/designer.css was injected for the captures. The public designer APIs answer 401; the Open dialog was force-shown with .show and the file/version rows are synthetic. No dialog was saved, exported or deployed.",
+   "route_note": "All 3 app-related suite route paths are shown below; the 10-row table limit is not reached. The page also calls /api/ui/designer/* and /api/designer/magic, which are API registrations rather than suite routes. Inclusion does not imply anonymous access."
   },
   {
    "number": 96,
