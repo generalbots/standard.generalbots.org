@@ -31,6 +31,9 @@ const COMMON = {
   'app_page.breadcrumb': 'Breadcrumb',
   'app_page.hero_alt': 'Suite interface for this app',
   'app_page.source_verified': 'Source audited %date% · product %product% · site %site%',
+  'app_page.source_audited': 'Source audited',
+  'app_page.product_label': 'product',
+  'app_page.site_label': 'site',
   'app_page.on_this_page': 'On this page',
   'app_page.nav_overview': 'Overview',
   'app_page.nav_screens': 'Screens',
@@ -381,7 +384,7 @@ ${app.status.startsWith('Supported') ? '' : `<span class="app-eyebrow" ${commonA
 <a class="app-btn" href="https://docs.generalbots.org/" target="_blank" rel="noopener noreferrer" ${commonAttr('cta_guide')}>${esc(EN['app_page.cta_guide'])}</a>
 <a class="app-btn" href="#capabilities" ${commonAttr('cta_compare')}>${esc(EN['app_page.cta_compare'])}</a>
 </div>
-<p class="app-source-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>${esc(`Source audited 2026-12-05 · product ${PRODUCT.slice(0, 12)} · site ${SITE_COMMIT.slice(0, 12)}`)}</span></p>
+<p class="app-source-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span><span data-i18n="app_page.source_audited">Source audited</span> 2026-12-05 · <span data-i18n="app_page.product_label">product</span> ${PRODUCT.slice(0, 12)} · <span data-i18n="app_page.site_label">site</span> ${SITE_COMMIT.slice(0, 12)}</span></p>
 </div>
 <figure class="app-hero-media">
 <img src="${screenshot}" alt="${esc(app.title)}" data-i18n-attr="alt:${screenAlt}" width="1440" height="900" fetchpriority="high" decoding="async">
