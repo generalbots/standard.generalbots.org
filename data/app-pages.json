@@ -9609,95 +9609,107 @@
    "keyboard": [
     {
      "keys": "N",
-     "action": "New case (when in Tickets)"
+     "action": "Documented “New case” — not wired; tickets.js only handles Escape."
     },
     {
      "keys": "Escape",
-     "action": "Close modal"
+     "action": "Close the tickets modal; wired in tickets.js."
     },
     {
      "keys": "/",
-     "action": "Focus search"
+     "action": "Documented “Focus search” — not wired."
     },
     {
      "keys": "R",
-     "action": "Reply to selected case"
+     "action": "Documented “Reply to selected case” — not wired."
     }
    ],
-   "phone": "",
+   "phone": "At 360 px New Case and SLA are not visible in the header, the ITSM tabs wrap to two rows and the summary cards stack. The list stays readable, but the detail pane begins below the 300 px list and its action buttons clip at the right edge. There is no document-level horizontal scroll; the app clips internally.",
    "description": "Support tickets with AI triage and resolution.",
    "features": [
     {
      "name": "Case Management",
-     "description": "Track and resolve customer support requests:",
+     "description": "A case carries number, subject, account, contact, priority, status, category, description, assignee, requester, created/updated timestamps, activities and comments. The list and detail panes render six synthetic cases; no case was created or changed.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tickets.md"
+     "evidence": "botbook/src/07-user-interface/apps/tickets.md",
+     "group": "case-record"
     },
     {
      "name": "Open",
-     "description": "New case awaiting attention",
+     "description": "A new case awaiting attention. An OPEN badge renders in the synthetic list and detail; the Open tab is present.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tickets.md"
+     "evidence": "botbook/src/07-user-interface/apps/tickets.md",
+     "group": "status"
     },
     {
      "name": "Pending",
-     "description": "Waiting for customer response or external input",
+     "description": "Waiting for the customer or an external party. A PENDING badge renders in the list and detail; the Pending tab renders the filtered two-case view.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tickets.md"
+     "evidence": "botbook/src/07-user-interface/apps/tickets.md",
+     "group": "status"
     },
     {
      "name": "In Progress",
-     "description": "Being actively worked on",
+     "description": "Being actively worked on. The value renders as plain text in the synthetic list because the Rust status_badge() mapper has no in_progress branch and the tab row has no In Progress tab.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tickets.md"
+     "evidence": "botbook/src/07-user-interface/apps/tickets.md",
+     "group": "status"
     },
     {
      "name": "Resolved",
-     "description": "Solution provided, awaiting confirmation",
+     "description": "A solution was provided. A RESOLVED badge renders in the synthetic list; the Resolved tab is present.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tickets.md"
+     "evidence": "botbook/src/07-user-interface/apps/tickets.md",
+     "group": "status"
     },
     {
      "name": "Closed",
-     "description": "Case completed and closed",
+     "description": "A completed case. A CLOSED badge renders in the synthetic list; there is no Closed tab.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tickets.md"
+     "evidence": "botbook/src/07-user-interface/apps/tickets.md",
+     "group": "status"
     },
     {
      "name": "Critical",
-     "description": "System down, immediate attention required",
+     "description": "BotBook’s top priority is named Critical, but the UI form and Rust priority_badge() use urgent. A CRITICAL value would fall through to the Unknown badge; the capture uses the shipped Urgent label.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tickets.md"
+     "evidence": "botbook/src/07-user-interface/apps/tickets.md",
+     "group": "priority"
     },
     {
      "name": "High",
-     "description": "Major issue affecting business operations",
+     "description": "A major issue. A HIGH badge renders on a synthetic pending case and High is a select option.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tickets.md"
+     "evidence": "botbook/src/07-user-interface/apps/tickets.md",
+     "group": "priority"
     },
     {
      "name": "Medium",
-     "description": "Standard issue with workaround available",
+     "description": "A standard issue. Medium is the form default and renders on synthetic feature/general cases.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tickets.md"
+     "evidence": "botbook/src/07-user-interface/apps/tickets.md",
+     "group": "priority"
     },
     {
      "name": "Low",
-     "description": "Minor issue or general inquiry",
+     "description": "A minor issue or inquiry. A LOW-priority synthetic case renders in the list; Low is a select option.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tickets.md"
+     "evidence": "botbook/src/07-user-interface/apps/tickets.md",
+     "group": "priority"
     },
     {
      "name": "AI Assistance",
-     "description": "The AI assistant helps with:",
+     "description": "The New Case modal shows an AI Assistant banner, the detail pane can show an AI-authored message, and /api/tickets/:id/ai-suggest is registered. The public endpoint answers 401; the displayed suggestion is synthetic.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/tickets.md"
+     "evidence": "botbook/src/07-user-interface/apps/tickets.md",
+     "group": "ai"
     }
    ],
    "routes": [
     {
      "methods": [
-      "GET"
+      "GET",
+      "POST"
      ],
      "path": "/api/tickets",
      "sources": [
@@ -9707,7 +9719,9 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "PUT",
+      "DELETE"
      ],
      "path": "/api/tickets/:id",
      "sources": [
@@ -9717,7 +9731,8 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "POST"
      ],
      "path": "/api/tickets/canned",
      "sources": [
@@ -9727,7 +9742,8 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "POST"
      ],
      "path": "/api/tickets/categories",
      "sources": [
@@ -9737,7 +9753,8 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "POST"
      ],
      "path": "/api/tickets/cis",
      "sources": [
@@ -9747,7 +9764,8 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "POST"
      ],
      "path": "/api/tickets/kb",
      "sources": [
@@ -9797,7 +9815,8 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "POST"
      ],
      "path": "/api/tickets/:id/activities",
      "sources": [
@@ -9807,7 +9826,8 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "POST"
      ],
      "path": "/api/tickets/:id/ai-suggest",
      "sources": [
@@ -9837,7 +9857,8 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "POST"
      ],
      "path": "/api/tickets/:id/comments",
      "sources": [
@@ -9887,7 +9908,9 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "PUT",
+      "DELETE"
      ],
      "path": "/api/tickets/cis/:id",
      "sources": [
@@ -9897,7 +9920,9 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "PUT",
+      "DELETE"
      ],
      "path": "/api/tickets/kb/:id",
      "sources": [
@@ -9908,27 +9933,35 @@
    ],
    "workflows": [
     {
-     "title": "Primary job — Tickets",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Case Management, Open, Pending, In Progress** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Review cases by status",
+     "body": "Open Tickets through the desktop shell and read the All Cases and Pending views. **Observed 2026-12-06:** six synthetic cases rendered across Open, Pending, In Progress, Resolved and Closed with OPEN/PENDING/RESOLVED/CLOSED badges, priority stripes and summary cards. In Progress rendered as unbadged text; no /api/ui/tickets request fired, so the rows are labelled synthetic."
     },
     {
-     "title": "Suite continuity",
-     "body": "start in Chat or the desktop launcher, open Tickets through its registered deep link, complete the primary action, and return without losing state. Expected: no direct-fragment bootstrap error and no invented cross-app integration."
+     "title": "Open a case and read the detail",
+     "body": "Select a case. **Observed 2026-12-06:** the detail pane rendered CS-2026-014 with OPEN/URGENT badges, requester, timestamps, category, three messages (customer, AI, agent) and Resolve/Close/Reopen actions. The detail was reconstructed to the loaded CSS contract because the Rust detail renderer uses different class names."
     },
     {
-     "title": "Failure and permission path",
-     "body": "repeat the primary action with a missing prerequisite or insufficient permission, then retry with the prerequisite restored. Expected: a useful error/recovery state and no silent success claim."
+     "title": "Create a new support case",
+     "body": "Click New Case. **Observed 2026-12-06:** the button did nothing until the real modal partial was loaded explicitly; the modal then rendered the AI banner, subject, account/contact, priority, category, description and actions. The subject input had no visible border, account/contact options were empty because CRM search answers 401, and no case was created."
     },
     {
-     "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "title": "Failure, keyboard and responsive pass",
+     "body": "Read the unauthenticated and 360 px states. **Observed 2026-12-06:** all ticket and UI APIs returned 401; Escape closes the modal but N, / and R are not wired; at 360 px New Case/SLA are not visible, the ITSM tabs wrap and detail actions clip."
     }
    ],
    "trust": [
-    "**Support honesty:** Tickets is **Preview · ALPHA chip**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**Preview, not GA:** the registry and BotBook both mark Tickets as Preview — the registry adds the ALPHA chip. The page keeps the Preview · ALPHA state and does not promote the documented rows to general availability.",
+    "**Authenticated APIs answer 401 (2026-12-06):** /api/tickets, /stats, /categories, /sla, /overdue and /api/ui/tickets/* returned 401, as did /api/crm/accounts/search. All captured cases, detail content and summary values are synthetic; no case was created, assigned, resolved or closed.",
+    "**The list renderer does not match the list CSS:** the page loads /api/ui/tickets into a div whose CSS expects .ticket-item markup, but that endpoint returns a `<table>` of .ticket-row elements; /api/ui/tickets/cards returns .ticket-card elements that no loaded stylesheet styles. The captures reconstruct the .ticket-item contract and label it synthetic.",
+    "**The detail renderer does not match the detail CSS:** Rust emits .ticket-detail-meta, .ticket-detail-description and .ticket-comments, while the loaded CSS styles .ticket-detail-info, .ticket-detail-body and .ticket-message. A real server detail response would render largely unstyled; the capture reconstructs the CSS contract.",
+    "**HTMX load triggers did not fire in the desktop shell:** the ticket list stayed empty and the four summary cards stayed at 0/0%. The modal container also stayed empty, so the New Case button initially did nothing; the capture loads the real modal partial with an explicit htmx.ajax call.",
+    "**Status vocabulary is inconsistent:** BotBook names the top priority Critical and includes In Progress, but the form and Rust priority_badge() use Urgent, status_badge() has no in_progress branch, and the tab row has no In Progress or Closed tab. The capture shows In Progress as unbadged text and uses Urgent for the top priority.",
+    "**BotBook search route is missing:** BotBook lists GET /api/tickets/search, but the Rust registrations expose only /api/ui/tickets/search. No public /api/tickets/search path was found.",
+    "**Delete exists but is undocumented:** DELETE /api/tickets/:id is registered and tickets.js calls it from deleteTicket(), yet BotBook’s API table omits it.",
+    "**The New Case subject input loses its border:** the modal partial’s text input renders without a visible border while selects and the textarea keep theirs. Account and contact also stay empty because CRM search answers 401; the capture injects synthetic options.",
+    "**Keyboard shortcuts are mostly documented, not wired:** Escape closes the modal; N, / and R appear in BotBook but tickets.js registers no handler for them.",
+    "**360 px clipping:** New Case and SLA are not visible, the ITSM tabs wrap, and detail action buttons clip. The list remains readable and the page has no document-level horizontal scroll.",
+    "**Integration claims stay bounded:** BotBook documents CRM account/contact linking, activity sync and @case: mentions, but this audit did not exercise those cross-app flows."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/tickets.md",
@@ -9957,7 +9990,61 @@
    ],
    "partial_count": 0,
    "shipped_count": 11,
-   "overview": "Tickets is your AI-assisted support system following Microsoft Dynamics nomenclature. Create and manage support cases, track resolution times, and leverage AI to suggest solutions and automate common responses."
+   "overview": "Tickets is your AI-assisted support system following Microsoft Dynamics nomenclature. Create and manage support cases, track resolution times, and leverage AI to suggest solutions and automate common responses. A case is a customer request with a case number, subject, account, contact, priority, status, category, description, assignee and timestamps; resolutions can be manual or AI-suggested, and activities record replies, calls, notes, assignments and status changes. The window has All Cases, Open, Pending and Resolved tabs, priority/category filters, four summary cards (Open Cases, Urgent, Resolved Today, AI Resolved), an SLA panel, a case list with a detail pane, and a New Case form. The documented flow is case creation → AI analysis and auto-categorization → solution suggestion and draft reply → agent review → resolution, with `@case:` mentions in chat and CRM account/contact linking.",
+   "groups": [
+    {
+     "id": "case-record",
+     "title": "Case record"
+    },
+    {
+     "id": "status",
+     "title": "Status workflow"
+    },
+    {
+     "id": "priority",
+     "title": "Priority levels"
+    },
+    {
+     "id": "ai",
+     "title": "AI assistance"
+    }
+   ],
+   "hero_image": "/img/apps/tickets/tickets-list.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/tickets/tickets-list.webp",
+     "caption": "All Cases (dark): six synthetic cases across Open, Pending, In Progress, Resolved and Closed, with the four summary cards, priority/category filters and the selected Open case in the detail pane.",
+     "alt": "Tickets list and detail with six synthetic support cases"
+    },
+    {
+     "image": "/img/apps/tickets/tickets-detail.webp",
+     "caption": "Case detail close-up: CS-2026-014 with OPEN/URGENT badges, requester, timestamps, category, a customer message, an AI suggestion and an agent reply.",
+     "alt": "Ticket detail with messages and an AI suggestion"
+    },
+    {
+     "image": "/img/apps/tickets/tickets-pending.webp",
+     "caption": "Pending filter (light): the two synthetic pending cases in the list and the pending case detail. The content filters, but the All Tickets chip can keep the active fill.",
+     "alt": "Tickets Pending view with two synthetic cases"
+    },
+    {
+     "image": "/img/apps/tickets/tickets-modal.webp",
+     "caption": "New Support Case: the real modal partial with AI Assistant banner, subject, account/contact, priority, category, description and actions. Account/contact options are synthetic because CRM search answers 401; the subject input renders without a visible border.",
+     "alt": "New Support Case modal with AI assistant banner"
+    },
+    {
+     "image": "/img/apps/tickets/tickets-empty.webp",
+     "caption": "Real empty state (light): the list body is blank and the detail pane says “Select a case to view details”; no empty-state message renders because the HTMX load and gb-states pass did not run.",
+     "alt": "Tickets empty state with blank list and detail placeholder"
+    },
+    {
+     "image": "/img/apps/tickets/tickets-mobile-360.webp",
+     "caption": "360 px viewport: New Case and SLA are not visible, the ITSM tabs wrap to two rows, summary cards stack, and the detail action buttons clip at the right edge.",
+     "alt": "Tickets at a 360 pixel viewport with clipped header controls"
+    }
+   ],
+   "screens_lead": "Six states from the shipped Tickets window: the populated list, a detail close-up, the Pending filter, the New Case modal, the real empty state and the 360 px layout. Case rows, detail content and summary values are labelled synthetic content; no case was created, assigned, resolved or closed.",
+   "gallery_note": "Captured from the live Tickets app through the desktop shell with Preview mode enabled. The authenticated JSON and UI APIs answer 401, so list rows, detail content and summary values are synthetic. The New Case modal is the real partial, loaded explicitly because its hx-trigger=load container did not fire; account/contact options are synthetic.",
+   "route_note": "All 21 /api/tickets route paths are published below (35 method+path registrations) after checking the Rust registrations. Every authenticated ticket endpoint answers 401; the /api/ui/tickets/* fragments are a separate surface. BotBook’s /api/tickets/search is not registered — only /api/ui/tickets/search exists."
   },
   {
    "number": 103,
