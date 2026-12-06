@@ -9971,77 +9971,86 @@
    "keyboard": [
     {
      "keys": "N",
-     "action": "New product (when in Products)"
+     "action": "Documented “New product” — not wired in products.html; only Escape has a keydown handler."
     },
     {
      "keys": "Escape",
-     "action": "Close modal"
+     "action": "Close the products modal; wired in products.html."
     },
     {
      "keys": "/",
-     "action": "Focus search"
+     "action": "Documented “Focus search” — not wired."
     },
     {
      "keys": "G",
-     "action": "Toggle grid/list view"
+     "action": "Documented “Toggle grid/list view” — not wired."
     }
    ],
-   "phone": "",
+   "phone": "At 360 px the products header keeps its search and New Product controls in one row, producing 40 px of internal overflow, so New Product clips at the right edge. Cards stack to one column. On an 800 px-tall phone the catalog grid sits below the non-scrolling first fold; the page has no document-level horizontal scroll but the app content is clipped.",
    "description": "Product catalog with items, services and price lists.",
    "features": [
     {
      "name": "Product Catalog",
-     "description": "Manage your product inventory:",
+     "description": "The catalog renders as a card grid or a compact list with name, SKU, description, category, price, stock and Active/Inactive, plus View/Edit actions and category/status filters. Eight synthetic products across all six categories were injected; no product was created or edited.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/products.md"
+     "evidence": "botbook/src/07-user-interface/apps/products.md",
+     "group": "catalog"
     },
     {
      "name": "Software",
-     "description": "Software licenses and subscriptions",
+     "description": "Two synthetic software products render: Enterprise License (SW-ENT-001, $12,000, unlimited) and Team License (SW-TEAM-050, $3,600, stock 50).",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/products.md"
+     "evidence": "botbook/src/07-user-interface/apps/products.md",
+     "group": "catalog"
     },
     {
      "name": "Hardware",
-     "description": "Physical equipment and devices",
+     "description": "Two synthetic hardware products render: Edge Gateway (HW-EDGE-24, $1,850, stock 24) and Laptop Dock (HW-DOCK-11, $240, stock 120).",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/products.md"
+     "evidence": "botbook/src/07-user-interface/apps/products.md",
+     "group": "catalog"
     },
     {
      "name": "Subscription",
-     "description": "Recurring subscription products",
+     "description": "A synthetic Pro Plan (SUB-PRO-M, $99, unlimited) renders with the SUBSCRIPTION badge.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/products.md"
+     "evidence": "botbook/src/07-user-interface/apps/products.md",
+     "group": "catalog"
     },
     {
      "name": "Consulting",
-     "description": "Consulting packages",
+     "description": "A synthetic Onboarding Package (CON-ONB-10, $8,500, stock 10) renders with the CONSULTING badge.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/products.md"
+     "evidence": "botbook/src/07-user-interface/apps/products.md",
+     "group": "catalog"
     },
     {
      "name": "Training",
-     "description": "Training courses and materials",
+     "description": "A synthetic Admin Training course (TRN-ADM-2D, $1,200, stock 16) renders with the TRAINING badge.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/products.md"
+     "evidence": "botbook/src/07-user-interface/apps/products.md",
+     "group": "catalog"
     },
     {
      "name": "Support",
-     "description": "Support packages and plans",
+     "description": "A synthetic Legacy Support plan (SUP-LEGACY, $900) renders with the INACTIVE state, showing both status treatments.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/products.md"
+     "evidence": "botbook/src/07-user-interface/apps/products.md",
+     "group": "catalog"
     },
     {
      "name": "Services",
-     "description": "Track your service offerings:",
+     "description": "The Services tab renders name, category, type, price, duration and status with an All Types filter and New Service. Three synthetic services render across hourly, fixed and recurring; no service was created.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/products.md"
+     "evidence": "botbook/src/07-user-interface/apps/products.md",
+     "group": "services"
     },
     {
      "name": "Price Lists",
-     "description": "Manage pricing across different contexts:",
+     "description": "The Price Lists tab renders name, description, currency, items, validity dates, default badge and View with an All Currencies filter and New Price List. Three synthetic lists render for USD, BRL and EUR; no list was created.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/products.md"
+     "evidence": "botbook/src/07-user-interface/apps/products.md",
+     "group": "pricing"
     }
    ],
    "routes": [
@@ -10057,7 +10066,8 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "POST"
      ],
      "path": "/api/products/categories",
      "sources": [
@@ -10067,7 +10077,8 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "POST"
      ],
      "path": "/api/products/items",
      "sources": [
@@ -10087,7 +10098,8 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "POST"
      ],
      "path": "/api/products/price-lists",
      "sources": [
@@ -10107,7 +10119,8 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "POST"
      ],
      "path": "/api/products/services",
      "sources": [
@@ -10157,7 +10170,9 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "PUT",
+      "DELETE"
      ],
      "path": "/api/products/items/:id",
      "sources": [
@@ -10167,7 +10182,9 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "PUT",
+      "DELETE"
      ],
      "path": "/api/products/services/:id",
      "sources": [
@@ -10218,27 +10235,33 @@
    ],
    "workflows": [
     {
-     "title": "Primary job — Products",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Product Catalog, Software, Hardware, Subscription** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Review the catalog in grid and list views",
+     "body": "Open Products through the desktop shell and read the Catalog tab. **Observed 2026-12-06:** eight synthetic products rendered with name, SKU, description, category, price, stock and Active/Inactive; the grid/list toggle switched layouts and the category/status filters were present. No /api/ui/products/items request fired, so the cards are labelled synthetic."
     },
     {
-     "title": "Suite continuity",
-     "body": "start in Chat or the desktop launcher, open Products through its registered deep link, complete the primary action, and return without losing state. Expected: no direct-fragment bootstrap error and no invented cross-app integration."
+     "title": "Open the New Product form",
+     "body": "Click New Product. **Observed 2026-12-06:** the real /suite/products/partials/product-form.html loaded into the modal with image upload, name, SKU, description, price, cost, category, unit, status and taxable fields. Input borders were missing until base CSS was injected; no product was created because the write API answers 401."
     },
     {
-     "title": "Failure and permission path",
-     "body": "repeat the primary action with a missing prerequisite or insufficient permission, then retry with the prerequisite restored. Expected: a useful error/recovery state and no silent success claim."
+     "title": "Review services and price lists",
+     "body": "Switch to Services and Price Lists. **Observed 2026-12-06:** three synthetic services rendered across hourly, fixed and recurring; three synthetic USD/BRL/EUR price lists rendered with validity dates and a Default badge. Both tables expose header/fragment mismatches recorded in the trust notes; no service or price list was created."
     },
     {
-     "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "title": "Failure, keyboard and responsive pass",
+     "body": "Read the unauthenticated and 360 px states. **Observed 2026-12-06:** the authenticated products and UI APIs returned 401; Escape closes the modal but N, / and G are not wired; at 360 px the header overflows by 40 px, New Product clips and cards stack below the non-scrolling first fold."
     }
    ],
    "trust": [
-    "**Support honesty:** Products is **Supported**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**Supported chip versus BotBook Preview label:** the registry marks Products **Supported**, while the BotBook page still labels it 🟡 PREVIEW — Product & Service Catalog. The page keeps the registry’s Supported state and records the inconsistency.",
+    "**Authenticated APIs answer 401 (2026-12-06):** /api/products/items, /services, /pricelists, /price-lists, /categories, /stats and /api/ui/products/* returned 401 to anonymous requests; only GET /api/catalog/products returned 200 with public storefront records. All captured products, services, price lists and summary values are synthetic; no record was created, edited or deleted.",
+    "**HTMX load triggers did not fire in the desktop shell:** the injected fragment kept its hx-get attributes, but no /api/ui/products/* request was made; the grid stayed empty and the four summary cards stayed at 0. The New Product button’s explicit htmx.ajax call did load /suite/products/partials/product-form.html, so the form is real; the grid and table data in the captures are injected and labelled.",
+    "**The product form loses its input borders:** products-forms.css delegates .form-input to shared primitives, but those primitives do not apply inside the Products window. Name, SKU, price and cost render as white fields without borders. The capture injects the missing base input CSS and does not save a product.",
+    "**Price-list header and fragment disagree:** the shipped table has eight headers (Name, Description, Currency, Items, Valid From, Valid To, Default, Actions), while the Rust fragment emits six cells (Name/default, Currency, Discount, Group, Status, Actions). A real server row would not align with the visible header.",
+    "**Service header and fragment disagree:** the table headers say Description and Unit, while the Rust row emits Category and Duration in those positions. The values render, but the column labels do not describe the data.",
+    "**Tab active styling is unreliable:** after switching to Services or Price Lists, the content changes but the Catalog chip can keep the active fill. The captures for those two tables crop below the tab row rather than misrepresent the state.",
+    "**Keyboard shortcuts are mostly documented, not wired:** Escape closes the modal; N, / and G appear in BotBook but products.html registers no handler for them.",
+    "**Extra route methods are real:** the issue’s 17-path list showed GET on several collection routes, but the Rust registrations also mount POST/PUT/DELETE for items, services, categories and price-lists. The 25 method+path registrations below come from the current source; anonymous writes are covered by 401 tests in write_scope_tests.rs.",
+    "**Integration claims stay bounded:** BotBook documents quote/invoice line items, @product: mentions and automatic pricing, but this audit did not exercise CRM or Billing integration. The page records the documented relationship without claiming an end-to-end test."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/products.md",
@@ -10271,7 +10294,57 @@
    ],
    "partial_count": 0,
    "shipped_count": 9,
-   "overview": "Products is your catalog management solution following Microsoft Dynamics nomenclature. Maintain your product inventory, service offerings, and price lists for use across CRM quotes and billing invoices."
+   "overview": "Products is your catalog management solution following Microsoft Dynamics nomenclature. Maintain your product inventory, service offerings, and price lists for use across CRM quotes and billing invoices. A product carries name, description, SKU, category, price, unit and Active/Inactive status; a service adds an hourly, fixed or recurring billing type; a price list adds currency, item count, validity dates and a default flag. The Catalog tab renders a card grid or a compact list with category and status filters; Services adds a type filter; Price Lists adds a currency filter. The documented flow is Product/Service → Price List → Quote/Invoice line items, with @product: mentions available in chat.",
+   "groups": [
+    {
+     "id": "catalog",
+     "title": "Catalog and categories"
+    },
+    {
+     "id": "services",
+     "title": "Service offerings"
+    },
+    {
+     "id": "pricing",
+     "title": "Price lists"
+    }
+   ],
+   "hero_image": "/img/apps/products/products-catalog.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/products/products-catalog.webp",
+     "caption": "Catalog grid (dark): eight synthetic products across Software, Hardware, Subscription, Consulting, Training and Support, with summary cards, category/status filters and grid/list toggles.",
+     "alt": "Products catalog grid with eight synthetic products"
+    },
+    {
+     "image": "/img/apps/products/products-catalog-list.webp",
+     "caption": "Catalog list (light): the same eight products in the compact table, showing Software, Hardware and the inactive Support row.",
+     "alt": "Products catalog list view with eight products"
+    },
+    {
+     "image": "/img/apps/products/products-services.webp",
+     "caption": "Services: three synthetic offerings across hourly, fixed and recurring pricing, with the All Types filter and New Service.",
+     "alt": "Products Services table with three synthetic services"
+    },
+    {
+     "image": "/img/apps/products/products-pricelists.webp",
+     "caption": "Price Lists: three synthetic USD/BRL/EUR lists with item counts, validity dates and a Default badge. The shipped eight-column header does not match the six-field server fragment.",
+     "alt": "Products Price Lists table with three synthetic lists"
+    },
+    {
+     "image": "/img/apps/products/products-new-product.webp",
+     "caption": "New Product: image upload, name, SKU, description, price/cost, category, unit, status and taxable. Input borders are injected because the shipped form relies on shared primitives that do not apply inside this window; no product was saved.",
+     "alt": "New Product form with image upload and pricing fields"
+    },
+    {
+     "image": "/img/apps/products/products-mobile-360.webp",
+     "caption": "360 px viewport: header controls overflow by 40 px and New Product clips; catalog cards stack to one column, below the non-scrolling first fold on an 800 px-tall phone.",
+     "alt": "Products at a 360 pixel viewport with clipped header controls"
+    }
+   ],
+   "screens_lead": "Six states from the shipped Products window: the catalog grid and list, services, price lists, the New Product form and the 360 px layout. Cards, rows and summary values are labelled synthetic content injected into the shipped renderers; no product, service or price list was created.",
+   "gallery_note": "Captured from the live Products app through the desktop shell with Preview mode enabled. The authenticated JSON and UI APIs answer 401, so product cards, service rows, price lists and summary values are synthetic. The form's input borders are injected because the shipped form depends on shared input primitives that are not applied in this window.",
+   "route_note": "All 17 /api/products and /api/catalog/products route paths are published below (25 method+path registrations) after checking the Rust registrations. The authenticated products API answers 401; only the exact-path GET /api/catalog/products storefront catalogue answers 200. The UI's /api/ui/products/* fragments are a separate surface."
   },
   {
    "number": 102,
