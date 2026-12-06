@@ -18400,38 +18400,43 @@
    "owner": "desktop",
    "route": "/suite/jukebox/jukebox.html",
    "keyboard": [],
-   "phone": "",
+   "phone": "At 360 px the station display, genre selector, transport and playlist queue stack in one column without document-level horizontal scrolling. Generation and playback still need an authenticated ACE-Step backend, and the current CSP/contrast defects below affect every viewport.",
    "description": "Create complete songs, instrumentals and vocal variations with ACE-Step.",
    "features": [
     {
      "name": "Generate songs",
-     "description": "Create a complete track from a description",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/jukebox.md"
+     "description": "Create a complete track from a description — partial: the radio requests a track on Play, but the public session cannot authenticate to `/api/jukebox/generate`, and generated blob audio is blocked by the deployment CSP (see limits).",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/jukebox.md",
+     "group": "create"
     },
     {
      "name": "Instrumentals",
-     "description": "Start and stop a continuous instrumental station, for background work",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/jukebox.md"
+     "description": "Start and stop a continuous instrumental station, for background work — partial: Play/Stop and the INST lock work, but playback of generated blob audio fails under the live CSP and needs an authenticated ACE-Step backend.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/jukebox.md",
+     "group": "station"
     },
     {
      "name": "Vocal variations",
-     "description": "Produce variations on a generated piece rather than accepting the first result",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/jukebox.md"
+     "description": "Produce variations on a generated piece rather than accepting the first result — partial: the audited JukeBox surface is instrumental-only (INST lock, `instrumental: true`, no-vocals prompt); no vocal-variation control or batch selector was found.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/jukebox.md",
+     "group": "create"
     },
     {
      "name": "Genre stations",
-     "description": "Pick a genre station from acoustic and ambient to synthwave.",
+     "description": "Pick a genre station from acoustic and ambient to synthwave. The ten-station selector opens in the shipped app; option contrast is flagged under limits.",
      "status": "shipped",
-     "evidence": "botui/ui/suite/jukebox/jukebox.html"
+     "evidence": "botui/ui/suite/jukebox/jukebox.html",
+     "group": "station"
     },
     {
      "name": "Playlist queue",
-     "description": "Queue tracks and see the current station state.",
+     "description": "Queue tracks and see the current station state. READY/PLAY/QUEUE rows and the ready count render in the shipped app.",
      "status": "shipped",
-     "evidence": "botui/ui/suite/jukebox/jukebox.html"
+     "evidence": "botui/ui/suite/jukebox/jukebox.html",
+     "group": "station"
     }
    ],
    "routes": [
@@ -18506,27 +18511,30 @@
    ],
    "workflows": [
     {
-     "title": "Primary job — JukeBox",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Generate songs, Instrumentals, Vocal variations, Genre stations** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Primary job — generate and run a station",
+     "body": "Open JukeBox through the desktop shell, confirm the window prompt, choose a genre station, then press Play. With ACE-Step healthy the app requests a track, buffers up to two instrumentals and marks the current row PLAY. **Observed 2026-12-05:** with synthetic health/job/audio responses the queue filled and audio played after the CSP was relaxed for capture; in the unauthenticated live session the engine showed OFFLINE and playback was blocked."
     },
     {
-     "title": "Suite continuity",
-     "body": "start in Chat or the desktop launcher, open JukeBox through its registered deep link, complete the primary action, and return without losing state. Expected: no direct-fragment bootstrap error and no invented cross-app integration."
+     "title": "Suite continuity — deep link and state",
+     "body": "Start from the desktop launcher or Chat, open JukeBox through its registered route, pick a genre and close the chat window. The app keeps its own window and persists the selected genre in local storage; reopening returns to that station. No cross-app integration beyond the suite window is claimed."
     },
     {
      "title": "Failure and permission path",
-     "body": "repeat the primary action with a missing prerequisite or insufficient permission, then retry with the prerequisite restored. Expected: a useful error/recovery state and no silent success claim."
+     "body": "Open JukeBox without a suite-auth session or with ACE-Step undeployed. The engine badge shows OFFLINE, the queue stays empty and pressing Play reports that the engine could not start the track. Restoring the backend and retrying is the documented recovery; there is no silent success state."
     },
     {
      "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "body": "Repeat the station flow at 1440 px and 360 px. The layout stacks without document-level horizontal scrolling at 360 px. The German and Russian marketing pages translate the gallery, groups, partials and phone copy; runtime JukeBox labels come from the suite catalogs and were not separately audited beyond the visible English surface."
     }
    ],
    "trust": [
-    "**Support honesty:** JukeBox is **Supported**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**Live API evidence (2026-12-05):** the JukeBox window opened in the desktop shell, but `/api/jukebox/health`, `/generate` and `/jobs/:id` require a suite-auth session and returned 401. The gallery states use the shipped renderers with labelled synthetic responses; real generation, playback and model quality still need signed-in UAT.",
+    "**Playback blocked by CSP (2026-12-05):** generated audio is turned into a `blob:` URL, but the live deployment CSP uses `default-src 'self'` without `media-src blob:`. Chromium rejects the media (error code 4) and the UI reports “Failed to load because no supported source was found.” A signed-in session would hit the same block until the deployment adds `media-src 'self' blob:` or serves audio from a same-origin URL.",
+    "**Contrast defect (2026-12-05):** transport labels and genre-menu options inherit `--label-silver` (`rgba(243,244,246,0.8)`) on a white surface, roughly 1.04:1. The selected/hovered genre is legible in orange; the other nine are not. This page does not claim WCAG conformance for the app surface and flags the defect for product-side repair.",
+    "**Status discrepancy:** the registry ownership matrix marks JukeBox **Supported**, while `botbook/src/07-user-interface/apps/jukebox.md` still labels it 🟡 PREVIEW and tells users to enable the Preview switch. The hero shows the registry state; the BotBook label is preserved here rather than silently reconciled.",
+    "**Theme evidence:** the suite identity theme is light. Requested dark identifiers (`carbon`, `dark-glass`) are accent-only aliases of the light identity tokens, so no genuine dark JukeBox state exists and none is fabricated. The marketing page itself was verified under a dark colour-scheme preference.",
+    "**Support honesty:** JukeBox is **Supported** in the registry. A Supported badge does not prove every documented row works in every edition or deployment, and the Partial rows above stay explicit.",
+    "**Evidence safety:** the captures use synthetic station, job and audio fixtures. No real tracks, prompts, model output, organization names or credentials are shown."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/jukebox.md",
@@ -18544,8 +18552,8 @@
     "YouTube Music",
     "Apple Music"
    ],
-   "hero_title": "JukeBox inside one governed workspace.",
-   "lead": "JukeBox is a genre-station player with an instrumental radio and a playlist queue.",
+   "hero_title": "A generated instrumental station, not a search box.",
+   "lead": "JukeBox turns a genre, mood or instrumental brief into generated audio with ACE-Step, then keeps a short instrumental queue playing like a radio station.",
    "related": [
     "player",
     "video",
@@ -18553,13 +18561,49 @@
     "timer"
    ],
    "audiences": [
-    "Operations teams",
-    "AI builders",
-    "IT and security owners"
+    "Creators needing background music",
+    "Teams evaluating generated audio",
+    "Developers integrating ACE-Step"
    ],
    "partial_count": 0,
    "shipped_count": 5,
-   "overview": "Create complete songs, instrumentals and vocal variations with ACE-Step"
+   "overview": "JukeBox generates music instead of searching for it. You choose a genre station — Ambient, Lo-fi Hip Hop, Jazz, Classical, Electronic, Synthwave, Brazilian Bossa, Cinematic, Acoustic or Chill House — press Play, and the app asks ACE-Step for instrumental tracks, keeps up to two tracks buffered and moves through a playlist queue. The shipped suite surface is deliberately narrow: a station display with elapsed time and spectrum, a genre selector, Play/Stop transport, an INST lock that states every track is generated without vocals, and a playlist tape showing READY, PLAY and QUEUE states. The model backend is deployment-provided; generation is compute-heavy and availability depends on ACE-Step being deployed and reachable for that installation.",
+   "groups": [
+    {
+     "id": "create",
+     "title": "Create and vary tracks"
+    },
+    {
+     "id": "station",
+     "title": "Run the station"
+    }
+   ],
+   "hero_image": "/img/apps/jukebox/jukebox-playing.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/jukebox/jukebox-playing.webp",
+     "caption": "Instrumental station playing with three generated tracks and a two-track buffer in the playlist queue.",
+     "alt": "JukeBox station playing an ambient track with a populated playlist queue"
+    },
+    {
+     "image": "/img/apps/jukebox/jukebox-genres.webp",
+     "caption": "Genre station selector open over the running station: ten stations from Ambient to Chill House.",
+     "alt": "JukeBox genre selector listing ambient, lo-fi, jazz, classical, electronic, synthwave, bossa, cinematic, acoustic and chill house"
+    },
+    {
+     "image": "/img/apps/jukebox/jukebox-offline.webp",
+     "caption": "Empty state with the engine OFFLINE when the health check cannot authenticate; the queue stays empty.",
+     "alt": "JukeBox empty state showing an offline ACE-Step engine and an empty playlist queue"
+    },
+    {
+     "image": "/img/apps/jukebox/jukebox-mobile-360.webp",
+     "caption": "360 px reflow: display, genre selector, transport and playlist queue stack in one column.",
+     "alt": "JukeBox at a 360 pixel viewport with the station and queue stacked"
+    }
+   ],
+   "screens_lead": "Four states from the shipped JukeBox surface: a running station with a generated queue, the genre selector, the offline/empty state and the 360 px reflow. Health, generation and audio responses are labelled synthetic fixtures; no real tracks or model output are shown.",
+   "gallery_note": "Captured from the live JukeBox app through the desktop shell. The public API returned 401 without a suite-auth session, so health, job and audio responses were supplied as labelled synthetic fixtures through the app’s real fetch/render path. The capture session removed the page CSP so synthetic WAV audio could play; in the live deployment the CSP blocks blob media (documented below).",
+   "route_note": "All seven audited JukeBox routes are listed below. The audit found no additional app-related route paths; inclusion does not imply anonymous access."
   },
   {
    "number": 79,
