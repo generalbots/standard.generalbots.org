@@ -8950,154 +8950,187 @@
    "route": "/suite/banking/banking.html",
    "keyboard": [
     {
+     "keys": "G then T",
+     "action": "Documented “Go to Transactions” — no keydown handler."
+    },
+    {
+     "keys": "G then R",
+     "action": "Documented “Go to Reconciliation” — not wired."
+    },
+    {
+     "keys": "G then P",
+     "action": "Documented “Go to Platforms” — not wired."
+    },
+    {
      "keys": "A",
-     "action": "Auto-match all"
+     "action": "Documented “Auto-match all” — not wired."
     },
     {
      "keys": "M",
-     "action": "Manual match selected"
+     "action": "Documented “Manual match selected” — not wired."
     },
     {
      "keys": "/",
-     "action": "Focus search"
+     "action": "Documented “Focus search” — not wired."
     },
     {
      "keys": "Ctrl+F",
-     "action": "Advanced filter"
+     "action": "Documented “Advanced filter” — not wired."
     },
     {
      "keys": "Esc",
-     "action": "Close details"
+     "action": "Documented “Close details” — not wired; there is no detail panel."
     }
    ],
-   "phone": "",
+   "phone": "At 360 px the eight tabs overlap each other, Refresh clips at the right edge and the transactions table extends beyond the window so Platform, Status, Reconciled and Actions are not visible. Summary cards stack in one column. There is no document-level horizontal scroll; the app clips internally.",
    "description": "Banking reconciliation and financial operations.",
    "features": [
     {
      "name": "List",
-     "description": "View all transactions",
+     "description": "The Transactions tab renders date, description, amount, platform, matched/unmatched, reconciliation status and View for ten synthetic rows, plus five list summary cards.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "transactions"
     },
     {
      "name": "Filter",
-     "description": "By date, amount, status, or type",
+     "description": "A Last 7/30/90 days, MTD, YTD date select is present but has no change handler; there are no status or type filters. The filter capability is not wired.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "transactions"
     },
     {
      "name": "Search",
-     "description": "Full-text search across fields",
+     "description": "Typing in the search box filters the table client-side across description, platform and date. Five of ten rows remain for “invoice”; the five summary cards stay global.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "transactions"
     },
     {
      "name": "Sort",
-     "description": "Order by any column",
+     "description": "Table headers are static text with no sort handler or aria-sort; ordering cannot be changed from the UI.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "transactions"
     },
     {
      "name": "Details",
-     "description": "View transaction details",
+     "description": "View calls BankingApp.viewTransaction(), which only raises a toast with the transaction id and description. No detail panel or drawer exists.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "transactions"
     },
     {
      "name": "Connect",
-     "description": "Link banking accounts",
+     "description": "No Connect action is present. Platforms shows existing cards only; there is no provider picker or OAuth/credential flow.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "connections"
     },
     {
      "name": "Configure",
-     "description": "Set import rules",
+     "description": "Settings exposes tolerance, date window, auto-approve threshold, notify flag and webhook. There is no provider-specific import-rule editor; form inputs render unstyled.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "connections"
     },
     {
      "name": "Sync",
-     "description": "Manual data synchronization",
+     "description": "Sync Now exists on each platform card and Sync all on Accounts. The endpoints answer 401; no sync was executed.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "connections"
     },
     {
      "name": "Status",
-     "description": "Monitor connection health",
+     "description": "Platform cards show CONNECTED or DEGRADED badges plus last sync, order count, revenue and pending orders.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "connections"
     },
     {
      "name": "Disconnect",
-     "description": "Remove platform connection",
+     "description": "No Disconnect action is present on platform or account cards.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "connections"
     },
     {
      "name": "Auto-Match",
-     "description": "AI-powered transaction matching",
+     "description": "An Auto-Match button posts to /api/banking/reconcile. The endpoint answers 401; no run was executed and Last run stays “--”.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "reconcile"
     },
     {
      "name": "Manual Match",
-     "description": "Override or confirm matches",
+     "description": "Manual Match requires one selected item from each side, but both panels render the same reconcile-pairs array, so the two sides are not independent.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "reconcile"
     },
     {
      "name": "Rules",
-     "description": "Define matching rules",
+     "description": "Settings exposes tolerance, date window, auto-approve and notification rules. Save/reset answer 401 and the inputs render without the shared form styling.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "reconcile"
     },
     {
      "name": "Exceptions",
-     "description": "Handle unmatched transactions",
+     "description": "Unmatched transactions and 4 unmatched pairs render, but there is no exception queue, reason capture or resolution workflow.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "reconcile"
     },
     {
      "name": "History",
-     "description": "View reconciliation history",
+     "description": "No reconciliation-history view exists; the screen only shows a static Last run field.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "reconcile"
     },
     {
      "name": "Exact Match",
-     "description": "Amount and reference match",
+     "description": "Documented as a matching rule type. No per-rule editor or visible exact-match outcome exists; only the tolerance field is configurable.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "matching"
     },
     {
      "name": "Fuzzy Match",
-     "description": "Similar amount with tolerance",
+     "description": "Documented as a matching rule type. The tolerance-in-cents setting is the only related control; no fuzzy rule editor exists.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "matching"
     },
     {
      "name": "Date Range",
-     "description": "Match within time window",
+     "description": "Documented as a matching rule type. The date-window setting exists, but no per-rule date-range editor or result view exists.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "matching"
     },
     {
      "name": "Reference",
-     "description": "Match by invoice or reference",
+     "description": "Documented as a matching rule type. No reference-matching rule editor or result view exists.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "matching"
     },
     {
      "name": "Manual",
-     "description": "User-assigned matches",
+     "description": "Documented as user-assigned matches. Manual Match exists, but both sides use the same item list and the call answers 401.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/banking.md"
+     "evidence": "botbook/src/07-user-interface/apps/banking.md",
+     "group": "matching"
     }
    ],
    "routes": [
     {
      "methods": [
-      "GET"
+      "GET",
+      "POST"
      ],
      "path": "/api/banking/accounts",
      "sources": [
@@ -9155,7 +9188,8 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "PUT"
      ],
      "path": "/api/banking/settings",
      "sources": [
@@ -9164,7 +9198,8 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "POST"
      ],
      "path": "/api/banking/statements",
      "sources": [
@@ -9182,7 +9217,8 @@
     },
     {
      "methods": [
-      "GET"
+      "GET",
+      "POST"
      ],
      "path": "/api/banking/transactions",
      "sources": [
@@ -9305,27 +9341,37 @@
    ],
    "workflows": [
     {
-     "title": "Primary job — Banking",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **List, Filter, Search, Sort** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "List, search and filter transactions",
+     "body": "Open Banking through the desktop shell. **Observed 2026-12-06:** ten synthetic transactions rendered with signed amounts, platform, Matched/Unmatched and Reconciled/Pending; five summary cards and the top stats rendered. Typing “invoice” reduced the table to five rows, but the summary cards stayed global; the date select had no handler and no sort control exists."
     },
     {
-     "title": "Interoperability — Configure",
-     "body": "precondition: use only non-sensitive fixtures and configure any required provider first. Demonstrate **Configure** end to end and inspect the resulting file, record, share, deployment or response. Evidence: botbook/src/07-user-interface/apps/banking.md. Expected: the output is real and usable; a simulated/local preview is labeled as such."
+     "title": "Review a platform connection",
+     "body": "Open Platforms. **Observed 2026-12-06:** Stripe and PIX rendered Connected, Shopify Degraded, with last sync, order count, revenue and pending orders. Only Sync Now and View Orders were available; no Connect, Configure or Disconnect action exists. The Transactions chip kept the active fill."
     },
     {
-     "title": "Failure and permission path",
-     "body": "repeat the primary action with a missing prerequisite or insufficient permission, then retry with the prerequisite restored. Expected: a useful error/recovery state and no silent success claim."
+     "title": "Run or review reconciliation",
+     "body": "Open Reconciliation. **Observed 2026-12-06:** Auto-Match and Manual Match rendered above two four-item panels, but both panels showed the same reconcile-pairs array. Last run stayed “--”; no auto-match or manual match was executed because the endpoints answer 401."
     },
     {
-     "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "title": "Settings, failure, keyboard and responsive pass",
+     "body": "Open Settings and read the 360 px state. **Observed 2026-12-06:** tolerance 1, date window 3, auto-approve 500, notify checked and a webhook value loaded into an unstyled form; Save/Reset answer 401. No keyboard shortcuts are wired; at 360 px tabs overlap, Refresh clips and the table drops columns."
     }
    ],
    "trust": [
-    "**Support honesty:** Banking is **Preview · ALPHA chip**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**Preview, not GA:** the registry and BotBook both mark Banking as Preview — the registry adds the ALPHA chip. The page keeps the Preview · ALPHA state and does not promote the documented rows.",
+    "**Authenticated APIs answer 401 (2026-12-06):** /api/banking/transactions, /platforms, /stats, /reconcile/pairs and /settings all returned 401. All rows, pairs, platform cards, stats and settings are labelled synthetic; no sync, match, report or settings change was executed.",
+    "**Top stat cards are unstyled.** The five Total in/Total out/Net/Pending reconcile/Match rate cards render as plain text lines because banking.css has no .banking-stats/.banking-stat-card rules; the five list summary cards are styled.",
+    "**Search filters rows but not summaries.** The search box filters the table client-side, but the five summary cards keep the unfiltered totals. The Last 7/30/90 days select has no change handler, and there are no status or type filters.",
+    "**No sort and no detail view.** Table headers are static, with no sort handler or aria-sort. View only raises a toast with the id and description; no detail panel exists.",
+    "**Reconciliation sides share one list.** renderReconcile() renders the same reconcile-pairs array into both Bank Statements and Platform Orders, so the two sides are not independent and Manual Match cannot pair distinct records.",
+    "**Connect and Disconnect have no UI.** Platform cards expose only Sync Now and View Orders; there is no connect, configure, credential or disconnect action, so those capability rows are not represented.",
+    "**Settings inputs are unstyled.** The reconciliation-rules form renders labels and raw values without the shared form styling; Save and Reset answer 401.",
+    "**Matching rules are only partly configurable.** Settings exposes tolerance, date window, auto-approve, notifications and webhook; there is no editor for exact, fuzzy, reference or manual rule types, and no rule-result view.",
+    "**Tab active state can lag.** Switching to Platforms changed the panel but the Transactions chip kept the active fill in the capture; Settings did move the fill.",
+    "**Keyboard shortcuts are documented but not wired.** No banking module registers a keydown handler for G+T, G+R, G+P, A, M, /, Ctrl+F or Esc.",
+    "**The route map differs from BotBook.** BotBook lists transactions/:id, platforms POST, /reconciliation and /reconciliation/run, /reconciliation/match, reports/:id/download and report scheduling; the Rust registrations use reconcile/pairs, reconcile/match, reports/generate and no transaction-detail route.",
+    "**360 px clipping:** the eight tabs overlap, Refresh clips and the table hides Platform/Status/Actions. Summary cards stack and there is no document-level horizontal scroll.",
+    "**Integration claims stay bounded.** Chat reconciliation queries, Billing and Analytics links are documented but were not exercised against live data."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/banking.md",
@@ -9352,7 +9398,61 @@
    ],
    "partial_count": 0,
    "shipped_count": 20,
-   "overview": "Banking is a financial reconciliation system within General Bots Suite. Connect to banking platforms, import transactions, match them with internal records, and generate reconciliation reports. Banking automates the matching process while providing manual override for complex cases."
+   "overview": "Banking is a financial reconciliation system within General Bots Suite. Connect to banking platforms, import transactions, match them with internal records, and generate reconciliation reports. Banking automates the matching process while providing manual override for complex cases. Transactions carry a date, description, signed amount, platform, matched/unmatched state and reconciliation status. Platforms expose connection health, last sync, order count, revenue and pending orders. Reconciliation compares bank statements with platform orders and supports auto-match or a manual pair selected from each side. Reports cover summary, detailed, discrepancies, export and scheduling; matching rules cover exact, fuzzy, date-range, reference and manual matches. The window has Transactions, Accounts, Platforms, Reconciliation, PIX & Transfers, Statements, Reports and Settings tabs, a global search and date range, five top-line stats and five list summary cards. Banking is also reachable through chat for unmatched-transaction queries and reconciliation runs.",
+   "groups": [
+    {
+     "id": "transactions",
+     "title": "Transaction work"
+    },
+    {
+     "id": "connections",
+     "title": "Platform connections"
+    },
+    {
+     "id": "reconcile",
+     "title": "Reconciliation"
+    },
+    {
+     "id": "matching",
+     "title": "Matching rules"
+    }
+   ],
+   "hero_image": "/img/apps/banking/banking-transactions.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/banking/banking-transactions.webp",
+     "caption": "Transactions (dark): ten synthetic rows with date, description, signed amount, platform, Matched/Unmatched and Reconciled/Pending, plus five list summary cards and the global search/date controls.",
+     "alt": "Banking transactions table with ten synthetic rows"
+    },
+    {
+     "image": "/img/apps/banking/banking-search.webp",
+     "caption": "Search (light): typing “invoice” filters the table to five rows. The five summary cards stay at the unfiltered totals, and the date select is not wired.",
+     "alt": "Banking transaction search filtered to invoice rows"
+    },
+    {
+     "image": "/img/apps/banking/banking-reconcile.webp",
+     "caption": "Reconciliation (dark): Auto-Match and Manual Match above two panels of four synthetic unmatched items. Both panels render the same reconcile-pairs array.",
+     "alt": "Banking reconciliation panels with unmatched items"
+    },
+    {
+     "image": "/img/apps/banking/banking-platforms.webp",
+     "caption": "Platforms (light): Stripe, PIX and Shopify cards with Connected/Degraded status, last sync, order count, revenue and pending orders. Only Sync Now and View Orders are available.",
+     "alt": "Banking platform connection cards"
+    },
+    {
+     "image": "/img/apps/banking/banking-settings.webp",
+     "caption": "Settings (light): reconciliation rules for tolerance, date window, auto-approve, notifications and webhook. Inputs render unstyled and Save/Reset answer 401.",
+     "alt": "Banking reconciliation settings form"
+    },
+    {
+     "image": "/img/apps/banking/banking-mobile-360.webp",
+     "caption": "360 px viewport: the eight tabs overlap, Refresh clips and the table drops Platform/Status/Actions while summary cards stack.",
+     "alt": "Banking at a 360 pixel viewport with overlapping tabs"
+    }
+   ],
+   "screens_lead": "Six states from the shipped Banking window: transactions, search, reconciliation, platforms, settings and the 360 px layout. Transaction rows, pairs, platform cards, stats and settings are labelled synthetic API responses; no sync, match, report or settings change was executed.",
+   "gallery_note": "Captured from the live Banking app through the desktop shell with Preview mode enabled. The authenticated /api/banking/* endpoints answer 401, so the captures intercept them with labelled synthetic JSON and the app's own renderers produce the table, cards and panels.",
+   "route_note": "All 22 /api/banking route paths are published below (26 method+path registrations) after checking botbanking/src/routes.rs. Every endpoint answers 401. BotBook’s transactions/:id, platforms POST, /reconciliation aliases and reports/:id/download are not registered under those names."
   },
   {
    "number": 105,
