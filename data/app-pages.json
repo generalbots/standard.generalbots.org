@@ -18149,128 +18149,148 @@
      "action": "Close current analysis"
     }
    ],
-   "phone": "",
+   "phone": "At 360 px the tab strip, upload area, result list and history panel stack in one column without document-level horizontal scrolling. Analysis still needs an authenticated Vision backend, and the mixed-language labels and fixed upload area affect every viewport.",
    "description": "Computer vision: image analysis, QR codes and video description.",
    "features": [
     {
      "name": "Document Scan",
      "description": "Extract text from scanned documents",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "text"
     },
     {
      "name": "Handwriting",
      "description": "Recognize handwritten text",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "text"
     },
     {
      "name": "Multi-language",
      "description": "Support for multiple languages",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "text"
     },
     {
      "name": "Structured Output",
      "description": "Formatted extraction results",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "text"
     },
     {
      "name": "Identify Objects",
      "description": "Detect and label objects in images",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "objects"
     },
     {
      "name": "Count",
      "description": "Count instances of each object",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "objects"
     },
     {
      "name": "Location",
      "description": "Bounding box coordinates",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "objects"
     },
     {
      "name": "Confidence",
      "description": "Detection confidence scores",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "objects"
     },
     {
      "name": "Assessment",
      "description": "AI-powered damage evaluation",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "damage"
     },
     {
      "name": "Severity",
      "description": "Classify damage severity levels",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "damage"
     },
     {
      "name": "Estimate",
      "description": "Cost estimation for repairs",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "damage"
     },
     {
      "name": "Report",
-     "description": "Generate damage assessment reports",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "description": "Generate damage assessment reports — partial: the damage tab returns structured findings, but no report-generation control or download action was found in the audited window.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "damage"
     },
     {
      "name": "Recognition",
      "description": "Read license plate numbers",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "plates"
     },
     {
      "name": "Database",
-     "description": "Cross-reference with vehicle databases",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "description": "Cross-reference with vehicle databases — partial: plate results can carry vehicle detail, but no database lookup control or connector is exposed in the audited window.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "plates"
     },
     {
      "name": "Country",
-     "description": "Multi-country plate format support",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "description": "Multi-country plate format support — partial: country/format appears in synthetic result detail, but no country selector or client-side format validation was found.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "plates"
     },
     {
      "name": "History",
      "description": "Track recognized plates over time",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "plates"
     },
     {
      "name": "Browse",
      "description": "View all past analyses",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "history"
     },
     {
      "name": "Search",
-     "description": "Search by analysis type or result",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "description": "Search by analysis type or result — partial: the history panel lists past analyses but has no search field or result filter.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "history"
     },
     {
      "name": "Export",
-     "description": "Export analysis results",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "description": "Export analysis results — partial: no export button or download route is exposed in the audited window; the API map documents the route separately.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "history"
     },
     {
      "name": "Share",
-     "description": "Share results with team",
-     "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/vision.md"
+     "description": "Share results with team — partial: no share control is present in the audited window; team access remains an API/assistant concern.",
+     "status": "partial",
+     "evidence": "botbook/src/07-user-interface/apps/vision.md",
+     "group": "history"
     }
    ],
    "routes": [
@@ -18337,27 +18357,30 @@
    ],
    "workflows": [
     {
-     "title": "Primary job — Vision",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Document Scan, Handwriting, Multi-language, Structured Output** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Primary job — OCR and structured output",
+     "body": "Open Vision through the desktop shell, keep the OCR tab, click the upload area and choose an image. The window posts `image_url` and `kind` to `/api/vision/analyze`, then renders each returned item with a label, confidence bar and optional detail; the history panel reloads. **Observed 2026-12-05:** with synthetic OCR results the four items — printed invoice lines, a handwritten note and a Spanish/English result — rendered with confidence bars. The live unauthenticated request returns 401."
     },
     {
-     "title": "Interoperability — Report",
-     "body": "precondition: use only non-sensitive fixtures and configure any required provider first. Demonstrate **Report** end to end and inspect the resulting file, record, share, deployment or response. Evidence: botbook/src/07-user-interface/apps/vision.md. Expected: the output is real and usable; a simulated/local preview is labeled as such."
+     "title": "Secondary jobs — objects, damage and plates",
+     "body": "Switch to the object, damage or plate tab and upload another image. The same analyze endpoint receives the new `kind`; results are rendered by the same list component. Object rows show bounding-box JSON and confidence, damage rows show severity/estimate detail, and plate rows show country and sighting history. **Observed 2026-12-05:** each tab rendered its synthetic result set without a reload."
     },
     {
      "title": "Failure and permission path",
-     "body": "repeat the primary action with a missing prerequisite or insufficient permission, then retry with the prerequisite restored. Expected: a useful error/recovery state and no silent success claim."
+     "body": "Open Vision without a suite-auth session. The history panel shows “Could not load history”, and an upload produces an analysis error rather than a silent success. Restoring authentication and the model backend is the documented recovery; no client-side fallback claims to analyze the image."
     },
     {
      "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "body": "Repeat the OCR flow at 1440 px and 360 px. The result and history columns stack at 360 px without document-level horizontal scrolling. The German and Russian marketing pages translate the gallery, groups, partials and phone copy; the shipped app surface itself still mixes English and Portuguese labels, which is recorded as a limitation rather than claimed as complete localization."
     }
    ],
    "trust": [
-    "**Support honesty:** Vision is **Preview · ALPHA chip**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Verification limit:** the extraction marks rows as documented shipped, but closure still requires browser evidence and current route/UI verification. Do not turn “documented” into a benchmark or certification claim.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**Live API evidence (2026-12-05):** the Vision window opened in the desktop shell, but `GET /api/vision/history` returned 401 and rendered “Could not load history”; `POST /api/vision/analyze` is likewise auth-gated. The gallery states use the shipped renderers with labelled synthetic results; real OCR, object, damage and plate accuracy still need signed-in UAT.",
+    "**Mixed-language runtime labels (2026-12-05):** the shipped window renders “Image Recognition”, “License Plate Recognition” and the upload hint in English, while the tabs read “Detecção de Objetos”, “Análise de Danos”, and the panels read “Histórico”, “Resultados” and “Suporta JPG, PNG, WEBP”. The page does not claim a complete localized app surface; the marketing-site catalogs are separate.",
+    "**Keyboard shortcuts are documented, not implemented:** BotBook lists eight Ctrl shortcuts, but the audited `vision.js` has no `keydown` handler and browser testing confirmed they do not fire. Only native Tab/Enter activation of the visible controls works. The shortcut table is preserved as a documented expectation, not a verified feature.",
+    "**Missing UI for six documented rows:** Report, Database, Country, Search, Export and Share have no control in the audited window; they remain Partial. The API map documents the underlying routes without treating them as user-visible features.",
+    "**Theme evidence:** the suite identity theme is light and the Vision surface stays white under requested dark identifiers, so no genuine dark app state exists and none is fabricated. The marketing page itself renders under a dark colour-scheme preference.",
+    "**Support honesty:** Vision is **Preview · ALPHA chip**. Preview/Alpha is not GA, and a Supported-style badge would not prove every documented row works in every edition or deployment.",
+    "**Evidence safety:** the captures use synthetic invoice, street, damage and plate results. No real images, documents, plates, organization names or personal data are shown."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/vision.md",
@@ -18373,8 +18396,8 @@
     "Azure AI Vision",
     "Rekognition"
    ],
-   "hero_title": "Upload an image, get structured answers.",
-   "lead": "Vision is computer vision: image analysis, QR codes and video description.",
+   "hero_title": "Turn an image into a structured answer.",
+   "lead": "Vision analyzes images inside the suite: OCR for documents and handwriting, object detection, damage assessment and license-plate recognition, with analysis history.",
    "related": [
     "video",
     "photos",
@@ -18382,13 +18405,66 @@
     "research"
    ],
    "audiences": [
-    "Operations teams",
-    "AI builders",
-    "IT and security owners"
+    "Document and invoice teams",
+    "Security and fleet operators",
+    "Developers integrating vision APIs"
    ],
    "partial_count": 0,
    "shipped_count": 20,
-   "overview": "Vision leverages AI models to analyze images for text extraction, object identification, damage assessment, and license plate recognition. Upload images and receive instant, structured analysis results with full history tracking."
+   "overview": "Vision is the suite’s image-analysis surface. An image is uploaded in the desktop window, the active tab selects the analysis kind (OCR, object detection, damage analysis or license plates), and the result is rendered as a labelled list with confidence scores and structured details such as bounding boxes, severity and repair estimates. Analysis runs through the Vision API and model backend; the window itself is a thin client that posts the image and displays what the service returns. Past analyses appear in the history panel, which is the persistence layer a returning user sees. The app fits where a document, a street scene, a damaged asset or a vehicle plate needs to become structured data that the assistant or a downstream workflow can act on. Model quality, language coverage and damage estimates depend on the deployed backend, not on the window.",
+   "groups": [
+    {
+     "id": "text",
+     "title": "Text extraction"
+    },
+    {
+     "id": "objects",
+     "title": "Object detection"
+    },
+    {
+     "id": "damage",
+     "title": "Damage analysis"
+    },
+    {
+     "id": "plates",
+     "title": "License plates"
+    },
+    {
+     "id": "history",
+     "title": "History and sharing"
+    }
+   ],
+   "hero_image": "/img/apps/vision/vision-ocr.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/vision/vision-ocr.webp",
+     "caption": "OCR tab: extracted invoice lines, a handwritten note and a Spanish/English result, each with a confidence bar, plus analysis history.",
+     "alt": "Vision OCR results with handwritten and multi-language text and confidence bars"
+    },
+    {
+     "image": "/img/apps/vision/vision-objects.webp",
+     "caption": "Object detection for a street scene: Car, Person, Traffic Light and Building with bounding-box details and confidences.",
+     "alt": "Vision object detection results with bounding boxes and confidence scores"
+    },
+    {
+     "image": "/img/apps/vision/vision-damage.webp",
+     "caption": "Damage analysis: dent and cracked-headlight findings with severity and repair estimate.",
+     "alt": "Vision damage analysis results with severity and repair estimates"
+    },
+    {
+     "image": "/img/apps/vision/vision-plates.webp",
+     "caption": "License-plate recognition: US and EU plates with country, vehicle detail and sighting history.",
+     "alt": "Vision license plate recognition results for US and EU plates"
+    },
+    {
+     "image": "/img/apps/vision/vision-mobile-360.webp",
+     "caption": "360 px reflow: tabs, upload area, OCR results and history stack in one column.",
+     "alt": "Vision OCR results at a 360 pixel viewport"
+    }
+   ],
+   "screens_lead": "Five states from the shipped Vision window: OCR with handwriting and multi-language results, object detection, damage analysis, license-plate recognition and the 360 px reflow. Results are labelled synthetic fixtures; no real images or personal data are shown.",
+   "gallery_note": "Captured from the live Vision app through the desktop shell. The public API returned 401 without a suite-auth session, so analyze and history responses were supplied as labelled synthetic fixtures through the app’s real fetch/render path. The shipped window also mixes English and Portuguese labels; that is shown as-is and recorded under limits.",
+   "route_note": "All six audited Vision routes are listed below. The audit found no additional app-related route paths; inclusion does not imply anonymous access."
   },
   {
    "number": 80,
