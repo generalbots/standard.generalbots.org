@@ -340,7 +340,7 @@ function page(app) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.min.css?v=8">
 <link rel="stylesheet" href="/css/design-system.css">
-<link rel="stylesheet" href="/css/app-page.css?v=3">
+<link rel="stylesheet" href="/css/app-page.css?v=4">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
 <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/${app.id}/">
 ${LANGS.filter((l) => l !== 'pt' || true).map((l) => `<link rel="alternate" hreflang="${l}" href="https://standard.generalbots.org/${l}/${app.id}/">`).join('\n')}
@@ -604,7 +604,7 @@ function directoryPage() {
 <link rel="icon" type="image/svg+xml" href="/logo.svg">
 <link rel="stylesheet" href="/css/site.min.css?v=8">
 <link rel="stylesheet" href="/css/design-system.css">
-<link rel="stylesheet" href="/css/app-page.css?v=3">
+<link rel="stylesheet" href="/css/app-page.css?v=4">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
 </head>
 <body class="app-page">
