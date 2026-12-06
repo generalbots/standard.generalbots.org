@@ -396,7 +396,7 @@ ${LANGS.filter((l) => l !== 'pt' || true).map((l) => `<link rel="alternate" href
 <main id="main-content">
 <div class="container">
 <nav class="app-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:app_page.breadcrumb">
-<ol><li><a href="/" ${commonAttr('breadcrumb_home')}>${esc(EN['app_page.breadcrumb_home'])}</a></li><li><a href="/apps/" ${commonAttr('breadcrumb_apps')}>${esc(EN['app_page.breadcrumb_apps'])}</a></li><li aria-current="page" data-i18n="apps.${app.id}.title">${esc(app.title)}</li></ol>
+<ol><li><a href="/" ${commonAttr('breadcrumb_home')}>${esc(EN['app_page.breadcrumb_home'])}</a></li><li><a href="/apps/" ${commonAttr('breadcrumb_apps')}>${esc(EN['app_page.breadcrumb_apps'])}</a></li><li aria-current="page">${esc(app.title)}</li></ol>
 </nav>
 </div>
 <header class="app-hero">
@@ -501,7 +501,7 @@ ${workflows.map((w, i) => {
 <div class="app-related">${related.map((r) => {
   const summary = publicCopy(r.lead, `${r.title} is part of the General Bots suite.`);
   const rk = add(`apppages.${r.id}.card_summary`, summary);
-  return `<a href="/${r.id}/"><h3 data-i18n="apps.${r.id}.title">${esc(r.title)}</h3><p data-i18n="${rk}">${esc(summary)}</p></a>`;
+  return `<a href="/${r.id}/"><h3>${esc(r.title)}</h3><p data-i18n="${rk}">${esc(summary)}</p></a>`;
 }).join('')}</div>
 </div>
 </section>
