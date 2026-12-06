@@ -275,7 +275,7 @@
   color: var(--id-ink);
   font-size: .88rem;
   line-height: 1.4;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .app-toc {
@@ -1004,6 +1004,22 @@
     grid-template-columns: 34px minmax(0, 1fr);
     gap: 10px;
     padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-fact {
+    padding: 14px 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--id-line);
+  }
+
+  .app-fact:last-child {
+    border-bottom: 0;
   }
 }
 
