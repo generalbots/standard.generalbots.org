@@ -16115,183 +16115,237 @@
    "status": "Supported",
    "owner": "office",
    "route": "/suite/docs/docs.html",
-   "keyboard": [],
-   "phone": "",
+   "keyboard": [
+    {
+     "keys": "Ctrl+B",
+     "action": "Bold"
+    },
+    {
+     "keys": "Ctrl+I",
+     "action": "Italic"
+    },
+    {
+     "keys": "Ctrl+U",
+     "action": "Underline"
+    },
+    {
+     "keys": "Ctrl+Z",
+     "action": "Undo"
+    },
+    {
+     "keys": "Ctrl+Y",
+     "action": "Redo"
+    },
+    {
+     "keys": "Ctrl+Alt+T",
+     "action": "Table tools (documented)"
+    }
+   ],
+   "phone": "At 360 px the editor hides the sidebar and compacts the toolbar into three rows; the document body wraps and scrolls without document-level horizontal scrolling. Saving, comments, sharing and export still require an authenticated document role, so the mobile gallery shows layout rather than a persisted edit.",
    "description": "Collaborative document editor with AI assistance.",
    "features": [
     {
      "name": "Formatting",
-     "description": "Rich text with headings, quotes, lists, inline code and links",
+     "description": "Rich text with headings, quotes, lists, inline code and links.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "writing"
     },
     {
      "name": "Large document load path",
-     "description": "An experimental Large document load path workspace previews how big documents are handled in the browser. A generated fixture scales by block count for 5/10/20 MB, and viewport windowing mounts only the visible block range with stable ids and a scoped contenteditable , so the mounted count stays bounded as the…",
+     "description": "Experimental large-document workspace with viewport windowing, incremental saves and a size ceiling; real server limits, compression and measured performance are not implemented.",
      "status": "partial",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "large"
     },
     {
      "name": "Find & Replace",
-     "description": "Search within the document, with regular-expression, formatting and scope options; replace-all is one undoable action",
+     "description": "Search with regular-expression, formatting and scope options; replace-all is one undoable action.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "writing"
     },
     {
      "name": "Navigation pane",
-     "description": "Heading tree with bookmarks and drag-to-reorder, opened from the Navigation pane control",
+     "description": "Heading tree with bookmarks, tabs and drag-to-reorder.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "writing"
     },
     {
      "name": "Quick parts and autotext",
-     "description": "Reusable content blocks with variables and /shortcut expansion",
+     "description": "Reusable content blocks with variables and /shortcut expansion.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "writing"
     },
     {
      "name": "Language tools",
-     "description": "Local-first spelling, style and readability review. Suggestions are accepted individually and reversed with one undo; no document text is sent to a server and AI assistance is off by default",
+     "description": "Local spelling, style and readability review; suggestions are accepted individually and AI is off by default.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "writing"
     },
     {
      "name": "Table editing",
-     "description": "A contextual Table tools toolbar for insert/delete rows and columns, merge/split cells, header toggle, banding, borders/shading, padding, vertical alignment, width/autofit and column sort; text↔table conversion and Ctrl+Alt+T to reopen the tools. Structural edits keep valid table markup and are one undo step. An…",
+     "description": "Contextual table toolbar for rows/columns, merge/split, header, borders, alignment and sort.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "writing"
     },
     {
      "name": "Undo / Redo",
-     "description": "Standard history",
+     "description": "Standard document history.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "writing"
     },
     {
      "name": "Track Changes",
-     "description": "Record edits as suggestions rather than applying them silently. Accepting or rejecting all changes is admin-only: non-admins receive a typed 403 docs acl denied with reason insufficient-role , and an unresolved role is denied as no-identity . The role is resolved by the server from RBAC group membership, never from…",
+     "description": "Record edits as suggestions; accepting or rejecting all changes is admin-only and non-admins receive a typed 403.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "review"
     },
     {
      "name": "Compare Documents",
-     "description": "Diff two documents against each other",
+     "description": "Diff two documents against each other.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "review"
     },
     {
      "name": "Version history",
-     "description": "Browse and restore earlier states",
+     "description": "Browse and restore earlier document states.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "review"
     },
     {
      "name": "Activity log",
-     "description": "What happened to the document, when, and from which address. GET /api/activity rows include a nullable ip taken from the request's peer address; rows written before the field existed return null",
+     "description": "What happened to the document, when, and from which address; the IP field may be null on older rows.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "review"
     },
     {
      "name": "Export",
-     "description": "Toolbar Export menu downloads the active document as .docx , .odt , .pdf , .html , Markdown or plain text; if the document has no stored copy the editor content is exported instead. Every format is authorized against the document's object role before any content is loaded: a caller without sufficient role gets 403…",
+     "description": "Toolbar export to DOCX, ODT, PDF, HTML, Markdown or plain text, authorized per document role.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "large"
     },
     {
      "name": "Table of Contents",
-     "description": "Generated navigation for the document",
+     "description": "Generated navigation for the document.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "structure"
     },
     {
      "name": "Header & Footer",
-     "description": "Page furniture",
+     "description": "Page furniture shared across the document.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "structure"
     },
     {
      "name": "Insert Table / Image",
-     "description": "Structured and visual content",
+     "description": "Structured and visual content insertion.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "structure"
     },
     {
      "name": "Insert Equation",
-     "description": "Equation editor opened from the toolbar's equation button: a symbol palette and six templates (fraction, root, integral, sum, matrix, cases) with a LaTeX-style input and live MathML preview. Equations are inserted inline or as display blocks with an accessible description; display equations are numbered per section…",
+     "description": "Equation editor with six templates, LaTeX-style input and MathML preview; DOCX OMML round-trip, server persistence and print layout are not implemented.",
      "status": "partial",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "structure"
     },
     {
      "name": "Document structure",
-     "description": "The toolbar's Document structure button opens a dialog with four panels. Numbering applies style-bound multilevel numbers (decimal or legal, with restart-per-higher-level and continue-previous options) as in-document attributes. Captions number figures and tables automatically and regenerate a Table of Figures and…",
+     "description": "Numbering, captions, cross-references and field updates; no page model or server-side field resolution.",
      "status": "partial",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "structure"
     },
     {
      "name": "Templates and forms",
-     "description": "A toolbar workspace with four panels. Templates provides a searchable gallery of five built-in documents (blank, formal letter, meeting notes, project report, invoice) with a preview and local insertion. Content controls insert plain-text, dropdown, date, checkbox and repeating-section fields with an inspector for…",
+     "description": "Templates, content controls, mail merge and protect previews; state is local-only and permissions are not server-enforced.",
      "status": "partial",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "structure"
     },
     {
      "name": "Pages and layout (computed)",
-     "description": "An experimental Pages and layout workspace adds a local preview pagination engine. A deterministic pass maps line boxes to pages with y-offsets; editing repaginates while reusing unchanged page boxes. Page setup covers paper size, orientation, margins, gutter, mirrored margins and 1–3 columns, with section breaks that…",
+     "description": "Local pagination preview with page setup, section breaks and computed headers/footers; no real PDF rendering or print-CSS parity.",
      "status": "partial",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "structure"
     },
     {
      "name": "Document model inspector",
-     "description": "An experimental Document model inspector (Ctrl+Alt+M) exposes a local, versioned structured projection of the document: eight typed block kinds and seven inline marks with stable IDs preserved across split/merge/paste and an explicit re-anchor on replace. Every edit goes through a single operation log carrying author…",
+     "description": "Versioned structured projection and operation log; local-only, with no DOCX round-trip or co-editing merge.",
      "status": "partial",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "structure"
     },
     {
      "name": "Insert Footnote / Endnote",
-     "description": "Scholarly referencing",
+     "description": "Scholarly referencing.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "structure"
     },
     {
      "name": "Insert Page Break",
-     "description": "Page control",
+     "description": "Page control.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "structure"
     },
     {
      "name": "From Template",
-     "description": "Start from an existing template",
+     "description": "Start from an existing template.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "structure"
     },
     {
      "name": "Collaborators & follow",
-     "description": "See who is in the document and follow their cursor",
+     "description": "See who is in the document and follow their cursor.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "collab"
     },
     {
      "name": "Comments",
-     "description": "Discussions attached to a position in the text",
+     "description": "Discussions attached to a position in the text.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "collab"
     },
     {
      "name": "Review workflow",
-     "description": "The Review changes toolbar workspace provides in-context change balloons with author, time and insert/delete/format type. Accept or reject each change independently — neighbouring changes are untouched and the action is individually undoable — or act per author. Five view modes cover all markup, simple markup, no…",
+     "description": "Change balloons, per-change accept/reject, suggestion mode and a review dashboard; review state is local-only and permissions are not server-enforced.",
      "status": "partial",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "collab"
     },
     {
      "name": "Presence",
-     "description": "Collaborator indicators when a realtime collaboration endpoint is configured; the shipped server exposes REST presence/comments and no /ws/{app} collaboration socket, so the editor reports offline instead of retrying a missing route",
+     "description": "Collaborator indicators when a realtime endpoint is configured; the shipped server exposes REST presence but no collaboration socket, so the editor reports offline.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "collab"
     },
     {
      "name": "Sharing",
-     "description": "The Share control opens the shared access dialog (people grants, public links, ownership transfer). A public link is read-only by design:",
+     "description": "Share dialog with people grants, read-only public links and ownership transfer; public links cannot write.",
      "status": "shipped",
-     "evidence": "botbook/src/07-user-interface/apps/docs.md"
+     "evidence": "botbook/src/07-user-interface/apps/docs.md",
+     "group": "collab"
     }
    ],
    "routes": [
@@ -16550,27 +16604,30 @@
    ],
    "workflows": [
     {
-     "title": "Primary job — Docs",
-     "body": "open the app through the desktop shell (never the fragment directly), establish a synthetic test record/session, then exercise **Formatting, Find & Replace, Navigation pane, Quick parts and autotext** in a logical sequence. Expected: each action has visible success/failure feedback and survives reload only where the implementation says it is persisted."
+     "title": "Primary job — write and format a document",
+     "body": "Open Docs through the desktop shell and edit the body with the paragraph-style, font, size, bold/italic/underline, colour, alignment, list, insert and table controls. **Observed 2026-12-06:** the editor rendered a synthetic brief with headings, list, quote, table, links and code, and Ctrl+B bolded a selection. Saving is blocked by the anonymous read-only session."
     },
     {
-     "title": "Interoperability — Activity log",
-     "body": "precondition: use only non-sensitive fixtures and configure any required provider first. Demonstrate **Activity log** end to end and inspect the resulting file, record, share, deployment or response. Evidence: botbook/src/07-user-interface/apps/docs.md. Expected: the output is real and usable; a simulated/local preview is labeled as such."
+     "title": "Find, navigate and reuse content",
+     "body": "Use the Find and replace control for regex/formatting/scope searches and a one-undo replace-all; open the Navigation pane for the heading tree, bookmarks and drag-to-reorder; open Content library for /shortcut quick parts. **Observed 2026-12-06:** all three dialogs/panels rendered with the synthetic document; replacements, reordering and insertion were not applied."
     },
     {
-     "title": "Boundary proof",
-     "body": "exercise **Large document load path** and capture its actual Partial/local/experimental behavior. Expected: the public page states the same boundary and does not show an idealized success that the build cannot reproduce."
+     "title": "Comments and sharing",
+     "body": "Select the Comments control for the thread rail and composer, or Share for grants and public links. **Observed 2026-12-06:** the comments rail rendered its tabs and composer but reported 401; the share dialog did not open in the anonymous session. Neither path wrote data."
     },
     {
-     "title": "Responsive and localized pass",
-     "body": "repeat the primary flow at 360 px and at desktop width, in dark and light themes and at least two non-English locales. Expected: no raw keys, clipped controls, document-level horizontal scrolling or untranslated captions."
+     "title": "Boundary and responsive pass",
+     "body": "Open the experimental workspaces (large document, equations, structure, templates/forms, pages, model inspector, review) and read their local-only banners. At 360 px the toolbar compacts and the sidebar hides without document overflow. German and Russian marketing pages translate the gallery, groups, partials and phone copy; the editor is English in the audited session."
     }
    ],
    "trust": [
-    "**Support honesty:** Docs is **Supported**. Preview/Alpha is not GA, and a Supported badge does not prove every documented row works in every edition or deployment.",
-    "**Partial features:** explicitly cover Large document load path, Insert Equation, Document structure, Templates and forms, Pages and layout (computed), Document model inspector, Review workflow. Explain local-only/experimental/not-implemented aspects from their evidence instead of hiding them or calling them enterprise-complete.",
-    "**Comparison discipline:** competitor names identify evaluation alternatives only. No “best,” “#1,” “cheaper,” “faster,” customer, SLA, uptime, performance or security-certification statement without independently verifiable evidence and date/scope.",
-    "**Evidence safety:** use synthetic records and mask organization names, email addresses, tokens, object-storage paths and personal data. SVG illustrations must be labeled as illustrations, never as real suite captures."
+    "**Anonymous sessions are read-only (2026-12-06):** the Docs window opened and rendered the toolbar and editor, but every save reported “You do not have permission to edit this document.” and the comments panel returned 401. The gallery document is synthetic content injected into the shipped editor; no save, comment or share was written.",
+    "**Share and export were not exercised:** the Share control and `openDocShare()` exist, but the share dialog did not open without auth; the export control was not reachable in the audited toolbar width. Both remain unverified end-to-end despite their documented behavior.",
+    "**Seven local-only workspaces:** Large document load path, Insert Equation, Document structure, Templates and forms, Pages and layout, Document model inspector and Review workflow keep state in document-scoped browser storage and are labelled Partial. Real DOCX/ODT round-trip, server persistence, irreversible redaction/signing and server-enforced permissions are not implemented.",
+    "**Presence has no socket:** the shipped server exposes REST presence/comments but no `/ws/{app}` collaboration socket, so the editor reports offline rather than retrying a missing route. The page does not claim live co-editing.",
+    "**Sharing is read-only by design:** a public link is resolved by token on the server, returns `read_only: true` and withholds editable source from viewers; expired, revoked and unknown tokens all answer 404.",
+    "**Status discrepancy:** the registry ownership matrix marks Docs **Supported**, while `botbook/src/07-user-interface/apps/docs.md` labels it 🟡 PREVIEW — IN TEST and says it is not part of the supported surface. The hero shows the registry state and the BotBook label is preserved.",
+    "**Evidence safety:** the captures use a synthetic product brief and synthetic content-library entries. No real documents, authors, comments or organization data are shown."
    ],
    "evidence": [
     "botbook/src/07-user-interface/apps/docs.md",
@@ -16582,8 +16639,8 @@
     "Microsoft Word",
     "Notion"
    ],
-   "hero_title": "Docs inside one governed workspace.",
-   "lead": "Docs is the suite's collaborative document editor: rich text, comments, tracked changes and a read-only shared-link view.",
+   "hero_title": "A rich editor with review, sharing and a source-backed boundary.",
+   "lead": "Docs is the suite’s collaborative document editor: rich text and tables, find/replace, navigation, comments, tracked changes, version history, sharing and multi-format export.",
    "related": [
     "drive",
     "paper",
@@ -16597,7 +16654,65 @@
    ],
    "partial_count": 7,
    "shipped_count": 22,
-   "overview": "Collaborative document editor with AI assistance"
+   "overview": "Docs is a browser document editor with a full formatting toolbar, an outline/navigation rail, find & replace, tables, comments, tracked changes and version history. Documents are edited as rich HTML and saved through the Docs API, which enforces document roles for read, write, export and sharing. The editor also carries several experimental local workspaces for large documents, equations, document structure, templates/forms, computed pages, a structured model inspector and a review dashboard. Those workspaces keep their state in document-scoped browser storage and are explicitly labelled local-only. Sharing uses people grants and read-only public links resolved by token on the server; the viewer link never receives editable source. Presence expects a realtime collaboration endpoint that the shipped server does not expose, so the editor reports offline rather than retrying a missing socket.",
+   "groups": [
+    {
+     "id": "writing",
+     "title": "Writing and editing"
+    },
+    {
+     "id": "review",
+     "title": "Review and history"
+    },
+    {
+     "id": "structure",
+     "title": "Structure and content"
+    },
+    {
+     "id": "collab",
+     "title": "Collaboration"
+    },
+    {
+     "id": "large",
+     "title": "Large documents and export"
+    }
+   ],
+   "hero_image": "/img/apps/docs/docs-editor.webp",
+   "gallery": [
+    {
+     "image": "/img/apps/docs/docs-editor.webp",
+     "caption": "Editor: title, two-row formatting toolbar, Files/Panels rail and a synthetic brief with headings, list, quote, table, links and inline code.",
+     "alt": "Docs editor with a rich formatted document and toolbar"
+    },
+    {
+     "image": "/img/apps/docs/docs-find.webp",
+     "caption": "Find and replace: find/replace fields, regular-expression/whole-word/match-case options, style/scope selectors and Preview/Replace all/Undo.",
+     "alt": "Docs find and replace dialog"
+    },
+    {
+     "image": "/img/apps/docs/docs-nav.webp",
+     "caption": "Navigation pane: heading tree, Pages/Results/Comments/Bookmarks tabs and drag-to-reorder outline.",
+     "alt": "Docs navigation pane with heading outline"
+    },
+    {
+     "image": "/img/apps/docs/docs-quickparts.webp",
+     "caption": "Content library: Liability clause /liability and Signature block /signature with Insert a copy, Insert and link and Edit.",
+     "alt": "Docs content library quick parts dialog"
+    },
+    {
+     "image": "/img/apps/docs/docs-comments.webp",
+     "caption": "Comments panel in the anonymous session: Open/All/Resolved tabs and “Failed to load comments: Request failed (401)” with the Post composer.",
+     "alt": "Docs comments panel showing a 401 error"
+    },
+    {
+     "image": "/img/apps/docs/docs-mobile-360.webp",
+     "caption": "360 px editor: compact three-row toolbar, hidden sidebar and the document body without document-level horizontal scrolling.",
+     "alt": "Docs editor at a 360 pixel viewport"
+    }
+   ],
+   "screens_lead": "Six states from the shipped Docs window: the rich editor, Find and replace, Navigation pane, Content library, the comments 401 state and the 360 px editor. The document text is a labelled synthetic brief; no real documents or comments are shown.",
+   "gallery_note": "Captured from the live Docs app through the desktop shell. The anonymous session is read-only: saving reports “You do not have permission to edit this document.” and the comments endpoint returns 401. The document body is a synthetic brief injected into the shipped editor for the gallery; toolbar, dialogs and panels are the real shipped UI.",
+   "route_note": "24 representative routes are shown below. The audit found 68 app-related route paths; the remaining 44 are covered by the named docs modules and the generated API reference. Inclusion does not imply anonymous access."
   },
   {
    "number": 85,
