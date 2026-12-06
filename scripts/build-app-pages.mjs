@@ -373,7 +373,7 @@ function page(app) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.min.css?v=8">
 <link rel="stylesheet" href="/css/design-system.css">
-<link rel="stylesheet" href="/css/app-page.css?v=5">
+<link rel="stylesheet" href="/css/app-page.css?v=6">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
 <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/${app.id}/">
 ${LANGS.filter((l) => l !== 'pt' || true).map((l) => `<link rel="alternate" hreflang="${l}" href="https://standard.generalbots.org/${l}/${app.id}/">`).join('\n')}
@@ -420,7 +420,7 @@ ${app.status.startsWith('Supported') ? '' : `<span class="app-eyebrow" ${commonA
 <div class="container">
 <div class="app-facts">
 <div class="app-fact"><span ${commonAttr('status')}>${esc(EN['app_page.status'])}</span><strong>${statusLabel}</strong></div>
-<div class="app-fact"><span ${commonAttr('category')}>${esc(EN['app_page.category'])}</span><strong>${esc(app.category)}</strong></div>
+<div class="app-fact"><span ${commonAttr('category')}>${esc(EN['app_page.category'])}</span><strong data-i18n="${categoryKey[app.category]}">${esc(app.category)}</strong></div>
 <div class="app-fact"><span ${commonAttr('capabilities')}>${esc(EN['app_page.capabilities'])}</span><strong data-i18n="${add(`${key}.fact_count`, `${app.features.length} capabilities`)}">${esc(`${app.features.length} capabilities`)}</strong></div>
 </div>
 </div>
@@ -562,7 +562,7 @@ function directoryPage() {
 <link rel="icon" type="image/svg+xml" href="/logo.svg">
 <link rel="stylesheet" href="/css/site.min.css?v=8">
 <link rel="stylesheet" href="/css/design-system.css">
-<link rel="stylesheet" href="/css/app-page.css?v=5">
+<link rel="stylesheet" href="/css/app-page.css?v=6">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
 </head>
 <body class="app-page">
