@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="system" data-page-language="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="standard.article_basic_llm_tools_meta">AI 도우미를 위한 등록 도구 설계 | 신문 · General Bots Standard</title>
+  <meta name="description" data-i18n="standard.article_basic_llm_tools_subtitle" content="보조자는 대화 중에 강좌 요청을 수집할 수 있습니다. 도구에는 등록을 기록하기 위한 충분한 정보와 권한이 필요합니다.">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ko/blog/basic-llm-tools/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" data-i18n="standard.article_basic_llm_tools_meta" content="AI 도우미를 위한 등록 도구 설계 | 신문 · General Bots Standard">
+  <meta property="og:description" data-i18n="standard.article_basic_llm_tools_subtitle" content="보조자는 대화 중에 강좌 요청을 수집할 수 있습니다. 도구에는 등록을 기록하기 위한 충분한 정보와 권한이 필요합니다.">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ko/blog/basic-llm-tools/">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/knowledge.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="General Bots Standard Journal">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/journal.css">
+  <link rel="stylesheet" href="/css/workflow-figure.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI 도우미를 위한 등록 도구 설계", "description": "보조자는 대화 중에 강좌 요청을 수집할 수 있습니다. 도구에는 등록을 기록하기 위한 충분한 정보와 권한이 필요합니다.", "author": {"@type": "Organization", "name": "General Bots", "url": "https://generalbots.org/"}, "publisher": {"@type": "Organization", "name": "General Bots", "url": "https://generalbots.org/"}, "datePublished": "2025-04-17", "dateModified": "2026-12-07", "image": "https://standard.generalbots.org/img/standard/knowledge.webp", "mainEntityOfPage": "https://standard.generalbots.org/intl/ko/blog/basic-llm-tools/", "isPartOf": {"@type": "Blog", "url": "https://standard.generalbots.org/intl/ko/blog/"}, "isBasedOn": "https://pragmatismo.com.br/blog/basic-llm-tools/", "inLanguage": "ko"}</script>
+  <script src="/js/standard-theme.js"></script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/blog/basic-llm-tools/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/blog/basic-llm-tools/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/blog/basic-llm-tools/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/blog/basic-llm-tools/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/blog/basic-llm-tools/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/blog/basic-llm-tools/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/blog/basic-llm-tools/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/blog/basic-llm-tools/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/blog/basic-llm-tools/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/blog/basic-llm-tools/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/blog/basic-llm-tools/">
+</head>
+<body class="standard-page">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-trigger="load" hx-swap="innerHTML"><nav class="st-container st-header-fallback"><a href="/intl/ko/">General Bots Standard</a><a href="/intl/ko/blog/"><span data-i18n="standard.journal">신문</span></a><a href="/intl/ko/apps/">앱</a></nav></div>
+  <main id="main-content"><article class="journal-article st-container">
+    <header><a class="st-link" href="/intl/ko/blog/">← <span data-i18n="standard.journal">신문</span></a>
+      <h1><span data-i18n="standard.article_basic_llm_tools_title">AI 도우미를 위한 등록 도구 설계</span></h1>
+      <p class="journal-deck"><span data-i18n="standard.article_basic_llm_tools_subtitle">보조자는 대화 중에 강좌 요청을 수집할 수 있습니다. 도구에는 등록을 기록하기 위한 충분한 정보와 권한이 필요합니다.</span></p>
+      <p class="journal-byline">General Bots · <span data-i18n="standard.journal_updated">업데이트됨</span> <time datetime="2026-12-07">2026-12-07</time></p>
+    </header>
+    <figure class="workflow-figure"><figcaption data-i18n="standard.figure_basic_llm_tools_caption">대화부터 등록까지</figcaption><ol role="list"><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#chat"></use></svg><span data-i18n="standard.figure_basic_llm_tools_0">수강신청</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#check"></use></svg><span data-i18n="standard.figure_basic_llm_tools_1">검증된 학생 및 세션</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#ledger"></use></svg><span data-i18n="standard.figure_basic_llm_tools_2">등록기록</span></li></ol></figure>
+    <div class="journal-prose" data-blog-body lang="ko" data-blog-slug="basic-llm-tools" data-loaded-lang="ko"><h2>도구 계약 정의</h2>
+<p>학생 식별자 및 강좌 식별자와 같은 명시적인 입력을 도구에 제공합니다. 기록을 변경하기 전에 코스를 찾아보세요. 채팅 메시지의 강좌 이름은 여러 세션을 참조할 수 있으며, 한 사람이 이미 등록되어 있을 수도 있습니다.</p>
+<h2>녹음된 내용 확인</h2>
+<p>선택한 세션을 표시하고 커밋하기 전에 확인을 요청합니다. 성공하면 기록 시스템에서 등록 식별자를 반환합니다. 제출 후 연결이 끊어지면 작업을 반복하기 전에 기존 등록을 확인하세요.</p></div>
+    <footer class="journal-reading"><h2><span data-i18n="standard.journal_reading">추가 읽기</span></h2>
+      <a href="/intl/ko/technical/"><span data-i18n="standard.article_basic_llm_tools_reference">기술동반자</span> <span aria-hidden="true">→</span></a>
+      <a href="https://github.com/generalbots/website/blob/main/blog/basic-llm-tools/index.html"><span data-i18n="standard.journal_original">General Bots 아카이브의 원본 Pragmatismo 기사</span> <span aria-hidden="true">↗</span></a>
+    </footer></article></main>
+  <div hx-get="/partials/footer.html" hx-trigger="load" hx-swap="innerHTML"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

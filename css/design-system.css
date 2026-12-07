@@ -585,3 +585,15 @@ gb-prism-hero{display:block}
   pointer-events: none;
   background: var(--gb-spectrum);
 }
+
+/* Render server-provided labels while the language catalog loads. */
+body [data-i18n] { visibility: visible; }
+
+:root { --gb-header-height: 56px; }
+body > [hx-get="/partials/header.html"] {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  min-height: var(--gb-header-height);
+  background: var(--gb-body-bg);
+}

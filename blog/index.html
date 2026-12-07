@@ -1,226 +1,67 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="system">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Blog | General Bots — Multi-Agent AI, LLM Orchestration &amp; Agentic AI</title>
-<meta name="description" content="Technical analysis, architecture deep-dives, and insights on multi-agent AI, LLM orchestration, autonomous agents, agentic AI workflows, and open source AI from the General Bots team.">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://generalbots.org/blog/">
-<meta property="og:locale" content="en_US"/>
-<meta property="og:title" content="Blog | General Bots — Multi-Agent AI, LLM Orchestration &amp; Agentic AI">
-<meta property="og:description" content="Insights on multi-agent AI, LLM orchestration, autonomous agents, agentic AI workflows, and open source AI from the General Bots team.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://generalbots.org/blog/">
-  <meta property="og:image" content="https://generalbots.org/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="Blog | General Bots — Multi-Agent AI, LLM Orchestration &amp; Agentic AI">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="standard.journal_meta">General Bots Standard Journal</title>
+  <meta name="description" data-i18n="standard.journal_lead" content="Technical articles on AI operations, enterprise software and the decisions behind a self-hosted workspace.">
+  <link rel="canonical" href="https://standard.generalbots.org/blog/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" data-i18n="standard.journal_meta" content="General Bots Standard Journal">
+  <meta property="og:description" data-i18n="standard.journal_lead" content="Technical articles on AI operations, enterprise software and the decisions behind a self-hosted workspace.">
+  <meta property="og:url" content="https://standard.generalbots.org/blog/">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/knowledge.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/svg+xml" href="/logo.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/site.min.css?v=7">
-<link rel="stylesheet" href="/css/design-system.css">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
-
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "@id": "https://generalbots.org/blog/",
-  "name": "General Bots Blog",
-  "description": "AI, multi-agent orchestration, LLMs, and open-source insights.",
-  "publisher": {
-    "@type": "Organization",
-    "name": "General Bots"
-  }
-}</script>
-
-    <link rel="alternate" hreflang="x-default" href="https://generalbots.org/blog/" />
-    <link rel="alternate" hreflang="pt" href="https://generalbots.org/pt/blog/" />
-    <link rel="alternate" hreflang="es" href="https://generalbots.org/es/blog/" />
-    <link rel="alternate" hreflang="fr" href="https://generalbots.org/fr/blog/" />
-    <link rel="alternate" hreflang="de" href="https://generalbots.org/de/blog/" />
-    <link rel="alternate" hreflang="ja" href="https://generalbots.org/ja/blog/" />
-    <link rel="alternate" hreflang="zh-cn" href="https://generalbots.org/zh-cn/blog/" />
-      <link rel="alternate" type="application/rss+xml" title="General Bots Blog" href="/feed.xml" />
-  
-<style>.pagination-btn.active{background:var(--accent,#4f46e5)!important;color:#fff!important;border-color:var(--accent,#4f46e5)!important}.pagination-btn:hover{background:var(--secondary,#f0f0f0)}</style>
-  <meta http-equiv="last-modified" content="2026-06-26">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="General Bots Standard Journal">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/journal.css">
+  <link rel="stylesheet" href="/css/workflow-figure.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"General Bots Standard Journal","url":"https://standard.generalbots.org/blog/","publisher":{"@type":"Organization","name":"General Bots","url":"https://generalbots.org/"}}</script>
+  <script src="/js/standard-theme.js"></script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/blog/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/blog/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/blog/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/blog/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/blog/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/blog/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/blog/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/blog/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/blog/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/blog/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/blog/">
 </head>
-<body>
-<a href="#main-content" class="sr-only skip-link" data-i18n="common.skip_to_content">Skip to content</a>
-
-<div hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<main role="main" style="padding-top:4rem">
-<section class="page-section bg-gray-50 vitral-bg">
-<div class="container text-center">
-<div class="reveal">
-<div class="badge mb-4" style="margin-left:auto;margin-right:auto;width:fit-content" data-i18n="blog.general_bots_blog">General Bots Blog</div>
-    <h1 class="text-4xl font-bold tracking-tighter mb-4" style="font-size:clamp(2rem,5vw,3rem)" data-i18n="blog.technical_insights">Multi-Agent AI Insights.</h1>
-    <p class="text-lg text-muted max-w-2xl mx-auto leading-relaxed" data-i18n="blog.deep_dives_into_ai_orchestration_industrial_bot_architectur">Deep dives into multi-agent AI, LLM orchestration, autonomous agents, agentic AI workflows, and the future of open source automation.</p>
-</div>
-</div>
-</section>
-
-<section class="page-section-lg reveal">
-<div class="container">
-<div class="grid-2">
-<a href="/blog/basic-for-everyone" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">AI</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.basic_for_everyone">BASIC for Everyone: The Sovereign Gateway to AI</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.basic_for_everyone">How the world's most accessible programming language became the ideal foundation for LLM orchestration.</p>
-</a>
-<a href="/blog/basic-llm-tools" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Development</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.building_llm_powered_tools">Building LLM-Powered Enrollment Tools with BASIC</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.building_llm_powered_tools">LLMs need a didactic bridge to execute actions in secure environments.</p>
-</a>
-<a href="/blog/beyond-chatbots" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Enterprise</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.beyond_chatbots">Beyond Chatbots: Enterprise LLM Orchestration</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.beyond_chatbots">Transitioning from reactive chat to proactive, multi-step AI agents.</p>
-</a>
-<a href="/blog/carl-vs-wilson" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Analysis</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.carl_vs_wilson">Carl vs Wilson: Two AI Paths</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.carl_vs_wilson">Two teenagers, two AI philosophies — which path will you choose?</p>
-</a>
-<a href="/blog/cost-effective-bot-orchestration" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Efficiency</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.cost_effective_bot_orchestration">Cost-Effective Bot Orchestration: The Hybrid Strategy</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.cost_effective_bot_orchestration">Reduce LLM operational costs by up to 80% through intelligent routing.</p>
-</a>
-<a href="/blog/deswindonization" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Independence</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.deswindonization_for_developers">Deswindonization: Breaking Free</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.deswindonization_for_developers">Breaking free from vendor lock-in and embracing open source.</p>
-</a>
-<a href="/blog/digital-twins" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Trends</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.digital_twins">Digital Twins &amp; AI</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.digital_twins">How digital twins powered by AI are transforming business operations.</p>
-</a>
-<a href="/blog/escape-from-bigtech" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Strategy</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.escape_from_big_tech">Escape from BigTech</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.escape_from_big_tech">TCO comparison: open source saves up to 87.5% over proprietary stacks.</p>
-</a>
-<a href="/blog/general-bots-ai-templates" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Platform</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.standardized_ai_templates">Standardized AI Templates: Building the Digital Commons</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.standardized_ai_templates">Plug-and-play solutions for data interaction across any sector.</p>
-</a>
-<a href="/blog/illusion-of-intelligence" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Analysis</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.the_illusion_of_intelligence">The Illusion of Intelligence: Statistics vs. Understanding</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.the_illusion_of_intelligence">Why LLMs are autocomplete, not thinking machines.</p>
-</a>
-<a href="/blog/llm-boom-is-over" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Market</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.the_llm_boom_is_over">The LLM Boom is Over</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.the_llm_boom_is_over">Why the hype cycle is settling and what matters now.</p>
-</a>
-<a href="/blog/llm-myths-2025" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Analysis</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.llm_myths_2025">LLM Myths 2025: A Didactic Deconstruction</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.llm_myths_2025">Debunking prevalent misconceptions in enterprise AI.</p>
-</a>
-<a href="/blog/marginalized-e-mail-services" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Infrastructure</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.protocol_imperialism_the_oauth2_trap">Protocol Imperialism: The OAuth2 Trap</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.protocol_imperialism_the_oauth2_trap">How proprietary standards marginalize independent email.</p>
-</a>
-<a href="/blog/mcp-is-the-new-api" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Architecture</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.mcp_is_the_new_api">MCP is the new API</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.mcp_is_the_new_api">The Model Context Protocol is reshaping AI connectivity.</p>
-</a>
-<a href="/blog/no-forms" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Design</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.no_forms_the_gb_philosophy">No Forms: Conversational AI</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.no_forms_the_gb_philosophy">Why the future is conversational, not form-based.</p>
-</a>
-<a href="/blog/own-your-authenticator" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Security</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.own_your_authenticator">Own Your Authenticator Stack</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.own_your_authenticator">Take control of your authentication infrastructure.</p>
-</a>
-<a href="/blog/rcs-vs-whatsapp" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Messaging</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.rcs_vs_whatsapp">RCS vs. WhatsApp: The Architecture of Reach</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.rcs_vs_whatsapp">Enterprise messaging protocol comparison.</p>
-</a>
-<a href="/blog/saas-hidden-costs" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Economics</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.the_hidden_costs_of_saas">The Big Tech Tax: Analyzing SaaS Inefficiency</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.the_hidden_costs_of_saas">The hidden costs of proprietary SaaS ecosystems.</p>
-</a>
-<a href="/blog/sdg-ai" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Sustainability</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.sustainable_development_goals_and_ai">SDG &amp; AI: Democratizing Technology</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.sustainable_development_goals_and_ai">How General Bots aligns with UN Sustainable Development Goals.</p>
-</a>
-<a href="/blog/the-economic-impact-of-us-tariffs-on-ai" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Economics</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.us_tariffs_and_ai_economics">The Economic Impact of US Tariffs on AI</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.us_tariffs_and_ai_economics">How trade policies accelerate open-source AI adoption.</p>
-</a>
-<a href="/blog/what-is-llm" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Technical</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.what_is_an_llm">What is an LLM? Deconstructing the Model</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.what_is_an_llm">A practical guide to Large Language Models.</p>
-</a>
-<a href="/blog/why-pragmatismo-selected-open-source" class="glass-card p-6 block hover:translate-y-[-4px] transition-transform">
-<div class="badge mb-4">Open Source</div>
-<h2 class="text-xl font-bold mb-2" data-i18n="blog.title.long.why_pragmatismo_open_sourced">Why Pragmatismo Selected Open Source</h2>
-<p class="text-sm text-muted" data-i18n="blog.desc.why_pragmatismo_open_sourced">Our philosophy on open source: revive, innovate, community driven.</p>
-</a>
-</div>
-</div>
-</section>
-
-</main>
-<div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<script defer src="/lite/vendor/htmx.min.js"></script>
-<script defer src="/js/site.min.js?v=4"></script>
-<script>
-// Blog pagination — shows 10 posts per page
-;(function(){
-  var blogGrid = document.querySelector('.grid-2');
-  if(!blogGrid) return;
-  var cards = blogGrid.querySelectorAll(':scope > a, :scope > .blog-card');
-  if(cards.length <= 10) return;
-  var perPage = 10;
-  var totalPages = Math.ceil(cards.length / perPage);
-  
-  function showPage(page) {
-    for(var i = 0; i < cards.length; i++) {
-      cards[i].style.display = (i >= (page-1)*perPage && i < page*perPage) ? '' : 'none';
-    }
-    var btns = document.querySelectorAll('.pagination-btn');
-    for(var j = 0; j < btns.length; j++) {
-      btns[j].classList.toggle('active', parseInt(btns[j].dataset.page) === page);
-    }
-  }
-  
-  var nav = document.createElement('div');
-  nav.className = 'pagination-nav';
-  nav.style.cssText = 'display:flex;justify-content:center;gap:0.5rem;margin-top:3rem;flex-wrap:wrap';
-  for(var p = 1; p <= totalPages; p++) {
-    var btn = document.createElement('button');
-    btn.className = 'pagination-btn';
-    btn.textContent = p;
-    btn.dataset.page = p;
-    btn.style.cssText = 'padding:0.5rem 1rem;border:1px solid var(--border,rgba(0,0,0,0.1));background:var(--card,#fff);border-radius:var(--radius,0.5rem);cursor:pointer;font-size:0.875rem;transition:all .2s';
-    btn.addEventListener('click', function(){ showPage(parseInt(this.dataset.page)); });
-    nav.appendChild(btn);
-  }
-  blogGrid.parentNode.appendChild(nav);
-  showPage(1);
-})();
-
-</script>
+<body class="standard-page">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-trigger="load" hx-swap="innerHTML"><nav class="st-container st-header-fallback"><a href="/">General Bots Standard</a><a href="/blog/"><span data-i18n="standard.journal">Journal</span></a><a href="/apps/"><span data-i18n="standard.nav_apps_short">Apps</span></a></nav></div>
+  <main id="main-content"><header class="st-container journal-mast"><div><p class="st-kicker">General Bots Standard</p><h1><span data-i18n="standard.journal">Journal</span></h1><p class="journal-deck"><span data-i18n="standard.journal_lead">Technical articles on AI operations, enterprise software and the decisions behind a self-hosted workspace.</span></p></div>
+  <img alt="" src="/img/standard/knowledge.webp" width="1120" height="630"></header>
+  <div class="st-container"><ol role="list" class="journal-index"><li><time datetime="2025-06-26">2025-06-26</time><div><h2><a href="/blog/carl-vs-wilson/"><span data-i18n="standard.article_carl_vs_wilson_title">Choosing who operates your AI workspace</span></a></h2><p><span data-i18n="standard.article_carl_vs_wilson_subtitle">The original Carl and Wilson article frames a procurement decision through two fictional executives. A useful comparison starts with the work each team will own.</span></p></div></li>
+<li><time datetime="2025-06-17">2025-06-17</time><div><h2><a href="/blog/own-your-authenticator/"><span data-i18n="standard.article_own_your_authenticator_title">Choosing and recovering a second factor</span></a></h2><p><span data-i18n="standard.article_own_your_authenticator_subtitle">The choice of authentication factor affects phishing resistance, accessibility and how a person regains access after losing a device.</span></p></div></li>
+<li><time datetime="2025-05-16">2025-05-16</time><div><h2><a href="/blog/llm-boom-is-over/"><span data-i18n="standard.article_llm_boom_is_over_title">Evaluating models after the pilot</span></a></h2><p><span data-i18n="standard.article_llm_boom_is_over_subtitle">A model release is a reason to rerun an evaluation. Adoption decisions still depend on outcomes for the people using the service.</span></p></div></li>
+<li><time datetime="2025-05-13">2025-05-13</time><div><h2><a href="/blog/digital-twins/"><span data-i18n="standard.article_digital_twins_title">Testing a process model against real operations</span></a></h2><p><span data-i18n="standard.article_digital_twins_subtitle">A digital twin links a model to observations from the system it represents. The update interval and the decision it supports determine how accurate it needs to be.</span></p></div></li>
+<li><time datetime="2025-05-13">2025-05-13</time><div><h2><a href="/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">Assessing an open-source enterprise stack</span></a></h2><p><span data-i18n="standard.article_escape_from_bigtech_subtitle">A business case for moving a workload should include operating effort, portability and the cost of leaving either provider.</span></p></div></li>
+<li><time datetime="2025-05-11">2025-05-11</time><div><h2><a href="/blog/why-pragmatismo-selected-open-source/"><span data-i18n="standard.article_why_pragmatismo_selected_open_source_title">Evaluating an open-source dependency</span></a></h2><p><span data-i18n="standard.article_why_pragmatismo_selected_open_source_subtitle">Source access lets a team inspect implementation details and plan for continuity. The operating team still needs a way to maintain what it adopts.</span></p></div></li>
+<li><time datetime="2025-04-25">2025-04-25</time><div><h2><a href="/blog/sdg-ai/"><span data-i18n="standard.article_sdg_ai_title">Measuring an AI project against a development goal</span></a></h2><p><span data-i18n="standard.article_sdg_ai_subtitle">A project can support a Sustainable Development Goal when the team defines a local outcome and measures who benefits.</span></p></div></li>
+<li><time datetime="2025-04-22">2025-04-22</time><div><h2><a href="/blog/mcp-is-the-new-api/"><span data-i18n="standard.article_mcp_is_the_new_api_title">How MCP connects AI tools to existing APIs</span></a></h2><p><span data-i18n="standard.article_mcp_is_the_new_api_subtitle">The Model Context Protocol gives a client a common way to discover and invoke tools. A tool can call an existing REST service as part of its implementation.</span></p></div></li>
+<li><time datetime="2025-04-20">2025-04-20</time><div><h2><a href="/blog/basic-for-everyone/"><span data-i18n="standard.article_basic_for_everyone_title">Writing a first automation in BASIC</span></a></h2><p><span data-i18n="standard.article_basic_for_everyone_subtitle">A short script can make a business rule legible to the people responsible for it. Start with a decision they can check by hand.</span></p></div></li>
+<li><time datetime="2025-04-20">2025-04-20</time><div><h2><a href="/blog/cost-effective-bot-orchestration/"><span data-i18n="standard.article_cost_effective_bot_orchestration_title">Estimating the cost of AI orchestration</span></a></h2><p><span data-i18n="standard.article_cost_effective_bot_orchestration_subtitle">Model choice is one part of the bill. Request volume, routing decisions, retries and document retrieval also affect cost per completed task.</span></p></div></li>
+<li><time datetime="2025-04-18">2025-04-18</time><div><h2><a href="/blog/marginalized-e-mail-services/"><span data-i18n="standard.article_marginalized_e_mail_services_title">Connecting an independent mail service</span></a></h2><p><span data-i18n="standard.article_marginalized_e_mail_services_subtitle">A mail integration depends on transport, identity and provider policy. Check them separately when evaluating a mailbox connection.</span></p></div></li>
+<li><time datetime="2025-04-17">2025-04-17</time><div><h2><a href="/blog/basic-llm-tools/"><span data-i18n="standard.article_basic_llm_tools_title">Designing an enrollment tool for an AI assistant</span></a></h2><p><span data-i18n="standard.article_basic_llm_tools_subtitle">An assistant can collect a course request in conversation. A tool needs enough information and authority to record the enrollment.</span></p></div></li>
+<li><time datetime="2025-04-17">2025-04-17</time><div><h2><a href="/blog/no-forms/"><span data-i18n="standard.article_no_forms_title">Designing a conversational intake workflow</span></a></h2><p><span data-i18n="standard.article_no_forms_subtitle">Conversation can help someone describe a request in their own words. Structured fields still matter when the request reaches an operational system.</span></p></div></li>
+<li><time datetime="2025-04-15">2025-04-15</time><div><h2><a href="/blog/beyond-chatbots/"><span data-i18n="standard.article_beyond_chatbots_title">Connecting a conversation to a business system</span></a></h2><p><span data-i18n="standard.article_beyond_chatbots_subtitle">An enterprise assistant becomes operational when it can hand a request to an authorized tool and report the outcome accurately.</span></p></div></li>
+<li><time datetime="2025-04-09">2025-04-09</time><div><h2><a href="/blog/rcs-vs-whatsapp/"><span data-i18n="standard.article_rcs_vs_whatsapp_title">Evaluating WhatsApp Business and RCS for customer service</span></a></h2><p><span data-i18n="standard.article_rcs_vs_whatsapp_subtitle">Channel suitability depends on who can receive the message, what consent is required and how staff continue a conversation.</span></p></div></li>
+<li><time datetime="2025-04-05">2025-04-05</time><div><h2><a href="/blog/illusion-of-intelligence/"><span data-i18n="standard.article_illusion_of_intelligence_title">Verifying an AI-generated answer</span></a></h2><p><span data-i18n="standard.article_illusion_of_intelligence_subtitle">Fluent language can conceal a missing source, a mistaken calculation or an action that never completed.</span></p></div></li>
+<li><time datetime="2025-04-05">2025-04-05</time><div><h2><a href="/blog/the-economic-impact-of-us-tariffs-on-ai/"><span data-i18n="standard.article_the_economic_impact_of_us_tariffs_on_ai_title">Modeling tariff exposure in an AI infrastructure budget</span></a></h2><p><span data-i18n="standard.article_the_economic_impact_of_us_tariffs_on_ai_subtitle">A change in hardware import costs can affect a deployment budget. Its impact depends on the item, destination, timing and supplier terms.</span></p></div></li>
+<li><time datetime="2025-04-02">2025-04-02</time><div><h2><a href="/blog/what-is-llm/"><span data-i18n="standard.article_what_is_llm_title">How a language model uses context</span></a></h2><p><span data-i18n="standard.article_what_is_llm_subtitle">A language model generates a sequence of tokens from a prompt and its available context. Retrieval supplies material the model can use when answering a specific question.</span></p></div></li>
+<li><time datetime="2025-04-01">2025-04-01</time><div><h2><a href="/blog/saas-hidden-costs/"><span data-i18n="standard.article_saas_hidden_costs_title">Calculating total cost for an AI workspace</span></a></h2><p><span data-i18n="standard.article_saas_hidden_costs_subtitle">A per-seat price is one line of a budget. Usage, integration and the people operating the service determine the total.</span></p></div></li>
+<li><time datetime="2025-03-28">2025-03-28</time><div><h2><a href="/blog/deswindonization/"><span data-i18n="standard.article_deswindonization_title">Migrating a development workflow to open source</span></a></h2><p><span data-i18n="standard.article_deswindonization_subtitle">A migration is easier to evaluate when one team can complete its ordinary work on the replacement stack.</span></p></div></li>
+<li><time datetime="2025-03-28">2025-03-28</time><div><h2><a href="/blog/llm-myths-2025/"><span data-i18n="standard.article_llm_myths_2025_title">Questions to ask about an enterprise language model</span></a></h2><p><span data-i18n="standard.article_llm_myths_2025_subtitle">Context length, access controls and deployment location answer different purchasing questions. Ask for a demonstration of each.</span></p></div></li>
+<li><time datetime="2024-05-05">2024-05-05</time><div><h2><a href="/blog/general-bots-ai-templates/"><span data-i18n="standard.article_general_bots_ai_templates_title">Adapting a General Bots template</span></a></h2><p><span data-i18n="standard.article_general_bots_ai_templates_subtitle">A template gives a team working configuration and example logic to inspect. Select it by the workflow you need to test.</span></p></div></li></ol><a class="st-link" href="/feed.xml">RSS</a></div></main>
+  <div hx-get="/partials/footer.html" hx-trigger="load" hx-swap="innerHTML"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
 </body>
 </html>

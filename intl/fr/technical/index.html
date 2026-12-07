@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="system" data-page-language="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="standard.tech_meta">Architecture et flux de données | General Bots Standard</title>
+  <meta name="description" content="Découvrez comment l'interface HTMX, les services Rust, les outils d'agent, les bases de connaissances et les modèles s'intègrent dans General Bots Standard." data-i18n="standard.tech_intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/fr/technical/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Architecture et flux de données | General Bots Standard" data-i18n="standard.tech_meta">
+  <meta property="og:description" content="Découvrez comment l'interface HTMX, les services Rust, les outils d'agent, les bases de connaissances et les modèles s'intègrent dans General Bots Standard." data-i18n="standard.tech_intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/fr/technical/">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/workspace.webp">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <script src="/js/standard-theme.js"></script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/technical/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/technical/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/technical/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/technical/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/technical/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/technical/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/technical/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/technical/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/technical/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/technical/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/technical/">
+</head>
+<body class="standard-page">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Passer au contenu</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu">
+      <a href="/intl/fr/">General Bots Standard</a>
+      <a href="/intl/fr/use-cases/">Cas d'utilisation</a>
+      <a href="/intl/fr/apps/">Applications</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="technical-title">
+      <div class="st-container">
+        <p class="st-kicker" data-i18n="standard.docs">Guide technique</p>
+        <h1 id="technical-title" data-i18n="standard.tech_title">Au cœur de General Bots Standard</h1>
+        <p data-i18n="standard.tech_intro">Découvrez comment l'interface HTMX, les services Rust, les outils d'agent, les bases de connaissances et les modèles s'intègrent dans General Bots Standard.</p>
+        <div class="st-actions">
+          <a class="st-button st-button-primary" href="#architecture"><span data-i18n="standard.tech_flow">Suivre une demande</span> <span aria-hidden="true">↓</span></a>
+          <a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots"><span data-i18n="standard.source">Code source</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-container st-section" id="architecture" aria-labelledby="architecture-title">
+      <div class="st-section-head">
+        <div>
+          <p class="st-kicker" data-i18n="standard.tech_flow">Suivre une demande</p>
+          <h2 id="architecture-title" data-i18n="standard.tech_path">De l'espace de travail au modèle</h2>
+        </div>
+        <p data-i18n="standard.tech_example">Exemple : un coéquipier pose des questions sur une politique dans Chat. Ce diagramme fait suite à une requête qui nécessite à la fois une récupération et un modèle.</p>
+      </div>
+      <figure class="st-architecture">
+        <ol class="st-architecture-flow">
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#chat"></use></svg>
+            <span class="st-architecture-label" data-i18n="standard.tech_client">Espace de travail</span>
+            <strong data-i18n="standard.tech_browser">Navigateur</strong>
+            <p data-i18n="standard.tech_browser_text">Le coéquipier envoie une question depuis le Chat.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#code"></use></svg>
+            <span class="st-architecture-label">Rust + HTMX</span>
+            <strong>botui</strong>
+            <p data-i18n="standard.tech_botui">Sert le bureau et ses fragments HTML.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#server"></use></svg>
+            <span class="st-architecture-label">Rust + BASIC</span>
+            <strong>botserver</strong>
+            <p data-i18n="standard.tech_botserver">Exécute le bot, récupère les passages pertinents et appelle les outils configurés.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#model"></use></svg>
+            <span class="st-architecture-label" data-i18n="standard.tech_inference">Inférence</span>
+            <strong data-i18n="standard.tech_model">Modèle d'IA</strong>
+            <p data-i18n="standard.tech_model_text">Utilise la question et le contexte récupéré pour générer une réponse.</p>
+          </li>
+        </ol>
+        <figcaption data-i18n="standard.tech_return">La réponse revient au Chat. L'application peut afficher des citations que le coéquipier pourra inspecter.</figcaption>
+      </figure>
+    </section>
+
+    <section class="st-workflows" aria-labelledby="boundaries-title">
+      <div class="st-container st-section">
+        <div class="st-section-head">
+          <div>
+            <p class="st-kicker" data-i18n="standard.deploy_kicker">Déploiement</p>
+            <h2 id="boundaries-title" data-i18n="standard.tech_boundary">Choisissez où le traitement a lieu</h2>
+          </div>
+          <p data-i18n="standard.tech_boundary_text">Un espace de travail auto-hébergé peut utiliser soit un modèle local, soit un fournisseur hébergé. Les intégrations externes affectent également la destination des demandes et des données.</p>
+        </div>
+        <div class="st-app-grid st-tech-grid">
+          <article>
+            <p class="st-kicker" data-i18n="standard.tech_files">Fichiers et enregistrements</p>
+            <h3 data-i18n="standard.tech_storage">Stockage de l'espace de travail</h3>
+            <p data-i18n="standard.tech_storage_text">Drive stocke les fichiers dans un stockage d'objets compatible S3. PostgreSQL stocke les enregistrements d'application.</p>
+          </article>
+          <article>
+            <p class="st-kicker" data-i18n="standard.tech_context">Récupération</p>
+            <h3 data-i18n="standard.tech_kb">Bases de connaissances</h3>
+            <p data-i18n="standard.tech_kb_text">Indexez le matériel de référence et récupérez les passages pertinents pour donner le contexte du modèle.</p>
+          </article>
+          <article>
+            <p class="st-kicker" data-i18n="standard.tech_inference">Inférence</p>
+            <h3 data-i18n="standard.tech_route">Routage du modèle</h3>
+            <p data-i18n="standard.tech_route_text">Utilisez un point de terminaison local tel que llama.cpp ou choisissez un fournisseur de modèles hébergés pour le flux de travail.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-container st-section" aria-labelledby="technical-next">
+      <div class="st-section-head">
+        <div><h2 id="technical-next" data-i18n="standard.tech_read">Lire la mise en œuvre</h2></div>
+        <p data-i18n="standard.tech_registry_note">Le registre du lanceur Rust décrit les outils disponibles dans l'espace de travail. La référence des fonctionnalités documente leurs capacités et leurs preuves. Une entrée de lanceur peut être un composant à l'intérieur de l'espace de travail, tel que le navigateur intégré.</p>
+      </div>
+      <div class="st-source-links">
+        <a href="https://github.com/generalbots/generalbots/blob/main/botbook/src/02-architecture-packages/architecture.md"><span data-i18n="standard.tech_arch">Architecture de la plateforme</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="https://github.com/generalbots/generalbots/tree/main/botui"><span data-i18n="standard.tech_ui_code">Source de l'interface Web</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="https://github.com/generalbots/generalbots/tree/main/botserver/src/apps/registry"><span data-i18n="standard.catalog_source">Afficher le registre des applications sur GitHub</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="https://generalbots.github.io/features-website/"><span data-i18n="standard.compare">Comparez les capacités</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="/hosting/"><span data-i18n="standard.partner_cta">Explorez les options d'hébergement</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

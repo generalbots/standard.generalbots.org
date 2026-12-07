@@ -280,7 +280,7 @@
 
 .app-toc {
   position: sticky;
-  top: 0;
+  top: var(--gb-header-height);
   z-index: 20;
   border-bottom: 1px solid var(--id-line);
   background: color-mix(in srgb, var(--id-canvas) 92%, transparent);
@@ -1067,3 +1067,7 @@
     object-fit: contain;
   }
 }
+
+.app-page [hidden] { display: none !important; }
+
+.app-page .app-section[id] { scroll-margin-top: calc(var(--gb-header-height) + 52px); }

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import { figure } from './workflow-figure.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,7 +12,7 @@ const cases = [
     {
         id: 'knowledge-assistant',
         photo: 'knowledge',
-        photoAlt: 'An employee consulting a printed handbook at a workstation',
+        photoAlt: 'Two colleagues consulting a printed handbook at a workstation',
         team: 'IT and knowledge management',
         label: 'Internal AI knowledge assistant',
         title: 'Answer questions from your organization’s documents.',
@@ -34,7 +35,7 @@ const cases = [
     {
         id: 'sales-pipeline',
         photo: 'sales',
-        photoAlt: 'Two colleagues reviewing a proposal together on a laptop',
+        photoAlt: 'Two colleagues reviewing a sales proposal with a laptop and a printed chart',
         team: 'Sales and finance',
         label: 'Sales pipeline and invoicing',
         title: 'Manage deals, follow-ups and invoices in one workspace.',
@@ -57,7 +58,7 @@ const cases = [
     {
         id: 'workflow-automation',
         photo: 'operations',
-        photoAlt: 'An operations lead checking a scheduled run at her desk',
+        photoAlt: 'Two colleagues checking a scheduled run against a printed operations checklist',
         team: 'Operations and delivery',
         label: 'Scheduled AI workflows',
         title: 'Turn a recurring review into a scheduled AI workflow.',
@@ -71,10 +72,10 @@ const cases = [
         steps: [
             ['Choose one repeatable task', 'Define the input, expected result and review time. For a weekly review, start with the figures your team maintains in <a href="/sheet/">Sheets</a> and list the exceptions you want surfaced.'],
             ['Configure the agent and schedule', 'Give the agent the required model and tools, then set its goal and schedule in <a href="/automations/">Automations</a>. Run a trial and inspect the result before relying on a recurring schedule.'],
-            ['Review the run and assign work', 'Check the output against the source figures, investigate exceptions and assign agreed follow-ups in <a href="/tasks/">Tasks</a>. Refine the agent goal when the review criteria change.'],
+            ['Review exceptions and plan follow-up work', 'Compare the output with the source figures. If a follow-up needs an agent, describe it in <a href="/tasks/">Tasks</a> and review the proposed plan before execution.'],
         ],
-        example: ['Weekly delivery review', 'An operations lead wants to review overdue items each Monday. A scheduled agent prepares a summary using the configured data tools. The lead checks the results, decides what needs attention and assigns the follow-ups.'],
-        setup: 'Automations is a Preview app. Enable Preview mode, configure model access and give the agent the specific data tools it needs. Verify access and results with a small trial run.',
+        example: ['Weekly delivery review', 'An operations lead wants to review overdue items each Monday. A scheduled agent prepares a summary using the configured data tools. The lead checks each exception against the sheet and decides which items need follow-up.'],
+        setup: 'Automations and Tasks require Preview mode. Configure model access and give the agent the specific data tools it needs. Verify access and results with a small trial run.',
         guide: ['Read the Automations guide', `${productDocs}/automations.md`],
     },
     {
@@ -160,9 +161,10 @@ function page({ title, description, url, content, breadcrumbs, key, sharePhoto =
   <meta property="og:url" content="${site + url}">
   <meta property="og:image" content="${site}/img/standard/${sharePhoto}.webp">
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/css/site.min.css?v=8">
-  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workflow-figure.css">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">${JSON.stringify(structured)}</script>
 </head>
@@ -180,7 +182,7 @@ ${content}
   </main>
   <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
   <script defer src="/lite/vendor/htmx.min.js"></script>
-  <script defer src="/js/site.min.js?v=9"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
 </body>
 </html>
 `;
@@ -246,6 +248,7 @@ function caseContent(entry) {
     <section class="st-section st-container st-case-content" id="workflow" aria-labelledby="workflow-title">
       <div>
         <h2 id="workflow-title" data-i18n="standard.case_how">How the workflow works</h2>
+        ${figure(entry.id)}
         <ol class="st-case-steps">
 ${entry.steps.map(([heading, body], index) => `          <li>
             <h3 data-i18n="${caseKey(entry, `step_${index}_heading`)}">${heading}</h3>
