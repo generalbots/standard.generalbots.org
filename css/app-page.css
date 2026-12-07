@@ -1071,3 +1071,24 @@
 .app-page [hidden] { display: none !important; }
 
 .app-page .app-section[id] { scroll-margin-top: calc(var(--gb-header-height) + 52px); }
+
+.app-editorial-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 5px; }
+.app-overview .workflow-figure { margin-top: 22px; max-width: 640px; }
+.app-ui-grid, .app-chat-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 6vw, 78px); }
+.app-ui-grid h2, .app-chat-grid h2 { font-size: clamp(1.7rem, 4vw, 2.75rem); line-height: 1.1; letter-spacing: -.04em; }
+.app-ui-hints { display: grid; gap: 22px; list-style: none; padding: 0; margin: 28px 0 0; }
+.app-ui-hints li { display: grid; grid-template-columns: 25px 1fr; gap: 12px; align-items: start; }
+.app-ui-hints li > b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: #151c28; background: #e7a85e; font: 650 13px/1 system-ui,sans-serif; }
+.app-ui-hints li + li > b { background: #69b5a9; }
+.app-ui-hints strong { color: var(--id-ink); font-size: 1.02rem; }
+.app-ui-hints p, .app-chat-result { margin: 5px 0 0; color: var(--id-text); line-height: 1.6; }
+.app-ui-plate { margin: 0; padding: clamp(14px,2vw,27px); color: #efedf4; border-radius: 6px; background: radial-gradient(ellipse at 82% 0,#31414e,transparent 70%),#172029; }
+.app-ui-plate svg { display: block; width: 100%; height: auto; }
+.app-ui-plate figcaption { display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; padding: 10px 3% 0; color: #d2dcdf; font: 500 .78rem/1.5 var(--id-font-mono); }
+.app-chat-result { margin-top: 18px; }
+.app-chat-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 18px; font-size: .88rem; }
+.app-chat-links a { text-decoration: underline; text-underline-offset: 4px; }
+.app-prompt { margin: 0; padding: clamp(22px,4vw,42px); border-left: 3px solid #a792c7; background: var(--id-panel,var(--id-canvas)); border-block: 1px solid var(--id-line); }
+.app-prompt figcaption { color: var(--id-muted); font: 550 .78rem/1.4 var(--id-font-mono); }
+.app-prompt blockquote { margin: 12px 0 0; border: 0; padding: 0; color: var(--id-ink); font: 500 clamp(1.15rem,2.2vw,1.6rem)/1.45 var(--id-font-sans); }
+@media(max-width:760px) { .app-ui-grid, .app-chat-grid { grid-template-columns: minmax(0,1fr); } }

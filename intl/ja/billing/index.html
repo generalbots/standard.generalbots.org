@@ -10,7 +10,7 @@
 <meta property="og:title" data-i18n="apppages.billing.meta_title" content="見積書、請求書、支払いの請求 | General Bots Standard">
 <meta property="og:description" data-i18n="apppages.billing.meta_description" content="顧客の見積書を作成し、請求書を発行し、未払い残高に対する支払いを記録します。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://standard.generalbots.org/img/standard/prism-grid.webp">
+<meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/billing.webp">
 <meta property="og:url" content="https://standard.generalbots.org/intl/ja/billing/">
 <meta name="robots" content="index, follow">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.min.css?v=11">
 <link rel="stylesheet" href="/css/design-system.css?v=11">
-<link rel="stylesheet" href="/css/app-page.css?v=9">
+<link rel="stylesheet" href="/css/app-page.css?v=10">
 <link rel="stylesheet" href="/css/workflow-figure.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
 
@@ -64,12 +64,12 @@
 <h1 data-i18n="apps.billing.hero_title">見積書、請求書、支払いの請求</h1>
 <p class="app-hero-lead" data-i18n="apppages.billing.hero_lead">顧客の見積書を作成し、請求書を発行し、未払い残高に対する支払いを記録します。</p>
 <div class="app-actions">
-<a class="app-btn app-btn--primary" href="/hosting/" data-i18n="app_page.cta_deploy">General Botsをデプロイする</a>
+<a class="app-btn app-btn--primary" href="/intl/ja/downloads/"><svg class="gb-download-glyph" viewbox="0 0 24 24" aria-hidden="true"><use href="/img/standard/download.svg#download"></use></svg><span data-i18n="standard.download_cta">標準をダウンロード</span></a>
 <a class="app-btn" href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botbook/src/07-user-interface/apps/billing.md" target="_blank" rel="noopener noreferrer" data-i18n="app_page.cta_guide">ガイドを読む ↗</a>
 <a class="app-btn" href="https://generalbots.github.io/features-website/apps/billing.html" data-i18n="app_page.cta_compare">機能を比較する</a>
 </div>
 </div>
-<figure class="workflow-figure"><figcaption data-i18n="standard.figure_billing_caption">請求書から記録された支払いまで</figcaption><ol role="list"><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#ledger"></use></svg><span data-i18n="standard.figure_billing_0">広告申込情報の下書き</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#check"></use></svg><span data-i18n="standard.figure_billing_1">未払い金額を確認する</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#ledger"></use></svg><span data-i18n="standard.figure_billing_2">支払いを記録する</span></li></ol></figure>
+<img class="app-editorial-photo" src="/img/standard/apps/billing.webp" alt="財務管理者はワークステーションで請求書記録をレビューします。" data-i18n-attr="alt:apppages.billing.photo_alt" width="1152" height="768" fetchpriority="high" decoding="async">
 </div>
 </header>
 <div class="container">
@@ -81,18 +81,31 @@
 </div>
 <nav class="app-toc" aria-label="On this page">
 <div class="container"><ul>
-<li><a href="#overview" data-i18n="app_page.nav_overview">概要</a></li><li><a href="#capabilities" data-i18n="app_page.nav_capabilities">能力</a></li><li><a href="#settings" data-i18n="app_page.nav_settings">設定</a></li><li><a href="#compare" data-i18n="app_page.nav_compare">評価</a></li><li><a href="#related" data-i18n="app_page.nav_related">関連</a></li><li><a href="#faq" data-i18n="app_page.nav_faq">よくある質問</a></li>
+<li><a href="#overview" data-i18n="app_page.nav_overview">概要</a></li><li><a href="#interface" data-i18n="app_page.interface">インターフェースガイド</a></li><li><a href="#with-chat" data-i18n="app_page.with_chat">チャットで作業する</a></li><li><a href="#capabilities" data-i18n="app_page.nav_capabilities">能力</a></li><li><a href="#settings" data-i18n="app_page.nav_settings">設定</a></li><li><a href="#compare" data-i18n="app_page.nav_compare">評価</a></li><li><a href="#related" data-i18n="app_page.nav_related">関連</a></li><li><a href="#faq" data-i18n="app_page.nav_faq">よくある質問</a></li>
 </ul></div>
 </nav>
 <section class="app-section" id="overview">
 <div class="container">
 <div class="app-section-head"><div><h2 id="overview-title" data-i18n="apppages.billing.example_title">顧客の支払いを調整する</h2></div></div>
 <div class="app-overview">
-<div class="app-prose"><p data-i18n="apppages.billing.example">顧客が請求書を支払うときは、顧客への支払いと未払い金額を照合します。アカウントの確認を閉じる前に、支払い方法を記録し、更新された残高を確認してください。</p></div>
+<div class="app-prose"><p data-i18n="apppages.billing.example">顧客が請求書を支払うときは、顧客への支払いと未払い金額を照合します。アカウントの確認を閉じる前に、支払い方法を記録し、更新された残高を確認してください。</p>
+<figure class="workflow-figure"><figcaption data-i18n="standard.figure_billing_caption">請求書から記録された支払いまで</figcaption><ol role="list"><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#ledger"></use></svg><span data-i18n="standard.figure_billing_0">広告申込情報の下書き</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#check"></use></svg><span data-i18n="standard.figure_billing_1">未払い金額を確認する</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#ledger"></use></svg><span data-i18n="standard.figure_billing_2">支払いを記録する</span></li></ol></figure></div>
 <aside class="app-audience"><h3 data-i18n="apppages.billing.audience_title">誰のためのものなのか</h3><ul><li data-i18n="apppages.billing.audience_0">財務および請求チーム</li><li data-i18n="apppages.billing.audience_1">事業者</li><li data-i18n="apppages.billing.audience_2">ワークスペース管理者</li></ul></aside>
 </div>
 </div>
 </section>
+<section class="app-section app-section--alt" id="interface" aria-labelledby="interface-title">
+<div class="container app-ui-grid">
+<div><h2 id="interface-title" data-i18n="app_page.interface">インターフェースガイド</h2>
+<ol class="app-ui-hints"><li><b aria-hidden="true">1</b><div><strong><span data-i18n="apppages.billing.control_0">請求書</span></strong><p><span data-i18n="apppages.billing.control_hint_0">残高を確認する前に、請求書番号とアカウントを照合してください。</span></p></div></li><li><b aria-hidden="true">2</b><div><strong><span data-i18n="apppages.billing.control_1">支払いの記録</span></strong><p><span data-i18n="apppages.billing.control_hint_1">請求書を選択し、支払いを確認した後、金額と方法を入力します。</span></p></div></li></ol></div>
+<figure class="app-ui-plate"><svg viewbox="0 0 320 180" role="img" aria-labelledby="ui-caption"><use href="/img/standard/app-interfaces.svg#billing"></use></svg>
+<figcaption id="ui-caption"><span>Billing</span><span data-i18n="standard.ui_diagram">インターフェース図</span></figcaption></figure>
+</div></section>
+<section class="app-section" id="with-chat" aria-labelledby="chat-guide-title"><div class="container app-chat-grid">
+<div><h2 id="chat-guide-title" data-i18n="app_page.with_chat">チャットで作業する</h2><p class="app-chat-result"><span data-i18n="apppages.billing.chat_result">チャットでは、現在のビジネス範囲の請求書と支払いリストを読み取ることができます。支払いを記録する前に、請求内容の不一致を確認してください。</span></p>
+<div class="app-chat-links"><a href="/intl/ja/technical/#agent-workspace" data-i18n="standard.agent_explained">エージェントワークスペースの仕組み</a><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botserver/src/core/bot/api_catalog/list_people/billing.rs" data-i18n="standard.source">ソースコード</a></div></div>
+<figure class="app-prompt"><figcaption data-i18n="standard.example_request">リクエスト例</figcaption><blockquote><span data-i18n="apppages.billing.chat_prompt">未払い残高を比較できるように、請求書と支払いをリストします。</span></blockquote></figure>
+</div></section>
 <section class="app-section" id="capabilities">
 <div class="container">
 <div class="app-section-head"><div><p class="app-kicker" data-i18n="app_page.cap_kicker">能力</p><h2 id="capabilities-title" data-i18n="apppages.billing.cap_title">アプリの機能</h2></div></div>

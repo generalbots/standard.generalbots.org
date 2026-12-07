@@ -12,7 +12,7 @@ const cases = [
     {
         id: 'knowledge-assistant',
         photo: 'knowledge',
-        photoAlt: 'Two colleagues consulting a printed handbook at a workstation',
+        photoAlt: 'Two colleagues consulting a digital handbook together',
         team: 'IT and knowledge management',
         label: 'Internal AI knowledge assistant',
         title: 'Answer questions from your organization’s documents.',
@@ -35,7 +35,7 @@ const cases = [
     {
         id: 'sales-pipeline',
         photo: 'sales',
-        photoAlt: 'Two colleagues reviewing a sales proposal with a laptop and a printed chart',
+        photoAlt: 'Two colleagues reviewing a sales proposal on a shared laptop',
         team: 'Sales and finance',
         label: 'Sales pipeline and invoicing',
         title: 'Manage deals, follow-ups and invoices in one workspace.',
@@ -58,7 +58,7 @@ const cases = [
     {
         id: 'workflow-automation',
         photo: 'operations',
-        photoAlt: 'Two colleagues checking a scheduled run against a printed operations checklist',
+        photoAlt: 'Two colleagues reviewing a scheduled run in an operations room',
         team: 'Operations and delivery',
         label: 'Scheduled AI workflows',
         title: 'Turn a recurring review into a scheduled AI workflow.',
@@ -104,7 +104,7 @@ const cases = [
     {
         id: 'daily-reflection',
         photo: 'reflection',
-        photoAlt: 'Two women spending a quiet moment together with a laptop and notebook',
+        photoAlt: 'Two women reflecting together with an e-ink reader',
         team: 'Personal practice',
         label: 'Mindful daily reflection',
         title: 'Make space for a few minutes of reflection.',
@@ -117,7 +117,7 @@ const cases = [
         ],
         steps: [
             ['Pick a question', 'Ask <a href="/chat/">Chat</a> for a prompt, such as “What deserves my attention tomorrow?” or “Which part of today do I want to remember?” Pass over any question that does not suit the moment.'],
-            ['Save what you want to revisit', 'Write a few lines in <a href="/paper/">Paper</a> or on paper. Keep the notes you want to revisit and decide what you are comfortable sharing with a model.'],
+            ['Save what you want to revisit', 'Write a few lines in <a href="/paper/">Paper</a>. Keep the notes you want to revisit and decide what you are comfortable sharing with a model.'],
             ['Choose a time for the next check-in', 'Block a few minutes in <a href="/calendar/">Calendar</a> if you want a regular practice. Revisit the previous note or begin with a fresh prompt.'],
         ],
         example: ['A quiet end to the workday', 'Two partners make a few minutes for reflection after a busy day. They choose a prompt together, write separately, and share only the parts they want to discuss.'],

@@ -20,6 +20,8 @@ const EN = JSON.parse(fs.readFileSync(EN_PATH, 'utf8'));
 const LANGS = ['pt', 'es', 'fr', 'de', 'ja', 'zh-cn', 'it', 'ko', 'ru'];
 
 const COMMON = {
+  'app_page.interface': 'Interface guide',
+  'app_page.with_chat': 'Work with Chat',
   'app_page.skip': 'Skip to app content',
   'app_page.breadcrumb_home': 'Home',
   'app_page.breadcrumb_apps': 'Apps',
@@ -241,6 +243,14 @@ function page(app) {
   const metaDesc = add(`${key}.meta_description`, copy.lead);
   const ogDesc = EN[metaDesc];
   const entry = entriesById.get(app.id);
+  const source = 'https://github.com/generalbots/generalbots/blob/' + CATALOG.product_commit + '/' + copy.source;
+  const guideText = (slot, value) => {
+    const field = add(`${key}.${slot}`, value);
+    return `<span data-i18n="${field}">${esc(value)}</span>`;
+  };
+  const hints = copy.hints.map(([name, description], i) =>
+    `<li><b aria-hidden="true">${i + 1}</b><div><strong>${guideText('control_' + i, name)}</strong><p>${guideText('control_hint_' + i, description)}</p></div></li>`
+  ).join('');
   const statusLabel = entry.preview ? common('preview') : '';
   const customGroups = Array.isArray(app.groups) && app.groups.length ? app.groups : null;
   const groups = {};
@@ -271,7 +281,7 @@ function page(app) {
 <meta property="og:title" data-i18n="${metaTitle}" content="${esc(EN[metaTitle])}">
 <meta property="og:description" data-i18n="${metaDesc}" content="${esc(ogDesc)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://standard.generalbots.org/img/standard/prism-grid.webp">
+<meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/${app.id}.webp">
 <meta property="og:url" content="https://standard.generalbots.org/${app.id}/">
 <meta name="robots" content="index, follow">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -279,7 +289,7 @@ function page(app) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.min.css?v=11">
 <link rel="stylesheet" href="/css/design-system.css?v=11">
-<link rel="stylesheet" href="/css/app-page.css?v=9">
+<link rel="stylesheet" href="/css/app-page.css?v=10">
 <link rel="stylesheet" href="/css/workflow-figure.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
 <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/${app.id}/">
@@ -313,12 +323,12 @@ ${statusLabel ? `<span class="app-chip app-chip--preview">${statusLabel}</span>`
 <h1 data-i18n="${heroTitleKey}">${esc(EN[heroTitleKey])}</h1>
 <p class="app-hero-lead" data-i18n="${heroLeadKey}">${esc(heroLead)}</p>
 <div class="app-actions">
-<a class="app-btn app-btn--primary" href="/hosting/" ${commonAttr('cta_deploy')}>${esc(EN['app_page.cta_deploy'])}</a>
+<a class="app-btn app-btn--primary" href="/downloads/"><svg class="gb-download-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="/img/standard/download.svg#download"></use></svg><span data-i18n="standard.download_cta">Download Standard</span></a>
 <a class="app-btn" href="${esc(entry.reference)}" target="_blank" rel="noopener noreferrer" ${commonAttr('cta_guide')}>${esc(EN['app_page.cta_guide'])}</a>
 <a class="app-btn" href="${esc(entry.comparison || entry.reference)}" ${commonAttr('cta_compare')}>${esc(EN['app_page.cta_compare'])}</a>
 </div>
 </div>
-${figure(app.id)}
+<img class="app-editorial-photo" src="/img/standard/apps/${app.id}.webp" alt="${esc(copy.photoAlt)}" data-i18n-attr="alt:${add(`${key}.photo_alt`, copy.photoAlt)}" width="1152" height="768" fetchpriority="high" decoding="async">
 </div>
 </header>
 <div class="container">
@@ -331,7 +341,7 @@ ${statusLabel ? `<div class="app-fact"><strong>${statusLabel}</strong></div>` : 
 <nav class="app-toc" aria-label="On this page">
 <div class="container"><ul>
 ${[
-  ['overview', 'nav_overview'], ['capabilities', 'nav_capabilities'], ['settings', 'nav_settings'], ['compare', 'nav_compare'], ['related', 'nav_related'], ['faq', 'nav_faq'],
+  ['overview', 'nav_overview'], ['interface', 'interface'], ['with-chat', 'with_chat'], ['capabilities', 'nav_capabilities'], ['settings', 'nav_settings'], ['compare', 'nav_compare'], ['related', 'nav_related'], ['faq', 'nav_faq'],
 ].map(([id, k]) => `<li><a href="#${id}" ${commonAttr(k)}>${esc(EN[`app_page.${k}`])}</a></li>`).join('')}
 </ul></div>
 </nav>
@@ -339,7 +349,8 @@ ${[
 <div class="container">
 <div class="app-section-head"><div>${h2(app.id, copy.exampleTitle, 'example_title', 'overview-title')}</div></div>
 <div class="app-overview">
-<div class="app-prose">${p(app.id, copy.example, 'example')}</div>
+<div class="app-prose">${p(app.id, copy.example, 'example')}
+${figure(app.id)}</div>
 <aside class="app-audience">${h3(app.id, EN['app_page.audience_title'], 'audience_title')}<ul>${app.audiences.map((a, i) => {
   const k = add(`${key}.audience_${i}`, a);
   return `<li data-i18n="${k}">${esc(a)}</li>`;
@@ -347,6 +358,18 @@ ${[
 </div>
 </div>
 </section>
+<section class="app-section app-section--alt" id="interface" aria-labelledby="interface-title">
+<div class="container app-ui-grid">
+<div><h2 id="interface-title" ${commonAttr('interface')}>${esc(EN['app_page.interface'])}</h2>
+<ol class="app-ui-hints">${hints}</ol></div>
+<figure class="app-ui-plate"><svg viewBox="0 0 320 180" role="img" aria-labelledby="ui-caption"><use href="/img/standard/app-interfaces.svg#${app.id}"></use></svg>
+<figcaption id="ui-caption"><span>${esc(app.title)}</span><span data-i18n="standard.ui_diagram">Interface diagram</span></figcaption></figure>
+</div></section>
+<section class="app-section" id="with-chat" aria-labelledby="chat-guide-title"><div class="container app-chat-grid">
+<div><h2 id="chat-guide-title" ${commonAttr('with_chat')}>${esc(EN['app_page.with_chat'])}</h2><p class="app-chat-result">${guideText('chat_result', copy.result)}</p>
+<div class="app-chat-links"><a href="/technical/#agent-workspace" data-i18n="standard.agent_explained">How the agent workspace works</a><a href="${esc(source)}" data-i18n="standard.source">Source code</a></div></div>
+<figure class="app-prompt"><figcaption data-i18n="standard.example_request">Example request</figcaption><blockquote>${guideText('chat_prompt', copy.prompt)}</blockquote></figure>
+</div></section>
 <section class="app-section" id="capabilities">
 <div class="container">
 <div class="app-section-head"><div><p class="app-kicker" ${commonAttr('cap_kicker')}>${esc(EN['app_page.cap_kicker'])}</p>${h2(app.id, EN['app_page.cap_title'], 'cap_title', 'capabilities-title')}</div></div>
@@ -458,6 +481,7 @@ function directoryPage() {
     const titleAttr = page ? ` data-i18n="apps.${entry.id}.title"` : '';
     const summaryAttr = inGuide ? ` data-i18n="apppages.${entry.id}.hero_lead"` : ` data-i18n="standard.catalog_extra_${entry.id.replaceAll('-', '_')}"`;
     return `          <a class="st-directory-card" href="${esc(appLink(entry))}" data-search="${esc(search)}">
+${inGuide ? `            <img class="st-directory-photo" src="/img/standard/apps/${entry.id}.webp" alt="" width="360" height="180" loading="lazy" decoding="async">` : ''}
             <strong${titleAttr}>${esc(title)}</strong>
             <p${summaryAttr}>${esc(summary)}</p>
             <span class="st-card-meta">

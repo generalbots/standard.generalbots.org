@@ -118,6 +118,25 @@
       </div>
     </section>
 
+    <section class="st-container st-section" id="agent-workspace" aria-labelledby="agent-workspace-title">
+      <div class="st-section-head"><div><p class="st-kicker">Chat · Agent (VM)</p><h2 id="agent-workspace-title" data-i18n="standard.agent_heading">仕事の依頼から再開できる</h2></div>
+      <p data-i18n="standard.agent_intro">チャットは、現在のロールとビルドで利用可能なコマンドから選択します。コマンドはレコードを読み取ったり、承認されたアクションを実行したり、そのアプリを開くことができます。 Agent (VM) を有効にすると、コードとファイル用のワークスペースが追加されます。</p></div>
+      <div class="st-agent-studies">
+        <article><h3 data-i18n="standard.agent_chart_title">測定結果を編集可能な Canvas 図面に変換します</h3>
+        <p data-i18n="standard.agent_chart_input">チャットに CSV を与え、Python に値を単純なSVG の四角形とラベルとして描画するように依頼します。別の会話を使用している間も、バックグラウンド ジョブを続行できます。その結果は、それを開始した会話に属します。</p>
+        <figure><img src="/examples/review-times.svg" width="360" height="168" alt="" loading="lazy"><figcaption data-i18n="standard.agent_chart_caption">バッチ A ～ D のレビュー時間を分単位で示します。4 本のバーは 12、18、9、15 分に対応します。</figcaption></figure>
+        <p data-i18n="standard.agent_chart_output">VM は生成されたファイルを出力フォルダーから返し、それらを Drive に公開します。 Canvas の SVG を開いてバーまたはラベルを移動し、ボードを .draw として保存します。複雑なSVG エフェクトは、単一の背景としてインポートできます。</p>
+        <div class="st-agent-links"><a href="/examples/review-times.csv" download data-i18n="standard.agent_csv">サンプルをダウンロード CSV</a><a href="/examples/review-times.svg" download data-i18n="standard.agent_svg">ダウンロード編集可能 SVG</a><a href="/intl/ja/canvas/">Canvas ↗</a></div></article>
+        <article><h3 data-i18n="standard.agent_billing_title">Vibe で請求レビュー アプリを構築する</h3>
+        <p data-i18n="standard.agent_billing_input">チャットで Vibe プロジェクトを選択し、Agent (VM) を有効にして、サンプル請求書のエクスポートからレポートを作成するように依頼します。 Run Dock の背景の変更に従い、プロジェクト エディターで生成されたファイルを検査します。</p>
+        <figure class="st-billing-example"><table><thead><tr><th data-i18n="standard.agent_invoice">請求書</th><th data-i18n="standard.agent_billed">請求済み</th><th data-i18n="standard.agent_received">受け取った</th></tr></thead><tbody><tr><th>A-101</th><td>1,250 USD</td><td>1,250 USD</td></tr><tr><th>A-102</th><td>850 USD</td><td>800 USD</td></tr><tr><th>A-103</th><td>600 USD</td><td>600 USD</td></tr></tbody></table>
+        <figcaption data-i18n="standard.agent_billing_caption">サンプル エクスポートでは、請求書 A-102 には 50 USD の差があります。この既知の結果を使用して、生成されたレポートを確認します。</figcaption></figure>
+        <p data-i18n="standard.agent_billing_output">財務部門は、ソースに対して例外を確認し、変更を要求し、修正されたプロジェクトをレビューできます。 Billing での支払いの記録は、承認されたユーザーにとっては別のアクションです。</p>
+        <div class="st-agent-links"><a href="/examples/invoice-review.csv" download data-i18n="standard.agent_invoice_csv">請求書のサンプルをダウンロードする</a><a href="/intl/ja/vibe/">Vibe ↗</a><a href="/intl/ja/billing/">Billing ↗</a></div></article>
+      </div>
+      <div class="st-source-links"><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botserver/src/core/bot/pipeline/agent_vm_context.rs" data-i18n="standard.agent_vm_source">VMワークスペースの実装</a><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botserver/src/core/bot/pipeline/vibe_route.rs" data-i18n="standard.agent_vibe_source">Vibe プロジェクトのルーティング</a></div>
+    </section>
+
     <section class="st-container st-section" aria-labelledby="technical-next">
       <div class="st-section-head">
         <div><h2 id="technical-next" data-i18n="standard.tech_read">実装を読む</h2></div>

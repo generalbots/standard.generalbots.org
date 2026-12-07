@@ -10,7 +10,7 @@
 <meta property="og:title" data-i18n="apppages.billing.meta_title" content="Faturamento de cotações, faturas e pagamentos | General Bots Standard">
 <meta property="og:description" data-i18n="apppages.billing.meta_description" content="Prepare cotações de clientes, emita faturas e registre pagamentos em relação a saldos pendentes.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://standard.generalbots.org/img/standard/prism-grid.webp">
+<meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/billing.webp">
 <meta property="og:url" content="https://standard.generalbots.org/intl/pt/billing/">
 <meta name="robots" content="index, follow">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.min.css?v=11">
 <link rel="stylesheet" href="/css/design-system.css?v=11">
-<link rel="stylesheet" href="/css/app-page.css?v=9">
+<link rel="stylesheet" href="/css/app-page.css?v=10">
 <link rel="stylesheet" href="/css/workflow-figure.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
 
@@ -64,12 +64,12 @@
 <h1 data-i18n="apps.billing.hero_title">Faturamento de cotações, faturas e pagamentos</h1>
 <p class="app-hero-lead" data-i18n="apppages.billing.hero_lead">Prepare cotações de clientes, emita faturas e registre pagamentos em relação a saldos pendentes.</p>
 <div class="app-actions">
-<a class="app-btn app-btn--primary" href="/hosting/" data-i18n="app_page.cta_deploy">Implantar General Bots</a>
+<a class="app-btn app-btn--primary" href="/intl/pt/downloads/"><svg class="gb-download-glyph" viewbox="0 0 24 24" aria-hidden="true"><use href="/img/standard/download.svg#download"></use></svg><span data-i18n="standard.download_cta">Baixar padrão</span></a>
 <a class="app-btn" href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botbook/src/07-user-interface/apps/billing.md" target="_blank" rel="noopener noreferrer" data-i18n="app_page.cta_guide">Leia o guia ↗</a>
 <a class="app-btn" href="https://generalbots.github.io/features-website/apps/billing.html" data-i18n="app_page.cta_compare">Comparar capacidades</a>
 </div>
 </div>
-<figure class="workflow-figure"><figcaption data-i18n="standard.figure_billing_caption">De uma fatura a um pagamento registrado</figcaption><ol role="list"><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#ledger"></use></svg><span data-i18n="standard.figure_billing_0">Rascunho de itens de linha</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#check"></use></svg><span data-i18n="standard.figure_billing_1">Verifique o valor devido</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#ledger"></use></svg><span data-i18n="standard.figure_billing_2">Registre o pagamento</span></li></ol></figure>
+<img class="app-editorial-photo" src="/img/standard/apps/billing.webp" alt="Um controlador financeiro analisa os registros de faturas em sua estação de trabalho." data-i18n-attr="alt:apppages.billing.photo_alt" width="1152" height="768" fetchpriority="high" decoding="async">
 </div>
 </header>
 <div class="container">
@@ -81,18 +81,31 @@
 </div>
 <nav class="app-toc" aria-label="On this page">
 <div class="container"><ul>
-<li><a href="#overview" data-i18n="app_page.nav_overview">Visão geral</a></li><li><a href="#capabilities" data-i18n="app_page.nav_capabilities">Capacidades</a></li><li><a href="#settings" data-i18n="app_page.nav_settings">Configurações</a></li><li><a href="#compare" data-i18n="app_page.nav_compare">Avaliação</a></li><li><a href="#related" data-i18n="app_page.nav_related">Relacionado</a></li><li><a href="#faq" data-i18n="app_page.nav_faq">Perguntas frequentes</a></li>
+<li><a href="#overview" data-i18n="app_page.nav_overview">Visão geral</a></li><li><a href="#interface" data-i18n="app_page.interface">Guia de interface</a></li><li><a href="#with-chat" data-i18n="app_page.with_chat">Trabalhe com bate-papo</a></li><li><a href="#capabilities" data-i18n="app_page.nav_capabilities">Capacidades</a></li><li><a href="#settings" data-i18n="app_page.nav_settings">Configurações</a></li><li><a href="#compare" data-i18n="app_page.nav_compare">Avaliação</a></li><li><a href="#related" data-i18n="app_page.nav_related">Relacionado</a></li><li><a href="#faq" data-i18n="app_page.nav_faq">Perguntas frequentes</a></li>
 </ul></div>
 </nav>
 <section class="app-section" id="overview">
 <div class="container">
 <div class="app-section-head"><div><h2 id="overview-title" data-i18n="apppages.billing.example_title">Reconciliar um pagamento de cliente</h2></div></div>
 <div class="app-overview">
-<div class="app-prose"><p data-i18n="apppages.billing.example">Quando um cliente paga uma fatura, combine o pagamento com o cliente e o valor devido. Registre a forma de pagamento e verifique o saldo atualizado antes de encerrar a análise da conta.</p></div>
+<div class="app-prose"><p data-i18n="apppages.billing.example">Quando um cliente paga uma fatura, combine o pagamento com o cliente e o valor devido. Registre a forma de pagamento e verifique o saldo atualizado antes de encerrar a análise da conta.</p>
+<figure class="workflow-figure"><figcaption data-i18n="standard.figure_billing_caption">De uma fatura a um pagamento registrado</figcaption><ol role="list"><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#ledger"></use></svg><span data-i18n="standard.figure_billing_0">Rascunho de itens de linha</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#check"></use></svg><span data-i18n="standard.figure_billing_1">Verifique o valor devido</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#ledger"></use></svg><span data-i18n="standard.figure_billing_2">Registre o pagamento</span></li></ol></figure></div>
 <aside class="app-audience"><h3 data-i18n="apppages.billing.audience_title">Para quem é</h3><ul><li data-i18n="apppages.billing.audience_0">Equipes de finanças e cobrança</li><li data-i18n="apppages.billing.audience_1">Operadores de negócios</li><li data-i18n="apppages.billing.audience_2">Administradores do espaço de trabalho</li></ul></aside>
 </div>
 </div>
 </section>
+<section class="app-section app-section--alt" id="interface" aria-labelledby="interface-title">
+<div class="container app-ui-grid">
+<div><h2 id="interface-title" data-i18n="app_page.interface">Guia de interface</h2>
+<ol class="app-ui-hints"><li><b aria-hidden="true">1</b><div><strong><span data-i18n="apppages.billing.control_0">Faturas</span></strong><p><span data-i18n="apppages.billing.control_hint_0">Combine o número da fatura e a conta antes de verificar o saldo.</span></p></div></li><li><b aria-hidden="true">2</b><div><strong><span data-i18n="apppages.billing.control_1">Registrar pagamento</span></strong><p><span data-i18n="apppages.billing.control_hint_1">Escolha a fatura e insira o valor e a forma após verificar o pagamento.</span></p></div></li></ol></div>
+<figure class="app-ui-plate"><svg viewbox="0 0 320 180" role="img" aria-labelledby="ui-caption"><use href="/img/standard/app-interfaces.svg#billing"></use></svg>
+<figcaption id="ui-caption"><span>Billing</span><span data-i18n="standard.ui_diagram">Diagrama de interface</span></figcaption></figure>
+</div></section>
+<section class="app-section" id="with-chat" aria-labelledby="chat-guide-title"><div class="container app-chat-grid">
+<div><h2 id="chat-guide-title" data-i18n="app_page.with_chat">Trabalhe com bate-papo</h2><p class="app-chat-result"><span data-i18n="apppages.billing.chat_result">O Chat pode ler as listas de faturas e pagamentos do escopo de negócios atual. Revise as discrepâncias no faturamento antes de registrar um pagamento.</span></p>
+<div class="app-chat-links"><a href="/intl/pt/technical/#agent-workspace" data-i18n="standard.agent_explained">Como funciona o espaço de trabalho do agente</a><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botserver/src/core/bot/api_catalog/list_people/billing.rs" data-i18n="standard.source">Código fonte</a></div></div>
+<figure class="app-prompt"><figcaption data-i18n="standard.example_request">Solicitação de exemplo</figcaption><blockquote><span data-i18n="apppages.billing.chat_prompt">Liste nossas faturas e pagamentos para que eu possa comparar os saldos pendentes.</span></blockquote></figure>
+</div></section>
 <section class="app-section" id="capabilities">
 <div class="container">
 <div class="app-section-head"><div><p class="app-kicker" data-i18n="app_page.cap_kicker">Capacidades</p><h2 id="capabilities-title" data-i18n="apppages.billing.cap_title">O que o aplicativo faz</h2></div></div>

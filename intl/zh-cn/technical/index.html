@@ -118,6 +118,25 @@
       </div>
     </section>
 
+    <section class="st-container st-section" id="agent-workspace" aria-labelledby="agent-workspace-title">
+      <div class="st-section-head"><div><p class="st-kicker">Chat · Agent (VM)</p><h2 id="agent-workspace-title" data-i18n="standard.agent_heading">根据工作请求，您可以重新打开</h2></div>
+      <p data-i18n="standard.agent_intro">聊天从当前角色和构建可用的命令中进行选择。命令可以读取记录、执行授权操作或打开其应用程序。启用 Agent (VM) 会添加代码和文件的工作区。</p></div>
+      <div class="st-agent-studies">
+        <article><h3 data-i18n="standard.agent_chart_title">将测量结果转换为可编辑的 Canvas 绘图</h3>
+        <p data-i18n="standard.agent_chart_input">给 Chat 一个 CSV 并要求 Python 将值绘制为简单的 SVG 矩形和标签。当您使用另一个对话时，后台作业可以继续。其结果属于开始它的对话。</p>
+        <figure><img src="/examples/review-times.svg" width="360" height="168" alt="" loading="lazy"><figcaption data-i18n="standard.agent_chart_caption">A 至 D 批次的说明性审查时间（以分钟为单位）。四个条对应于 12、18、9 和 15 分钟。</figcaption></figure>
+        <p data-i18n="standard.agent_chart_output">虚拟机从其输出文件夹返回生成的文件并将其发布到Drive。打开Canvas中的SVG来移动条形或标签，然后将板保存为.draw。复杂的SVG效果可以作为单个背景导入。</p>
+        <div class="st-agent-links"><a href="/examples/review-times.csv" download data-i18n="standard.agent_csv">下载样本CSV</a><a href="/examples/review-times.svg" download data-i18n="standard.agent_svg">下载可编辑SVG</a><a href="/intl/zh-cn/canvas/">Canvas ↗</a></div></article>
+        <article><h3 data-i18n="standard.agent_billing_title">在 Vibe 中构建账单审核应用程序</h3>
+        <p data-i18n="standard.agent_billing_input">在聊天中选择一个Vibe项目，启用Agent (VM)并要求它从示例发票导出中构建报告。按照Run Dock中的背景变化并在项目编辑器中检查生成的文件。</p>
+        <figure class="st-billing-example"><table><thead><tr><th data-i18n="standard.agent_invoice">发票</th><th data-i18n="standard.agent_billed">已开具发票</th><th data-i18n="standard.agent_received">已收到</th></tr></thead><tbody><tr><th>A-101</th><td>1,250 USD</td><td>1,250 USD</td></tr><tr><th>A-102</th><td>850 USD</td><td>800 USD</td></tr><tr><th>A-103</th><td>600 USD</td><td>600 USD</td></tr></tbody></table>
+        <figcaption data-i18n="standard.agent_billing_caption">在出口样本中，发票 A-102 存在 50 美元的差异。使用此已知结果检查生成的报告。</figcaption></figure>
+        <p data-i18n="standard.agent_billing_output">财务人员可以根据来源检查异常情况，要求更改并审查修改后的项目。对于授权用户来说，在账单中记录付款是一项单独的操作。</p>
+        <div class="st-agent-links"><a href="/examples/invoice-review.csv" download data-i18n="standard.agent_invoice_csv">下载发票样本</a><a href="/intl/zh-cn/vibe/">Vibe ↗</a><a href="/intl/zh-cn/billing/">Billing ↗</a></div></article>
+      </div>
+      <div class="st-source-links"><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botserver/src/core/bot/pipeline/agent_vm_context.rs" data-i18n="standard.agent_vm_source">VM工作区实施</a><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botserver/src/core/bot/pipeline/vibe_route.rs" data-i18n="standard.agent_vibe_source">Vibe 项目路由</a></div>
+    </section>
+
     <section class="st-container st-section" aria-labelledby="technical-next">
       <div class="st-section-head">
         <div><h2 id="technical-next" data-i18n="standard.tech_read">阅读实施</h2></div>

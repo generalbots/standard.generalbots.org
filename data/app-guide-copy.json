@@ -4,125 +4,419 @@
     "lead": "Route a request to the people responsible for the decision and review its approval history.",
     "exampleTitle": "Review a purchase request",
     "example": "A department submits a purchase for review. The assigned reviewer checks the request and records a decision. Finance can look up who approved it when reconciling the purchase.",
-    "setup": "Identify the reviewers, delegation rules and deadlines for the process before accepting requests."
+    "setup": "Identify the reviewers, delegation rules and deadlines for the process before accepting requests.",
+    "photoAlt": "Two colleagues review a purchase request beside textile samples.",
+    "hints": [
+      [
+        "Request details",
+        "Compare the amount and purpose with the purchase request before deciding."
+      ],
+      [
+        "Decision history",
+        "Review who handled the request and the decision already recorded."
+      ]
+    ],
+    "prompt": "Summarize this purchase request and list the details a reviewer should check.",
+    "result": "Give Chat the request text to prepare a briefing. The designated reviewer signs off in the Approvals preview.",
+    "source": "botserver/src/apps/commands/mod.rs"
   },
   "automations": {
     "title": "Scheduled workflows with Automations",
     "lead": "Set a recurring goal for an agent and inspect the runs produced by its schedule.",
     "exampleTitle": "Review a recurring report",
     "example": "An operations team wants a weekly list of overdue deliveries. Give the agent access to the relevant records, run the goal once and compare its output with the source data before enabling the schedule.",
-    "setup": "Enable Preview mode and configure the model, data tools and schedule for the agent."
+    "setup": "Enable Preview mode and configure the model, data tools and schedule for the agent.",
+    "photoAlt": "Rail planners review scheduled operations at a control desk.",
+    "hints": [
+      [
+        "Goal",
+        "Describe the result the agent should produce each time."
+      ],
+      [
+        "Timezone",
+        "Set the schedule against the working day of the team receiving the result."
+      ]
+    ],
+    "prompt": "Create a weekly task to summarize delivery exceptions from the records I provide.",
+    "result": "With automation tools enabled, Chat can create a scheduled task. Check its goal, timezone and first run in Automations.",
+    "source": "botserver/src/core/bot/api_catalog/execute_command.rs"
   },
   "billing": {
     "title": "Billing for quotes, invoices and payments",
     "lead": "Prepare customer quotes, issue invoices and record payments against outstanding balances.",
     "exampleTitle": "Reconcile a customer payment",
     "example": "When a customer pays an invoice, match the payment to the customer and amount due. Record the payment method and check the updated balance before closing the account review.",
-    "setup": "Agree on customer details, line items, prices and the payment methods your finance team records."
+    "setup": "Agree on customer details, line items, prices and the payment methods your finance team records.",
+    "photoAlt": "A finance controller reviews invoice records at her workstation.",
+    "hints": [
+      [
+        "Invoices",
+        "Match the invoice number and account before checking the balance."
+      ],
+      [
+        "Record Payment",
+        "Choose the invoice and enter the amount and method after verifying the payment."
+      ]
+    ],
+    "prompt": "List our invoices and payments so I can compare the outstanding balances.",
+    "result": "Chat can read the invoice and payment lists for the current business scope. Review discrepancies in Billing before recording a payment.",
+    "source": "botserver/src/core/bot/api_catalog/list_people/billing.rs"
   },
   "calendar": {
     "title": "Calendar for meetings and invitations",
     "lead": "Organize events across calendars, invite guests and review their responses in day, week or month views.",
     "exampleTitle": "Coordinate a customer review",
     "example": "Choose the calendar that owns the meeting, add the guests and check the start time. Review the responses before the meeting, especially when participants work in different time zones.",
-    "setup": "Choose the relevant calendar and verify its time zone before sending invitations or importing an iCal file."
+    "setup": "Choose the relevant calendar and verify its time zone before sending invitations or importing an iCal file.",
+    "photoAlt": "Two theater coordinators review the rehearsal schedule backstage.",
+    "hints": [
+      [
+        "New Event",
+        "Choose the calendar and time before adding guests."
+      ],
+      [
+        "Upcoming",
+        "Check the next meetings alongside the main calendar."
+      ]
+    ],
+    "prompt": "Open Calendar so I can review the customer meetings for next week.",
+    "result": "Chat can direct you to the calendar workspace. Open the event there to inspect its time and guest responses.",
+    "source": "botserver/src/apps/commands/deep_link_params_for_app.rs"
   },
   "chat": {
     "title": "Chat with an AI assistant",
     "lead": "Ask questions in a conversation, attach material for context and follow the answer as it streams into the thread.",
     "exampleTitle": "Check a document-based answer",
     "example": "Ask a question about a known policy. When retrieval is configured, compare the answer with the cited passage and check whether the date and any exceptions match the source.",
-    "setup": "Configure a model for the bot. Document retrieval and web search also need their respective data sources."
+    "setup": "Configure a model for the bot. Document retrieval and web search also need their respective data sources.",
+    "photoAlt": "An engineer discusses a motor test with an assistant in a tablet chat thread.",
+    "hints": [
+      [
+        "Add attachment",
+        "Attach the source file to the conversation that should receive the result."
+      ],
+      [
+        "Agent (VM)",
+        "Enable the workspace when the request needs Python or a generated file."
+      ]
+    ],
+    "prompt": "Use Python to turn this measurements file into a scatterplot I can edit in Canvas.",
+    "result": "Ask for an SVG made of circles, lines and text. On a configured agent workspace, the result can be saved to Drive and reopened in Canvas.",
+    "source": "botserver/src/core/bot/pipeline/agent_vm_context.rs"
   },
   "crm": {
     "title": "CRM for accounts and sales opportunities",
     "lead": "Track accounts, contacts and opportunities through the stages of your sales pipeline.",
     "exampleTitle": "Prepare a deal review",
     "example": "Open the opportunity, check its value and identify the customer contact responsible for the next decision. Update the stage after the conversation so the next pipeline review reflects the current position.",
-    "setup": "Agree on stage definitions and who maintains the account and contact records."
+    "setup": "Agree on stage definitions and who maintains the account and contact records.",
+    "photoAlt": "An account manager and a studio owner review a sales opportunity on a digital pipeline board.",
+    "hints": [
+      [
+        "Pipeline",
+        "Look at the stage of the opportunity before planning the next contact."
+      ],
+      [
+        "Accounts",
+        "Check the account and contact associated with the deal."
+      ]
+    ],
+    "prompt": "Find the contact for this account and show me the current pipeline forecast.",
+    "result": "Chat can search CRM contacts and retrieve the pipeline forecast. Open the relevant opportunity to verify the stage before a customer call.",
+    "source": "botserver/src/core/bot/api_catalog/execute_command.rs"
   },
   "docs": {
     "title": "Collaborative document review in Docs",
     "lead": "Draft a document, collect comments and review tracked changes before sharing the next version.",
     "exampleTitle": "Review a policy revision",
     "example": "An editor proposes a change to the travel policy. The document owner reviews the wording alongside the comments, accepts the agreed edits and exports the revised document for circulation.",
-    "setup": "Choose who can edit or review the document. Test the required export format with a representative file."
+    "setup": "Choose who can edit or review the document. Test the required export format with a representative file.",
+    "photoAlt": "Two editors review a marked passage and a margin comment in a digital policy document.",
+    "hints": [
+      [
+        "Track Changes",
+        "Keep suggested edits visible while reviewers work through the draft."
+      ],
+      [
+        "Version history",
+        "Open an earlier version when you need to compare the wording."
+      ]
+    ],
+    "prompt": "Create a document called Supplier review for my team to edit.",
+    "result": "Chat can create a document and return its identifier. Open it in Docs to add the review text, comments and tracked changes.",
+    "source": "botserver/src/core/bot/api_catalog/docs_verbs.rs"
   },
   "drive": {
     "title": "Drive for workspace files and sharing",
     "lead": "Organize files into folders, find material shared with you and control who can access a file.",
     "exampleTitle": "Share a project brief",
     "example": "Upload the current brief, choose the recipients and check the access granted to each person. Ask a recipient to open the shared item before using the link in a project announcement.",
-    "setup": "Choose the destination folder and review sharing permissions before uploading sensitive material."
+    "setup": "Choose the destination folder and review sharing permissions before uploading sensitive material.",
+    "photoAlt": "An archivist browses digital photographs in the archive.",
+    "hints": [
+      [
+        "Conversations",
+        "Find files associated with work done in Chat."
+      ],
+      [
+        "Shared",
+        "Review files that other people have made available to you."
+      ]
+    ],
+    "prompt": "Find the chart we saved for the delivery review.",
+    "result": "Chat can search Drive by name or topic. Open the matching result and use the appropriate editor for its format.",
+    "source": "botserver/src/core/bot/api_catalog/list_people/drive.rs"
   },
   "handoff": {
     "title": "Handoff from an AI assistant to a person",
     "lead": "Monitor waiting conversations, assign them to agents and review response times and resolutions.",
     "exampleTitle": "Investigate a delayed response",
     "example": "A supervisor checks the waiting queue and assigns a conversation to an available agent. After resolution, the team can compare waiting time with its service target.",
-    "setup": "Define which channel and agent team owns the queue, and when a conversation needs human attention."
+    "setup": "Define which channel and agent team owns the queue, and when a conversation needs human attention.",
+    "photoAlt": "Two support colleagues review a customer conversation at a help desk.",
+    "hints": [
+      [
+        "Handoff Queue",
+        "Find a waiting conversation and read its context before assigning it."
+      ],
+      [
+        "Transfer",
+        "Choose the agent who will continue the conversation."
+      ]
+    ],
+    "prompt": "Open the handoff queue so I can review the waiting conversations.",
+    "result": "Chat can take you to the handoff workspace. A supervisor uses the queue to select the conversation and transfer it to an agent.",
+    "source": "botserver/src/apps/commands/deep_link_params_for_app.rs"
   },
   "integrations": {
     "title": "Integrations for connected services",
     "lead": "Browse connectors, authorize service accounts and inspect connection and synchronization status.",
     "exampleTitle": "Review a service connection",
     "example": "Identify the provider and account used by a workflow. Check the connection status and inspect a recent synchronization before relying on incoming data.",
-    "setup": "Prepare provider credentials and limit the connected account to the data and actions the workflow requires."
+    "setup": "Prepare provider credentials and limit the connected account to the data and actions the workflow requires.",
+    "photoAlt": "A network engineer guides a colleague through a connection check at a fiber rack.",
+    "hints": [
+      [
+        "Explore",
+        "Find the provider and inspect the actions it offers."
+      ],
+      [
+        "Connected",
+        "Check which account is authorized before using a connector."
+      ]
+    ],
+    "prompt": "Find a connector for our service and show me the actions it supports.",
+    "result": "Chat can search the integration catalog and list provider actions. Connecting an account requires that provider’s authorization.",
+    "source": "botserver/src/core/bot/api_catalog/chat_executable.rs"
   },
   "mail": {
     "title": "Mail for team correspondence",
     "lead": "Read and organize messages, prepare replies and manage drafts from a connected mailbox.",
     "exampleTitle": "Reply to a customer inquiry",
     "example": "Open the conversation, check the recipients and write a reply. Review attachments and the sending account before sending, then return to the thread for follow-up.",
-    "setup": "Connect the intended mailbox and check the sender identity, signature and provider requirements."
+    "setup": "Connect the intended mailbox and check the sender identity, signature and provider requirements.",
+    "photoAlt": "A product designer drafts an email reply about a sample delivery.",
+    "hints": [
+      [
+        "Compose",
+        "Select the sending account and check the recipients."
+      ],
+      [
+        "Drafts",
+        "Reopen a message to revise its wording and attachments."
+      ]
+    ],
+    "prompt": "Draft a reply explaining the revised delivery date. Let me review the wording first.",
+    "result": "Chat can prepare the text. When you explicitly request delivery, the mail tool needs a connected account and the recipient details.",
+    "source": "botserver/src/core/bot/api_catalog/mail_send.rs"
   },
   "meet": {
     "title": "Video meetings and screen sharing with Meet",
     "lead": "Create or join a meeting room, manage audio and video and share a screen with participants.",
     "exampleTitle": "Walk through a proposal",
     "example": "Invite the participants to the room and check audio before starting. Share the proposal window, then stop sharing when the review is complete.",
-    "setup": "Allow the camera or microphone when needed and test screen sharing on the devices used by participants."
+    "setup": "Allow the camera or microphone when needed and test screen sharing on the devices used by participants.",
+    "photoAlt": "Colleagues join a hybrid meeting with a remote teammate on screen.",
+    "hints": [
+      [
+        "Meeting room",
+        "Check the room and participants before starting the discussion."
+      ],
+      [
+        "Share screen",
+        "Select the window containing the proposal and stop sharing when the review ends."
+      ]
+    ],
+    "prompt": "Help me prepare a three-point agenda for the customer meeting.",
+    "result": "Give Chat the meeting objective and the open questions. Use the agenda in Meet and choose which window participants can see.",
+    "source": "botserver/src/apps/commands/deep_link_params_for_app.rs"
   },
   "paper": {
     "title": "Writing and revision in Paper",
     "lead": "Draft a document, format its pages and use the writing assistant to summarize, expand or revise selected text.",
     "exampleTitle": "Edit a project update",
     "example": "Select a paragraph and ask for a shorter version. Check the suggested wording against the dates, decisions and commitments in the original before incorporating it into the document.",
-    "setup": "Choose the document location and configure model access for writing assistance."
+    "setup": "Choose the document location and configure model access for writing assistance.",
+    "photoAlt": "A writer revises a draft on a laptop in a quiet theater.",
+    "hints": [
+      [
+        "AI Assistant",
+        "Select the passage you want help revising."
+      ],
+      [
+        "History",
+        "Review the note’s earlier wording as you edit."
+      ]
+    ],
+    "prompt": "Suggest a shorter version of this paragraph and keep the delivery date unchanged.",
+    "result": "Paste the passage into Chat and review the suggestion. Keep the final wording in the editable Paper note.",
+    "source": "botserver/src/apps/commands/deep_link_params_for_app.rs"
   },
   "products": {
     "title": "Products and service price lists",
     "lead": "Maintain the items, services and price lists your team uses when preparing a customer quote.",
     "exampleTitle": "Check the price behind a quote",
     "example": "Find the item or service in the catalog and review its price list. Check the unit and currency with the account owner before using the amount in a proposal.",
-    "setup": "Identify the people responsible for item definitions, pricing changes and review of published price lists."
+    "setup": "Identify the people responsible for item definitions, pricing changes and review of published price lists.",
+    "photoAlt": "A merchandising lead and a designer compare a glazed cup with its catalog image.",
+    "hints": [
+      [
+        "Catalog",
+        "Check the item name, type and unit used for a sale."
+      ],
+      [
+        "Price Lists",
+        "Choose the appropriate currency and review the dates before quoting."
+      ]
+    ],
+    "prompt": "List the catalog items so I can check which product belongs on this quote.",
+    "result": "Chat can list product records. Compare the item with its price list in Products before using it in a customer quote.",
+    "source": "botserver/src/core/bot/api_catalog/list_people/products.rs"
   },
   "sheet": {
     "title": "Spreadsheet analysis with Sheets",
     "lead": "Work with cell ranges, formulas, pivot tables and charts, and exchange workbooks in supported formats.",
     "exampleTitle": "Check a monthly variance",
     "example": "Select the monthly values and calculate the difference from plan. Inspect the referenced cells before charting the variance, particularly when the workbook was imported from another application.",
-    "setup": "Try a representative workbook and verify the formulas, number formats and exports your team depends on."
+    "setup": "Try a representative workbook and verify the formulas, number formats and exports your team depends on.",
+    "photoAlt": "An analyst checks monthly plan and actual amounts in a spreadsheet.",
+    "hints": [
+      [
+        "Name box",
+        "Enter D4 to move directly to the variance cell."
+      ],
+      [
+        "Formula bar",
+        "With D4 selected, enter =C4-B4 to subtract the plan from the actual amount. In the example, 12600 minus 12000 gives 600."
+      ]
+    ],
+    "prompt": "Create a spreadsheet with these monthly volumes and a column for my revised forecast.",
+    "result": "Chat can create a workbook and write cell values. Open it in Sheets to change the forecast, add formulas and update the chart.",
+    "source": "botserver/src/core/bot/api_catalog/sheet_verbs.rs"
   },
   "slides": {
     "title": "Presentation authoring with Slides",
     "lead": "Build a deck with text, charts and shapes, add speaker notes and present the slides to an audience.",
     "exampleTitle": "Prepare a quarterly review",
     "example": "Arrange the slides around the decisions the audience needs to make. Add notes for the presenter, then rehearse the deck and inspect a sample export before distributing it.",
-    "setup": "Choose a theme, the presentation device and the export format required by the audience."
+    "setup": "Choose a theme, the presentation device and the export format required by the audience.",
+    "photoAlt": "A presenter rehearses a chart with colleagues in a conference room.",
+    "hints": [
+      [
+        "Notes",
+        "Keep speaking cues alongside the selected slide."
+      ],
+      [
+        "Presenter View",
+        "Rehearse the sequence and check what the audience will see."
+      ]
+    ],
+    "prompt": "Create a presentation for our quarterly review.",
+    "result": "Chat can create a deck. Open it in Slides to arrange the pages, edit the content and add speaker notes before presenting.",
+    "source": "botserver/src/apps/commands/verb_endpoints/table/office_endpoints.rs"
   },
   "tasks": {
     "title": "Supervised agent execution with Tasks",
     "lead": "Describe a task or application, review its proposed plan and follow execution through status and decision controls.",
     "exampleTitle": "Evaluate a proposed application",
     "example": "Describe the records a small application should manage. Review the proposed steps in supervised mode and inspect the result with sample data before using it for operational work.",
-    "setup": "Enable Preview mode, select the execution mode and configure the model and tools the task needs."
+    "setup": "Enable Preview mode, select the execution mode and configure the model and tools the task needs.",
+    "photoAlt": "An operations lead reviews an inventory task paused for a decision.",
+    "hints": [
+      [
+        "Awaiting Decision",
+        "Filter the queue to runs that need input. Open the inventory check to inspect its pending decision."
+      ],
+      [
+        "Confirm decision",
+        "Review the available responses, select one and confirm it for this run."
+      ]
+    ],
+    "prompt": "Plan a task that checks a sample inventory file and lists rows with missing quantities.",
+    "result": "With automation tools enabled, Chat can create a task from an objective. Review the execution mode and inspect any decision requested during the run.",
+    "source": "botserver/src/core/bot/api_catalog/execute_command.rs"
   },
   "tickets": {
     "title": "Tickets for customer support cases",
     "lead": "Track a support request from intake to resolution, set its priority and keep the case status visible to staff.",
     "exampleTitle": "Close a support case",
     "example": "Review the customer’s description and set a priority. As the issue progresses, update its status and record the resolution so the next person can understand how it was handled.",
-    "setup": "Enable Preview mode and define the queue, priority conventions and staff responsible for resolving cases."
+    "setup": "Enable Preview mode and define the queue, priority conventions and staff responsible for resolving cases.",
+    "photoAlt": "A service team reviews a repair case beside a returned camera.",
+    "hints": [
+      [
+        "New Case",
+        "Capture the subject, account and priority at intake."
+      ],
+      [
+        "Open",
+        "Find work still in progress and review its owner and status."
+      ]
+    ],
+    "prompt": "List the support tickets so I can review the open cases.",
+    "result": "Chat can retrieve the ticket list. Open a case in Tickets to check its priority, update its status and record the resolution.",
+    "source": "botserver/src/core/bot/api_catalog/execute_command.rs"
+  },
+  "canvas": {
+    "title": "Canvas for editable diagrams and data drawings",
+    "lead": "Build a whiteboard from shapes, labels and layers, or open a drawing generated from your data.",
+    "exampleTitle": "Turn a measurement file into an editable chart",
+    "example": "A researcher asks Chat to plot a set of measurements with Python. After opening the resulting SVG in Canvas, she adjusts a label and saves the board so her colleague can continue editing.",
+    "setup": "Enable the Canvas preview. Generating the file with Python also requires Agent (VM) and a provisioned workspace.",
+    "photoAlt": "A data scientist works on a drawing tablet beside a second display of reference plots.",
+    "hints": [
+      [
+        "Select",
+        "Move a supported SVG shape or text label independently after import."
+      ],
+      [
+        "Save (.draw)",
+        "Keep the board in its native format so its geometry and styling reopen for editing."
+      ]
+    ],
+    "prompt": "Use Python to plot these measurements as SVG circles, lines and text. Save the chart for Canvas.",
+    "result": "Open the generated SVG from Drive. Simple shapes can become editable elements. Artwork that relies on filters or gradients is kept as a background you can annotate.",
+    "source": "botui/ui/suite/canvas/modules/06_svg_import.js"
+  },
+  "vibe": {
+    "title": "Build and revise applications in Vibe",
+    "lead": "Describe a change to a project, follow the agent run and edit the resulting files in the workspace.",
+    "exampleTitle": "Build a billing exception report",
+    "example": "Finance supplies a sample invoice export and the rules for flagging a discrepancy. In a Vibe project, an engineer asks the agent to build a review screen. Finance checks the flagged rows against the source export before the team connects a live service.",
+    "setup": "Enable Preview mode and Agent (VM), select the intended project and confirm that your account can change its files.",
+    "photoAlt": "Two developers review application code beside a preview of an invoice report.",
+    "hints": [
+      [
+        "Run Dock",
+        "Follow the project run and inspect its reported result."
+      ],
+      [
+        "Editor",
+        "Open the generated project files and revise the implementation before publishing."
+      ]
+    ],
+    "prompt": "Build a billing review app in this project that flags discrepancies in my sample invoice export.",
+    "result": "Select the project in Chat and enable Agent (VM). Vibe runs the change in the project workspace. Review its files and output before connecting the app to live billing data.",
+    "source": "botserver/src/core/bot/pipeline/vibe_route.rs"
   }
 }
