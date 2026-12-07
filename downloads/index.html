@@ -411,7 +411,6 @@
       <a href="#tiles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-i18n="downloads.nav_platforms">Platforms</span></a>
       <a href="#choose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 3.4 2.5c-.6.2-.9.8-.9 1.4v.3"/><path d="M12 17h.01"/></svg><span data-i18n="downloads.nav_guide">Which one?</span></a>
       <a href="#all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M10 12h4"/></svg><span data-i18n="downloads.nav_all">All files</span></a>
-      <a href="#mobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span data-i18n="downloads.nav_mobile">Mobile</span></a>
       <a href="#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v3h16v-3"/></svg><span data-i18n="downloads.nav_install">Install</span></a>
       <a href="#verify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="downloads.nav_verify">Verify</span></a>
       <a href="https://docs.generalbots.org/api/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg><span data-i18n="downloads.api_link">API docs</span></a>
@@ -436,10 +435,10 @@
           <div class="dl-tile-icon"><img src="/icons/platform-windows.svg" alt="" width="38" height="38" loading="lazy"></div>
           <div><h2 data-i18n="downloads.windows_title">Windows x64</h2><p class="dl-tile-sub" data-i18n="downloads.windows_tile_meta">.exe · .msi</p></div>
         </div>
-        <p data-i18n="downloads.windows_tile_desc">Installer built on every release when the Windows runner is green. If no file is attached, use the source build.</p>
+        <p data-i18n="downloads.windows_tile_desc">Signed installer for Windows 10 and 11. If the asset is unavailable, build from source.</p>
         <a href="https://github.com/generalbots/generalbots/releases/latest/download/generalbots.exe" class="btn btn-primary btn-lg" data-gh-asset="generalbots.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="downloads.hero_cta_windows">Download for Windows</span></a>
         <a class="dl-tile-cmd" href="#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span data-i18n="downloads.tile_cmd_windows">…or one line in PowerShell — see below</span></a>
-        <div class="dl-badge-row"><span class="badge" data-i18n="downloads.chip_best_effort">Best effort</span><span class="badge" data-i18n="downloads.chip_winver">Windows 10 / 11</span><span class="badge" data-gh-tag="windows" hidden></span></div>
+        <div class="dl-badge-row"><span class="badge" data-i18n="downloads.chip_winver">Windows 10 / 11</span><span class="badge" data-gh-tag="windows" hidden></span></div>
       </div>
 
       <!-- macOS -->
@@ -465,32 +464,6 @@
         <a class="dl-tile-cmd" href="#all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span data-i18n="downloads.tile_cmd_os">…all parts and checksums below</span></a>
         <div class="dl-badge-row"><span class="badge" data-i18n="downloads.chip_bootable">Bootable</span><span class="badge" data-i18n="downloads.chip_three_parts">3 parts</span></div>
       </div>
-
-      <!-- Android -->
-      <div class="dl-tile">
-        <span class="dl-tile-flag" data-i18n="downloads.tile_flag_dev">dev</span>
-        <div class="dl-tile-top">
-          <div class="dl-tile-icon"><img src="/icons/platform-android.svg" alt="" width="38" height="38" loading="lazy"></div>
-          <div><h2 data-i18n="downloads.tile_android_title">Android</h2><p class="dl-tile-sub" data-i18n="downloads.tile_android_meta">.apk · .aab · dev build</p></div>
-        </div>
-        <p data-i18n="downloads.tile_android_desc">Debug-signed build for offline testing. Google Play listing is on the way.</p>
-        <a href="#mobile" class="btn btn-primary btn-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="downloads.tile_android_cta">Get the dev build</span></a>
-        <a class="dl-tile-cmd" href="https://play.google.com/store/search?q=General%20Bots&amp;c=apps" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg><span data-i18n="downloads.tile_play_link">Google Play — soon</span></a>
-        <div class="dl-badge-row"><span class="badge" data-i18n="downloads.chip_dev">Dev only</span><span class="badge" data-i18n="downloads.chip_soon">Coming soon</span></div>
-      </div>
-
-      <!-- iOS -->
-      <div class="dl-tile">
-        <span class="dl-tile-flag" data-i18n="downloads.tile_flag_soon">soon</span>
-        <div class="dl-tile-top">
-          <div class="dl-tile-icon"><img src="/icons/platform-iphone.svg" alt="" width="38" height="38" loading="lazy"></div>
-          <div><h2 data-i18n="downloads.tile_ios_title">iOS</h2><p class="dl-tile-sub" data-i18n="downloads.tile_ios_meta">.ipa · ad-hoc · store soon</p></div>
-        </div>
-        <p data-i18n="downloads.tile_ios_desc">iPhone and iPad build. Ad-hoc IPA needs an Apple team ID in CI; the App Store listing is coming.</p>
-        <a href="#mobile" class="btn btn-primary btn-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg><span data-i18n="downloads.tile_ios_cta">See iOS options</span></a>
-        <a class="dl-tile-cmd" href="https://apps.apple.com/us/search?term=General%20Bots" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg><span data-i18n="downloads.tile_appstore_link">App Store — soon</span></a>
-        <div class="dl-badge-row"><span class="badge" data-i18n="downloads.chip_ios">iOS</span><span class="badge" data-i18n="downloads.chip_soon">Coming soon</span></div>
-      </div>
     </div>
 
     <div class="dl-chips">
@@ -515,7 +488,7 @@
     <div class="section-header centered">
       <span class="overline" data-i18n="downloads.choose_overline">Quick guide</span>
       <h2 data-i18n="downloads.choose_title">Which download do you need?</h2>
-      <p data-i18n="downloads.choose_sub">Four starting points. Everything on this page resolves to the newest release that carries the file.</p>
+      <p data-i18n="downloads.choose_sub">Three starting points. Everything on this page resolves to the newest release that carries the file.</p>
     </div>
     <div class="dl-chooser">
       <a class="dl-choice" href="#tiles">
@@ -529,12 +502,6 @@
         <h3 data-i18n="downloads.choice_os_t">Bootable appliance</h3>
         <p data-i18n="downloads.choice_os_d">A kiosk image with the whole stack preinstalled. Three parts plus a checksum, ready to flash.</p>
         <span class="dl-choice-more" data-i18n="downloads.choice_os_more">General Bots OS →</span>
-      </a>
-      <a class="dl-choice" href="#mobile">
-        <span class="dl-choice-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
-        <h3 data-i18n="downloads.choice_mobile_t">On your phone</h3>
-        <p data-i18n="downloads.choice_mobile_d">Store apps are coming soon. Grab the unsigned dev build today for offline testing.</p>
-        <span class="dl-choice-more" data-i18n="downloads.choice_mobile_more">Android · iOS →</span>
       </a>
       <a class="dl-choice" href="#all">
         <span class="dl-choice-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg></span>
@@ -812,93 +779,6 @@
   </div>
 </section>
 
-<section class="section section-alt" id="mobile">
-  <div class="container">
-    <div class="dl-mobile-brands">
-      <div class="dl-mobile-brand">
-        <img src="/icons/platform-android.svg" alt="Android" width="112" height="112" loading="lazy">
-        <h3 data-i18n="downloads.mobile_android_big">Android</h3>
-        <p data-i18n="downloads.mobile_android_big_d">Your agents in your pocket. Debug APK and AAB available now for offline testing; Google Play listing coming soon.</p>
-        <span class="badge" data-i18n="downloads.chip_dev">Dev only</span>
-      </div>
-      <div class="dl-mobile-brand">
-        <img src="/icons/platform-iphone.svg" alt="iOS" width="112" height="112" loading="lazy">
-        <h3 data-i18n="downloads.mobile_ios_big">iPhone &amp; iPad</h3>
-        <p data-i18n="downloads.mobile_ios_big_d">The same workspace on Apple silicon. App Store listing is on the way; ad-hoc IPA will appear here for sideload testing.</p>
-        <span class="badge" data-i18n="downloads.chip_soon">Coming soon</span>
-      </div>
-    </div>
-    <div class="section-header centered">
-      <span class="overline" data-i18n="downloads.mobile_overline">Mobile</span>
-      <h2 data-i18n="downloads.mobile_title">Same assistants. Every screen.</h2>
-      <p data-i18n="downloads.mobile_sub">The same assistant on Android and iOS. Store listings are on the way — dev builds are available now for offline testing.</p>
-    </div>
-
-    <div class="dl-warning">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
-      <p>
-        <strong data-i18n="downloads.mobile_warn_title">Coming soon to the stores.</strong>
-        <span data-i18n="downloads.mobile_warn_body">The App Store and Google Play listings are not published yet — the buttons below open the store search pages for now. Dev builds are debug-signed (Android) and ad-hoc signed (iOS): they are for testing only, require sideloading, and must not be used with production data.</span>
-      </p>
-    </div>
-
-    <div class="dl-store-grid">
-      <article class="dl-store is-soon">
-        <div class="dl-store-top">
-          <span class="dl-store-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m4 3 9 5.2L8.4 12 4 3Z"/><path d="m4 3 8.5 12.7L16 11 4 3Z"/><path d="m13 8.2 6.6 3.9a1.5 1.5 0 0 1 0 2.6l-5.2 3.1L13 8.2Z"/><path d="m8.4 12 6 9.6a1.5 1.5 0 0 0 2.5 0L8.4 12Z"/></svg></span>
-          <div><h3 data-i18n="downloads.play_title">Google Play</h3><p class="dl-store-sub" data-i18n="downloads.play_sub">Android · listing pending</p></div>
-        </div>
-        <p data-i18n="downloads.play_desc">The tested release will land on Google Play. Until then the button opens the store search so you can find us as soon as we are listed.</p>
-        <div class="dl-dev"><span class="badge" data-i18n="downloads.chip_soon">Coming soon</span><span class="badge" data-i18n="downloads.chip_android">Android</span></div>
-        <a class="dl-store-btn" href="https://play.google.com/store/search?q=General%20Bots&amp;c=apps" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg><span data-i18n="downloads.play_btn">Find on Google Play</span></a>
-      </article>
-
-      <article class="dl-store is-soon">
-        <div class="dl-store-top">
-          <span class="dl-store-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.6 2.3 2.8 2.2 1.1 0 1.6-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.1-.8-2.1-3.3ZM14.2 5.6c.6-.8 1-1.8.9-2.9-1 0-2.2.7-2.9 1.5-.6.7-1.1 1.8-1 2.8 1.1.1 2.2-.6 3-1.4Z"/></svg></span>
-          <div><h3 data-i18n="downloads.appstore_title">App Store</h3><p class="dl-store-sub" data-i18n="downloads.appstore_sub">iOS · listing pending</p></div>
-        </div>
-        <p data-i18n="downloads.appstore_desc">The notarized iPhone build is on its way. Until it ships, the button opens the App Store search so you can find us as soon as we are listed.</p>
-        <div class="dl-dev"><span class="badge" data-i18n="downloads.chip_soon">Coming soon</span><span class="badge" data-i18n="downloads.chip_ios">iOS</span></div>
-        <a class="dl-store-btn" href="https://apps.apple.com/us/search?term=General%20Bots" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg><span data-i18n="downloads.appstore_btn">Find on App Store</span></a>
-      </article>
-    </div>
-
-    <div class="section-header centered" style="margin-top:3rem">
-      <span class="overline" data-i18n="downloads.dev_overline">Testing offline</span>
-      <h3 style="font-size:clamp(1.25rem,2.4vw,1.6rem);letter-spacing:-.03em;margin:.35rem 0" data-i18n="downloads.dev_title">Get the dev build directly</h3>
-      <p data-i18n="downloads.dev_sub">No store, no account. Debug-signed Android and ad-hoc iOS builds, rebuilt on demand from the current source.</p>
-    </div>
-
-    <div class="dl-store-grid" style="margin-top:1.25rem">
-      <article class="dl-store">
-        <div class="dl-store-top">
-          <span class="dl-store-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M10 18h4M8 6h8"/></svg></span>
-          <div><h3 data-i18n="downloads.apk_title">Android dev build</h3><p class="dl-store-sub" data-i18n="downloads.apk_sub">.apk + .aab · debug signed</p></div>
-        </div>
-        <p data-i18n="downloads.apk_desc">Install the APK directly, or use the AAB for a local signed release. Enable “install unknown apps” when prompted.</p>
-        <div class="dl-dev"><span class="badge" data-i18n="downloads.chip_dev">Dev only</span><span class="badge" data-i18n="downloads.chip_android">Android</span></div>
-        <a class="dl-store-btn" href="https://generalbots.org/downloads/dev/generalbots-v7.1.0-dev-android.apk" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg><span data-i18n="downloads.apk_btn">Download .apk</span></a>
-        <a class="dl-tile-cmd" href="https://generalbots.org/downloads/dev/generalbots-v7.1.0-dev-android.aab" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span data-i18n="downloads.apk_alt">…or the .aab bundle</span></a>
-      </article>
-
-      <article class="dl-store">
-        <div class="dl-store-top">
-          <span class="dl-store-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
-          <div><h3 data-i18n="downloads.ipa_title">iOS dev build</h3><p class="dl-store-sub" data-i18n="downloads.ipa_sub_pending">.ipa · awaiting signing team</p></div>
-        </div>
-        <p data-i18n="downloads.ipa_desc_pending">The ad-hoc IPA is not built yet — CI needs an Apple development team ID. The App Store listing is coming; the direct sideload build will appear here as soon as signing is configured.</p>
-        <div class="dl-dev"><span class="badge" data-i18n="downloads.chip_unavailable">Unavailable</span><span class="badge" data-i18n="downloads.chip_ios">iOS</span></div>
-        <span class="dl-store-btn" aria-disabled="true" style="opacity:.6;cursor:not-allowed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span data-i18n="downloads.ipa_pending">IPA pending signing</span></span>
-      </article>
-    </div>
-
-    <div class="dl-note" style="margin-top:1.5rem">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-      <p><strong data-i18n="downloads.dev_note_title">Dev builds are rebuilt on demand.</strong> <span data-i18n="downloads.dev_note_v2">The mobile workflow is manual: the Android debug APK and AAB are published to the mobile-dev pre-release. The ad-hoc IPA is pending an Apple development team ID in CI (the mobile workflow now accepts one at dispatch). Dev builds are unsigned for distribution, expire with their provisioning profile, and are not covered by the support or update channel.</span></p>
-    </div>
-  </div>
-</section>
 
 <!-- ═══════════════ VERIFY ═══════════════ -->
 <section class="section" id="verify">
@@ -1237,7 +1117,7 @@ cd generalbots-$TAG-linux-x86_64 &amp;&amp; ./install.sh</code></pre>
       .then(function (releases) {
         var map = {}, patterns = {}, fallback = {}, meta = null;
         (releases || []).forEach(function (rel) {
-          if (rel.draft || !rel.assets || !rel.assets.length) return;
+          if (rel.draft || !rel.assets || !rel.assets.length || /gblite/i.test(rel.tag_name)) return;
           // The catalog is exactly one release: the newest stable one.
           // Older releases only serve as a fallback for a missing platform asset.
           var primary = !meta && !rel.prerelease;

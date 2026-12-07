@@ -65,7 +65,7 @@ const COMMON = {
   'app_page.screen_note': 'Images are interface captures published with this site. Open the live app before relying on a control, label or sample state.',
   'app_page.cap_kicker': 'Capabilities',
   'app_page.cap_title': 'What the app does',
-  'app_page.cap_lead': 'Every documented capability is listed below, grouped by the job it supports.',
+  'app_page.cap_lead': 'Every capability is listed below, grouped by the job it supports.',
   'app_page.search': 'Filter capabilities…',
   'app_page.clear': 'Clear',
   'app_page.count': '%shown% of %total% capabilities',
@@ -185,7 +185,7 @@ function esc(value) {
 
 // Public copy: strip audit/developer language and synthetic-data disclosures.
 // The app pages are product pages, not implementation reports.
-const PRIVATE_COPY_RE = /\b(?:401|403|404|405|500|API|HTMX|Rust|BotBook|registry|audit(?:ed|s)?|synthetic|labelled|labeled|captur(?:e|ed|es|ing)|fixture(?:s)?|JWT|WebRTC|Chromium|renderer|source map|endpoints?|commit(?:s)?|auth(?:entication)?|auth-gated|token|desktop shell|CSS|DOM|defect|clip(?:ped|s)?|overflow|fake camera|not executed|not exercised|was not|were not|does not|do not|no .* exists|implementation|shipped|evidence|precondition|marked partial|explicitly marked|the page (?:marks|records|keeps|shows)|was found|were found|found in|verify|ensure|confirm|expose|provide|never|should|must|localStorage|RBAC|backend|from the server|server-side|the UI|not implemented|disabled|hardcode|repository|codebase|xterm|websocket|incus|rbac|vms?|containers?|deployments?|editions?|servers?|renderers?|addons?|hardcode|monaco|cdn|distinguish|browser-test|before publishing|link the exact|not-compiled|missing-vm|agent-vm|reconnecting|Ctrl\+|Cmd\+|Alt\+|Shift\+)\b/i;
+const PRIVATE_COPY_RE = /\b(?:401|403|404|405|500|API|HTMX|Rust|BotBook|registry|audit(?:ed|s)?|synthetic|labelled|labeled|captur(?:e|ed|es|ing)|fixture(?:s)?|JWT|WebRTC|Chromium|renderer|source map|endpoints?|commit(?:s)?|auth(?:entication)?|auth-gated|token|desktop shell|CSS|DOM|defect|clip(?:ped|s)?|overflow|fake camera|not executed|not exercised|was not|were not|does not|do not|no .* exists|implementation|shipped|evidence|precondition|marked partial|explicitly marked|the page (?:marks|records|keeps|shows)|was found|were found|found in|inert|visible|absent|missing|unwired|documented|sample values?|test[- ]send|IIFE|addEventListener|onclick|window\.|innerHTML|scoped|hardcoded|placeholder|gap(?:s)?|wiring|exposed|browser|handler|the (?:control|action|page|toolbar|dialog|panel|card|tab|button|field|header|row|table|list|menu|form|modal|selector)|no\b[^.]*\b(?:was|were|is|are|exists|found|present|shown)\b|not (?:wired|registered|implemented|executed|saved|created|edited|deleted|changed|sent|recorded|scheduled|imported|exported|present|available)|verify|ensure|confirm|expose|provide|never|should|must|localStorage|RBAC|backend|from the server|server-side|the UI|not implemented|disabled|hardcode|repository|codebase|xterm|websocket|incus|rbac|vms?|containers?|deployments?|editions?|servers?|renderers?|addons?|hardcode|monaco|cdn|distinguish|browser-test|before publishing|link the exact|not-compiled|missing-vm|agent-vm|reconnecting|Ctrl\+|Cmd\+|Alt\+|Shift\+)\b/i;
 function publicCopy(value, fallback = '') {
   let text = String(value ?? '')
     .replace(/\*{0,2}Observed\s+\d{4}-\d{2}-\d{2}[\s\S]*$/i, '')
@@ -201,7 +201,9 @@ function publicCopy(value, fallback = '') {
   return text;
 }
 function featureCopy(feature, app) {
-  return publicCopy(feature.description, '');
+  // Capability names and status are the public contract. Descriptions from
+  // internal audit notes are intentionally not rendered.
+  return '';
 }
 function publicWorkflow(workflow, app) {
   const raw = `${workflow.title} ${workflow.body}`;
@@ -315,10 +317,10 @@ function page(app) {
   const heroLead = publicCopy(app.lead, `${app.title} is part of the General Bots suite.`);
   const heroLeadKey = add(`${key}.hero_lead`, heroLead);
   const statusAudience = app.audiences.join(', ');
+  const cleanLead = publicCopy(app.lead, `${app.title} is part of the General Bots suite.`);
   const overview = [
-    ...(app.overview ? [p(app.id, publicCopy(app.overview, `${app.title} is part of the General Bots suite.`), 'overview_app')] : []),
+    p(app.id, cleanLead, 'overview_app'),
     p(app.id, `${app.title} is part of the ${app.category} group in General Bots, designed for ${statusAudience}. It brings the app’s core tasks into one workspace alongside the rest of the suite.`, 'overview_p1'),
-    p(app.id, 'The sections below describe what the app does, how teams use it and which options are available.', 'overview_p2'),
   ].join('');
   const keyboard = app.keyboard.length
     ? `<div class="app-shortcuts">${app.keyboard.slice(0, 12).map((row, i) => {
@@ -404,7 +406,7 @@ ${LANGS.filter((l) => l !== 'pt' || true).map((l) => `<link rel="alternate" href
 <div class="app-eyebrow-row">
 <span class="app-eyebrow" data-i18n="${categoryKey[app.category]}">${esc(app.category)}</span>
 <span class="app-chip${app.status.startsWith('Supported') ? '' : ' app-chip--preview'}">${statusLabel}</span>
-${app.status.startsWith('Supported') ? '' : `<span class="app-eyebrow" ${commonAttr('alpha')}>${esc(EN['app_page.alpha'])}</span>`}
+
 </div>
 <h1 data-i18n="${heroTitleKey}">${esc(EN[heroTitleKey])}</h1>
 <p class="app-hero-lead" data-i18n="${heroLeadKey}">${esc(heroLead)}</p>
