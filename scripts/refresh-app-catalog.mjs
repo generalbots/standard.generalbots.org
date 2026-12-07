@@ -5,10 +5,10 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const product = process.argv[2];
+const [product, features] = process.argv.slice(2);
 
-if (!product) {
-    throw new Error('Usage: node scripts/refresh-app-catalog.mjs <generalbots checkout>');
+if (!product || !features) {
+    throw new Error('Usage: node scripts/refresh-app-catalog.mjs <generalbots checkout> <features-website checkout>');
 }
 
 const readProduct = file => fs.readFileSync(path.join(product, file), 'utf8');
@@ -20,6 +20,18 @@ const workingChanges = execFileSync('git', [
 if (workingChanges.trim()) {
     throw new Error('The product registry, documentation and suite sources must match the cited commit.');
 }
+
+const featureCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: features, encoding: 'utf8' }).trim();
+const featureChanges = execFileSync('git', [
+    'status', '--porcelain', '--', 'data/catalog.json', 'site/apps',
+], { cwd: features, encoding: 'utf8' });
+if (featureChanges.trim()) {
+    throw new Error('The features catalog and pages must match the cited commit.');
+}
+const featureEntries = JSON.parse(fs.readFileSync(path.join(features, 'data/catalog.json'), 'utf8')).apps;
+const featurePages = new Set(featureEntries
+    .filter(entry => fs.existsSync(path.join(features, 'site/apps', entry.id + '.html')))
+    .map(entry => entry.id));
 
 const profile = readProduct('botserver/.product');
 const profileApps = key => new Set((profile.match(new RegExp(`^${key}=(.*)$`, 'm'))?.[1] || '').split(','));
@@ -61,6 +73,7 @@ for (const file of files) {
         apps.push({
             id, title, category, description, keywords,
             preview: !always.has(id) && id !== 'about' && id !== 'settings',
+            comparison: featurePages.has(id) ? `https://generalbots.github.io/features-website/apps/${id}.html` : null,
             reference: source + (reference || `${relativePath}#L${line}`),
         });
     }
@@ -71,5 +84,5 @@ const missing = pages.apps.filter(app => !apps.some(entry => entry.id === app.id
 if (!apps.length || missing.length) throw new Error(`Registry no longer covers: ${missing.map(app => app.id).join(', ')}`);
 
 apps.sort((first, second) => first.title.localeCompare(second.title, 'en'));
-fs.writeFileSync(path.join(root, 'data/app-catalog.json'), JSON.stringify({ product_commit: commit, apps }, null, 2) + '\n');
+fs.writeFileSync(path.join(root, 'data/app-catalog.json'), JSON.stringify({ product_commit: commit, features_commit: featureCommit, apps }, null, 2) + '\n');
 console.log(`Read ${apps.length} published apps from ${commit}`);

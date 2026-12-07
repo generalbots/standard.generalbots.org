@@ -5,6 +5,17 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-pages.json'), 'utf8'));
+const CATALOG = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-catalog.json'), 'utf8'));
+const entriesById = new Map(CATALOG.apps.map(entry => [entry.id, entry]));
+const guideIds = new Set([
+  'approvals', 'automations', 'billing', 'calendar', 'chat', 'crm', 'docs', 'drive',
+  'handoff', 'integrations', 'mail', 'meet', 'paper', 'products', 'sheet', 'slides', 'tasks', 'tickets',
+]);
+const guidePages = new Map(DATA.apps.filter(app => guideIds.has(app.id)).map(app => [app.id, app]));
+function appLink(entry) {
+  return guidePages.has(entry.id) ? `/${entry.id}/` : entry.comparison || entry.reference;
+}
+
 const EN_PATH = path.join(ROOT, 'lang/en.json');
 const EN = JSON.parse(fs.readFileSync(EN_PATH, 'utf8'));
 const LANGS = ['pt', 'es', 'fr', 'de', 'ja', 'zh-cn', 'it', 'ko', 'ru'];
@@ -297,7 +308,8 @@ function page(app) {
   const metaTitle = add(`${key}.meta_title`, `${app.title} — ${app.category} for the General Bots suite | General Bots`);
   const metaDesc = add(`${key}.meta_description`, `${app.title}: ${app.features.length} capabilities, common workflows and configuration options for ${app.title} in General Bots.`);
   const ogDesc = EN[metaDesc];
-  const statusLabel = app.status.startsWith('Supported') ? common('supported') : common('preview');
+  const entry = entriesById.get(app.id);
+  const statusLabel = entry.preview ? common('preview') : '';
   const customGroups = Array.isArray(app.groups) && app.groups.length ? app.groups : null;
   const groups = {};
   app.features.forEach((feature) => {
@@ -377,18 +389,14 @@ function page(app) {
 <link rel="stylesheet" href="/css/app-page.css?v=7">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
 <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/${app.id}/">
-${LANGS.filter((l) => l !== 'pt' || true).map((l) => `<link rel="alternate" hreflang="${l}" href="https://standard.generalbots.org/${l}/${app.id}/">`).join('\n')}
+${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="https://standard.generalbots.org/${app.id}/?lang=${l}">`).join('\n')}
 <script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
+  '@type': 'WebPage',
   name: app.title,
-  applicationCategory: 'BusinessApplication',
-  applicationSuite: 'General Bots',
-  operatingSystem: 'Web',
   description: ogDesc,
   url: `https://standard.generalbots.org/${app.id}/`,
   isPartOf: { '@type': 'WebSite', name: 'General Bots', url: 'https://standard.generalbots.org' },
-  featureList: app.features.slice(0, 30).map((f) => f.name),
 })}</script>
 </head>
 <body class="app-page">
@@ -405,22 +413,22 @@ ${LANGS.filter((l) => l !== 'pt' || true).map((l) => `<link rel="alternate" href
 <div>
 <div class="app-eyebrow-row">
 <span class="app-eyebrow" data-i18n="${categoryKey[app.category]}">${esc(app.category)}</span>
-<span class="app-chip${app.status.startsWith('Supported') ? '' : ' app-chip--preview'}">${statusLabel}</span>
+${statusLabel ? `<span class="app-chip app-chip--preview">${statusLabel}</span>` : ''}
 
 </div>
 <h1 data-i18n="${heroTitleKey}">${esc(EN[heroTitleKey])}</h1>
 <p class="app-hero-lead" data-i18n="${heroLeadKey}">${esc(heroLead)}</p>
 <div class="app-actions">
 <a class="app-btn app-btn--primary" href="/hosting/" ${commonAttr('cta_deploy')}>${esc(EN['app_page.cta_deploy'])}</a>
-<a class="app-btn" href="https://docs.generalbots.org/" target="_blank" rel="noopener noreferrer" ${commonAttr('cta_guide')}>${esc(EN['app_page.cta_guide'])}</a>
-<a class="app-btn" href="#capabilities" ${commonAttr('cta_compare')}>${esc(EN['app_page.cta_compare'])}</a>
+<a class="app-btn" href="${esc(entry.reference)}" target="_blank" rel="noopener noreferrer" ${commonAttr('cta_guide')}>${esc(EN['app_page.cta_guide'])}</a>
+<a class="app-btn" href="${esc(entry.comparison || entry.reference)}" ${commonAttr('cta_compare')}>${esc(EN['app_page.cta_compare'])}</a>
 </div>
 </div>
 </div>
 </header>
 <div class="container">
 <div class="app-facts">
-<div class="app-fact"><span ${commonAttr('status')}>${esc(EN['app_page.status'])}</span><strong>${statusLabel}</strong></div>
+${statusLabel ? `<div class="app-fact"><strong>${statusLabel}</strong></div>` : ''}
 <div class="app-fact"><span ${commonAttr('category')}>${esc(EN['app_page.category'])}</span><strong data-i18n="${categoryKey[app.category]}">${esc(app.category)}</strong></div>
 <div class="app-fact"><span ${commonAttr('capabilities')}>${esc(EN['app_page.capabilities'])}</span><strong data-i18n="${add(`${key}.fact_count`, `${app.features.length} capabilities`)}">${esc(`${app.features.length} capabilities`)}</strong></div>
 </div>
@@ -491,8 +499,8 @@ ${workflows.map((w, i) => {
 <div class="container">
 <div class="app-section-head"><div><p class="app-kicker" ${commonAttr('compare_kicker')}>${esc(EN['app_page.compare_kicker'])}</p>${h2(app.id, EN['app_page.compare_title'], 'compare_title', 'compare-title')}</div><p data-i18n="app_page.compare_lead">${esc(EN['app_page.compare_lead'])}</p></div>
 <div class="app-compare">
-<article class="app-panel">${h3(app.id, EN['app_page.compare_set'], 'compare_set')}<div class="app-compare-list">${app.competitors.map((c) => `<span>${esc(c)}</span>`).join('')}</div><p>${common('compare_note')}</p><a class="app-btn" href="https://features.generalbots.org/apps/${app.id}.html" target="_blank" rel="noopener noreferrer">${common('compare_cta')}</a></article>
-<article class="app-panel">${h3(app.id, EN['app_page.selfhost_title'], 'selfhost_title')}<p>${common('selfhost_text')}</p><p><strong>${app.shipped_count}</strong> ${common('state_shipped')} · <strong>${app.partial_count}</strong> ${common('state_partial')}</p></article>
+<article class="app-panel"><a class="app-btn" href="${esc(entry.comparison || entry.reference)}">${common('compare_cta')}</a></article>
+<article class="app-panel">${h3(app.id, EN['app_page.selfhost_title'], 'selfhost_title')}<p>${common('selfhost_text')}</p></article>
 </div>
 </div>
 </section>
@@ -502,7 +510,7 @@ ${workflows.map((w, i) => {
 <div class="app-related">${related.map((r) => {
   const summary = publicCopy(r.lead, `${r.title} is part of the General Bots suite.`);
   const rk = add(`apppages.${r.id}.card_summary`, summary);
-  return `<a href="/${r.id}/"><h3>${esc(r.title)}</h3><p data-i18n="${rk}">${esc(summary)}</p></a>`;
+  return `<a href="${esc(appLink(entriesById.get(r.id)))}"><h3>${esc(r.title)}</h3><p data-i18n="${rk}">${esc(summary)}</p></a>`;
 }).join('')}</div>
 </div>
 </section>
@@ -532,12 +540,25 @@ ${workflows.map((w, i) => {
 for (const app of DATA.apps) {
   const out = path.join(ROOT, app.id, 'index.html');
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, page(app));
-  console.log('wrote', app.id, out);
+  const link = esc(appLink(entriesById.get(app.id)));
+  const title = esc(app.title);
+  const markup = guidePages.has(app.id) ? page(app) : `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${title} | General Bots Features</title>
+  <meta name="robots" content="noindex, follow">
+  <meta http-equiv="refresh" content="0; url=${link}">
+  <link rel="canonical" href="${link}">
+</head>
+<body><main><a href="${link}">${title} · General Bots</a></main></body>
+</html>
+`;
+  fs.writeFileSync(out, markup);
 }
 
 function directoryPage() {
-  const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-catalog.json'), 'utf8'));
   const appPages = new Map(DATA.apps.map(app => [app.id, app]));
   const categories = [
     ['ai', 'app_page.category_ai', 'AI & Assistants'],
@@ -549,17 +570,18 @@ function directoryPage() {
   const catalogDescription = 'Explore General Bots Standard apps for AI, office work, customer operations and development.';
   const card = entry => {
     const page = appPages.get(entry.id);
+    const inGuide = guidePages.has(entry.id);
     const title = page?.title || entry.title;
-    const summary = page ? publicCopy(page.lead, entry.description) : entry.description;
+    const summary = inGuide ? publicCopy(page.lead, entry.description) : entry.description;
     const search = [entry.id, entry.title, entry.keywords, entry.description, summary].join(' ');
     const titleAttr = page ? ` data-i18n="apps.${entry.id}.title"` : '';
-    const summaryAttr = page ? ` data-i18n="apppages.${entry.id}.hero_lead"` : ` data-i18n="standard.catalog_extra_${entry.id.replaceAll('-', '_')}"`;
-    return `          <a class="st-directory-card" href="${esc(page ? `/${entry.id}/` : entry.reference)}" data-search="${esc(search)}">
+    const summaryAttr = inGuide ? ` data-i18n="apppages.${entry.id}.hero_lead"` : ` data-i18n="standard.catalog_extra_${entry.id.replaceAll('-', '_')}"`;
+    return `          <a class="st-directory-card" href="${esc(appLink(entry))}" data-search="${esc(search)}">
             <strong${titleAttr}>${esc(title)}</strong>
             <p${summaryAttr}>${esc(summary)}</p>
             <span class="st-card-meta">
               <span>${entry.preview ? '<span class="st-card-preview" data-i18n="app_page.preview">Preview</span>' : ''}</span>
-              <span${page ? '' : ' class="st-diag"'} aria-hidden="true">→</span>
+              <span data-i18n="${inGuide ? 'standard.catalog_guide' : 'standard.catalog_reference'}">${inGuide ? 'Standard guide' : 'Feature reference'}</span>
             </span>
           </a>`;
   };
@@ -567,7 +589,8 @@ function directoryPage() {
     `        <button type="button" data-category-filter="${id}" aria-pressed="false" data-i18n="${key}">${esc(title)}</button>`,
   ).join('\n');
   const categorySections = categories.map(([id, key, title]) => {
-    const entries = catalog.apps.filter(entry => entry.category === id);
+    const entries = CATALOG.apps.filter(entry => entry.category === id)
+      .sort((first, second) => Number(guidePages.has(second.id)) - Number(guidePages.has(first.id)));
     return `    <section class="st-directory-group" data-category="${id}" aria-labelledby="dir-${id}">
       <h2 id="dir-${id}" data-i18n="${key}">${esc(title)}</h2>
       <div class="st-directory-grid">
@@ -611,7 +634,7 @@ ${entries.map(card).join('\n')}
       <p class="st-directory-lead" data-i18n="standard.catalog_intro">From AI chat and everyday office work to sales and operations, see what your team can use in the General Bots workspace.</p>
       <div class="st-actions">
         <a class="st-link" href="/use-cases/"><span data-i18n="standard.explore">Explore use cases</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="https://features.generalbots.org/"><span data-i18n="standard.compare">Compare capabilities</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="https://generalbots.github.io/features-website/"><span data-i18n="standard.compare">Compare capabilities</span> <span class="st-diag" aria-hidden="true">→</span></a>
       </div>
     </header>
     <div class="st-directory-tools" hidden>
@@ -625,12 +648,13 @@ ${filterButtons}
       </div>
       <p class="st-directory-count" role="status" data-directory-count></p>
     </div>
+    <p class="st-directory-note" data-i18n="standard.catalog_scope">The directory includes workspace tools from the Rust launcher registry. Open a Standard guide or go to the feature reference for capability details.</p>
     <p class="st-directory-note" data-i18n="standard.catalog_availability">Apps marked Preview appear when Preview mode is enabled. Availability also depends on the deployment and connected services.</p>
     <p class="st-empty" data-directory-empty hidden data-i18n="standard.catalog_empty">No apps match. Try another search or category.</p>
     <div id="catalog-entries">
 ${categorySections}
     </div>
-    <p class="st-directory-note"><a class="st-link" href="https://github.com/generalbots/generalbots/tree/${catalog.product_commit}/botserver/src/apps/registry"><span data-i18n="standard.catalog_source">View the app registry on GitHub</span> <span class="st-diag" aria-hidden="true">→</span></a></p>
+    <p class="st-directory-note"><a class="st-link" href="https://github.com/generalbots/generalbots/tree/${CATALOG.product_commit}/botserver/src/apps/registry"><span data-i18n="standard.catalog_source">View the app registry on GitHub</span> <span class="st-diag" aria-hidden="true">→</span></a></p>
   </main>
   <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
   <script defer src="/lite/vendor/htmx.min.js"></script>
@@ -657,4 +681,4 @@ for (const lang of LANGS) {
 }
 fs.writeFileSync(EN_PATH, JSON.stringify(EN, null, 2) + '\n');
 fs.writeFileSync(path.join(ROOT, 'data/app-page-keys.json'), JSON.stringify({ generated_at: DATA.generated_at, keys: used }, null, 2) + '\n');
-console.log(`apps=${DATA.apps.length} new_keys=${Object.keys(used).length} catalogs=${LANGS.length + 1}`);
+console.log(`guides=${guidePages.size} legacy_redirects=${DATA.apps.length - guidePages.size} new_keys=${Object.keys(used).length} catalogs=${LANGS.length + 1}`);
