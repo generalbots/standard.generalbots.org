@@ -248,6 +248,11 @@ function page(app) {
     const field = add(`${key}.${slot}`, value);
     return `<span data-i18n="${field}">${esc(value)}</span>`;
   };
+  const photo = copy.examplePhoto;
+  const examplePhoto = photo ? `<figure class="app-documentary-photo">
+    <img src="${esc(photo.image)}" width="1024" height="683" alt="${esc(photo.alt)}" data-i18n-attr="alt:${add(`${key}.example_photo_alt`, photo.alt)}" loading="lazy" decoding="async">
+    <figcaption><a href="${esc(photo.source)}">${esc(photo.title)}</a> · ${esc(photo.credit)} · <a rel="license" href="${esc(photo.licenseUrl)}">${esc(photo.license)}</a></figcaption>
+  </figure>` : '';
   const hints = copy.hints.map(([name, description], i) =>
     `<li><b aria-hidden="true">${i + 1}</b><div><strong>${guideText('control_' + i, name)}</strong><p>${guideText('control_hint_' + i, description)}</p></div></li>`
   ).join('');
@@ -354,7 +359,7 @@ ${figure(app.id)}</div>
 <aside class="app-audience">${h3(app.id, EN['app_page.audience_title'], 'audience_title')}<ul>${app.audiences.map((a, i) => {
   const k = add(`${key}.audience_${i}`, a);
   return `<li data-i18n="${k}">${esc(a)}</li>`;
-}).join('')}</ul></aside>
+}).join('')}</ul>${examplePhoto}</aside>
 </div>
 </div>
 </section>
