@@ -537,49 +537,108 @@ for (const app of DATA.apps) {
 }
 
 function directoryPage() {
-  const categories = ['AI & Assistants', 'Office & Productivity', 'Business', 'Development', 'System & Tools'];
-  const groupKey = {
-    'AI & Assistants': 'app_page.category_ai',
-    'Office & Productivity': 'app_page.category_office',
-    Business: 'app_page.category_business',
-    Development: 'app_page.category_dev',
-    'System & Tools': 'app_page.category_system',
+  const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-catalog.json'), 'utf8'));
+  const appPages = new Map(DATA.apps.map(app => [app.id, app]));
+  const categories = [
+    ['ai', 'app_page.category_ai', 'AI & Assistants'],
+    ['office', 'app_page.category_office', 'Office & Productivity'],
+    ['business', 'app_page.category_business', 'Business'],
+    ['dev', 'app_page.category_dev', 'Development'],
+    ['system', 'app_page.category_system', 'System & Tools'],
+  ];
+  const catalogDescription = 'Explore General Bots Standard apps for AI, office work, customer operations and development.';
+  const card = entry => {
+    const page = appPages.get(entry.id);
+    const title = page?.title || entry.title;
+    const summary = page ? publicCopy(page.lead, entry.description) : entry.description;
+    const search = [entry.id, entry.title, entry.keywords, entry.description, summary].join(' ');
+    const titleAttr = page ? ` data-i18n="apps.${entry.id}.title"` : '';
+    const summaryAttr = page ? ` data-i18n="apppages.${entry.id}.hero_lead"` : ` data-i18n="standard.catalog_extra_${entry.id.replaceAll('-', '_')}"`;
+    return `          <a class="st-directory-card" href="${esc(page ? `/${entry.id}/` : entry.reference)}" data-search="${esc(search)}">
+            <strong${titleAttr}>${esc(title)}</strong>
+            <p${summaryAttr}>${esc(summary)}</p>
+            <span class="st-card-meta">
+              <span>${entry.preview ? '<span class="st-card-preview" data-i18n="app_page.preview">Preview</span>' : ''}</span>
+              <span${page ? '' : ' class="st-diag"'} aria-hidden="true">→</span>
+            </span>
+          </a>`;
   };
-  const countLabel = add('app_page.directory_count', 'capabilities');
+  const filterButtons = categories.map(([id, key, title]) =>
+    `        <button type="button" data-category-filter="${id}" aria-pressed="false" data-i18n="${key}">${esc(title)}</button>`,
+  ).join('\n');
+  const categorySections = categories.map(([id, key, title]) => {
+    const entries = catalog.apps.filter(entry => entry.category === id);
+    return `    <section class="st-directory-group" data-category="${id}" aria-labelledby="dir-${id}">
+      <h2 id="dir-${id}" data-i18n="${key}">${esc(title)}</h2>
+      <div class="st-directory-grid">
+${entries.map(card).join('\n')}
+      </div>
+    </section>`;
+  }).join('\n');
+  const title = 'App directory | General Bots Standard';
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="system">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-i18n="nav.apps">Apps | General Bots</title>
-<meta name="description" content="All General Bots apps, with their capabilities, common workflows and configuration options.">
-<link rel="canonical" href="https://standard.generalbots.org/apps/">
-<meta property="og:title" content="Apps | General Bots">
-<meta property="og:description" content="All General Bots apps, with their capabilities, common workflows and configuration options.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://standard.generalbots.org/apps/">
-<meta property="og:image" content="https://standard.generalbots.org/og-image.png">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/svg+xml" href="/logo.svg">
-<link rel="stylesheet" href="/css/site.min.css?v=8">
-<link rel="stylesheet" href="/css/design-system.css">
-<link rel="stylesheet" href="/css/app-page.css?v=7">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="standard.catalog_meta_title">${title}</title>
+  <meta name="description" data-i18n="standard.catalog_meta_description" content="${catalogDescription}">
+  <link rel="canonical" href="https://standard.generalbots.org/apps/">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${catalogDescription}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://standard.generalbots.org/apps/">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/workspace.webp">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=8">
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/standard.css">
+  <script src="/js/standard-theme.js"></script>
 </head>
-<body class="app-page">
-<a href="#main-content" class="sr-only skip-link app-skip" ${commonAttr('skip')}>${esc(EN['app_page.skip'])}</a>
-<div hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<main id="main-content">
-<header class="app-hero"><div class="container app-hero-grid"><div><div class="app-eyebrow-row"><span class="app-eyebrow" data-i18n="nav.apps">Apps</span><span class="app-chip" data-i18n="app_page.supported">Supported and Preview</span></div><h1 data-i18n="nav.apps">All apps</h1><p class="app-hero-lead" data-i18n="apps.index.sub">Every General Bots app, with its capabilities, workflows and configuration options.</p><div class="app-actions"><a class="app-btn app-btn--primary" href="/hosting/" ${commonAttr('cta_deploy')}>${esc(EN['app_page.cta_deploy'])}</a><a class="app-btn" href="https://docs.generalbots.org/" target="_blank" rel="noopener noreferrer" ${commonAttr('cta_guide')}>${esc(EN['app_page.cta_guide'])}</a></div></div><div class="app-panel"><p class="app-kicker" data-i18n="app_page.profile_title">At a glance</p><p><strong>${DATA.apps.length}</strong> <span data-i18n="nav.apps">Apps</span></p><p><strong>${DATA.apps.reduce((n, app) => n + app.features.length, 0)}</strong> <span data-i18n="${countLabel}">${esc(EN[countLabel])}</span></p><p><strong>${DATA.apps.reduce((n, app) => n + (app.competitors || []).length, 0)}</strong> <span data-i18n="${add('app_page.directory_alternatives', 'alternatives listed')}">${esc('alternatives listed')}</span></p></div></div></header>
-<section class="app-section"><div class="container">
-${categories.map((category) => `<section aria-labelledby="dir-${slug(category)}" style="margin-bottom:48px"><div class="app-section-head"><div><p class="app-kicker">${esc(String(DATA.apps.filter((a) => a.category === category).length))}</p><h2 id="dir-${slug(category)}" data-i18n="${groupKey[category]}">${esc(category)}</h2></div></div><div class="app-related" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0">${DATA.apps.filter((a) => a.category === category).map((a) => `<a href="/${a.id}/"><h3 data-i18n="apps.${a.id}.title">${esc(a.title)}</h3><p>${esc(publicCopy(a.lead, `${a.title} is part of the General Bots suite.`))}</p><p><strong>${a.features.length}</strong> <span data-i18n="${countLabel}">${esc(EN[countLabel])}</span></p></a>`).join('')}</div></section>`).join('')}
-</div></section>
-</main>
-<div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<script defer src="/lite/vendor/htmx.min.js"></script>
-<script defer src="/js/site.min.js?v=8"></script>
+<body class="standard-page">
+  <a href="#main-content" class="st-skip" data-i18n="common.skip_to_content">Skip to content</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu">
+      <a href="/">General Bots Standard</a>
+      <a href="/use-cases/">Use cases</a>
+      <a href="/apps/">Apps</a>
+    </nav>
+  </div>
+  <main class="st-container st-directory" id="main-content" data-directory>
+    <header class="st-directory-head">
+      <p class="st-kicker">General Bots Standard</p>
+      <h1 data-i18n="standard.catalog_title">General Bots app directory</h1>
+      <p class="st-directory-lead" data-i18n="standard.catalog_intro">From AI chat and everyday office work to sales and operations, see what your team can use in the General Bots workspace.</p>
+      <div class="st-actions">
+        <a class="st-link" href="/use-cases/"><span data-i18n="standard.explore">Explore use cases</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="https://features.generalbots.org/"><span data-i18n="standard.compare">Compare capabilities</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      </div>
+    </header>
+    <div class="st-directory-tools" hidden>
+      <label class="st-directory-search">
+        <span data-i18n="standard.catalog_search">Search apps</span>
+        <input type="search" placeholder="Try CRM, documents or calendar" data-i18n="standard.catalog_placeholder" aria-controls="catalog-entries">
+      </label>
+      <div class="st-filters" role="group" aria-label="App categories" data-i18n-attr="aria-label:standard.catalog_filters">
+        <button type="button" data-category-filter="all" aria-pressed="true" data-i18n="standard.catalog_all">All apps</button>
+${filterButtons}
+      </div>
+      <p class="st-directory-count" role="status" data-directory-count></p>
+    </div>
+    <p class="st-directory-note" data-i18n="standard.catalog_availability">Apps marked Preview appear when Preview mode is enabled. Availability also depends on the deployment and connected services.</p>
+    <p class="st-empty" data-directory-empty hidden data-i18n="standard.catalog_empty">No apps match. Try another search or category.</p>
+    <div id="catalog-entries">
+${categorySections}
+    </div>
+    <p class="st-directory-note"><a class="st-link" href="https://github.com/generalbots/generalbots/tree/${catalog.product_commit}/botserver/src/apps/registry"><span data-i18n="standard.catalog_source">View the app registry on GitHub</span> <span class="st-diag" aria-hidden="true">→</span></a></p>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=9"></script>
+  <script defer src="/js/standard.js"></script>
 </body>
-</html>`;
+</html>
+`;
 }
 fs.writeFileSync(path.join(ROOT, 'apps/index.html'), directoryPage());
 console.log('wrote apps directory');

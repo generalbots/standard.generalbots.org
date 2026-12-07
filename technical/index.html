@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="standard.tech_meta">Architecture and data flow | General Bots Standard</title>
+  <meta name="description" content="See how the HTMX interface, Rust services, agent tools, knowledge bases and models fit together in General Bots Standard." data-i18n="standard.tech_intro">
+  <link rel="canonical" href="https://standard.generalbots.org/technical/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Architecture and data flow | General Bots Standard" data-i18n="standard.tech_meta">
+  <meta property="og:description" content="See how the HTMX interface, Rust services, agent tools, knowledge bases and models fit together in General Bots Standard." data-i18n="standard.tech_intro">
+  <meta property="og:url" content="https://standard.generalbots.org/technical/">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/workspace.webp">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=8">
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/standard.css">
+  <script src="/js/standard-theme.js"></script>
+</head>
+<body class="standard-page">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu">
+      <a href="/">General Bots Standard</a>
+      <a href="/use-cases/">Use cases</a>
+      <a href="/apps/">Apps</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="technical-title">
+      <div class="st-container">
+        <p class="st-kicker" data-i18n="standard.docs">Technical companion</p>
+        <h1 id="technical-title" data-i18n="standard.tech_title">Inside General Bots Standard</h1>
+        <p data-i18n="standard.tech_intro">See how the HTMX interface, Rust services, agent tools, knowledge bases and models fit together in General Bots Standard.</p>
+        <div class="st-actions">
+          <a class="st-button st-button-primary" href="#architecture"><span data-i18n="standard.tech_flow">Follow a request</span> <span aria-hidden="true">↓</span></a>
+          <a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots"><span data-i18n="standard.source">Source code</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-container st-section" id="architecture" aria-labelledby="architecture-title">
+      <div class="st-section-head">
+        <div>
+          <p class="st-kicker" data-i18n="standard.tech_flow">Follow a request</p>
+          <h2 id="architecture-title" data-i18n="standard.tech_path">From the workspace to the model</h2>
+        </div>
+        <p data-i18n="standard.tech_example">Example: A teammate asks about a policy in Chat. This diagram follows a request that needs both retrieval and a model.</p>
+      </div>
+      <figure class="st-architecture">
+        <ol class="st-architecture-flow">
+          <li>
+            <span class="st-architecture-label" data-i18n="standard.tech_client">Workspace</span>
+            <strong data-i18n="standard.tech_browser">Browser</strong>
+            <p data-i18n="standard.tech_browser_text">The teammate sends a question from Chat.</p>
+          </li>
+          <li>
+            <span class="st-architecture-label">Rust + HTMX</span>
+            <strong>botui</strong>
+            <p data-i18n="standard.tech_botui">Serves the desktop and its HTML fragments.</p>
+          </li>
+          <li>
+            <span class="st-architecture-label">Rust + BASIC</span>
+            <strong>botserver</strong>
+            <p data-i18n="standard.tech_botserver">Runs the bot, retrieves relevant passages and calls configured tools.</p>
+          </li>
+          <li>
+            <span class="st-architecture-label" data-i18n="standard.tech_inference">Inference</span>
+            <strong data-i18n="standard.tech_model">AI model</strong>
+            <p data-i18n="standard.tech_model_text">Uses the question and retrieved context to generate a reply.</p>
+          </li>
+        </ol>
+        <figcaption data-i18n="standard.tech_return">The reply streams back to Chat. The application can show citations for the teammate to inspect.</figcaption>
+      </figure>
+    </section>
+
+    <section class="st-workflows" aria-labelledby="boundaries-title">
+      <div class="st-container st-section">
+        <div class="st-section-head">
+          <div>
+            <p class="st-kicker" data-i18n="standard.deploy_kicker">Deployment</p>
+            <h2 id="boundaries-title" data-i18n="standard.tech_boundary">Choose where processing happens</h2>
+          </div>
+          <p data-i18n="standard.tech_boundary_text">A self-hosted workspace can use either a local model or a hosted provider. External integrations also affect where requests and data go.</p>
+        </div>
+        <div class="st-app-grid st-tech-grid">
+          <article>
+            <p class="st-kicker" data-i18n="standard.tech_files">Files and records</p>
+            <h3 data-i18n="standard.tech_storage">Workspace storage</h3>
+            <p data-i18n="standard.tech_storage_text">Drive stores files in S3-compatible object storage. PostgreSQL stores application records.</p>
+          </article>
+          <article>
+            <p class="st-kicker" data-i18n="standard.tech_context">Retrieval</p>
+            <h3 data-i18n="standard.tech_kb">Knowledge bases</h3>
+            <p data-i18n="standard.tech_kb_text">Index reference material and retrieve relevant passages to give the model context.</p>
+          </article>
+          <article>
+            <p class="st-kicker" data-i18n="standard.tech_inference">Inference</p>
+            <h3 data-i18n="standard.tech_route">Model routing</h3>
+            <p data-i18n="standard.tech_route_text">Use a local endpoint such as llama.cpp or choose a hosted model provider for the workflow.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-container st-section" aria-labelledby="technical-next">
+      <div class="st-section-head">
+        <div><h2 id="technical-next" data-i18n="standard.tech_read">Read the implementation</h2></div>
+      </div>
+      <div class="st-source-links">
+        <a href="https://github.com/generalbots/generalbots/blob/main/botbook/src/02-architecture-packages/architecture.md"><span data-i18n="standard.tech_arch">Platform architecture</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="https://github.com/generalbots/generalbots/tree/main/botui"><span data-i18n="standard.tech_ui_code">Web interface source</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=9"></script>
+</body>
+</html>

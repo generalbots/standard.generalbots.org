@@ -1,721 +1,264 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="system">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>General Bots — Multi-Agent AI Platform &amp; Agentic Orchestration | Open Source</title>
-<meta name="description" content="Multi-agent AI platform for autonomous agents, agentic AI orchestration, and LLM workflow automation. 40+ sovereign modules: Chat, CRM, Email, Drive, Advanced RAG. Self-hosted, open source, enterprise-grade.">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://generalbots.org/">
-<meta property="og:locale" content="en_US"/>
-<meta property="og:title" content="General Bots — Multi-Agent AI Platform &amp; Agentic Orchestration">
-<meta property="og:description" content="Multi-agent AI platform for autonomous agents, agentic AI orchestration, and LLM workflows. 40+ sovereign modules. Open source.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://generalbots.org/">
-<meta property="og:image" content="https://generalbots.org/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="General Bots — Multi-Agent AI Platform &amp; Agentic Orchestration | Open Source">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="standard.meta_title">General Bots Standard | The AI workspace you run</title>
+  <meta name="description" data-i18n="standard.meta_description" content="Run your team's apps and AI agents together. General Bots Standard is an open-source workspace for documents, customer operations and automation on infrastructure you control.">
+  <link rel="canonical" href="https://standard.generalbots.org/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" data-i18n="standard.meta_title" content="General Bots Standard | The AI workspace you run">
+  <meta property="og:description" data-i18n="standard.meta_description" content="Run your team's apps and AI agents together. General Bots Standard is an open-source workspace for documents, customer operations and automation on infrastructure you control.">
+  <meta property="og:url" content="https://standard.generalbots.org/">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/workspace.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/site.min.css?v=8">
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/standard.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "General Bots Standard",
+      "applicationCategory": "BusinessApplication",
+      "url": "https://standard.generalbots.org/",
+      "license": "https://github.com/generalbots/generalbots/blob/main/LICENSE",
+      "publisher": { "@type": "Organization", "name": "Pragmatismo", "url": "https://pragmatismo.com.br/" }
+    }
+  </script>
+</head>
+<body class="standard-page">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu">
+      <a href="/">General Bots Standard</a>
+      <a href="/use-cases/">Use cases</a>
+      <a href="/apps/">Apps</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-hero" id="topo" aria-labelledby="standard-title">
+      <div class="st-prism" aria-hidden="true">
+        <gb-prism-hero cx="74%" cy="49%" size="clamp(340px, 40vw, 620px)" intensity="0.9" speed="0.65" spread="1.7" texture="0.8" theme="dark" twin="1"></gb-prism-hero>
+      </div>
+      <div class="st-container st-hero-inner">
+        <div class="st-hero-copy">
+          <p class="st-kicker"><span class="st-spark" aria-hidden="true"></span> General Bots Standard</p>
+          <h1 id="standard-title"><span data-i18n="standard.hero_first">The AI workspace</span> <span data-i18n="standard.hero_accent">you run.</span></h1>
+          <p class="st-hero-lead" data-i18n="standard.hero_lead">Put your team’s apps, data and AI agents in one workspace. Find answers in your documents, move deals forward and automate routine work on infrastructure you control.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span><span aria-hidden="true">→</span></a>
+            <a class="st-button st-button-outline" href="/use-cases/"><span data-i18n="standard.explore">Explore use cases</span><span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <p class="st-hero-note" data-i18n="standard.hero_note">Open source since 2017 · MIT licensed</p>
+      </div>
+    </section>
 
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/svg+xml" href="/logo.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/site.min.css?v=7">
-<link rel="stylesheet" href="/css/design-system.css">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "General Bots",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Linux, Windows, macOS, Docker, Kubernetes",
-  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-  "description": "Open-source multi-agent AI platform with 40+ sovereign modules. Autonomous agents, agentic AI orchestration, LLM workflows. Self-hosted with full data sovereignty.",
-  "url": "https://generalbots.org",
-  "author": {"@type": "Organization", "name": "Pragmatismo", "url": "https://pragmatismo.com.br"}
-}
-</script>
-
-
-    <link rel="alternate" hreflang="x-default" href="https://generalbots.org" />
-    <link rel="alternate" hreflang="pt" href="https://generalbots.org/pt" />
-    <link rel="alternate" hreflang="es" href="https://generalbots.org/es" />
-    <link rel="alternate" hreflang="fr" href="https://generalbots.org/fr" />
-    <link rel="alternate" hreflang="de" href="https://generalbots.org/de" />
-    <link rel="alternate" hreflang="ja" href="https://generalbots.org/ja" />
-    <link rel="alternate" hreflang="zh-cn" href="https://generalbots.org/zh-cn" />
-  </head>
-<body>
-<div class="grain"></div>
-<a href="#main-content" class="sr-only skip-link" data-i18n="common.skip_to_content">Skip to content</a>
-
-
-<div hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load"></div>
-
-<main id="main-content" class="home" role="main">
-
-<script>
-window.__resources={
-'hMask':'/assets/75811c41-c388-404c-897c-49aa33006615.svg',
-'hCogF':'/assets/7be430f8-a3c0-4de5-b3e0-c302c0efca8f.png',
-'hSmL':'/assets/d9ca7659-d27e-4d6b-b5b7-6d5e63e11028.svg',
-'hSmG':'/assets/e421f6e7-dff9-461f-97d1-5fc033d2bf27.svg',
-'hCogO':'/assets/16a77d3f-63a4-4883-b798-b454497f10f1.png',
-'hStrO':'/assets/b3801853-08d7-4088-86ad-b163059ccf9b.png',
-'hCogI':'/assets/de037bf5-fbdc-4b60-a7a2-a16b0b8fe7fe.png',
-'hStrI':'/assets/e7781883-8343-4d8e-8bb0-978b7ac32940.png',
-'hFlare':'/assets/10c3e869-b05c-4cbd-bc14-39341418cfd0.png',
-'hFundo':'/assets/a65c7322-c99c-426a-9d5f-1ace12048b72.jpg',
-'hFundoL':'data:,'};
-</script>
-<script src="/assets/c27bca74-a448-447e-885c-92fb0641701f.js" defer></script>
-<section class="gb-hero" data-screen-label="Hero" id="topo" style="position:relative;height:calc(100svh - 56px);min-height:780px;overflow:hidden;border-bottom:1px solid var(--gb-1f1f1f)">
-<gb-prism-hero cx="70%" cy="45%" intensity="1" size="clamp(336px, 40.3vw, 627px)" speed="1" spread="1.8" texture="0.8" theme="dark" twin="1" style="position:absolute;inset:0"></gb-prism-hero>
-<div class="gb-hero-layer" style="position:absolute;inset:0;z-index:5;pointer-events:none;display:flex;align-items:center">
-<div class="gb-hero-inner" data-mpx="" style="width:100%;max-width:1200px;margin:0 auto;padding:24px;box-sizing:border-box;display:flex;align-items:center;gap:24px;flex-wrap:wrap">
-<div class="gb-hero-cards" style="flex:1 1 360px;min-width:0;max-width:min(520px,46vw);display:flex;flex-direction:column;gap:10px;pointer-events:none"><div data-hero-card="1" style="position:relative;z-index:2;pointer-events:auto;background:linear-gradient(150deg, var(--gb-card-bright), transparent 45%, var(--gb-card-bright)), var(--gb-card-bg);-webkit-backdrop-filter:var(--gb-card-blur);backdrop-filter:var(--gb-card-blur);border:1px solid var(--gb-card-bd);border-radius:8px;box-shadow:var(--gb-card-shadow)">
-<div style="height:38px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--gb-card-gutter);font-family:'Geist Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.06em;font-weight:600;color:var(--gb-a1a1a1)">
-<span style="flex:none;white-space:nowrap"><span style="font-family:'Open Sans',sans-serif;font-weight:700;letter-spacing:-0.05em;margin-right:5px;color:var(--gb-8a8a8a)">//</span>GENERAL BOTS STANDARD</span><div style="flex:1"></div>
-</div>
-<div style="display:flex">
-<div style="width:12px;flex:none;border-right:1px solid var(--gb-card-gutter)"></div>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;padding:22px 22px 22px 20px">
-<h1 class="gb-hero-headline" data-i18n="gb.hero.headline" data-i18n-html="gb.hero.headline" style="margin:0;font-size:clamp(34px,4.4vw,56px);line-height:1.03;font-weight:600;letter-spacing:-0.045em;text-wrap:balance"><span>Inteligência artificial</span> soberana começa na sua máquina.</h1>
-<p data-i18n="auto.04f820f7d1e9" style="margin:0;font-size:16px;line-height:1.55;color:var(--gb-a1a1a1);text-wrap:pretty">Tudo o que você faz com IA na nuvem, agora sem abrir mão da sua privacidade. Converse, pesquise nos seus arquivos e delegue tarefas para agentes, direto do seu computador.</p>
-</div>
-</div>
-<div style="display:flex;border-top:1px solid var(--gb-card-gutter)">
-<div style="width:12px;flex:none;border-right:1px solid var(--gb-card-gutter)"></div>
-<div style="flex:1;min-width:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 14px 14px 20px">
-<div data-dl="1" style="position:relative;display:flex">
-<a href="/downloads/" style="height:42px;display:flex;align-items:center;gap:10px;padding:0 16px;background:var(--gb-ffffff);color:var(--gb-0a0a0a);border-radius:6px 0 0 6px;font-weight:600;font-size:14.5px"><svg height="15" viewBox="0 0 24 24" style="display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round" width="15"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg><span data-i18n="gb.cta.download">Baixar grátis</span></a>
-
-</div>
-<a href="#aplicativo" style="height:42px;display:flex;align-items:center;gap:8px;padding:0 6px;font-weight:500;font-size:14.5px;color:var(--gb-ededed)"><span data-i18n="auto.cae8d6dbb852">Conheça o produto</span><svg height="15" viewBox="0 0 24 24" style="display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round" width="15"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></a>
-</div>
-</div>
-<div style="display:flex;border-top:1px solid var(--gb-card-gutter)">
-<div style="width:12px;flex:none;border-right:1px solid var(--gb-card-gutter);border-bottom-left-radius:8px"></div>
-<div style="flex:1;min-width:0;height:36px;display:flex;align-items:center;gap:10px;padding:0 8px 0 20px;font-family:'Geist Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.06em;font-weight:600;color:var(--gb-8a8a8a)"><span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span data-i18n="auto.a1a5cc70896b" data-mhide="">GRÁTIS · CÓDIGO ABERTO · LICENÇA MIT</span><span data-i18n="gb.hero.badge_short" data-mshowi="">GRÁTIS · LICENÇA MIT</span></span><span style="flex:none;margin-left:auto;height:22px;display:flex;align-items:center;gap:6px;padding:0 7px;border:1px solid var(--gb-card-gutter);border-radius:4px;white-space:nowrap;color:var(--gb-ededed);background:var(--gb-card-bright)"><svg height="11" viewBox="0 0 20 14" style="display:block;flex:none;border-radius:1.5px" width="16"><rect fill="#009c3b" height="14" width="20"></rect><path d="M10 1.6 18.2 7 10 12.4 1.8 7z" fill="#ffdf00"></path><circle cx="10" cy="7" fill="#002776" r="3.1"></circle></svg><span data-i18n="auto.118d6cbfd329">FEITO NO BRASIL</span></span></div>
-</div>
-</div>
-<div data-changelog-card="1" role="button" style="pointer-events:auto;cursor:pointer;background:var(--gb-log-bg);-webkit-backdrop-filter:var(--gb-log-blur);backdrop-filter:var(--gb-log-blur);border:1px solid var(--gb-card-bd);border-radius:8px;box-shadow:var(--gb-log-shadow)" tabindex="0">
-<div style="height:34px;display:flex;align-items:center;gap:10px;padding:0 8px 0 14px;border-bottom:1px solid var(--gb-card-gutter);font-family:'Geist Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.06em;font-weight:600;color:var(--gb-a1a1a1)">
-<span style="flex:none;white-space:nowrap"><span style="font-family:'Open Sans',sans-serif;font-weight:700;letter-spacing:-0.05em;margin-right:5px;color:var(--gb-8a8a8a)">//</span><span>STANDARD</span></span>
-<span style="flex:none;height:20px;display:flex;align-items:center;padding:0 6px;border:1px solid var(--gb-card-gutter);border-radius:4px;color:var(--gb-ededed)">SELF-HOSTED</span>
-<div style="flex:1"></div>
-<span style="flex:none;display:flex;align-items:center;gap:6px;height:24px;padding:0 6px;border-radius:4px;color:var(--gb-ededed)"><span>OPEN SOURCE</span><svg height="13" viewBox="0 0 24 24" style="display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round" width="13"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></span>
-</div>
-<div style="display:flex">
-<div style="width:12px;flex:none;border-right:1px solid var(--gb-card-gutter);border-bottom-left-radius:8px"></div>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:12px 14px 13px 20px">
-<span style="font-size:14.5px;font-weight:600;letter-spacing:-0.2px;color:var(--gb-ededed)">Self-hosted platform</span>
-<span style="font-size:13.5px;line-height:1.5;color:var(--gb-a1a1a1);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty">Operations, data and AI agents on your own server.</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<script>
-(function(){function sync(){var p='dark';try{p=localStorage.getItem('gb-theme')||'system'}catch(e){}
-var light=p==='light'||(p==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches);
-var el=document.querySelector('gb-prism-hero');if(el)el.setAttribute('theme',light?'light':'dark');}
-sync();document.addEventListener('gb-theme',sync);
-window.matchMedia('(prefers-color-scheme: light)').addEventListener('change',sync);})();
-</script>
-
-<section id="aplicativo" style="position:relative;border-bottom:1px solid var(--gb-1f1f1f);overflow:hidden">
-<div aria-hidden="true" data-illus="1" style='position:absolute;top:50%;right:-12%;height:136%;transform:translateY(-46%);aspect-ratio:1536/1024;pointer-events:none;opacity:var(--gb-illus-op);background:color-mix(in oklab, var(--g-acc,#FFA095) var(--gb-illus-pct), #000);-webkit-mask:url("/assets/20150650-f54b-41de-8007-76d81aa12ce3.png") center/contain no-repeat;mask:url("/assets/20150650-f54b-41de-8007-76d81aa12ce3.png") center/contain no-repeat;transition:background .3s'></div>
-<div class="gb-hero-inner" data-mpx="" style="position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:72px 24px;box-sizing:border-box">
-<div style="max-width:520px;padding:22px;border:1px solid var(--gb-card-bd);border-radius:8px;background:linear-gradient(150deg,var(--gb-card-bright),transparent 45%,var(--gb-card-bright)),var(--gb-card-bg);-webkit-backdrop-filter:var(--gb-card-blur);backdrop-filter:var(--gb-card-blur);box-shadow:var(--gb-card-shadow)">
-<div style="font-family:'Geist Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.06em;font-weight:600;color:var(--gb-a1a1a1)" data-i18n="auto.48e419e106e3">THE SOFTWARE</div>
-<h2 style="margin:10px 0;font-size:clamp(26px,3.2vw,40px);font-weight:600;letter-spacing:-.04em;line-height:1.1" data-i18n="auto.c19905069a25">Chat, Drive and Virtual Machine in one place.</h2>
-<p style="margin:0 0 18px;color:var(--gb-a1a1a1);line-height:1.55" data-i18n="auto.b320b384d4ee">Everything an AI assistant needs, in a clear interface for any age and any experience level.</p>
-<a href="/chat/" style="color:var(--gb-ededed);font-weight:600">Open Chat ↗</a>
-</div></div></section>
-<section id="oficina" style="position:relative;border-bottom:1px solid var(--gb-1f1f1f);overflow:hidden">
-<div aria-hidden="true" data-illus="1" style='position:absolute;top:50%;right:-6%;height:112%;transform:translateY(-46%);aspect-ratio:1536/1024;pointer-events:none;opacity:var(--gb-illus-op);background:color-mix(in oklab, var(--g-acc,#FFA095) var(--gb-illus-pct), #000);-webkit-mask:url("/assets/33c06291-a3dd-4b4e-ae10-d426edc9f266.png") center/contain no-repeat;mask:url("/assets/33c06291-a3dd-4b4e-ae10-d426edc9f266.png") center/contain no-repeat;transition:background .3s'></div>
-<div class="gb-hero-inner" data-mpx="" style="position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:72px 24px;box-sizing:border-box">
-<div style="max-width:520px;padding:22px;border:1px solid var(--gb-card-bd);border-radius:8px;background:linear-gradient(150deg,var(--gb-card-bright),transparent 45%,var(--gb-card-bright)),var(--gb-card-bg);-webkit-backdrop-filter:var(--gb-card-blur);backdrop-filter:var(--gb-card-blur);box-shadow:var(--gb-card-shadow)">
-<div style="font-family:'Geist Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.06em;font-weight:600;color:var(--gb-a1a1a1)" data-i18n="auto.50f71220c42c">THE WORKSHOP</div>
-<h2 style="margin:10px 0;font-size:clamp(26px,3.2vw,40px);font-weight:600;letter-spacing:-.04em;line-height:1.1" data-i18n="auto.4fa82ac0e9c6">Where your assistant is thinking.</h2>
-<p style="margin:0 0 18px;color:var(--gb-a1a1a1);line-height:1.55" data-i18n="auto.aa92167b2f7b">In Settings you choose the engine and see where your conversations go.</p>
-<a href="/designer/" style="color:var(--gb-ededed);font-weight:600">Open Designer ↗</a>
-</div></div></section>
-<section id="maquina" style="position:relative;border-bottom:1px solid var(--gb-1f1f1f);overflow:hidden">
-<div aria-hidden="true" data-illus="1" style='position:absolute;top:50%;right:-4%;height:124%;transform:translateY(-46%);aspect-ratio:1536/1024;pointer-events:none;opacity:var(--gb-illus-op);background:color-mix(in oklab, var(--g-acc,#FFA095) var(--gb-illus-pct), #000);-webkit-mask:url("/assets/844c66ca-3f18-4793-8ad1-63078280eb04.png") center/contain no-repeat;mask:url("/assets/844c66ca-3f18-4793-8ad1-63078280eb04.png") center/contain no-repeat;transition:background .3s'></div>
-<div class="gb-hero-inner" data-mpx="" style="position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:72px 24px;box-sizing:border-box">
-<div style="max-width:520px;padding:22px;border:1px solid var(--gb-card-bd);border-radius:8px;background:linear-gradient(150deg,var(--gb-card-bright),transparent 45%,var(--gb-card-bright)),var(--gb-card-bg);-webkit-backdrop-filter:var(--gb-card-blur);backdrop-filter:var(--gb-card-blur);box-shadow:var(--gb-card-shadow)">
-<div style="font-family:'Geist Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.06em;font-weight:600;color:var(--gb-a1a1a1)" data-i18n="auto.a9e7e4631de3">THE MACHINE</div>
-<h2 style="margin:10px 0;font-size:clamp(26px,3.2vw,40px);font-weight:600;letter-spacing:-.04em;line-height:1.1" data-i18n="auto.370d241df700">A computer of your own, where agents work.</h2>
-<p style="margin:0 0 18px;color:var(--gb-a1a1a1);line-height:1.55" data-i18n="auto.0a099ed35e54">The virtual machine runs isolated inside your computer. Agents execute commands, install tools, and generate files.</p>
-<a href="/hosting/" style="color:var(--gb-ededed);font-weight:600">See Hosting ↗</a>
-</div></div></section>
-
-<!-- ═══════════════ BOTTOM RAIL (ticker + stats moved to bottom) ═══════════════ -->
-<section class="bottom-rail">
-<div class="ticker-wrap">
-<div class="ticker">
-  <span data-i18n="home.trust_open_source">Open Source</span><span data-i18n="home.trust_agpl">MIT</span><span data-i18n="home.trust_since_2017">Since 2017</span><span data-i18n="home.trust_40_apps">40+ Applications</span><span data-i18n="home.trust_self_hosted">Self-Hosted</span><span data-i18n="home.trust_multi_cloud">Multi-Cloud</span><span data-i18n="home.trust_multi_model">Multi-Model AI</span><span data-i18n="home.trust_privacy_first">Privacy-First</span><span data-i18n="home.trust_enterprise">Enterprise-Grade</span><span data-i18n="home.trust_built_in_rust">Built in Rust</span>
-  <span data-i18n="home.trust_open_source">Open Source</span><span data-i18n="home.trust_agpl">MIT</span><span data-i18n="home.trust_since_2017">Since 2017</span><span data-i18n="home.trust_40_apps">40+ Applications</span><span data-i18n="home.trust_self_hosted">Self-Hosted</span><span data-i18n="home.trust_multi_cloud">Multi-Cloud</span><span data-i18n="home.trust_multi_model">Multi-Model AI</span><span data-i18n="home.trust_privacy_first">Privacy-First</span><span data-i18n="home.trust_enterprise">Enterprise-Grade</span><span data-i18n="home.trust_built_in_rust">Built in Rust</span>
-</div>
-</div>
-<div class="container">
-<div class="stats-row">
-  <div class="stat-item"><span class="stat-number" data-count="450" data-suffix="k+">450k+</span><span class="stat-label" data-i18n="stats.rust_lines">Lines of Rust</span></div>
-  <div class="stat-item"><span class="stat-number" data-count="40" data-suffix="+" data-i18n="home.b19ad0f0c1">40+</span><span class="stat-label" data-i18n="stats.apps">Applications</span></div>
-  <div class="stat-item"><span class="stat-number" data-count="100" data-suffix="%">100%</span><span class="stat-label" data-i18n="stats.offline">Offline</span></div>
-  <div class="stat-item"><span class="stat-number" data-count="100" data-suffix="%">100%</span><span class="stat-label" data-i18n="stats.sovereignty">Sovereignty</span></div>
-</div>
-</div>
-</section>
-
-<!-- related-posts -->
-</main>
-
-<!-- ═══════════════ VALUE PROPOSITION ═══════════════ -->
-<section class="section section-alt reveal">
-<div class="container">
-<div class="section-header centered">
-  <span class="overline" data-i18n="philosophy.overline">Why General Bots</span>
-  <h2 data-i18n="philosophy.title">Conversations, Not Forms. Intelligence, Not Complexity.</h2>
-  <p data-i18n="philosophy.text">Since 2017, we've championed a simple idea: enterprise software should feel like a conversation, not an interrogation. General Bots replaces rigid interfaces with natural language — guided by AI, backed by your data, connected to every channel.</p>
-</div>
-<div class="value-grid">
-  <div class="value-card spot-card reveal reveal-delay-1">
-    <div class="vc-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    <div class="st-facts">
+      <ul class="st-container">
+        <li><span data-i18n="standard.fact_apps">One workspace</span><span data-i18n="standard.fact_apps_text">Chat, files, office and operations</span></li>
+        <li><span data-i18n="standard.fact_models">Your choice of models</span><span data-i18n="standard.fact_models_text">Local or hosted AI</span></li>
+        <li><span data-i18n="standard.fact_host">Your choice of hosting</span><span data-i18n="standard.fact_host_text">Self-host or work with a partner</span></li>
+      </ul>
     </div>
-    <h3 data-i18n="value.conversations.title">Natural Language First</h3>
-    <p data-i18n="value.conversations.text">Replace forms, dropdowns, and rigid UIs with natural conversation across WhatsApp, Teams, Telegram, Slack, and 10+ channels. One personality, everywhere.</p>
-  </div>
-  <div class="value-card spot-card reveal reveal-delay-2">
-    <div class="vc-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-    </div>
-    <h3 data-i18n="value.routing.title">AI That Routes Intelligently</h3>
-    <p data-i18n="value.routing.text">Connect any model — OpenAI, Anthropic, Google, Groq, or self-hosted. Dynamic routing sends simple queries to fast models and complex reasoning to the best. Automatic failover. Zero downtime.</p>
-  </div>
-  <div class="value-card spot-card reveal reveal-delay-3">
-    <div class="vc-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-    </div>
-    <h3 data-i18n="value.sovereignty.title">Sovereignty by Default</h3>
-    <p data-i18n="value.sovereignty.text">Your data never leaves your infrastructure. Self-host on-premise, deploy to air-gapped environments, or choose a certified partner. Full audit trails, LGPD/GDPR/HIPAA compliance built in.</p>
-  </div>
-</div>
-</div>
-</section>
 
-<!-- ═══════════════ 10 CORE FEATURES ═══════════════ -->
-<section class="section reveal">
-<div class="container">
-<div class="section-header">
-  <span class="overline" data-i18n="features10.overline">Core Capabilities</span>
-  <h2 data-i18n="features10.title">Applications with Dedicated Pages</h2>
-  <p data-i18n="features10.sub">Each of these capabilities has its own deep-dive page. Click to learn more.</p>
-</div>
+    <section id="oficina" class="st-workflows" aria-labelledby="workflows-title">
+      <div class="st-container st-section">
+        <div class="st-section-head">
+          <div>
+            <p class="st-kicker" data-i18n="standard.workflow_kicker">Workflow examples</p>
+            <h2 id="workflows-title" data-i18n="standard.workflow_title">What could you put to work?</h2>
+          </div>
+          <a class="st-link" href="/use-cases/"><span data-i18n="standard.all_cases">Browse all use cases</span> <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="st-workflow">
+          <div class="st-workflow-options" data-workflow-options data-i18n-attr="aria-label:standard.workflow_kicker" aria-label="Workflow examples" hidden>
+            <button type="button" id="tab-knowledge" aria-controls="workflow-knowledge">
+              <img src="/img/standard/knowledge.webp" width="1120" height="630" loading="lazy" decoding="async" alt="">
+              <span><span data-i18n="standard.workflow_knowledge">Find an answer</span><span aria-hidden="true">→</span></span>
+            </button>
+            <button type="button" id="tab-sales" aria-controls="workflow-sales">
+              <img src="/img/standard/sales.webp" width="1120" height="630" loading="lazy" decoding="async" alt="">
+              <span><span data-i18n="standard.workflow_sales">Close a deal</span><span aria-hidden="true">→</span></span>
+            </button>
+            <button type="button" id="tab-operations" aria-controls="workflow-operations">
+              <img src="/img/standard/operations.webp" width="1120" height="630" loading="lazy" decoding="async" alt="">
+              <span><span data-i18n="standard.workflow_ops">Run a weekly review</span><span aria-hidden="true">→</span></span>
+            </button>
+            <button type="button" id="tab-whatsapp" aria-controls="workflow-whatsapp">
+              <img src="/img/standard/whatsapp.webp" width="1120" height="630" loading="lazy" decoding="async" alt="">
+              <span><span data-i18n="standard.workflow_whatsapp">On WhatsApp</span><span aria-hidden="true">→</span></span>
+            </button>
+            <button type="button" id="tab-reflection" aria-controls="workflow-reflection">
+              <img src="/img/standard/reflection.webp" width="1120" height="630" loading="lazy" decoding="async" alt="">
+              <span><span data-i18n="standard.workflow_reflection">Make time to reflect</span><span aria-hidden="true">→</span></span>
+            </button>
+          </div>
+          <article id="workflow-knowledge" class="st-workflow-panel">
+            <div class="st-workflow-intro">
+              <p class="st-kicker" data-i18n="standard.workflow_knowledge">Find an answer</p>
+              <h3 data-i18n="standard.knowledge_title">Answer questions from your handbook.</h3>
+              <p data-i18n="standard.knowledge_body">A teammate asks about a policy. An agent looks up the relevant passages and provides sources they can open to verify the answer.</p>
+              <a class="st-link" href="/use-cases/knowledge-assistant/"><span data-i18n="standard.case_guide">See how it works</span> <span aria-hidden="true">→</span></a>
+            </div>
+            <ol class="st-workflow-steps">
+              <li><a href="/drive/" data-i18n="apps.drive.title">Drive</a><span data-i18n="standard.knowledge_1">Organize the source documents.</span></li>
+              <li><a href="/features/ai-search/" data-i18n="feature.ai-search">AI Search</a><span data-i18n="standard.knowledge_2">Index the material in a knowledge base.</span></li>
+              <li><a href="/chat/" data-i18n="apps.chat.title">Chat</a><span data-i18n="standard.knowledge_3">Ask a question and inspect the sources.</span></li>
+            </ol>
+          </article>
+          <article id="workflow-sales" class="st-workflow-panel">
+            <div class="st-workflow-intro">
+              <p class="st-kicker" data-i18n="standard.workflow_sales">Close a deal</p>
+              <h3 data-i18n="standard.sales_title">Keep the deal moving after the meeting.</h3>
+              <p data-i18n="standard.sales_body">Keep the opportunity and its next steps in view. When the customer agrees, turn the conversation into a quote or an invoice.</p>
+              <a class="st-link" href="/use-cases/sales-pipeline/"><span data-i18n="standard.case_guide">See how it works</span> <span aria-hidden="true">→</span></a>
+            </div>
+            <ol class="st-workflow-steps">
+              <li><a href="/crm/" data-i18n="apps.crm.title">CRM</a><span data-i18n="standard.sales_1">Review the opportunity and its stage.</span></li>
+              <li><a href="/calendar/" data-i18n="apps.calendar.title">Calendar</a><span data-i18n="standard.sales_2">Set the next customer follow-up.</span></li>
+              <li><a href="/billing/" data-i18n="apps.billing.title">Billing</a><span data-i18n="standard.sales_3">Prepare the quote or record the invoice.</span></li>
+            </ol>
+          </article>
+          <article id="workflow-operations" class="st-workflow-panel">
+            <div class="st-workflow-intro">
+              <p class="st-kicker" data-i18n="standard.workflow_ops">Run a weekly review</p>
+              <h3 data-i18n="standard.ops_title">Make the weekly update repeatable.</h3>
+              <p data-i18n="standard.ops_body">Set a recurring goal for an agent with access to the relevant tools. Review its output and decide which items the team should act on.</p>
+              <a class="st-link" href="/use-cases/workflow-automation/"><span data-i18n="standard.case_guide">See how it works</span> <span aria-hidden="true">→</span></a>
+            </div>
+            <ol class="st-workflow-steps">
+              <li><a href="/sheet/" data-i18n="apps.sheet.title">Sheets</a><span data-i18n="standard.ops_1">Maintain the weekly figures.</span></li>
+              <li><a href="/automations/" data-i18n="apps.automations.title">Automations</a><span data-i18n="standard.ops_2">Set a schedule and review the run.</span></li>
+              <li><a href="/tasks/" data-i18n="apps.tasks.title">Tasks</a><span data-i18n="standard.ops_3">Assign the follow-ups your team agrees on.</span></li>
+            </ol>
+          </article>
+          <article id="workflow-whatsapp" class="st-workflow-panel">
+            <div class="st-workflow-intro">
+              <p class="st-kicker" data-i18n="standard.workflow_whatsapp">On WhatsApp</p>
+              <h3 data-i18n="standard.whatsapp_title">Keep customer conversations moving.</h3>
+              <p data-i18n="standard.whatsapp_body">Answer common incoming questions over WhatsApp Business while your team is on the move. Set a clear follow-up for requests that need a person.</p>
+              <a class="st-link" href="/use-cases/whatsapp-business-assistant/"><span data-i18n="standard.case_guide">See how it works</span> <span aria-hidden="true">→</span></a>
+            </div>
+            <ol class="st-workflow-steps">
+              <li><a href="/integrations/channels/whatsapp/">WhatsApp Business</a><span data-i18n="standard.whatsapp_1">Connect the business number.</span></li>
+              <li><a href="/features/ai-search/" data-i18n="feature.ai-search">AI Search</a><span data-i18n="standard.whatsapp_2">Give the bot approved answers.</span></li>
+              <li><a href="/tickets/" data-i18n="apps.tickets.title">Tickets</a><span data-i18n="standard.whatsapp_3">Record follow-ups for the team.</span></li>
+            </ol>
+          </article>
+          <article id="workflow-reflection" class="st-workflow-panel">
+            <div class="st-workflow-intro">
+              <p class="st-kicker" data-i18n="standard.workflow_reflection">Make time to reflect</p>
+              <h3 data-i18n="standard.reflection_title">Take five minutes for a check-in.</h3>
+              <p data-i18n="standard.reflection_body">Choose a reflection prompt, capture what you want to keep and make time to return to it when it suits you.</p>
+              <a class="st-link" href="/use-cases/daily-reflection/"><span data-i18n="standard.case_guide">See how it works</span> <span aria-hidden="true">→</span></a>
+            </div>
+            <ol class="st-workflow-steps">
+              <li><a href="/chat/" data-i18n="apps.chat.title">Chat</a><span data-i18n="standard.reflection_1">Ask for a gentle reflection prompt.</span></li>
+              <li><a href="/paper/" data-i18n="apps.paper.title">Paper</a><span data-i18n="standard.reflection_2">Write down what you want to revisit.</span></li>
+              <li><a href="/calendar/" data-i18n="apps.calendar.title">Calendar</a><span data-i18n="standard.reflection_3">Set aside a few minutes for next time.</span></li>
+            </ol>
+          </article>
+        </div>
+        <p class="st-workflow-note" data-i18n="standard.workflow_note">Agent workflows require configured tools and model access. Check each app’s availability in the directory.</p>
+      </div>
+    </section>
 
-<div class="feature-card-row">
-<div class="feat-card">
-<div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/><circle cx="11" cy="11" r="2" opacity="0.5"><animate attributeName="r" values="2;3;2" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.5;0.8;0.5" dur="2s" repeatCount="indefinite"/></circle></svg></div>
-<h4 data-i18n="feature.ai-search">AI Search</h4>
-<p data-i18n="feature.ai-search.desc">Semantic search across millions of documents. RAG-powered with cited sources.</p>
-<a href="/features/ai-search/" data-i18n="home.learn_more">Learn More →</a>
-</div>
-<div class="feat-card">
-<div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="6" rx="1"/><path d="M12 9v3"/><circle cx="12" cy="16" r="3"><animate attributeName="r" values="3;3.5;3" dur="2.5s" repeatCount="indefinite"/></circle><path d="M3 18v2a1 1 0 001 1h16a1 1 0 001-1v-2"/></svg></div>
-<h4 data-i18n="feature.bot-factory">Bot Factory</h4>
-<p data-i18n="feature.bot-factory.desc">Mass-produce bots from templates. Multi-tenant. Centralized management.</p>
-<a href="/features/bot-factory/" data-i18n="home.learn_more">Learn More →</a>
-</div>
-<div class="feat-card">
-<div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 5H4a1 1 0 00-1 1v2a1 1 0 001 1h4l7 5V5z"/><line x1="18" y1="8" x2="20" y2="8"><animate attributeName="x2" values="18;21;18" dur="1.5s" repeatCount="indefinite"/></line><line x1="18" y1="12" x2="22" y2="12"><animate attributeName="x2" values="18;23;18" dur="2s" repeatCount="indefinite"/></line><line x1="18" y1="16" x2="21" y2="16"><animate attributeName="x2" values="18;22;18" dur="1.8s" repeatCount="indefinite"/></line></svg></div>
-<h4 data-i18n="feature.broadcast">Broadcast</h4>
-<p data-i18n="feature.broadcast.desc">Precision mass communication. Rate limiting, segmentation, reply loops.</p>
-<a href="/features/broadcast/" data-i18n="home.learn_more">Learn More →</a>
-</div>
-<div class="feat-card">
-<div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/><circle cx="9" cy="9" r="1" opacity="0.6"><animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/></circle></svg></div>
-<h4 data-i18n="feature.content-gen">Content Generation</h4>
-<p data-i18n="feature.content-gen.desc">AI content with brand voice. SEO-optimized. Atomic templates.</p>
-<a href="/features/content-generation/" data-i18n="home.learn_more">Learn More →</a>
-</div>
-<div class="feat-card">
-<div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/><circle cx="12" cy="12" r="1" opacity="0.5"><animate attributeName="opacity" values="0.5;1;0.5" dur="1.8s" repeatCount="indefinite"/></circle></svg></div>
-<h4 data-i18n="feature.create-apis">Create APIs in BASIC</h4>
-<p data-i18n="feature.create-apis.desc">Build REST APIs from Word documents. Deploy instantly.</p>
-<a href="/features/create-apis-in-word/" data-i18n="home.learn_more">Learn More →</a>
-</div>
-</div>
+    <section id="aplicativo" class="st-container st-section" aria-labelledby="suite-title">
+      <div class="st-section-head">
+        <div>
+          <p class="st-kicker" data-i18n="standard.suite_kicker">The workspace</p>
+          <h2 id="suite-title" data-i18n="standard.suite_title">Keep the work together.</h2>
+        </div>
+        <p data-i18n="standard.suite_lead">Open Chat, Drive, Sheets and Calendar side by side. Your team can look up a file, ask the assistant about it and keep working in the same desktop.</p>
+      </div>
+      <figure class="st-workspace">
+        <div class="st-windowbar">
+          <span class="st-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span data-i18n="standard.workspace_caption">General Bots desktop suite</span>
+        </div>
+        <img src="/img/standard/workspace.webp" width="1240" height="698" loading="lazy" decoding="async" alt="General Bots desktop with Drive, Chat, Calendar and Sheets open side by side" data-i18n-attr="alt:standard.workspace_alt">
+      </figure>
+    </section>
 
-<div class="feature-card-row">
-<div class="feat-card">
-<div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" opacity="0.6"><animate attributeName="r" values="3;3.5;3" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/></circle><circle cx="5" cy="5" r="1.5" opacity="0.4"><animate attributeName="opacity" values="0.4;0.8;0.4" dur="2.5s" repeatCount="indefinite"/></circle><circle cx="19" cy="5" r="1.5" opacity="0.4"><animate attributeName="opacity" values="0.4;0.8;0.4" dur="2.8s" repeatCount="indefinite"/></circle><circle cx="5" cy="19" r="1.5" opacity="0.4"><animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite"/></circle><circle cx="19" cy="19" r="1.5" opacity="0.4"><animate attributeName="opacity" values="0.4;0.8;0.4" dur="2.2s" repeatCount="indefinite"/></circle><line x1="6.5" y1="6.5" x2="10.5" y2="10.5" opacity="0.3"><animate attributeName="opacity" values="0.3;0.7;0.3" dur="2s" repeatCount="indefinite"/></line><line x1="17.5" y1="6.5" x2="13.5" y2="10.5" opacity="0.3"><animate attributeName="opacity" values="0.3;0.7;0.3" dur="2.5s" repeatCount="indefinite"/></line><line x1="6.5" y1="17.5" x2="10.5" y2="13.5" opacity="0.3"><animate attributeName="opacity" values="0.3;0.7;0.3" dur="2.8s" repeatCount="indefinite"/></line><line x1="17.5" y1="17.5" x2="13.5" y2="13.5" opacity="0.3"><animate attributeName="opacity" values="0.3;0.7;0.3" dur="3s" repeatCount="indefinite"/></line></svg></div>
-<h4 data-i18n="feature.llm-tools">LLM Tools</h4>
-<p data-i18n="feature.llm-tools.desc">Multi-model orchestration. Summarization, translation, sentiment analysis.</p>
-<a href="/features/llm-tools/" data-i18n="home.learn_more">Learn More →</a>
-</div>
-<div class="feat-card">
-<div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/><circle cx="18" cy="7" r="1.5" opacity="0.6"><animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/></circle></svg></div>
-<h4 data-i18n="feature.talk-to-data">Talk to Data</h4>
-<p data-i18n="feature.talk-to-data.desc">Query databases and spreadsheets in natural language. Instant insights.</p>
-<a href="/features/talk-to-data/" data-i18n="home.learn_more">Learn More →</a>
-</div>
-<div class="feat-card">
-<div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/><path d="M9 7h6"/><path d="M9 11h4"/><path d="M13 15h-4" opacity="0.6"><animate attributeName="opacity" values="0.6;1;0.6" dur="2.5s" repeatCount="indefinite"/></path></svg></div>
-<h4 data-i18n="feature.training">Training</h4>
-<p data-i18n="feature.training.desc">Continuous bot training. Automated chunking. Knowledge hot-swapping.</p>
-<a href="/features/training/" data-i18n="home.learn_more">Learn More →</a>
-</div>
-<div class="feat-card">
-<div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10"/><circle cx="12" cy="12" r="1.5" opacity="0.5"><animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/></circle></svg></div>
-<h4 data-i18n="feature.web-automation">Web Automation</h4>
-<p data-i18n="feature.web-automation.desc">Headless browser orchestration. Scrape, fill forms, extract data.</p>
-<a href="/features/web-automation/" data-i18n="home.learn_more">Learn More →</a>
-</div>
-<div class="feat-card">
-<div class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/><circle cx="12" cy="12" r="1" opacity="0.6"><animate attributeName="opacity" values="0.6;1;0.6" dur="1.5s" repeatCount="indefinite"/></circle></svg></div>
-<h4 data-i18n="feature.all">All Features</h4>
-<p data-i18n="feature.all.desc">Browse the complete platform map with 40+ applications.</p>
-<a href="/features/" data-i18n="home.view_all">View All →</a>
-</div>
-</div>
+    <section id="features" class="st-container st-section st-apps" aria-labelledby="featured-title">
+      <div class="st-section-head">
+        <div>
+          <p class="st-kicker" data-i18n="standard.apps_kicker">Apps for the whole team</p>
+          <h2 id="featured-title" data-i18n="standard.apps_title">Start with the work you do.</h2>
+        </div>
+        <a class="st-link" href="/apps/"><span data-i18n="standard.all_apps">Browse the app directory</span> <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="st-app-grid">
+        <article>
+          <p class="st-kicker" data-i18n="standard.app_work">Team productivity</p>
+          <h3 data-i18n="standard.app_work_title">From draft to delivery</h3>
+          <p data-i18n="standard.app_work_body">Write the brief, build the budget and present the plan alongside the files your team shares.</p>
+          <div class="st-app-links"><a href="/docs/" data-i18n="apps.docs.title">Docs</a><a href="/sheet/" data-i18n="apps.sheet.title">Sheets</a><a href="/slides/" data-i18n="apps.slides.title">Slides</a><a href="/drive/" data-i18n="apps.drive.title">Drive</a></div>
+        </article>
+        <article>
+          <p class="st-kicker" data-i18n="standard.app_sales">Customer operations</p>
+          <h3 data-i18n="standard.app_sales_title">From lead to invoice</h3>
+          <p data-i18n="standard.app_sales_body">Track the relationship, manage a product catalog and handle quotes, invoices and recorded payments.</p>
+          <div class="st-app-links"><a href="/crm/" data-i18n="apps.crm.title">CRM</a><a href="/products/" data-i18n="apps.products.title">Products</a><a href="/billing/" data-i18n="apps.billing.title">Billing</a></div>
+        </article>
+        <article>
+          <p class="st-kicker" data-i18n="standard.app_ai">AI and automation</p>
+          <h3 data-i18n="standard.app_ai_title">From question to action</h3>
+          <p data-i18n="standard.app_ai_body">Give agents a knowledge base and tools. Schedule repeat work and review the results in the run dashboard.</p>
+          <div class="st-app-links"><a href="/chat/" data-i18n="apps.chat.title">Chat</a><a href="/features/ai-search/" data-i18n="feature.ai-search">AI Search</a><a href="/automations/" data-i18n="apps.automations.title">Automations</a></div>
+        </article>
+      </div>
+    </section>
 
-</div>
-</section>
+    <section id="maquina" class="st-container st-section" aria-labelledby="deploy-title">
+      <div class="st-section-head">
+        <div>
+          <p class="st-kicker" data-i18n="standard.deploy_kicker">Deployment</p>
+          <h2 id="deploy-title" data-i18n="standard.deploy_title">Choose where Standard runs.</h2>
+        </div>
+        <p data-i18n="standard.deploy_lead">Choose the infrastructure, model providers and integrations your team can use. Inspect the Rust backend and the HTMX web interface in the MIT-licensed source.</p>
+      </div>
+      <div class="st-deploy-grid">
+        <article>
+          <h3 data-i18n="standard.selfhost">Self-host Standard</h3>
+          <p data-i18n="standard.selfhost_body">Run the platform on a server you control. Use a local model for workflows that need to stay inside your network.</p>
+          <a class="st-link" href="https://github.com/generalbots/generalbots#getting-started"><span data-i18n="standard.selfhost_cta">Read the setup guide</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        </article>
+        <article>
+          <h3 data-i18n="standard.partner">Work with a hosting partner</h3>
+          <p data-i18n="standard.partner_body">Find a provider for deployment and operations, or talk to the team about infrastructure and support for your rollout.</p>
+          <a class="st-link" href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+      <div class="st-source-links">
+        <a href="https://github.com/generalbots/generalbots"><span data-i18n="standard.source">Source code</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="/technical/"><span data-i18n="standard.docs">Technical companion</span> <span aria-hidden="true">→</span></a>
+        <a href="https://generalbots.org/"><span data-i18n="standard.lite">Looking for General Bots Lite?</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      </div>
+    </section>
 
-<!-- ═══════════════ THREE EDITIONS ═══════════════ -->
-<section id="features" class="section section-alt reveal">
-<div class="container">
-
-<div class="section-header centered">
-<span class="overline" data-i18n="home.complete_platform">Complete Platform</span>
-<h2 data-i18n="home.75_applications_three_editions">40+ Applications. Three Editions.</h2>
-<p data-i18n="home.one_platform_scaled_to_your_needs_from_self_hosted_persona">One platform, scaled to your needs. From self-hosted personal assistant to full enterprise AI with compliance and custom deployment.</p>
-</div>
-
-<div class="user-tabs">
-<div class="user-tab active" data-switch-tab="1" data-i18n="features.tab.personal">Personal</div>
-<div class="user-tab" data-switch-tab="2" data-i18n="features.tab.business">Business</div>
-<div class="user-tab" data-switch-tab="3" data-i18n="features.tab.enterprise">Enterprise</div>
-</div>
-
-<!-- PERSONAL -->
-<div id="panel-personal" class="user-panel active">
-
-<div class="tier-header" data-i18n="home.communication">Communication</div>
-<div class="feature-matrix">
-<div class="feature-cell">
-<h4 data-i18n="home.ai_chat">AI Chat</h4>
-<p data-i18n="home.real_time_messaging_with_ai_streaming_from_any_provider_mul">Real-time messaging with AI streaming from any provider. Multi-channel, @mentions, suggestion chips, tool execution, human handoff.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.email">Email</h4>
-<p data-i18n="home.complete_imap_smtp_client_inbox_starred_sent_scheduled_f">Complete IMAP/SMTP client. Inbox, Starred, Sent, Scheduled folders. Multi-account. Smart search.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.calendar">Calendar</h4>
-<p data-i18n="home.day_week_month_views_event_creation_invite_attendees_recu">Day/week/month views. Event creation, invite attendees, recurring patterns. CalDAV sync.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.contacts">Contacts</h4>
-<p data-i18n="home.personal_crm_with_groups_tags_smart_search_integrated_wit">Personal CRM with groups, tags, smart search. Integrated with chat for quick lookups.</p>
-</div>
-</div>
-
-<div class="tier-header" data-i18n="home.storage_documents">Storage &amp; Documents</div>
-<div class="feature-matrix">
-<div class="feature-cell">
-<h4 data-i18n="home.drive">Drive</h4>
-<p data-i18n="home.s3_compatible_storage_folder_navigation_drag_drop_upload">S3-compatible storage. Folder navigation, drag-drop upload, share links. MinIO, AWS S3, Wasabi.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.documents">Documents</h4>
-<p data-i18n="home.create_and_edit_word_documents_template_based_generation_d">Create and edit Word documents. Template-based generation. DOCX support.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.spreadsheets">Spreadsheets</h4>
-<p data-i18n="home.read_and_write_excel_csv_ods_formulas_charts_pivot_tabl">Read and write Excel, CSV, ODS. Formulas, charts, pivot tables.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.slides">Slides</h4>
-<p data-i18n="home.create_and_edit_presentations_template_based_slide_generati">Create and edit presentations. Template-based slide generation.</p>
-</div>
-</div>
-
-<div class="tier-header" data-i18n="home.ai_knowledge">AI &amp; Knowledge</div>
-<div class="feature-matrix">
-<div class="feature-cell">
-<h4 data-i18n="home.knowledge_base">Knowledge Base</h4>
-<p data-i18n="home.drop_pdfs_documents_or_text_files_vector_indexed_for_sema">Drop PDFs, documents, or text files. Vector-indexed for semantic search. Instant answers.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.ai_search">AI Search</h4>
-<p data-i18n="home.semantic_search_that_understands_meaning_rag_powered_with_c">Semantic search that understands meaning. RAG-powered with cited sources across millions of documents.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.llm_tools">LLM Tools</h4>
-<p data-i18n="home.summarization_translation_sentiment_analysis_semantic_cac">Summarization, translation, sentiment analysis, semantic caching. Connect any LLM.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.web_automation">Web Automation</h4>
-<p data-i18n="home.scrape_websites_fill_forms_extract_data_headless_browser">Scrape websites, fill forms, extract data. Headless browser orchestration.</p>
-</div>
-</div>
-
-<div class="tier-header" data-i18n="home.productivity">Productivity</div>
-<div class="feature-matrix">
-<div class="feature-cell">
-<h4 data-i18n="home.tasks">Tasks</h4>
-<p data-i18n="home.todo_management_with_due_dates_priorities_recurring_schedu">Todo management with due dates, priorities, recurring schedules. Cron-based automation.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.video_meet">Video Meet</h4>
-<p data-i18n="home.hd_video_calls_with_screen_sharing_livekit_integration_for">HD video calls with screen sharing. LiveKit integration for conferencing.</p>
-</div>
-</div>
-</div>
-
-<!-- BUSINESS -->
-<div id="panel-business" class="user-panel">
-
-<div class="tier-header" data-i18n="home.multi_channel_communication">Multi-Channel Communication</div>
-<div class="feature-matrix">
-<div class="feature-cell">
-<h4 data-i18n="home.whatsapp_business">WhatsApp Business</h4>
-<p data-i18n="home.full_whatsapp_business_api_send_receive_messages_templates">Full WhatsApp Business API. Send/receive messages, templates, media. Webhook-based.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.microsoft_teams">MS Teams</h4>
-<p data-i18n="home.native_teams_integration_adaptive_cards_channel_messaging">Native Teams integration. Adaptive cards, channel messaging, threaded conversations.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.telegram">Telegram</h4>
-<p data-i18n="home.full_telegram_bot_api_commands_inline_keyboards_file_shar">Full Telegram Bot API. Commands, inline keyboards, file sharing.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.instagram">Instagram</h4>
-<p data-i18n="home.direct_messaging_and_comment_automation_across_instagram">Direct messaging and comment automation across Instagram.</p>
-</div>
-</div>
-
-<div class="tier-header" data-i18n="home.crm_sales">CRM &amp; Sales</div>
-<div class="feature-matrix">
-<div class="feature-cell">
-<h4 data-i18n="home.crm_kanban">CRM Kanban</h4>
-<p data-i18n="home.full_pipeline_from_lead_to_won_deal_scoring_contact_tracki">Full pipeline from Lead to Won. Deal scoring, contact tracking, campaign management.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.billing">Billing</h4>
-<p data-i18n="home.invoice_generation_payment_tracking_subscription_managemen">Invoice generation, payment tracking, subscription management.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.products">Products</h4>
-<p data-i18n="home.product_catalog_with_categories_variants_pricing_inventor">Product catalog with categories, variants, pricing, inventory.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.tickets">Tickets</h4>
-<p data-i18n="home.support_ticketing_with_sla_priority_status_workflow_custo">Support ticketing with SLA, priority, status workflow. Customer portal.</p>
-</div>
-</div>
-
-<div class="tier-header" data-i18n="home.marketing_engagement">Marketing &amp; Engagement</div>
-<div class="feature-matrix">
-<div class="feature-cell">
-<h4 data-i18n="home.marketing_campaigns">Marketing Campaigns</h4>
-<p data-i18n="home.email_campaigns_social_scheduling_broadcast_messaging_aud">Email campaigns, social scheduling, broadcast messaging. Audience segmentation.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.broadcast">Broadcast</h4>
-<p data-i18n="home.mass_communication_with_rate_limiting_segmentation_automat">Mass communication with rate limiting, segmentation, automated reply loops.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.social_media">Social Media</h4>
-<p data-i18n="home.schedule_and_post_to_twitter_linkedin_monitor_feeds_and_en">Schedule and post to Twitter, LinkedIn. Monitor feeds and engagement.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.analytics">Analytics</h4>
-<p data-i18n="home.real_time_metrics_custom_dashboards_usage_patterns_export">Real-time metrics, custom dashboards, usage patterns. Export reports.</p>
-</div>
-</div>
-
-<div class="tier-header" data-i18n="home.ai_automation">AI &amp; Automation</div>
-<div class="feature-matrix">
-<div class="feature-cell">
-<h4 data-i18n="home.ai_attendant">AI Attendant</h4>
-<p data-i18n="home.ai_copilot_for_human_agents_real_time_tips_smart_replies">AI copilot for human agents. Real-time tips, smart replies, sentiment analysis.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.bot_factory">Bot Factory</h4>
-<p data-i18n="home.mass_produce_bots_from_templates_multi_tenant_centrally_ma">Mass-produce bots from templates. Multi-tenant, centrally managed.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.talk_to_data">Talk to Data</h4>
-<p data-i18n="home.query_databases_and_spreadsheets_in_natural_language_instan">Query databases and spreadsheets in natural language. Instant insights.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.content_generation">Content Generation</h4>
-<p data-i18n="home.ai_content_creation_with_brand_voice_atomic_templates_seo">AI content creation with brand voice. Atomic templates, SEO-optimized.</p>
-</div>
-</div>
-</div>
-
-<!-- ENTERPRISE -->
-<div id="panel-enterprise" class="user-panel">
-
-<div class="tier-header" data-i18n="home.security_compliance">Security &amp; Compliance</div>
-<div class="feature-matrix">
-<div class="feature-cell">
-<h4 data-i18n="home.security_hardening">Security Hardening</h4>
-<p data-i18n="home.firewall_management_intrusion_prevention_tls_everywhere_a">Firewall management, intrusion prevention, TLS everywhere. Automated scanning and reporting.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.compliance">Compliance</h4>
-<p data-i18n="home.lgpd_gdpr_hipaa_built_in_privacy_rights_center_full_audi">LGPD, GDPR, HIPAA built-in. Privacy Rights Center. Full audit trails.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.rbac">RBAC</h4>
-<p data-i18n="home.organization_based_role_access_control_fine_grained_permiss">Organization-based role access control. Fine-grained permissions. Multi-tenant isolation.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.secrets_management">Secrets Management</h4>
-<p data-i18n="home.vault_integration_for_all_credentials_encrypted_storage_for">Vault integration for all credentials. Encrypted storage for API keys and certificates.</p>
-</div>
-</div>
-
-<div class="tier-header" data-i18n="home.infrastructure">Infrastructure</div>
-<div class="feature-matrix">
-<div class="feature-cell">
-<h4 data-i18n="home.monitoring">Monitoring</h4>
-<p data-i18n="home.cpu_memory_disk_network_alert_thresholds_health_checks">CPU, memory, disk, network. Alert thresholds, health checks, 24/7 visibility.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.on_premise_deployment">On-Premise Deployment</h4>
-<p data-i18n="home.run_on_your_own_infrastructure_complete_data_sovereignty_n">Run on your own infrastructure. Complete data sovereignty. No cloud dependency.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.gpu_acceleration">GPU Acceleration</h4>
-<p data-i18n="home.cuda_accelerated_local_ai_inference_multi_gpu_run_on_your">CUDA-accelerated local AI inference. Multi-GPU. Run on your own hardware.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.automated_operations">Automated Operations</h4>
-<p data-i18n="home.auto_backups_log_rotation_certificate_renewal_database_ma">Auto backups, log rotation, certificate renewal, database maintenance.</p>
-</div>
-</div>
-
-<div class="tier-header" data-i18n="home.advanced_ai">Advanced AI</div>
-<div class="feature-matrix">
-<div class="feature-cell">
-<h4 data-i18n="home.llm_orchestration">LLM Orchestration</h4>
-<p data-i18n="home.dynamic_model_routing_failover_semantic_token_management">Dynamic model routing, failover, semantic token management. Any provider, one API.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.advanced_rag_memory">Advanced RAG &amp; Memory</h4>
-<p>Agentic RAG, Graph RAG, LLM Memory, self-reflection — the complete modern retrieval stack for enterprise AI.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.multimodal_ai">Multimodal AI</h4>
-<p data-i18n="home.process_images_audio_video_ocr_speech_to_text_image_und">Process images, audio, video. OCR, speech-to-text, image understanding.</p>
-</div>
-</div>
-
-<div class="tier-header" data-i18n="home.identity_integration">Identity &amp; Integration</div>
-<div class="feature-matrix">
-<div class="feature-cell">
-<h4 data-i18n="home.directory_sso">Directory / SSO</h4>
-<p data-i18n="home.built_in_identity_provider_oauth2_oidc_sso_mfa_replace">Built-in identity provider. OAuth2, OIDC, SSO, MFA. Replace LDAP/AD.</p>
-</div>
-<div class="feature-cell">
-<h4 data-i18n="home.open_source_core">Open Source Core</h4>
-<p data-i18n="home.mit_no_vendor_lock_in_self_host_community_driven_sin">MIT. No vendor lock-in. Self-host. Community-driven since 2017.</p>
-</div>
-</div>
-</div>
-
-</div>
-</section>
-
-<!-- ═══════════════ ARCHITECTURE ═══════════════ -->
-<section class="section reveal">
-<div class="container">
-<div class="section-header centered">
-<span class="overline" data-i18n="home.architecture">Architecture</span>
-<h2 data-i18n="home.three_pillars_of_orchestration">Three Pillars of Orchestration</h2>
-<p data-i18n="home.architecture_subtitle">AI orchestration + Advanced RAG + Open core — working in harmony.</p>
-</div>
-<div class="grid-3">
-<div class="card arch-card">
-<span class="arch-num">01</span>
-<div class="card-tag" data-i18n="home.pillar_01">Pillar 01</div>
-<h3 data-i18n="home.ai_orchestration">AI Orchestration</h3>
-<p data-i18n="home.connect_to_any_model_provider_openai_anthropic_google_g">Connect to any model provider — OpenAI, Anthropic, Google, Groq — or host your own. Dynamic model routing routes simple queries to cheaper models and complex tasks to high-tier models. Intelligent failover ensures zero downtime.</p>
-</div>
-<div class="card arch-card">
-<span class="arch-num">02</span>
-<div class="card-tag" data-i18n="home.pillar_02">Pillar 02</div>
-<h3 data-i18n="home.advanced_rag_title">Advanced RAG</h3>
-<p>Agentic RAG, Graph RAG, LLM Memory, self-reflection, and multi-modal retrieval — the complete modern RAG stack for enterprise AI.</p>
-</div>
-<div class="card arch-card">
-<span class="arch-num">03</span>
-<div class="card-tag" data-i18n="home.pillar_03">Pillar 03</div>
-<h3 data-i18n="home.open_source_core_">Open Source Core</h3>
-<p data-i18n="home.mit_licensed_no_vendor_lock_in_full_transparency_sel">MIT licensed. No vendor lock-in. Full transparency. Self-host on your own infrastructure. Community-driven with 20+ contributors worldwide. Built since 2017.</p>
-</div>
-</div>
-</div>
-</section>
-
-<!-- ═══════════════ INTEGRATIONS ═══════════════ -->
-<section class="section section-alt reveal">
-<div class="container">
-<div class="section-header centered">
-<span class="overline" data-i18n="home.integrations">Integrations</span>
-<h2 data-i18n="home.every_channel_one_platform">Every Channel, One Platform</h2>
-<p data-i18n="home.connect_with_your_customers_wherever_they_are">Connect with your customers wherever they are.</p>
-</div>
-<div class="grid-3" style="text-align:left">
-<div class="card">
-<div class="card-tag" data-i18n="home.messaging">Messaging</div>
-<h3 data-i18n="home.chat_channels">Chat Channels</h3>
-<p data-i18n="home.whatsapp_microsoft_teams_telegram_instagram_slack_googl">WhatsApp, MS Teams, Telegram, Instagram, Slack, Google Chat, Facebook Pages, SMS, Web Chat, Email — all from one platform. One personality across every channel.</p>
-</div>
-<div class="card">
-<div class="card-tag" data-i18n="home.enterprise">Productivity</div>
-<h3 data-i18n="home.enterprise_integration">Enterprise Integration</h3>
-<p data-i18n="home.microsoft_365_google_workspace_sharepoint_minio_connect">M365, Google Workspace, SharePoint, MinIO. Connect your existing infrastructure. Import and sync data seamlessly.</p>
-</div>
-<div class="card">
-<div class="card-tag" data-i18n="home.ai_models">AI Models</div>
-<h3 data-i18n="home.llm_providers">LLM Providers</h3>
-<p data-i18n="home.openai_gpt_4o_anthropic_claude_groq_deepseek_meta_llama">OpenAI GPT-4o, Anthropic Claude, Groq, DeepSeek, Meta Llama, Google Gemini, local models via Ollama or llama.cpp. Any OpenAI-compatible API.</p>
-</div>
-</div>
-
-<!-- Channel pills -->
-<div class="channel-row" style="margin-top:2rem">
-  <a href="/integrations/channels/whatsapp/" class="channel-pill" data-i18n="home.whatsapp">
-    <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-    WhatsApp
-  </a>
-  <a href="/integrations/channels/microsoft-teams/" class="channel-pill" data-i18n="home.channel_teams">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-    Teams
-  </a>
-  <a href="/integrations/channels/slack/" class="channel-pill" data-i18n="home.channel_slack">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
-    Slack
-  </a>
-  <a href="/integrations/" class="channel-pill" data-i18n="home.channel_telegram">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-    Telegram
-  </a>
-  <a href="/integrations/channels/instagram/" class="channel-pill" data-i18n="home.channel_instagram">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/></svg>
-    Instagram
-  </a>
-  <a href="/integrations/channels/google-chat/" class="channel-pill" data-i18n="home.channel_google_chat">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-    Google Chat
-  </a>
-  <a href="/integrations/channels/email/" class="channel-pill" data-i18n="home.channel_email">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
-    Email
-  </a>
-  <a href="/integrations/channels/sms/" class="channel-pill" data-i18n="home.channel_sms">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
-    SMS
-  </a>
-  <a href="/integrations/" class="channel-pill" style="border-color:var(--accent);color:var(--accent-light)" data-i18n="home.all_integrations">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
-    All Integrations →
-  </a>
-</div>
-</div>
-</section>
-
-<!-- ═══════════════ CTA ═══════════════ -->
-<section class="cta-section">
-<div class="container" style="position:relative;z-index:1">
-<h2 data-i18n="cta.title">Start Building Today</h2>
-<p data-i18n="cta.sub">40+ applications. One platform. Open source. Self-hosted or managed — same software, your choice. Personal, business, or enterprise scale.</p>
-<div class="flex flex-wrap gap-4 justify-center">
-<a href="/downloads/" class="btn btn-primary btn-lg" data-i18n="hero.download">Download</a>
-<a href="/hosting/" class="btn btn-outline btn-lg" data-i18n="hero.host">Host Instance</a>
-<a href="/features/" class="btn btn-outline btn-lg" data-i18n="hero.explore">Explore Platform</a>
-<a href="https://github.com/generalbots" class="btn btn-outline btn-lg" data-i18n="hero.github">
-  <svg viewBox="0 0 16 16" fill="currentColor" width="16" height="16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
-  View on GitHub
-</a>
-</div>
-</div>
-</section>
-
-<section class="related-posts">
-<div class="container">
-  <h2 class="section-title" data-i18n="common.related_reading">Related Reading</h2>
-  <p class="section-desc" data-i18n="common.from_the_blog">From the General Bots blog</p>
-  <div class="related-posts-grid">
-<a href="/blog/beyond-chatbots/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.beyond_chatbots">Apr 15, 2025</time>
-  <h3 data-i18n="blog.title.beyond_chatbots">Beyond Chatbots</h3>
-  <p data-i18n="blog.desc.beyond_chatbots">Enterprise AI orchestration architecture for multi-step agents, ERP/CRM integration, and zero-friction enterprise automation.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/cost-effective-bot-orchestration/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.cost_effective_bot_orchestration">Apr 20, 2025</time>
-  <h3 data-i18n="blog.title.cost_effective_bot_orchestration">Cost-Effective Bot Orchestration</h3>
-  <p data-i18n="blog.desc.cost_effective_bot_orchestration">Four-tier hybrid architecture cutting LLM costs up to 86% with deterministic, semantic, NLP, and generative tiers working together.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/what-is-llm/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.what_is_llm">Apr 2, 2025</time>
-  <h3 data-i18n="blog.title.what_is_an_llm">What Is an LLM?</h3>
-  <p data-i18n="blog.desc.what_is_llm">A practical guide to tokens, parameters, context windows, RAG architecture, and the sovereign pivot toward open-weight models.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-  </div>
-</div>
-</section>
-
-<!-- related-posts -->
-</main>
-
-<div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<script>
-function switchTab(el,panel){
-document.querySelectorAll('.user-tab').forEach(function(t){t.classList.remove('active')});
-document.querySelectorAll('.user-panel').forEach(function(p){p.classList.remove('active')});
-el.classList.add('active');
-document.getElementById('panel-'+panel).classList.add('active');
-}
-</script>
-<script defer src="/lite/vendor/htmx.min.js"></script>
-<script defer src="/js/site.min.js?v=4"></script>
-
-<script>
-(function() {
-  var tabs = [
-    "personal",
-    "business",
-    "enterprise",
-  ];
-  document.querySelectorAll("[data-switch-tab]").forEach(function(el) {
-    el.addEventListener("click", function() {
-      var idx = parseInt(el.getAttribute("data-switch-tab"));
-      if (tabs[idx-1]) switchTab(this, tabs[idx-1]);
-    });
-  });
-})();
-
-/* spotlight cursor effect on spot-card elements */
-(function(){var c=document.querySelectorAll('.spot-card');c.forEach(function(e){e.addEventListener('pointermove',function(t){var r=e.getBoundingClientRect();e.style.setProperty('--mx',((t.clientX-r.left)/r.width*100)+'%');e.style.setProperty('--my',((t.clientY-r.top)/r.height*100)+'%')})})})();
-</script>
+    <section class="st-ready" aria-labelledby="ready-title">
+      <div class="st-container st-ready-inner">
+        <div>
+          <h2 id="ready-title" data-i18n="standard.ready_title">Bring us a workflow.</h2>
+          <p data-i18n="standard.ready_body">We’ll walk through the apps, agent tools and deployment options that fit the work your team wants to do.</p>
+        </div>
+        <div class="st-actions">
+          <a class="st-button st-button-primary" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span><span aria-hidden="true">→</span></a>
+          <a class="st-button st-button-outline" href="/downloads/"><span data-i18n="standard.downloads">See downloads</span><span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=9"></script>
+  <script defer src="/js/standard.js"></script>
+  <script defer src="/assets/c27bca74-a448-447e-885c-92fb0641701f.js"></script>
 </body>
 </html>
