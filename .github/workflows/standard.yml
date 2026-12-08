@@ -1,0 +1,102 @@
+name: Verify and deploy Standard
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'lxml>=5,<7'
+      - run: node scripts/validate-app-pages.mjs
+      - run: python scripts/check-site.py
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    concurrency:
+      group: standard-srv1-deploy
+      cancel-in-progress: false
+    env:
+      SRV1_HOST: ${{ secrets.SRV1_HOST }}
+      SRV1_USER: ${{ secrets.SRV1_USER }}
+      SSHPASS: ${{ secrets.SRV1_PASS }}
+      SRV1_KNOWN_HOSTS: ${{ secrets.SRV1_KNOWN_HOSTS }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure SRV1 access
+        run: |
+          set -euo pipefail
+          for name in SRV1_HOST SRV1_USER SSHPASS SRV1_KNOWN_HOSTS; do
+            if [[ -z "${!name}" ]]; then
+              if [[ "$name" == SSHPASS ]]; then name=SRV1_PASS; fi
+              echo "::error::Configure the $name Actions secret for Standard."
+              exit 1
+            fi
+          done
+          printf '%s\n' "$SRV1_KNOWN_HOSTS" > "$RUNNER_TEMP/srv1-known-hosts"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq sshpass
+
+      - name: Package and publish to the SRV1 proxy
+        run: |
+          set -euo pipefail
+          git ls-files -z -- . ':!.github' ':!scripts' ':!test-results' ':!Caddyfile*' |
+            tar --null --no-recursion -czf "$RUNNER_TEMP/standard.tar.gz" -T -
+          ssh_options=(-o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$RUNNER_TEMP/srv1-known-hosts")
+          target="$SRV1_USER@$SRV1_HOST"
+          remote_archive="/tmp/standard-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.tar.gz"
+          sshpass -e scp "${ssh_options[@]}" "$RUNNER_TEMP/standard.tar.gz" "$target:$remote_archive"
+          sshpass -e ssh "${ssh_options[@]}" "$target" bash -s -- "$remote_archive" <<'REMOTE'
+          set -euo pipefail
+          archive=$1
+          cleanup() {
+            rm -f -- "$archive"
+            sudo incus exec proxy -- rm -f -- "$archive"
+          }
+          trap cleanup EXIT
+          sudo incus file push "$archive" "proxy$archive"
+          sudo incus exec proxy -- bash -s -- "$archive" <<'PROXY'
+          set -euo pipefail
+          root=/opt/gbo/data/websites/standard.generalbots.org
+          test -d "$root"
+          staging=$(mktemp -d "${root}.stage.XXXXXXXX")
+          previous="${staging}.previous"
+          trap 'rm -rf -- "$staging"' EXIT
+          tar -xzf "$1" -C "$staging"
+          test -s "$staging/index.html"
+          chown -R gbuser:gbuser "$staging"
+          chmod 755 "$staging"
+          mv -T -- "$root" "$previous"
+          if ! mv -T -- "$staging" "$root"; then
+            mv -T -- "$previous" "$root"
+            exit 1
+          fi
+          mv -T -- "$previous" "/tmp/standard-backup-${staging##*.}"
+          PROXY
+          REMOTE
+
+      - name: Verify production serves this revision
+        run: |
+          set -euo pipefail
+          for path in index.html intl/pt/index.html img/standard/knowledge.webp; do
+            curl --fail --silent --show-error --retry 4 --max-time 20 \
+              -H 'Cache-Control: no-cache' \
+              "https://standard.generalbots.org/$path?revision=$GITHUB_SHA" \
+              -o "$RUNNER_TEMP/standard-response"
+            cmp "$path" "$RUNNER_TEMP/standard-response"
+          done
