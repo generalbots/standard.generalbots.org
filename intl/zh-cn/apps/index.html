@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-cn" data-theme="system" data-page-language="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="standard.catalog_meta_title">应用程序目录| General Bots Standard</title>
+  <meta name="description" data-i18n="standard.catalog_meta_description" content="探索用于人工智能、办公、客户运营和开发的General Bots Standard应用程序。">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/apps/">
+  <meta property="og:title" content="应用程序目录| General Bots Standard">
+  <meta property="og:description" content="探索用于人工智能、办公、客户运营和开发的General Bots Standard应用程序。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/apps/">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/workspace.webp">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <script src="/js/standard-theme.js"></script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/apps/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/apps/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/apps/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/apps/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/apps/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/apps/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/apps/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/apps/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/apps/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/apps/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/apps/">
+</head>
+<body class="standard-page">
+  <a href="#main-content" class="st-skip" data-i18n="common.skip_to_content">跳至内容</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu">
+      <a href="/intl/zh-cn/">General Bots Standard</a>
+      <a href="/intl/zh-cn/use-cases/">使用案例</a>
+      <a href="/intl/zh-cn/apps/">应用程序</a>
+    </nav>
+  </div>
+  <main class="st-container st-directory" id="main-content" data-directory>
+    <header class="st-directory-head">
+      <p class="st-kicker">General Bots Standard</p>
+      <h1 data-i18n="standard.catalog_title">General Bots应用程序目录</h1>
+      <p class="st-directory-lead" data-i18n="standard.catalog_intro">从人工智能聊天和日常办公到销售和运营，看看您的团队可以在General Bots工作区中使用什么。</p>
+      <div class="st-actions">
+        <a class="st-link" href="/intl/zh-cn/use-cases/"><span data-i18n="standard.explore">探索用例</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="https://generalbots.github.io/features-website/"><span data-i18n="standard.compare">比较能力</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      </div>
+    </header>
+    <div class="st-directory-tools" hidden>
+      <label class="st-directory-search">
+        <span data-i18n="standard.catalog_search">搜索应用程序</span>
+        <input type="search" placeholder="尝试 CRM、文档或日历" data-i18n="standard.catalog_placeholder" aria-controls="catalog-entries">
+      </label>
+      <div class="st-filters" role="group" aria-label="应用类别" data-i18n-attr="aria-label:standard.catalog_filters">
+        <button type="button" data-category-filter="all" aria-pressed="true" data-i18n="standard.catalog_all">所有应用程序</button>
+        <button type="button" data-category-filter="ai" aria-pressed="false" data-i18n="app_page.category_ai">人工智能与助手</button>
+        <button type="button" data-category-filter="office" aria-pressed="false" data-i18n="app_page.category_office">办公与生产力</button>
+        <button type="button" data-category-filter="business" aria-pressed="false" data-i18n="app_page.category_business">商务</button>
+        <button type="button" data-category-filter="dev" aria-pressed="false" data-i18n="app_page.category_dev">发展</button>
+        <button type="button" data-category-filter="system" aria-pressed="false" data-i18n="app_page.category_system">系统与工具</button>
+      </div>
+      <p class="st-directory-count" role="status" data-directory-count></p>
+    </div>
+    <p class="st-directory-note" data-i18n="standard.catalog_scope">该目录包含 Rust 启动器注册表中的工作区工具。打开标准指南或转到功能参考以了解功能详细信息。</p>
+    <p class="st-directory-note" data-i18n="standard.catalog_availability">启用预览模式时，会出现标记为“预览”的应用程序。可用性还取决于部署和连接的服务。</p>
+    <p class="st-empty" data-directory-empty hidden data-i18n="standard.catalog_empty">没有匹配的应用程序。尝试其他搜索或类别。</p>
+    <div id="catalog-entries">
+    <section class="st-directory-group" data-category="ai" aria-labelledby="dir-ai">
+      <h2 id="dir-ai" data-i18n="app_page.category_ai">人工智能与助手</h2>
+      <div class="st-directory-grid">
+          <a class="st-directory-card" href="/intl/zh-cn/automations/" data-search="automations Automations automation schedule cron agent tasks Natural-language scheduled agents with live run dashboard and email/SMS delivery. Set a recurring goal for an agent and inspect the runs produced by its schedule.">
+            <img class="st-directory-photo" src="/img/standard/apps/automations.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.automations.title">Automations</strong>
+            <p data-i18n="apppages.automations.hero_lead">为代理设置经常性目标并检查其计划产生的运行。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="/intl/zh-cn/chat/" data-search="chat Chat conversation assistant ai bot Conversational AI assistant with suggestions, tools and memory. Ask questions in a conversation, attach material for context and follow the answer as it streams into the thread.">
+            <img class="st-directory-photo" src="/img/standard/apps/chat.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.chat.title">Chat</strong>
+            <p data-i18n="apppages.chat.hero_lead">在对话中提出问题，附加上下文材料，并在答案流入线程时跟踪答案。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="/intl/zh-cn/vibe/" data-search="vibe Vibe agent generator prompt ai Generative agentic workspace for building and running assistants. Describe a change to a project, follow the agent run and edit the resulting files in the workspace.">
+            <img class="st-directory-photo" src="/img/standard/apps/vibe.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.vibe.title">Vibe</strong>
+            <p data-i18n="apppages.vibe.hero_lead">描述对项目的更改，跟踪代理运行并在工作区中编辑生成的文件。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/concierge.html" data-search="concierge Concierge concierge agent assistant plan goal AI concierge: natural-language goal execution across every app. AI concierge: natural-language goal execution across every app.">
+
+            <strong data-i18n="apps.concierge.title">Concierge</strong>
+            <p data-i18n="standard.catalog_extra_concierge">人工智能礼宾：每个应用程序的自然语言目标执行。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/jukebox.html" data-search="jukebox JukeBox music song lyrics audio generation acestep Create complete songs, instrumentals and vocal variations with ACE-Step. Create complete songs, instrumentals and vocal variations with ACE-Step.">
+
+            <strong>JukeBox</strong>
+            <p data-i18n="standard.catalog_extra_jukebox">使用 ACE-Step 创建完整的歌曲、乐器和声音变奏。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/learn.html" data-search="learn Learn learning courses education Personalized learning platform with courses and assessments. Personalized learning platform with courses and assessments.">
+
+            <strong data-i18n="apps.learn.title">Learn</strong>
+            <p data-i18n="standard.catalog_extra_learn">包含课程和评估的个性化学习平台。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/video.html" data-search="video Video AI video editing ai media AI video editing, analytics and generation. AI video editing, analytics and generation.">
+
+            <strong data-i18n="apps.video.title">Video AI</strong>
+            <p data-i18n="standard.catalog_extra_video">AI 视频编辑、分析和生成。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/vision.html" data-search="vision Vision vision image qr computer Computer vision: image analysis, QR codes and video description. Computer vision: image analysis, QR codes and video description.">
+
+            <strong data-i18n="apps.vision.title">Vision</strong>
+            <p data-i18n="standard.catalog_extra_vision">计算机视觉：图像分析、二维码和视频描述。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+      </div>
+    </section>
+    <section class="st-directory-group" data-category="office" aria-labelledby="dir-office">
+      <h2 id="dir-office" data-i18n="app_page.category_office">办公与生产力</h2>
+      <div class="st-directory-grid">
+          <a class="st-directory-card" href="/intl/zh-cn/approvals/" data-search="approvals Approvals approval routing sla delegation signature Approval routing, SLA, delegation and e-signature records. Route a request to the people responsible for the decision and review its approval history.">
+            <img class="st-directory-photo" src="/img/standard/apps/approvals.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.approvals.title">Approvals</strong>
+            <p data-i18n="apppages.approvals.hero_lead">将请求发送给负责决策的人员并查看其批准历史记录。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="/intl/zh-cn/calendar/" data-search="calendar Calendar schedule events appointments Calendar and scheduling with conflict detection and invites. Organize events across calendars, invite guests and review their responses in day, week or month views.">
+            <img class="st-directory-photo" src="/img/standard/apps/calendar.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.calendar.title">Calendar</strong>
+            <p data-i18n="apppages.calendar.hero_lead">跨日历组织活动、邀请客人并在日、周或月视图中查看他们的回复。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="/intl/zh-cn/canvas/" data-search="canvas Canvas canvas whiteboard creative Creative canvas for visuals and whiteboards. Build a whiteboard from shapes, labels and layers, or open a drawing generated from your data.">
+            <img class="st-directory-photo" src="/img/standard/apps/canvas.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.canvas.title">Canvas</strong>
+            <p data-i18n="apppages.canvas.hero_lead">从形状、标签和图层构建白板，或打开根据数据生成的绘图。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="/intl/zh-cn/docs/" data-search="docs Docs document editor write Collaborative document editor with AI assistance. Draft a document, collect comments and review tracked changes before sharing the next version.">
+            <img class="st-directory-photo" src="/img/standard/apps/docs.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.docs.title">Docs</strong>
+            <p data-i18n="apppages.docs.hero_lead">在共享下一个版本之前，起草文档、收集评论并查看跟踪的更改。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="/intl/zh-cn/mail/" data-search="mail Mail email inbox message Unified email client with AI replies, rules and signatures. Read and organize messages, prepare replies and manage drafts from a connected mailbox.">
+            <img class="st-directory-photo" src="/img/standard/apps/mail.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.mail.title">Mail</strong>
+            <p data-i18n="apppages.mail.hero_lead">阅读和组织邮件、准备回复并管理连接邮箱中的草稿。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="/intl/zh-cn/meet/" data-search="meet Meet video call meeting conference Video meetings with screen sharing and collaborative whiteboards. Create or join a meeting room, manage audio and video and share a screen with participants.">
+            <img class="st-directory-photo" src="/img/standard/apps/meet.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.meet.title">Meet</strong>
+            <p data-i18n="apppages.meet.hero_lead">创建或加入会议室、管理音频和视频以及与参与者共享屏幕。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="/intl/zh-cn/paper/" data-search="paper Paper notes writing ai document Rich notes and documents with AI writing assistance. Draft a document, format its pages and use the writing assistant to summarize, expand or revise selected text.">
+            <img class="st-directory-photo" src="/img/standard/apps/paper.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.paper.title">Paper</strong>
+            <p data-i18n="apppages.paper.hero_lead">起草文档、设置页面格式并使用写作助手来总结、扩展或修改所选文本。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="/intl/zh-cn/sheet/" data-search="sheet Sheets spreadsheet table grid formula chart filter sort merge freeze validation Spreadsheets with formulas, charts, filtering, sorting, merge, freeze panes, validation and CSV/XLSX import/export. When the user asks for a chart, create it with sheet.chart.create — never ask the user to insert one by hand. Work with cell ranges, formulas, pivot tables and charts, and exchange workbooks in supported formats.">
+            <img class="st-directory-photo" src="/img/standard/apps/sheet.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.sheet.title">Sheets</strong>
+            <p data-i18n="apppages.sheet.hero_lead">使用单元格范围、公式、数据透视表和图表，并以支持的格式交换工作簿。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="/intl/zh-cn/slides/" data-search="slides Slides presentation slides deck Presentation builder with themes and collaboration. Build a deck with text, charts and shapes, add speaker notes and present the slides to an audience.">
+            <img class="st-directory-photo" src="/img/standard/apps/slides.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.slides.title">Slides</strong>
+            <p data-i18n="apppages.slides.hero_lead">用文本、图表和形状构建一个幻灯片，添加演讲者注释并向观众展示幻灯片。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="/intl/zh-cn/tasks/" data-search="tasks Tasks todo tasks project Task management with AI autotask execution. Describe a task or application, review its proposed plan and follow execution through status and decision controls.">
+            <img class="st-directory-photo" src="/img/standard/apps/tasks.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.tasks.title">Tasks</strong>
+            <p data-i18n="apppages.tasks.hero_lead">描述任务或应用程序，审查其提议的计划并通过状态和决策控制跟踪执行情况。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/clock.html" data-search="clock Clock clock time date timezone Local time and date with timezone-aware display. Local time and date with timezone-aware display.">
+
+            <strong>Clock</strong>
+            <p data-i18n="standard.catalog_extra_clock">具有时区感知显示的本地时间和日期。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/designer.html" data-search="designer Designer design lowcode builder Low-code app and page designer. Low-code app and page designer.">
+
+            <strong data-i18n="apps.designer.title">Designer</strong>
+            <p data-i18n="standard.catalog_extra_designer">低代码应用程序和页面设计器。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/goals.html" data-search="goals Goals okr goals objectives Objective and key results tracking with AI suggestions. Objective and key results tracking with AI suggestions.">
+
+            <strong data-i18n="apps.goals.title">Goals</strong>
+            <p data-i18n="standard.catalog_extra_goals">通过人工智能建议跟踪目标和关键结果。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/templates.html" data-search="templates Message Templates templates message email whatsapp sms social channel Channel message templates for email, WhatsApp, social, bot and notifications. Channel message templates for email, WhatsApp, social, bot and notifications.">
+
+            <strong data-i18n="apps.templates.title">Message Templates</strong>
+            <p data-i18n="standard.catalog_extra_templates">用于电子邮件、WhatsApp、社交、机器人和通知的频道消息模板。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/minutes.html" data-search="minutes Minutes meeting minutes summary Meeting minutes with action items and summaries. Meeting minutes with action items and summaries.">
+
+            <strong data-i18n="apps.minutes.title">Minutes</strong>
+            <p data-i18n="standard.catalog_extra_minutes">包含行动项目和摘要的会议纪要。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/notepad.html" data-search="notepad Notepad notepad text plain editor memo Plain text editor with a single textarea; saves locally. Use field 'text' for the whole note. Plain text editor with a single textarea; saves locally. Use field 'text' for the whole note.">
+
+            <strong>Notepad</strong>
+            <p data-i18n="standard.catalog_extra_notepad">具有单个文本区域的纯文本编辑器；保存在本地。使用字段“文本”来表示整个注释。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/o365.html" data-search="o365 o365 office 365 unified productivity sp sharepoint Unified office productivity integration: SP, Calendar, Drive and mail. Unified office productivity integration: SP, Calendar, Drive and mail.">
+
+            <strong data-i18n="apps.o365.title">o365</strong>
+            <p data-i18n="standard.catalog_extra_o365">统一办公生产力集成：SP、Calendar、Drive和邮件。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/plan.html" data-search="plan Plan planning roadmap okr Strategic planning with OKRs and roadmap boards. Strategic planning with OKRs and roadmap boards.">
+
+            <strong data-i18n="apps.plan.title">Plan</strong>
+            <p data-i18n="standard.catalog_extra_plan">使用 OKR 和路线图板进行战略规划。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/preview.html" data-search="preview Preview preview view document file artifact finalize Renders the last generated file or document (finalize-only). Renders the last generated file or document (finalize-only).">
+
+            <strong>Preview</strong>
+            <p data-i18n="standard.catalog_extra_preview">渲染最后生成的文件或文档（仅最终确定）。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/notes.html" data-search="notes Sticky Notes notes sticky memo reminder Colorful sticky notes that persist on the desktop. Colorful sticky notes that persist on the desktop.">
+
+            <strong>Sticky Notes</strong>
+            <p data-i18n="standard.catalog_extra_notes">桌面上保留着彩色便签。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/timeclock.html" data-search="timeclock Time Clock time tracking attendance Time tracking and attendance with overtime forms. Time tracking and attendance with overtime forms.">
+
+            <strong>Time Clock</strong>
+            <p data-i18n="standard.catalog_extra_timeclock">通过加班表格进行时间跟踪和出勤。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/timer.html" data-search="timer Timer timer pomodoro countdown focus Pomodoro and countdown timer with notifications. Pomodoro and countdown timer with notifications.">
+
+            <strong>Timer</strong>
+            <p data-i18n="standard.catalog_extra_timer">番茄钟和带有通知的倒计时器。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+      </div>
+    </section>
+    <section class="st-directory-group" data-category="business" aria-labelledby="dir-business">
+      <h2 id="dir-business" data-i18n="app_page.category_business">商务</h2>
+      <div class="st-directory-grid">
+          <a class="st-directory-card" href="/intl/zh-cn/billing/" data-search="billing Billing billing invoices payments Invoices, quotes, payments and subscriptions. Prepare customer quotes, issue invoices and record payments against outstanding balances.">
+            <img class="st-directory-photo" src="/img/standard/apps/billing.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.billing.title">Billing</strong>
+            <p data-i18n="apppages.billing.hero_lead">准备客户报价、开具发票并记录未清余额的付款。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="/intl/zh-cn/crm/" data-search="crm CRM crm customers sales pipeline Customer relationship management with pipeline and deals. Track accounts, contacts and opportunities through the stages of your sales pipeline.">
+            <img class="st-directory-photo" src="/img/standard/apps/crm.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.crm.title">CRM</strong>
+            <p data-i18n="apppages.crm.hero_lead">在销售渠道的各个阶段跟踪客户、联系人和机会。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="/intl/zh-cn/handoff/" data-search="handoff Handoff handoff escalation human Human handoff and escalation workflows. Monitor waiting conversations, assign them to agents and review response times and resolutions.">
+            <img class="st-directory-photo" src="/img/standard/apps/handoff.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.handoff.title">Handoff</strong>
+            <p data-i18n="apppages.handoff.hero_lead">监控等待的对话，将其分配给代理并检查响应时间和解决方案。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="/intl/zh-cn/products/" data-search="products Products products catalog price Product catalog with items, services and price lists. Maintain the items, services and price lists your team uses when preparing a customer quote.">
+            <img class="st-directory-photo" src="/img/standard/apps/products.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.products.title">Products</strong>
+            <p data-i18n="apppages.products.hero_lead">维护您的团队在准备客户报价时使用的项目、服务和价目表。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="/intl/zh-cn/tickets/" data-search="tickets Tickets support tickets helpdesk Support tickets with AI triage and resolution. Track a support request from intake to resolution, set its priority and keep the case status visible to staff.">
+            <img class="st-directory-photo" src="/img/standard/apps/tickets.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.tickets.title">Tickets</strong>
+            <p data-i18n="apppages.tickets.hero_lead">跟踪支持请求从受理到解决的整个过程，设置其优先级并使员工可以看到案件状态。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/analytics.html" data-search="analytics Analytics analytics dashboards reports operations slo error budget burn rate queue cost runbook Business analytics dashboards and reports, plus the Operations view with SLO burn, error budgets, traffic, endpoint counters, queue depth, LLM cost and deploy markers. Business analytics dashboards and reports, plus the Operations view with SLO burn, error budgets, traffic, endpoint counters, queue depth, LLM cost and deploy markers.">
+
+            <strong data-i18n="apps.analytics.title">Analytics</strong>
+            <p data-i18n="standard.catalog_extra_analytics">业务分析仪表板和报告，以及包含 SLO 消耗、错误预算、流量、端点计数器、队列深度、LLM 成本和部署标记的操作视图。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/fraud.html" data-search="fraud Anti-Fraud fraud detection security Fraud detection and governance. Fraud detection and governance.">
+
+            <strong data-i18n="apps.fraud.title">Anti-Fraud</strong>
+            <p data-i18n="standard.catalog_extra_fraud">欺诈检测和治理。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/attendant.html" data-search="attendant Attendant attendant queue support Human attendant console with queue and LLM assist. Human attendant console with queue and LLM assist.">
+
+            <strong data-i18n="apps.attendant.title">Attendant</strong>
+            <p data-i18n="standard.catalog_extra_attendant">带有队列和法学硕士协助的人工服务员控制台。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/banking.html" data-search="banking Banking banking finance reconcile Banking reconciliation and financial operations. Banking reconciliation and financial operations.">
+
+            <strong data-i18n="apps.banking.title">Banking</strong>
+            <p data-i18n="standard.catalog_extra_banking">银行对账和金融业务。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/campaigns.html" data-search="campaigns Campaigns marketing campaigns Marketing campaigns across channels. Marketing campaigns across channels.">
+
+            <strong data-i18n="apps.campaigns.title">Campaigns</strong>
+            <p data-i18n="standard.catalog_extra_campaigns">跨渠道的营销活动。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/compliance.html" data-search="compliance Compliance compliance audit controls Compliance scanning, audit log and evidence. Compliance scanning, audit log and evidence.">
+
+            <strong data-i18n="apps.compliance.title">Compliance</strong>
+            <p data-i18n="standard.catalog_extra_compliance">合规性扫描、审核日志和证据。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/events.html" data-search="events Events events schedule appointments calendar Schedule and review events, appointments and reminders. Schedule and review events, appointments and reminders.">
+
+            <strong data-i18n="apps.events.title">Events</strong>
+            <p data-i18n="standard.catalog_extra_events">安排和查看活动、约会和提醒。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/hr.html" data-search="hr HR human resources employees Human resources: employees, onboarding and requests. Human resources: employees, onboarding and requests.">
+
+            <strong data-i18n="apps.hr.title">HR</strong>
+            <p data-i18n="standard.catalog_extra_hr">人力资源：员工、入职和请求。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/kyc.html" data-search="kyc KYC kyc verification identity Know your customer verification workflows. Know your customer verification workflows.">
+
+            <strong data-i18n="apps.kyc.title">KYC</strong>
+            <p data-i18n="standard.catalog_extra_kyc">了解您的客户验证工作流程。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/lists.html" data-search="lists Lists lists data collection Structured lists and data collections. Structured lists and data collections.">
+
+            <strong data-i18n="apps.lists.title">Lists</strong>
+            <p data-i18n="standard.catalog_extra_lists">结构化列表和数据集合。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/people.html" data-search="people People contacts leads people Contact and lead management. Contact and lead management.">
+
+            <strong data-i18n="apps.people.title">People</strong>
+            <p data-i18n="standard.catalog_extra_people">联系和领导管理。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/pos.html" data-search="pos POS pos point of sale orders Point of sale with orders and products. Point of sale with orders and products.">
+
+            <strong data-i18n="apps.pos.title">POS</strong>
+            <p data-i18n="standard.catalog_extra_pos">包含订单和产品的销售点。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/project.html" data-search="project Project project management Project planning with phases and deliverables. Project planning with phases and deliverables.">
+
+            <strong data-i18n="apps.project.title">Project</strong>
+            <p data-i18n="standard.catalog_extra_project">具有阶段和可交付成果的项目规划。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/retail.html" data-search="retail Retail retail inventory store Retail operations and inventory. Retail operations and inventory.">
+
+            <strong data-i18n="apps.retail.title">Retail</strong>
+            <p data-i18n="standard.catalog_extra_retail">零售业务和库存。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/social.html" data-search="social Social social media posts Social media posting and feed management. Social media posting and feed management.">
+
+            <strong data-i18n="apps.social.title">Social</strong>
+            <p data-i18n="standard.catalog_extra_social">社交媒体发布和提要管理。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/tax.html" data-search="tax Tax tax nfe nfse cte brazil Brazilian tax documents: NF-e, NFS-e and CT-e. Brazilian tax documents: NF-e, NFS-e and CT-e.">
+
+            <strong data-i18n="apps.tax.title">Tax</strong>
+            <p data-i18n="standard.catalog_extra_tax">巴西税务文件：NF-e、NFS-e 和 CT-e。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+      </div>
+    </section>
+    <section class="st-directory-group" data-category="dev" aria-labelledby="dir-dev">
+      <h2 id="dir-dev" data-i18n="app_page.category_dev">发展</h2>
+      <div class="st-directory-grid">
+          <a class="st-directory-card" href="/intl/zh-cn/integrations/" data-search="integrations Integrations integrations providers sources models mcp api oauth webhooks actions Configure provider connections, repositories, models, MCP servers and LLM action verbs. Browse connectors, authorize service accounts and inspect connection and synchronization status.">
+            <img class="st-directory-photo" src="/img/standard/apps/integrations.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.integrations.title">Integrations</strong>
+            <p data-i18n="apppages.integrations.hero_lead">浏览连接器、授权服务帐户并检查连接和同步状态。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/database.html" data-search="database Database database sql tables Visual database explorer with SQL console and CSV import. Visual database explorer with SQL console and CSV import.">
+
+            <strong data-i18n="apps.database.title">Database</strong>
+            <p data-i18n="standard.catalog_extra_database">具有 SQL 控制台和 CSV 导入功能的可视化数据库浏览器。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/editor.html" data-search="editor Editor code editor git Code and file editor with git integration. Code and file editor with git integration.">
+
+            <strong data-i18n="apps.editor.title">Editor</strong>
+            <p data-i18n="standard.catalog_extra_editor">与 git 集成的代码和文件编辑器。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/plugins.html" data-search="plugins Plugins plugins modules extensions install configure Plugin manager: install, enable and configure suite plugin modules. Plugin manager: install, enable and configure suite plugin modules.">
+
+            <strong data-i18n="apps.plugins.title">Plugins</strong>
+            <p data-i18n="standard.catalog_extra_plugins">插件管理器：安装、启用和配置套件插件模块。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/terminal.html" data-search="terminal Terminal terminal shell command Shell inside your workspace VM, next to the conversation files. Shell inside your workspace VM, next to the conversation files.">
+
+            <strong data-i18n="apps.terminal.title">Terminal</strong>
+            <p data-i18n="standard.catalog_extra_terminal">工作区虚拟机内的 Shell，位于对话文件旁边。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+      </div>
+    </section>
+    <section class="st-directory-group" data-category="system" aria-labelledby="dir-system">
+      <h2 id="dir-system" data-i18n="app_page.category_system">系统与工具</h2>
+      <div class="st-directory-grid">
+          <a class="st-directory-card" href="/intl/zh-cn/drive/" data-search="drive Explorer files drive explorer File explorer with Bots, My Files, Shared and Public. Organize files into folders, find material shared with you and control who can access a file.">
+            <img class="st-directory-photo" src="/img/standard/apps/drive.webp" alt="" width="360" height="180" loading="lazy" decoding="async">
+            <strong data-i18n="apps.drive.title">Drive</strong>
+            <p data-i18n="apppages.drive.hero_lead">将文件整理到文件夹中、查找与您共享的材料并控制谁可以访问文件。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_guide">Standard 指南</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/about.html" data-search="about About about credits license version About General Bots: product, version and licensing information. About General Bots: product, version and licensing information.">
+
+            <strong>About</strong>
+            <p data-i18n="standard.catalog_extra_about">关于General Bots：产品、版本和许可信息。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/store.html" data-search="store App Store store install apps catalog marketplace Browse, install and manage applications for the desktop. Browse, install and manage applications for the desktop.">
+
+            <strong data-i18n="apps.store.title">App Store</strong>
+            <p data-i18n="standard.catalog_extra_store">浏览、安装和管理桌面应用程序。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/browser.html" data-search="browser Browser browser web automation Embedded web browser with automation. Embedded web browser with automation.">
+
+            <strong data-i18n="apps.browser.title">Browser</strong>
+            <p data-i18n="standard.catalog_extra_browser">具有自动化功能的嵌入式网络浏览器。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/calculator.html" data-search="calculator Calculator calculator math scientific arithmetic convert Basic and scientific calculator with unit conversion and history. Basic and scientific calculator with unit conversion and history.">
+
+            <strong>Calculator</strong>
+            <p data-i18n="standard.catalog_extra_calculator">具有单位转换和历史记录的基本和科学计算器。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/clock-widget.html" data-search="clock-widget Clock Widget clock time widget Desktop clock widget showing local time and date. Desktop clock widget showing local time and date.">
+
+            <strong>Clock Widget</strong>
+            <p data-i18n="standard.catalog_extra_clock_widget">显示本地时间和日期的桌面时钟小部件。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/desktop.html" data-search="desktop Desktop vdi desktop remote Virtual desktop infrastructure connection. Virtual desktop infrastructure connection.">
+
+            <strong data-i18n="apps.desktop.title">Desktop</strong>
+            <p data-i18n="standard.catalog_extra_desktop">虚拟桌面基础设施连接。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/memory.html" data-search="memory Memory memory recall profile preferences ai View, edit and export the personal memory profile your assistant learns from. View, edit and export the personal memory profile your assistant learns from.">
+
+            <strong data-i18n="apps.memory.title">Memory</strong>
+            <p data-i18n="standard.catalog_extra_memory">查看、编辑和导出助手学习的个人记忆档案。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/monitoring.html" data-search="monitoring Monitoring monitoring health alerts metrics System monitoring: health, resources, alerts and logs. System monitoring: health, resources, alerts and logs.">
+
+            <strong data-i18n="apps.monitoring.title">Monitoring</strong>
+            <p data-i18n="standard.catalog_extra_monitoring">系统监控：运行状况、资源、警报和日志。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/photos.html" data-search="photos Photos photos gallery images pictures Photo gallery from Drive with lightbox viewing. Photo gallery from Drive with lightbox viewing.">
+
+            <strong data-i18n="apps.photos.title">Photos</strong>
+            <p data-i18n="standard.catalog_extra_photos">Drive 的照片库，可查看灯箱。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/player.html" data-search="player Player player media video Media player for the suite. Media player for the suite.">
+
+            <strong data-i18n="apps.player.title">Player</strong>
+            <p data-i18n="standard.catalog_extra_player">套件的媒体播放器。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/recycle.html" data-search="recycle Recycle Bin recycle trash delete restore Restore or permanently delete trashed files from Drive. Restore or permanently delete trashed files from Drive.">
+
+            <strong>Recycle Bin</strong>
+            <p data-i18n="standard.catalog_extra_recycle">从 Drive 恢复或永久删除已删除的文件。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/settings.html" data-search="settings Settings settings preferences wallpaper theme profile Unified Settings: profile, appearance, wallpaper, language, security and admin sections (RBAC-gated). Unified Settings: profile, appearance, wallpaper, language, security and admin sections (RBAC-gated).">
+
+            <strong data-i18n="apps.settings.title">Settings</strong>
+            <p data-i18n="standard.catalog_extra_settings">统一设置：配置文件、外观、壁纸、语言、安全和管理部分（RBAC 门控）。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/weather.html" data-search="weather Weather weather forecast temperature Current conditions and forecast for any city. Current conditions and forecast for any city.">
+
+            <strong>Weather</strong>
+            <p data-i18n="standard.catalog_extra_weather">任何城市的当前状况和预测。</p>
+            <span class="st-card-meta">
+              <span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+          <a class="st-directory-card" href="https://generalbots.github.io/features-website/apps/workspace.html" data-search="workspace Workspace workspace pages collaboration Collaborative workspace with pages and search. Collaborative workspace with pages and search.">
+
+            <strong data-i18n="apps.workspace.title">Workspace</strong>
+            <p data-i18n="standard.catalog_extra_workspace">具有页面和搜索的协作工作区。</p>
+            <span class="st-card-meta">
+              <span><span class="st-card-preview" data-i18n="app_page.preview">预览</span></span>
+              <span data-i18n="standard.catalog_reference">功能参考</span>
+            </span>
+          </a>
+      </div>
+    </section>
+    </div>
+    <p class="st-directory-note"><a class="st-link" href="https://github.com/generalbots/generalbots/tree/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botserver/src/apps/registry"><span data-i18n="standard.catalog_source">查看 GitHub 上的应用程序注册表</span> <span class="st-diag" aria-hidden="true">→</span></a></p>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+  <script defer src="/js/standard.js"></script>
+</body>
+</html>

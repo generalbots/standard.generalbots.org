@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="system" data-page-language="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="standard.tech_meta">アーキテクチャとデータフロー | General Bots Standard</title>
+  <meta name="description" content="HTMX インターフェース、Rust サービス、エージェント ツール、ナレッジ ベース、およびモデルが General Bots Standard でどのように組み合わされるかをご覧ください。" data-i18n="standard.tech_intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ja/technical/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="アーキテクチャとデータフロー | General Bots Standard" data-i18n="standard.tech_meta">
+  <meta property="og:description" content="HTMX インターフェース、Rust サービス、エージェント ツール、ナレッジ ベース、およびモデルが General Bots Standard でどのように組み合わされるかをご覧ください。" data-i18n="standard.tech_intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ja/technical/">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/workspace.webp">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <script src="/js/standard-theme.js"></script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/technical/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/technical/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/technical/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/technical/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/technical/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/technical/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/technical/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/technical/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/technical/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/technical/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/technical/">
+</head>
+<body class="standard-page">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu">
+      <a href="/intl/ja/">General Bots Standard</a>
+      <a href="/intl/ja/use-cases/">ユースケース</a>
+      <a href="/intl/ja/apps/">アプリ</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="technical-title">
+      <div class="st-container">
+        <p class="st-kicker" data-i18n="standard.docs">技術ガイド</p>
+        <h1 id="technical-title" data-i18n="standard.tech_title">General Bots Standardの仕組み</h1>
+        <p data-i18n="standard.tech_intro">HTMX インターフェース、Rust サービス、エージェント ツール、ナレッジ ベース、およびモデルが General Bots Standard でどのように組み合わされるかをご覧ください。</p>
+        <div class="st-actions">
+          <a class="st-button st-button-primary" href="#architecture"><span data-i18n="standard.tech_flow">リクエストに従う</span> <span aria-hidden="true">↓</span></a>
+          <a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots"><span data-i18n="standard.source">ソースコード</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-container st-section" id="architecture" aria-labelledby="architecture-title">
+      <div class="st-section-head">
+        <div>
+          <p class="st-kicker" data-i18n="standard.tech_flow">リクエストに従う</p>
+          <h2 id="architecture-title" data-i18n="standard.tech_path">ワークスペースからモデルへ</h2>
+        </div>
+        <p data-i18n="standard.tech_example">例: チームメイトがChat でポリシーについて尋ねます。この図は、取得とモデルの両方を必要とするリクエストを示しています。</p>
+      </div>
+      <figure class="st-architecture">
+        <ol class="st-architecture-flow">
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#chat"></use></svg>
+            <span class="st-architecture-label" data-i18n="standard.tech_client">ワークスペース</span>
+            <strong data-i18n="standard.tech_browser">ブラウザ</strong>
+            <p data-i18n="standard.tech_browser_text">チームメイトがChatから質問を送信しました。</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#code"></use></svg>
+            <span class="st-architecture-label">Rust + HTMX</span>
+            <strong>botui</strong>
+            <p data-i18n="standard.tech_botui">デスクトップとその HTML フラグメントを提供します。</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#server"></use></svg>
+            <span class="st-architecture-label">Rust + BASIC</span>
+            <strong>botserver</strong>
+            <p data-i18n="standard.tech_botserver">ボットを実行し、関連する文章を取得し、構成されたツールを呼び出します。</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#model"></use></svg>
+            <span class="st-architecture-label" data-i18n="standard.tech_inference">推論</span>
+            <strong data-i18n="standard.tech_model">AIモデル</strong>
+            <p data-i18n="standard.tech_model_text">質問と取得したコンテキストを使用して応答を生成します。</p>
+          </li>
+        </ol>
+        <figcaption data-i18n="standard.tech_return">応答は Chat にストリームバックされます。アプリケーションは、チームメイトが検査するための引用を表示できます。</figcaption>
+      </figure>
+    </section>
+
+    <section class="st-workflows" aria-labelledby="boundaries-title">
+      <div class="st-container st-section">
+        <div class="st-section-head">
+          <div>
+            <p class="st-kicker" data-i18n="standard.deploy_kicker">導入</p>
+            <h2 id="boundaries-title" data-i18n="standard.tech_boundary">処理が行われる場所を選択する</h2>
+          </div>
+          <p data-i18n="standard.tech_boundary_text">自己ホスト型ワークスペースは、ローカル モデルまたはホストされたプロバイダーのいずれかを使用できます。外部統合は、リクエストとデータの送信先にも影響します。</p>
+        </div>
+        <div class="st-app-grid st-tech-grid">
+          <article>
+            <p class="st-kicker" data-i18n="standard.tech_files">ファイルとレコード</p>
+            <h3 data-i18n="standard.tech_storage">ワークスペースストレージ</h3>
+            <p data-i18n="standard.tech_storage_text">Drive は、S3 互換のオブジェクト ストレージにファイルを保存します。 PostgreSQL はアプリケーション記録を保存します。</p>
+          </article>
+          <article>
+            <p class="st-kicker" data-i18n="standard.tech_context">検索</p>
+            <h3 data-i18n="standard.tech_kb">知識ベース</h3>
+            <p data-i18n="standard.tech_kb_text">参考資料のインデックスを作成し、関連する文章を取得して、モデルにコンテキストを与えます。</p>
+          </article>
+          <article>
+            <p class="st-kicker" data-i18n="standard.tech_inference">推論</p>
+            <h3 data-i18n="standard.tech_route">モデルルーティング</h3>
+            <p data-i18n="standard.tech_route_text">llama.cpp などのローカル エンドポイントを使用するか、ワークフローのホストされたモデル プロバイダーを選択します。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-container st-section" id="agent-workspace" aria-labelledby="agent-workspace-title">
+      <div class="st-section-head"><div><p class="st-kicker">Chat · Agent (VM)</p><h2 id="agent-workspace-title" data-i18n="standard.agent_heading">仕事の依頼から再開できる</h2></div>
+      <p data-i18n="standard.agent_intro">チャットは、現在のロールとビルドで利用可能なコマンドから選択します。コマンドはレコードを読み取ったり、承認されたアクションを実行したり、そのアプリを開くことができます。 Agent (VM) を有効にすると、コードとファイル用のワークスペースが追加されます。</p></div>
+      <div class="st-agent-studies">
+        <article><h3 data-i18n="standard.agent_chart_title">測定結果を編集可能な Canvas 図面に変換します</h3>
+        <p data-i18n="standard.agent_chart_input">チャットに CSV を与え、Python に値を単純なSVG の四角形とラベルとして描画するように依頼します。別の会話を使用している間も、バックグラウンド ジョブを続行できます。その結果は、それを開始した会話に属します。</p>
+        <figure><img src="/examples/review-times.svg" width="360" height="168" alt="" loading="lazy"><figcaption data-i18n="standard.agent_chart_caption">バッチ A ～ D のレビュー時間を分単位で示します。4 本のバーは 12、18、9、15 分に対応します。</figcaption></figure>
+        <p data-i18n="standard.agent_chart_output">VM は生成されたファイルを出力フォルダーから返し、それらを Drive に公開します。 Canvas の SVG を開いてバーまたはラベルを移動し、ボードを .draw として保存します。複雑なSVG エフェクトは、単一の背景としてインポートできます。</p>
+        <div class="st-agent-links"><a href="/examples/review-times.csv" download data-i18n="standard.agent_csv">サンプルをダウンロード CSV</a><a href="/examples/review-times.svg" download data-i18n="standard.agent_svg">ダウンロード編集可能 SVG</a><a href="/intl/ja/canvas/">Canvas ↗</a></div></article>
+        <article><h3 data-i18n="standard.agent_billing_title">Vibe で請求レビュー アプリを構築する</h3>
+        <p data-i18n="standard.agent_billing_input">チャットで Vibe プロジェクトを選択し、Agent (VM) を有効にして、サンプル請求書のエクスポートからレポートを作成するように依頼します。 Run Dock の背景の変更に従い、プロジェクト エディターで生成されたファイルを検査します。</p>
+        <figure class="st-billing-example"><table><thead><tr><th data-i18n="standard.agent_invoice">請求書</th><th data-i18n="standard.agent_billed">請求済み</th><th data-i18n="standard.agent_received">受け取った</th></tr></thead><tbody><tr><th>A-101</th><td>1,250 USD</td><td>1,250 USD</td></tr><tr><th>A-102</th><td>850 USD</td><td>800 USD</td></tr><tr><th>A-103</th><td>600 USD</td><td>600 USD</td></tr></tbody></table>
+        <figcaption data-i18n="standard.agent_billing_caption">サンプル エクスポートでは、請求書 A-102 には 50 USD の差があります。この既知の結果を使用して、生成されたレポートを確認します。</figcaption></figure>
+        <p data-i18n="standard.agent_billing_output">財務部門は、ソースに対して例外を確認し、変更を要求し、修正されたプロジェクトをレビューできます。 Billing での支払いの記録は、承認されたユーザーにとっては別のアクションです。</p>
+        <div class="st-agent-links"><a href="/examples/invoice-review.csv" download data-i18n="standard.agent_invoice_csv">請求書のサンプルをダウンロードする</a><a href="/intl/ja/vibe/">Vibe ↗</a><a href="/intl/ja/billing/">Billing ↗</a></div></article>
+      </div>
+      <div class="st-source-links"><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botserver/src/core/bot/pipeline/agent_vm_context.rs" data-i18n="standard.agent_vm_source">VMワークスペースの実装</a><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botserver/src/core/bot/pipeline/vibe_route.rs" data-i18n="standard.agent_vibe_source">Vibe プロジェクトのルーティング</a></div>
+    </section>
+
+    <section class="st-container st-section" aria-labelledby="technical-next">
+      <div class="st-section-head">
+        <div><h2 id="technical-next" data-i18n="standard.tech_read">実装を読む</h2></div>
+        <p data-i18n="standard.tech_registry_note">Rust ランチャー レジストリには、ワークスペースで使用できるツールが記述されています。機能リファレンスには、その機能と証拠が文書化されています。ランチャー エントリは、埋め込みブラウザなど、ワークスペース内のコンポーネントにすることができます。</p>
+      </div>
+      <div class="st-source-links">
+        <a href="https://github.com/generalbots/generalbots/blob/main/botbook/src/02-architecture-packages/architecture.md"><span data-i18n="standard.tech_arch">プラットフォームのアーキテクチャ</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="https://github.com/generalbots/generalbots/tree/main/botui"><span data-i18n="standard.tech_ui_code">Webインターフェースソース</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="https://github.com/generalbots/generalbots/tree/main/botserver/src/apps/registry"><span data-i18n="standard.catalog_source">GitHub でアプリ レジストリを表示する</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="https://generalbots.github.io/features-website/"><span data-i18n="standard.compare">機能を比較する</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

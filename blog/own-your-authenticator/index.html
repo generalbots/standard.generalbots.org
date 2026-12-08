@@ -1,239 +1,58 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="system">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Own Your Authenticator | General Bots Blog</title>
-<meta name="description" content="Why SMS-based 2FA is a liability and sovereign authentication is the only path forward">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://generalbots.org/blog/own-your-authenticator/">
-<meta property="og:locale" content="en_US"/>
-<meta property="og:title" content="Own Your Authenticator | General Bots Blog">
-<meta property="og:description" content="Why SMS-based 2FA is a liability and sovereign authentication is the only path forward">
-<meta property="og:type" content="article">
-    <meta property="article:author" content="General Bots"/>
-    <meta property="article:modified_time" content="2025-06-17"/>
-    <meta property="article:published_time" content="2025-06-17"/>
-<meta property="og:url" content="https://generalbots.org/blog/own-your-authenticator/">
-<meta property="og:image" content="https://generalbots.org/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="General Bots — Multi-Agent AI Platform &amp; Agentic Orchestration | Open Source">
-
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/svg+xml" href="/logo.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/site.min.css?v=7">
-<link rel="stylesheet" href="/css/blog.css?v=7">
-<link rel="stylesheet" href="/css/design-system.css">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
-
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "image": "https://generalbots.org/og-image.png",
-  "headline": "Own Your Authenticator: Sovereign Identity",
-  "description": "Why SMS-based 2FA is a liability and sovereign authentication is the only path forward",
-  "datePublished": "2025-06-17",
-  "dateModified": "2025-06-17",
-  "author": {
-    "@type": "Organization",
-    "name": "General Bots",
-    "url": "https://generalbots.org"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "General Bots",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://generalbots.org/logo-square.svg"
-    }
-  },
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://generalbots.org/blog/own-your-authenticator/"
-  }
-}</script>
-
-    <link rel="alternate" hreflang="x-default" href="https://generalbots.org/blog/own-your-authenticator/" />
-    <link rel="alternate" hreflang="pt" href="https://generalbots.org/pt/blog/own-your-authenticator/" />
-    <link rel="alternate" hreflang="es" href="https://generalbots.org/es/blog/own-your-authenticator/" />
-    <link rel="alternate" hreflang="fr" href="https://generalbots.org/fr/blog/own-your-authenticator/" />
-    <link rel="alternate" hreflang="de" href="https://generalbots.org/de/blog/own-your-authenticator/" />
-    <link rel="alternate" hreflang="ja" href="https://generalbots.org/ja/blog/own-your-authenticator/" />
-    <link rel="alternate" hreflang="zh-cn" href="https://generalbots.org/zh-cn/blog/own-your-authenticator/" />
-  
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://generalbots.org/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Blog",
-      "item": "https://generalbots.org/blog/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Post"
-    }
-  ]
-}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="standard.article_own_your_authenticator_meta">Choosing and recovering a second factor | General Bots Standard Journal</title>
+  <meta name="description" data-i18n="standard.article_own_your_authenticator_subtitle" content="The choice of authentication factor affects phishing resistance, accessibility and how a person regains access after losing a device.">
+  <link rel="canonical" href="https://standard.generalbots.org/blog/own-your-authenticator/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" data-i18n="standard.article_own_your_authenticator_meta" content="Choosing and recovering a second factor | General Bots Standard Journal">
+  <meta property="og:description" data-i18n="standard.article_own_your_authenticator_subtitle" content="The choice of authentication factor affects phishing resistance, accessibility and how a person regains access after losing a device.">
+  <meta property="og:url" content="https://standard.generalbots.org/blog/own-your-authenticator/">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/knowledge.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="General Bots Standard Journal">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/journal.css">
+  <link rel="stylesheet" href="/css/workflow-figure.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Choosing and recovering a second factor","description":"The choice of authentication factor affects phishing resistance, accessibility and how a person regains access after losing a device.","author":{"@type":"Organization","name":"General Bots","url":"https://generalbots.org/"},"publisher":{"@type":"Organization","name":"General Bots","url":"https://generalbots.org/"},"datePublished":"2025-06-17","dateModified":"2026-12-07","image":"https://standard.generalbots.org/img/standard/knowledge.webp","mainEntityOfPage":"https://standard.generalbots.org/blog/own-your-authenticator/","isPartOf":{"@type":"Blog","url":"https://standard.generalbots.org/blog/"},"isBasedOn":"https://pragmatismo.com.br/blog/own-your-authenticator/"}</script>
+  <script src="/js/standard-theme.js"></script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/blog/own-your-authenticator/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/blog/own-your-authenticator/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/blog/own-your-authenticator/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/blog/own-your-authenticator/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/blog/own-your-authenticator/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/blog/own-your-authenticator/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/blog/own-your-authenticator/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/blog/own-your-authenticator/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/blog/own-your-authenticator/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/blog/own-your-authenticator/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/blog/own-your-authenticator/">
 </head>
-<body>
-<a href="#main-content" class="sr-only skip-link" data-i18n="common.skip_to_content">Skip to content</a>
-
-<div hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<main role="main">
-<section class="page-hero">
-<div class="container">
-<a href="/blog" class="back-link" data-i18n="common.back_to_blog">&larr; Back to Blog</a>
-<span class="badge badge-red" data-blog-badge>Security</span>
-<h1 data-blog-title>Own Your Authenticator</h1>
-<p data-blog-subtitle>Why SMS-based 2FA is a liability and sovereign authentication is the only path forward</p>
-<p class="text-xs text-muted" data-blog-date><time datetime="2025-06-17">June 17, 2025</time></p>
-</div>
-</section>
-<div class="callout callout-gray" data-blog-attribution style="margin-bottom:1.5rem;font-size:0.875rem">
-  <p style="margin:0"><strong>Originally published on <a href="https://pragmatismo.com.br/blog/own-your-authenticator/" target="_blank" rel="noopener">pragmatismo.com.br</a></strong></p>
-</div>
-
-<div data-blog-body data-blog-slug="own-your-authenticator">
-<section class="section">
-<div class="container prose max-width">
-<p>The recent wave of SS7 protocol exploitation has moved telecommunications security from theoretical risk to industrial emergency. Signaling System No. 7 (SS7)&mdash;the architectural foundation of global telecommunications&mdash;was designed in an era of trust. It lacks mutual authentication, assumes closed networks, and grants implicit authority to any connected exchange. For decades, this was a manageable risk. In 2025, it is an open wound.</p>
-
-<div class="callout callout-red-tint">
-<h2>The SS7 Exploitation Vector</h2>
-<p>An adversary with access to a global roaming exchange can masquerade as a legitimate telecommunications provider. Using tools like FirstMile, they can:</p>
-<ul>
-<li><strong>Intercept SMS traffic</strong>&mdash;capture 2FA codes, password reset links, and OTP messages in transit</li>
-<li><strong>Request location data</strong>&mdash;triangulate the physical position of any subscriber in real time</li>
-<li><strong>Execute SIM swaps</strong>&mdash;reroute the victim's number to a device under attacker control, without physical access or carrier cooperation</li>
-</ul>
-<p>The victim receives no notification. The carrier detects nothing unusual. The authenticator app on the victim's phone continues to function&mdash;but it is now irrelevant, because the attacker controls the phone number.</p>
-</div>
-
-<h2>Why SMS-Based 2FA Must Die</h2>
-<p>SMS-based two-factor authentication was always a compromise between security and convenience. It was better than passwords alone&mdash;until it wasn't. The SS7 attack vector turns SMS 2FA into a single point of failure:</p>
-
-<div class="card-grid card-grid-3">
-<div class="card">
-<h3>No Mutual Auth</h3>
-<p>SS7 trusts any connected exchange by default. There is no cryptographic handshake, no proof of identity.</p>
-</div>
-<div class="card">
-<h3>Silent Interception</h3>
-<p>SMS messages are routed through multiple carriers. Any hop in the chain can be compromised without detection.</p>
-</div>
-<div class="card">
-<h3>SIM Swap Blindness</h3>
-<p>Carriers do not notify users when a number is ported. The attacker controls the line before the victim knows.</p>
-</div>
-</div>
-
-<h2>The Case for Sovereign Authentication</h2>
-<p>Relying on third-party authenticator apps (Google Authenticator, MS Authenticator, Authy) merely shifts the trust surface without eliminating it. These apps are black boxes with opaque security postures. A sovereign authenticator&mdash;built on the General Bots orchestration core&mdash;provides three critical advantages:</p>
-
-<div class="card-grid card-grid-2">
-<div class="card">
-<h3>End-to-End Cryptographic Sovereignty</h3>
-<p>Your organization holds the master keys, not a third-party cloud provider. TOTP seeds, cryptographic keys, and session tokens are generated, stored, and verified within your infrastructure. No external dependency, no supply chain risk.</p>
-</div>
-<div class="card">
-<h3>Custom Logic Injection</h3>
-<p>Authenticate based on didactic parameters beyond simple codes: device proximity, biometric delta, IP reputation scores, behavioral patterns, and time-of-day heuristics. BASIC scripts define the validation rules.</p>
-</div>
-<div class="card">
-<h3>Branding and UX Control</h3>
-<p>A white-labeled security application maintains the professional authority of your enterprise identity. No "Powered by" branding, no confusing third-party interfaces, no support calls about "which app to use."</p>
-</div>
-</div>
-
-<h2>Implementation Roadmap</h2>
-<p>Deploying a sovereign authenticator via General Bots follows three architectural phases:</p>
-
-<div class="card-grid card-grid-3">
-<div class="card">
-<div class="step-number">1</div>
-<h3>Secret Generation</h3>
-<p>Utilize the General Bots secure vault for generating TOTP seeds and cryptographic keys. All entropy sources are configurable and auditable.</p>
-</div>
-<div class="card">
-<div class="step-number">2</div>
-<h3>Channel Orchestration</h3>
-<p>Push didactic challenges via the universal channel bridging layer&mdash;push notification, WhatsApp, RCS, or custom mobile SDK&mdash;based on user preference and device capability.</p>
-</div>
-<div class="card">
-<div class="step-number">3</div>
-<h3>Verification Logic</h3>
-<p>Use BASIC to define high-fidelity validation rules: time windows, retry limits, geographic constraints, and anomaly detection thresholds.</p>
-</div>
-</div>
-
-<div class="callout callout-purple-tint">
-<h2>Beyond TOTP: <span class="text-purple">Context-Aware Authentication</span></h2>
-<p>With General Bots, your authenticator is not limited to time-based codes. You can build authentication flows that consider device fingerprint, network reputation, biometric confidence scores, and behavioral patterns. A login attempt from a known device on the corporate network at 9 AM local time requires a simple code. An attempt from an anonymous IP at 3 AM triggers step-up authentication with additional verification channels.</p>
-</div>
-
-<blockquote>
-"The era of trusting third-party telecommunications infrastructure for security is over. The architectural requirement for 2025 is clear: own your authenticator, or expect your credentials to be brokered on the open market."
-</blockquote>
-
-<h2>The Cost of Inaction</h2>
-<p>SS7 exploitation is not a theoretical threat. Telecom security researchers have demonstrated mass interception campaigns targeting financial institutions, cryptocurrency exchanges, and high-net-worth individuals. For enterprises, the cost of a single compromised account&mdash;regulatory fines, forensic investigation, reputational damage, customer churn&mdash;far exceeds the investment required to deploy sovereign authentication.</p>
-</div>
-</section>
-
-
-</div><section class="section section-cta">
-<div class="container text-center">
-<h2 data-blog-cta-heading>Secure Your Authentication</h2>
-<p data-blog-cta-text>Stop relying on compromised telecommunications infrastructure. Deploy a sovereign authenticator on the General Bots platform and take control of your security posture.</p>
-<a href="/contact" class="btn btn-primary" data-i18n="blog.cta.contact">Contact</a>
-<p class="text-sm text-muted" style="margin-top:.75rem;" data-blog-cta-text>Our security team will guide you through the implementation roadmap in under 30 days.</p>
-</div>
-</section>
-<section class="related-posts">
-<div class="container">
-  <h2 class="section-title" data-i18n="common.related_reading">Related Reading</h2>
-  <p class="section-desc" data-i18n="common.from_the_blog">From the General Bots blog</p>
-  <div class="related-posts-grid">
-<a href="/blog/marginalized-e-mail-services/" class="related-post-card">
-  <time class="post-date" datetime="2025-04-18" data-blog-related-date>Apr 18, 2025</time>
-  <h3 data-i18n="blog.title.protocol_imperialism_the_oauth2_trap">Protocol Imperialism: The OAuth2 Trap</h3>
-  <p data-blog-related-desc>How OAuth2 became a gatekeeping protocol that marginalizes independent email services and what sovereign alternatives exist.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/escape-from-bigtech/" class="related-post-card">
-  <time class="post-date" data-blog-related-date>2025</time>
-  <h3 data-i18n="blog.title.escape_from_big_tech">Escape from Big Tech</h3>
-  <p data-blog-related-desc>The open-source enterprise stack replacing MS, Google, and AWS with 87.5% cost savings and full data sovereignty.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/saas-hidden-costs/" class="related-post-card">
-  <time class="post-date" datetime="2025-04-01" data-blog-related-date>Apr 1, 2025</time>
-  <h3 data-i18n="blog.title.the_hidden_costs_of_saas">The Hidden Costs of SaaS</h3>
-  <p data-blog-related-desc>Analyzing the Big Tech Tax across productivity suites, CRM, storage, and identity with an 87.5% savings migration roadmap.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-  </div>
-</div>
-</section>
-
-<!-- related-posts -->
-</main>
-<div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<script defer src="/lite/vendor/htmx.min.js"></script>
-<script defer src="/js/site.min.js?v=4"></script>
+<body class="standard-page">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-trigger="load" hx-swap="innerHTML"><nav class="st-container st-header-fallback"><a href="/">General Bots Standard</a><a href="/blog/"><span data-i18n="standard.journal">Journal</span></a><a href="/apps/"><span data-i18n="standard.nav_apps_short">Apps</span></a></nav></div>
+  <main id="main-content"><article class="journal-article st-container">
+    <header><a class="st-link" href="/blog/">← <span data-i18n="standard.journal">Journal</span></a>
+      <h1><span data-i18n="standard.article_own_your_authenticator_title">Choosing and recovering a second factor</span></h1>
+      <p class="journal-deck"><span data-i18n="standard.article_own_your_authenticator_subtitle">The choice of authentication factor affects phishing resistance, accessibility and how a person regains access after losing a device.</span></p>
+      <p class="journal-byline">General Bots · <span data-i18n="standard.journal_updated">Updated</span> <time datetime="2026-12-07">2026-12-07</time></p>
+    </header>
+    <figure class="workflow-figure"><figcaption data-i18n="standard.figure_own_your_authenticator_caption">Testing account recovery</figcaption><ol role="list"><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#key"></use></svg><span data-i18n="standard.figure_own_your_authenticator_0">Enrolled factor</span></li><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#people"></use></svg><span data-i18n="standard.figure_own_your_authenticator_1">Verified recovery request</span></li><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#shield"></use></svg><span data-i18n="standard.figure_own_your_authenticator_2">Replacement and revocation</span></li></ol></figure>
+    <div class="journal-prose" data-blog-body lang="en" data-blog-slug="own-your-authenticator" data-loaded-lang="en"><h2>Match the factor to the account</h2>
+<p>Passkeys and security keys that use WebAuthn bind an authentication ceremony to the relying party. Time-based codes and SMS codes have different enrollment and recovery requirements. Document which factors your identity provider supports for staff and administrators.</p>
+<h2>Exercise the recovery process</h2>
+<p>Enroll a spare factor where supported. In a test account, simulate a lost device and verify the recovery checks, notifications and revocation of the old credential. Name the team that can authorize recovery for a privileged account.</p></div>
+    <footer class="journal-reading"><h2><span data-i18n="standard.journal_reading">Further reading</span></h2>
+      <a href="https://www.w3.org/TR/webauthn-2/"><span data-i18n="standard.article_own_your_authenticator_reference">WebAuthn specification</span> <span aria-hidden="true">→</span></a>
+      <a href="https://github.com/generalbots/website/blob/main/blog/own-your-authenticator/index.html"><span data-i18n="standard.journal_original">Original Pragmatismo article in the General Bots archive</span> <span aria-hidden="true">↗</span></a>
+    </footer></article></main>
+  <div hx-get="/partials/footer.html" hx-trigger="load" hx-swap="innerHTML"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
 </body>
 </html>

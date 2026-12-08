@@ -5,16 +5,21 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-pages.json'), 'utf8'));
+const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-catalog.json'), 'utf8'));
+const entries = new Map(catalog.apps.map(entry => [entry.id, entry]));
+const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const LANGS = ['en', 'pt', 'es', 'fr', 'de', 'ja', 'zh-cn', 'it', 'ko', 'ru'];
 const catalogs = Object.fromEntries(LANGS.map((lang) => [lang, JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', `${lang}.json`), 'utf8'))]));
 const en = catalogs.en;
 const errors = [];
 const warnings = [];
 const requiredSections = ['overview', 'capabilities', 'settings', 'compare', 'related', 'faq'];
-const forbiddenCopy = [/\b401\b/, /\bsynthetic\b/i, /\bsource audit/i, /\bBotBook\b/, /desktop shell/i, /\bObserved\s+\d{4}/, /Evidence index/i, /\bHTMX\b/, /\bRust\b/];
+const forbiddenCopy = [/\b401\b/, /\bsynthetic\b/i, /\bsource audit/i, /\bBotBook\b/, /desktop shell/i, /\bObserved\s+\d{4}/, /Evidence index/i, /direct-fragment bootstrap|marketing pages translate|invented cross-app integration/i];
 const knownRoutes = new Set(['/hosting/', '/apps/', '/contact/', '/privacy/', '/terms/', '/security/', '/general-bots/']);
 let totalKeys = 0;
 let totalLinks = 0;
+let redirects = 0;
+const guides = new Set();
 
 function error(app, message) { errors.push(`${app || 'global'}: ${message}`); }
 function warning(app, message) { warnings.push(`${app || 'global'}: ${message}`); }
@@ -23,6 +28,18 @@ for (const app of DATA.apps) {
   const file = path.join(ROOT, app.id, 'index.html');
   if (!fs.existsSync(file)) { error(app.id, 'page is missing'); continue; }
   const html = fs.readFileSync(file, 'utf8');
+  const entry = entries.get(app.id);
+  const ownUrl = `https://standard.generalbots.org/${app.id}/`;
+  if (!entry) { error(app.id, 'missing Rust registry entry'); continue; }
+  if (html.includes('name="robots" content="noindex, follow"')) {
+    redirects += 1;
+    const target = entry.comparison || entry.reference;
+    if (!html.includes(`http-equiv="refresh" content="0; url=${target}"`)) error(app.id, 'redirect target differs from catalog');
+    if (sitemap.includes(`<loc>${ownUrl}</loc>`)) error(app.id, 'redirect appears in the sitemap');
+    continue;
+  }
+  if (!sitemap.includes(`<loc>${ownUrl}</loc>`)) error(app.id, 'guide is missing from sitemap');
+  guides.add(app.id);
   const h1 = [...html.matchAll(/<h1\b/g)].length;
   if (h1 !== 1) error(app.id, `expected one h1, found ${h1}`);
   for (const id of requiredSections) {
@@ -66,9 +83,6 @@ for (const app of DATA.apps) {
       if (!fs.existsSync(candidate) && !fs.existsSync(direct)) error(app.id, `broken internal link ${href}`);
     }
   }
-  for (const competitor of app.competitors) {
-    if (!html.includes(competitor)) warning(app.id, `competitor not shown: ${competitor}`);
-  }
   for (const pattern of forbiddenCopy) {
     if (pattern.test(html)) error(app.id, `developer-facing copy remains: ${pattern}`);
   }
@@ -95,9 +109,17 @@ for (const lang of LANGS) {
   }
 }
 
-const pagesWithNoRoute = DATA.apps.filter((app) => !app.routes.length).map((app) => app.id);
-console.log(`validated pages=${DATA.apps.length} languages=${LANGS.length} i18n_refs=${totalKeys} links=${totalLinks}`);
-console.log(`routes=${DATA.apps.reduce((n, app) => n + app.routes.length, 0)} no_app_specific_route=${pagesWithNoRoute.join(',') || 'none'}`);
+const directory = fs.readFileSync(path.join(ROOT, 'apps/index.html'), 'utf8');
+const directoryLinks = [...directory.matchAll(/class="st-directory-card" href="([^"]+)"/g)].map(match => match[1]);
+if (directoryLinks.length !== catalog.apps.length) error('directory', 'card count differs from Rust registry');
+for (const entry of catalog.apps) {
+  const target = guides.has(entry.id) ? `/${entry.id}/` : (entry.comparison || entry.reference);
+  if (!directoryLinks.includes(target)) error(entry.id, 'directory target is missing');
+}
+for (const [, key] of directory.matchAll(/data-i18n="([^"]+)"/g)) {
+  for (const lang of LANGS) if (!(key in catalogs[lang])) error('directory', `${lang} missing ${key}`);
+}
+console.log(`validated guides=${guides.size} redirects=${redirects} catalog_entries=${catalog.apps.length} languages=${LANGS.length} i18n_refs=${totalKeys} links=${totalLinks}`);
 console.log(`catalog_keys=${keys.length} warnings=${warnings.length} errors=${errors.length}`);
 if (warnings.length) console.log(`warnings:\n${warnings.slice(0, 20).join('\n')}`);
 if (errors.length) {

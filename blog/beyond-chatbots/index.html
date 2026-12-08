@@ -1,277 +1,58 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="system">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Beyond Chatbots: The Architecture of Enterprise Orchestration | General Bots Blog</title>
-<meta name="description" content="How businesses are transitioning from reactive chat interfaces to proactive, multi-step AI agents that drive real operational value.">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://generalbots.org/blog/beyond-chatbots/">
-<meta property="og:locale" content="en_US"/>
-<meta property="og:title" content="Beyond Chatbots: The Architecture of Enterprise Orchestration | General Bots Blog">
-<meta property="og:description" content="How businesses are transitioning from reactive chat interfaces to proactive, multi-step AI agents that drive real operational value.">
-<meta property="og:type" content="article">
-    <meta property="article:author" content="General Bots"/>
-    <meta property="article:modified_time" content="2025-04-15"/>
-    <meta property="article:published_time" content="2025-04-15"/>
-<meta property="og:url" content="https://generalbots.org/blog/beyond-chatbots/">
-<meta property="og:image" content="https://generalbots.org/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="General Bots — Multi-Agent AI Platform &amp; Agentic Orchestration | Open Source">
-
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/svg+xml" href="/logo.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/site.min.css?v=7">
-<link rel="stylesheet" href="/css/blog.css?v=7">
-<link rel="stylesheet" href="/css/design-system.css">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
-
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "image": "https://generalbots.org/og-image.png",
-  "headline": "Beyond Chatbots: The Future of Enterprise AI",
-  "description": "How businesses are transitioning from reactive chat interfaces to proactive, multi-step AI agents that drive real operational value.",
-  "datePublished": "2025-04-15",
-  "dateModified": "2025-04-15",
-  "author": {
-    "@type": "Organization",
-    "name": "General Bots",
-    "url": "https://generalbots.org"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "General Bots",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://generalbots.org/logo-square.svg"
-    }
-  },
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://generalbots.org/blog/beyond-chatbots/"
-  }
-}</script>
-
-    <link rel="alternate" hreflang="x-default" href="https://generalbots.org/blog/beyond-chatbots/" />
-    <link rel="alternate" hreflang="pt" href="https://generalbots.org/pt/blog/beyond-chatbots/" />
-    <link rel="alternate" hreflang="es" href="https://generalbots.org/es/blog/beyond-chatbots/" />
-    <link rel="alternate" hreflang="fr" href="https://generalbots.org/fr/blog/beyond-chatbots/" />
-    <link rel="alternate" hreflang="de" href="https://generalbots.org/de/blog/beyond-chatbots/" />
-    <link rel="alternate" hreflang="ja" href="https://generalbots.org/ja/blog/beyond-chatbots/" />
-    <link rel="alternate" hreflang="zh-cn" href="https://generalbots.org/zh-cn/blog/beyond-chatbots/" />
-  
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://generalbots.org/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Blog",
-      "item": "https://generalbots.org/blog/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Post"
-    }
-  ]
-}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="standard.article_beyond_chatbots_meta">Connecting a conversation to a business system | General Bots Standard Journal</title>
+  <meta name="description" data-i18n="standard.article_beyond_chatbots_subtitle" content="An enterprise assistant becomes operational when it can hand a request to an authorized tool and report the outcome accurately.">
+  <link rel="canonical" href="https://standard.generalbots.org/blog/beyond-chatbots/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" data-i18n="standard.article_beyond_chatbots_meta" content="Connecting a conversation to a business system | General Bots Standard Journal">
+  <meta property="og:description" data-i18n="standard.article_beyond_chatbots_subtitle" content="An enterprise assistant becomes operational when it can hand a request to an authorized tool and report the outcome accurately.">
+  <meta property="og:url" content="https://standard.generalbots.org/blog/beyond-chatbots/">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/knowledge.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="General Bots Standard Journal">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/journal.css">
+  <link rel="stylesheet" href="/css/workflow-figure.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Connecting a conversation to a business system","description":"An enterprise assistant becomes operational when it can hand a request to an authorized tool and report the outcome accurately.","author":{"@type":"Organization","name":"General Bots","url":"https://generalbots.org/"},"publisher":{"@type":"Organization","name":"General Bots","url":"https://generalbots.org/"},"datePublished":"2025-04-15","dateModified":"2026-12-07","image":"https://standard.generalbots.org/img/standard/knowledge.webp","mainEntityOfPage":"https://standard.generalbots.org/blog/beyond-chatbots/","isPartOf":{"@type":"Blog","url":"https://standard.generalbots.org/blog/"},"isBasedOn":"https://pragmatismo.com.br/blog/beyond-chatbots/"}</script>
+  <script src="/js/standard-theme.js"></script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/blog/beyond-chatbots/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/blog/beyond-chatbots/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/blog/beyond-chatbots/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/blog/beyond-chatbots/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/blog/beyond-chatbots/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/blog/beyond-chatbots/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/blog/beyond-chatbots/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/blog/beyond-chatbots/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/blog/beyond-chatbots/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/blog/beyond-chatbots/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/blog/beyond-chatbots/">
 </head>
-<body>
-<a href="#main-content" class="sr-only skip-link" data-i18n="common.skip_to_content">Skip to content</a>
-
-<div hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<main role="main">
-<section class="page-hero">
-<div class="container">
-<a href="/blog" class="back-link" data-i18n="common.back_to_blog">&larr; Back to Blog</a>
-<span class="badge badge-cyan" data-blog-badge>Enterprise</span>
-<h1 data-blog-title>Beyond Chatbots: The Architecture of Enterprise Orchestration</h1>
-<p data-blog-subtitle>How businesses are transitioning from reactive chat interfaces to proactive, multi-step AI agents that drive real operational value.</p>
-<p class="text-xs text-muted" data-blog-date>2025-04-15</p>
-</div>
-</section>
-<div class="callout callout-gray" data-blog-attribution style="margin-bottom:1.5rem;font-size:0.875rem">
-  <p style="margin:0"><strong>Originally published on <a href="https://pragmatismo.com.br/blog/beyond-chatbots/" target="_blank" rel="noopener">pragmatismo.com.br</a></strong></p>
-</div>
-<div data-blog-body data-blog-slug="beyond-chatbots">
-<section class="section">
-<div class="container prose max-width">
-
-<p class="lead">The "chatbot" era of AI was characterized by isolation — a standalone interface that answered questions but lacked access to the organization's nervous system. The next evolution, Enterprise Orchestration, represents the integration of LLMs with ERP, CRM, and proprietary knowledge bases. This transition is not merely technical; it is a fundamental shift in how work is structured.</p>
-
-<div class="callout callout-blue-tint">
-<p><strong>FROM CHATBOT TO ORCHESTRATOR:</strong> A chatbot answers questions. An orchestrator changes the state of your business. The difference is not in the interface — it is in the architecture.</p>
-</div>
-
-<h2>The Isolation Problem</h2>
-
-<p>First-generation enterprise AI deployments followed a predictable pattern: plug an LLM into a chat widget, upload a PDF of company policies, and call it a "knowledge base." The result was a system that could paraphrase documents but could not book a meeting, update a record, or initiate a workflow. It was a parrot, not a participant.</p>
-
-<p>This isolation creates a pernicious dynamic: the AI becomes an information bottleneck rather than an operational amplifier. Employees must still perform all the actual work — they just have a faster way to look up the policy manual. The return on investment is marginal at best.</p>
-
-<h2>From Content Generation to Logic Execution</h2>
-
-<p>Traditional AI usage focuses on synthesis: summarizing a meeting, drafting an email, or rewriting a paragraph. Enterprise orchestration focuses on <strong>resolution</strong>. An orchestrated agent doesn't just explain a refund policy — it verifies the transaction in the billing system, checks the warehouse status, and initiates the credit, all within a single didactic flow controlled by BASIC-defined rules.</p>
-
-<div class="card-grid card-grid-2">
-<div class="card">
-<div class="card-body">
-<h3>Chatbot</h3>
-<ul>
-<li>Answers questions from static documents</li>
-<li>No system integration</li>
-<li>No state management</li>
-<li>No action execution</li>
-<li>Read-only access</li>
-</ul>
-</div>
-</div>
-<div class="card">
-<div class="card-body">
-<h3>Orchestrator</h3>
-<ul>
-<li>Executes multi-step workflows</li>
-<li>Integrates with ERP, CRM, LMS</li>
-<li>Manages conversational state</li>
-<li>Creates, updates, and deletes records</li>
-<li>Read-write access with governance</li>
-</ul>
-</div>
-</div>
-</div>
-
-<h2>The Connectivity Layer</h2>
-
-<p>The core of this transformation is the <strong>Connector Architecture</strong>. General Bots provides a sovereign environment where LLMs can securely interact with sensitive data without the risk of model poisoning or data leakage. By utilizing local tools and deterministic logic, organizations can ensure that the AI follows rigorous standards: accurate, verifiable, and documentation-centric.</p>
-
-<h3>How the Connector Architecture Works</h3>
-
-<p>Each connector is a bridge between the LLM's reasoning capability and a specific enterprise system. The connector defines:</p>
-
-<ul class="check-list">
-<li><strong>Authentication:</strong> How the system authenticates to the target service (OAuth, API keys, service accounts).</li>
-<li><strong>Schema:</strong> What data the system can read and write, with explicit field-level permissions.</li>
-<li><strong>Operations:</strong> What actions the system can perform (query, create, update, delete).</li>
-<li><strong>Validation:</strong> What business rules apply before any operation is executed.</li>
-<li><strong>Audit:</strong> How every operation is logged for compliance and forensic analysis.</li>
-</ul>
-
-<blockquote>
-<p>"The connector is the constitutional boundary of the AI. It defines not just what the AI can do, but what it cannot do. In a well-architected enterprise, the connectors are the most important code you will write."</p>
-</blockquote>
-
-<h2>Practical Applications by Sector</h2>
-
-<div class="card-grid card-grid-3">
-<div class="card">
-<div class="card-body">
-<h3>Manufacturing</h3>
-<p>Orchestrating maintenance schedules by correlating sensor telemetry with technical manuals. The AI monitors IoT data streams, predicts equipment failures, and automatically creates work orders in the CMMS system.</p>
-</div>
-</div>
-<div class="card">
-<div class="card-body">
-<h3>Legal</h3>
-<p>Automating contract triage by mapping clause variance against institutional standards. The AI reviews incoming contracts, flags deviations from standard terms, and routes escalations to the appropriate legal team member.</p>
-</div>
-</div>
-<div class="card">
-<div class="card-body">
-<h3>Education</h3>
-<p>Personalizing learning deltas by analyzing student performance in real-time. The AI identifies knowledge gaps, recommends specific learning materials, and adjusts curriculum pacing based on aggregate class performance.</p>
-</div>
-</div>
-</div>
-
-<h2>The Orchestration Delta</h2>
-
-<p>The shift from chatbot to orchestrator creates what we call the <strong>orchestration delta</strong> — the measurable increase in operational efficiency when AI moves from passive information retrieval to active workflow execution. Organizations that cross this delta report:</p>
-
-<ul class="check-list">
-<li>60-80% reduction in handle time for complex service requests</li>
-<li>40% increase in first-contact resolution rates</li>
-<li>90% reduction in data entry errors</li>
-<li>24/7 operations without proportional staffing increases</li>
-</ul>
-
-<div class="callout callout-purple-left">
-<p><strong>THE GOAL:</strong> A "Zero-Friction" enterprise where AI acts as the connective tissue between disparate data silos. General Bots provides the open-source foundation to build this future today.</p>
-</div>
-
-<h2>The Architecture of Trust</h2>
-
-<p>Enterprise orchestration requires a fundamentally different trust model than consumer chatbots. When an AI has write access to your ERP system, every action must be:</p>
-
-<ul>
-<li><strong>Scoped:</strong> Limited to the minimum set of operations required for the task.</li>
-<li><strong>Validated:</strong> Checked against business rules before execution.</li>
-<li><strong>Logged:</strong> Recorded with full context for audit trails.</li>
-<li><strong>Reversible:</strong> Supported by compensating transactions or undo capabilities.</li>
-<li><strong>Governed:</strong> Subject to human oversight for high-risk operations.</li>
-</ul>
-
-<p>General Bots implements each of these requirements through its BASIC orchestration layer. The language itself enforces scoping (parameters define boundaries), validation (VALIDATE keyword enforces rules), and logging (every GOSUB is traceable). Trust is not an afterthought — it is compiled into the orchestration model.</p>
-
-<h2>Conclusion</h2>
-
-<p>The chatbot era served a purpose: it familiarized organizations with the capabilities and limitations of LLMs. But the next phase of enterprise AI demands more than conversation. It demands integration, action, and measurable business impact. Enterprise Orchestration delivers that impact by connecting AI reasoning to business systems through a sovereign, auditable, and deterministic control layer.</p>
-
-<p>The choice is no longer whether to deploy AI — it is whether your AI will observe your business or operate it.</p>
-
-</div>
-</section>
-
-</div><section class="section section-cta">
-<div class="container text-center">
-<h2 data-blog-cta-heading>Transform Your Enterprise</h2>
-<p data-blog-cta-text>Your ERP, CRM, and knowledge bases are ready. Your AI should be too. Connect with Pragmatismo to learn how Enterprise Orchestration can turn your data into operational advantage.</p>
-<a href="/contact" class="btn btn-primary" data-i18n="blog.cta.contact">Contact</a>
-</div>
-</section>
-<section class="related-posts">
-<div class="container">
-  <h2 class="section-title" data-i18n="common.related_reading">Related Reading</h2>
-  <p class="section-desc" data-i18n="common.from_the_blog">From the General Bots blog</p>
-  <div class="related-posts-grid">
-<a href="/blog/cost-effective-bot-orchestration/" class="related-post-card">
-  <time class="post-date" datetime="2025-04-20" data-blog-related-date>Apr 20, 2025</time>
-  <h3 data-i18n="blog.title.cost_effective_bot_orchestration">Cost-Effective Bot Orchestration</h3>
-  <p data-blog-related-desc>Four-tier hybrid architecture cutting LLM costs up to 86% with deterministic, semantic, NLP, and generative tiers working together.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/what-is-llm/" class="related-post-card">
-  <time class="post-date" datetime="2025-04-02" data-blog-related-date>Apr 2, 2025</time>
-  <h3 data-i18n="blog.title.what_is_an_llm">What Is an LLM?</h3>
-  <p data-blog-related-desc>A practical guide to tokens, parameters, context windows, RAG architecture, and the sovereign pivot toward open-weight models.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/mcp-is-the-new-api/" class="related-post-card">
-  <time class="post-date" datetime="2025-04-22" data-blog-related-date>Apr 22, 2025</time>
-  <h3 data-i18n="blog.title.mcp_is_the_new_api">MCP Is the New API</h3>
-  <p data-blog-related-desc>Why Model Context Protocol replaces REST for agentic interfaces, enabling tool discovery and negotiated execution.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-  </div>
-</div>
-</section>
-
-<!-- related-posts -->
-</main>
-<div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<script defer src="/lite/vendor/htmx.min.js"></script>
-<script defer src="/js/site.min.js?v=4"></script>
+<body class="standard-page">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-trigger="load" hx-swap="innerHTML"><nav class="st-container st-header-fallback"><a href="/">General Bots Standard</a><a href="/blog/"><span data-i18n="standard.journal">Journal</span></a><a href="/apps/"><span data-i18n="standard.nav_apps_short">Apps</span></a></nav></div>
+  <main id="main-content"><article class="journal-article st-container">
+    <header><a class="st-link" href="/blog/">← <span data-i18n="standard.journal">Journal</span></a>
+      <h1><span data-i18n="standard.article_beyond_chatbots_title">Connecting a conversation to a business system</span></h1>
+      <p class="journal-deck"><span data-i18n="standard.article_beyond_chatbots_subtitle">An enterprise assistant becomes operational when it can hand a request to an authorized tool and report the outcome accurately.</span></p>
+      <p class="journal-byline">General Bots · <span data-i18n="standard.journal_updated">Updated</span> <time datetime="2026-12-07">2026-12-07</time></p>
+    </header>
+    <figure class="workflow-figure"><figcaption data-i18n="standard.figure_beyond_chatbots_caption">Following a service request</figcaption><ol role="list"><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#chat"></use></svg><span data-i18n="standard.figure_beyond_chatbots_0">Customer message</span></li><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#route"></use></svg><span data-i18n="standard.figure_beyond_chatbots_1">Authorized service tool</span></li><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#ledger"></use></svg><span data-i18n="standard.figure_beyond_chatbots_2">Ticket identifier and status</span></li></ol></figure>
+    <div class="journal-prose" data-blog-body lang="en" data-blog-slug="beyond-chatbots" data-loaded-lang="en"><h2>Follow a service request</h2>
+<p>A customer reports a missing delivery. The assistant can identify the order, retrieve the delivery policy and assemble a support request. The service system owns the ticket number and status. Keep that identifier with the conversation so staff can investigate without reconstructing the exchange.</p>
+<h2>Plan for an unavailable service</h2>
+<p>A model can draft a plausible confirmation even when an external service is unavailable. Display the actual tool result, distinguish a queued request from a completed one, and give a teammate a way to continue from the last recorded step.</p></div>
+    <footer class="journal-reading"><h2><span data-i18n="standard.journal_reading">Further reading</span></h2>
+      <a href="/handoff/"><span data-i18n="standard.article_beyond_chatbots_reference">Handoff</span> <span aria-hidden="true">→</span></a>
+      <a href="https://github.com/generalbots/website/blob/main/blog/beyond-chatbots/index.html"><span data-i18n="standard.journal_original">Original Pragmatismo article in the General Bots archive</span> <span aria-hidden="true">↗</span></a>
+    </footer></article></main>
+  <div hx-get="/partials/footer.html" hx-trigger="load" hx-swap="innerHTML"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
 </body>
 </html>

@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+# /// script
+# dependencies = ["lxml>=5"]
+# ///
+"""After building the English pages, render their language editions and sitemap.
+Run with python3 scripts/build-localized-pages.py or uv run scripts/build-localized-pages.py.
+"""
+import json
+import re
+from copy import deepcopy
+from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit
+from xml.etree import ElementTree as XML
+
+from lxml import etree, html
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = 'https://standard.generalbots.org'
+LANGUAGES = ('en', 'pt', 'es', 'fr', 'de', 'ja', 'zh-cn', 'it', 'ko', 'ru')
+REGIONS = {'en': 'en_US', 'pt': 'pt_BR', 'es': 'es_ES', 'fr': 'fr_FR', 'de': 'de_DE',
+           'ja': 'ja_JP', 'zh-cn': 'zh_CN', 'it': 'it_IT', 'ko': 'ko_KR', 'ru': 'ru_RU'}
+
+
+def catalog(file):
+    return json.loads(file.read_text())
+
+
+def localized(route, lang):
+    return route if lang == 'en' else '/intl/' + lang + route
+
+
+def replace_content(node, value, markup=False):
+    for child in list(node):
+        node.remove(child)
+    if markup:
+        fragment = html.fragment_fromstring(value, create_parent='div')
+        node.text = fragment.text
+        node.extend(fragment)
+    else:
+        node.text = value
+
+
+def translate(document, strings):
+    for node in document.xpath('//*[@data-i18n or @data-i18n-html or @data-i18n-attr]'):
+        key = node.get('data-i18n')
+        if key:
+            value = strings[key]
+            attribute = {'meta': 'content', 'input': 'placeholder', 'textarea': 'placeholder', 'img': 'alt'}.get(node.tag)
+            if attribute:
+                node.set(attribute, value)
+            elif 'data-template' in node.attrib:
+                node.set('data-template', value)
+                count = str(len(document.xpath('//*[@data-capability]')))
+                replace_content(node, value.replace('%shown%', count).replace('%total%', count))
+            else:
+                replace_content(node, value)
+        if node.get('data-i18n-html'):
+            replace_content(node, strings[node.get('data-i18n-html')], markup=True)
+        for pair in filter(None, node.get('data-i18n-attr', '').split(',')):
+            attribute, key = pair.split(':', 1)
+            node.set(attribute, strings[key])
+    # The product name and app names in these fallback navigation links are shared.
+    for a in document.xpath('//nav[contains(@class,"st-header-fallback")]//a[not(@data-i18n)]'):
+        label = {'/use-cases/': 'standard.nav_workflows', '/apps/': 'nav.apps'}.get(a.get('href'))
+        if label:
+            replace_content(a, strings[label])
+
+
+def render(original, route, lang, strings, routes):
+    doc = deepcopy(original)
+    doc.set('lang', lang)
+    doc.set('data-page-language', lang)
+    translate(doc, strings)
+    url = SITE + localized(route, lang)
+    doc.xpath('//link[@rel="canonical"]')[0].set('href', url)
+    for node in doc.xpath('//meta[@property="og:url"]'):
+        node.set('content', url)
+    for node in doc.xpath('//meta[@property="og:locale"]'):
+        node.set('content', REGIONS[lang])
+    for prop, fallback in [('title', doc.findtext('.//title')), ('description', doc.xpath('//meta[@name="description"]/@content')[0])]:
+        for node in doc.xpath('//meta[@property=$prop]', prop='og:' + prop):
+            node.set('content', fallback)
+    title = ' '.join(doc.xpath('//h1')[0].text_content().split())
+    for node in doc.xpath('//*[@data-blog-body]'):
+        article = catalog(ROOT / 'lang/blog' / node.get('data-blog-slug') / (lang + '.json'))
+        replace_content(node, article['body'], markup=True)
+        node.set('lang', lang)
+        node.set('data-loaded-lang', lang)
+    for node in doc.xpath('//a[starts-with(@href,"/")]'):
+        parts = urlsplit(node.get('href'))
+        if parts.path in routes and not parts.netloc:
+            node.set('href', urlunsplit(('', '', localized(parts.path, lang), parts.query, parts.fragment)))
+    for node in doc.xpath('//script[@type="application/ld+json"]'):
+        schema = json.loads(node.text)
+        kind = schema.get('@type')
+        if kind == 'BreadcrumbList':
+            names = doc.xpath('//nav[contains(@class,"st-breadcrumb")]/*[not(@aria-hidden)]')
+            for entry, label in zip(schema['itemListElement'], names):
+                entry['name'] = label.text_content()
+                target = urlsplit(entry['item']).path
+                if target in routes:
+                    entry['item'] = SITE + localized(target, lang)
+        else:
+            if 'url' in schema:
+                schema['url'] = url
+            if kind in ('BlogPosting', 'WebPage', 'Blog'):
+                schema['inLanguage'] = lang
+                if 'headline' in schema:
+                    schema['headline'] = title
+                if 'description' in schema:
+                    schema['description'] = doc.xpath('//meta[@name="description"]/@content')[0]
+                if 'mainEntityOfPage' in schema:
+                    schema['mainEntityOfPage'] = url
+                if kind == 'BlogPosting':
+                    schema['isPartOf']['url'] = SITE + localized('/blog/', lang)
+        node.text = json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c')
+    return html.tostring(doc, encoding='unicode', doctype='<!DOCTYPE html>') + '\n'
+
+
+def build():
+    pages = {}
+    indexed = set()
+    for file in sorted(ROOT.rglob('index.html')):
+        if file.relative_to(ROOT).parts[0] == 'intl':
+            continue
+        raw = file.read_text()
+        doc = html.fromstring(raw)
+        route = '/' + file.relative_to(ROOT).as_posix().removesuffix('index.html')
+        if doc.xpath('//link[@rel="canonical"]/@href') != [SITE + route] or doc.xpath('//meta[contains(@content,"noindex")]'):
+            continue
+        indexed.add(route)
+        # Syndicated pages and contact pages without translated metadata retain their existing canonical.
+        if doc.xpath('//title[@data-i18n]'):
+            pages[route] = file
+    strings = {lang: catalog(ROOT / 'lang' / (lang + '.json')) for lang in LANGUAGES}
+    routes = set(pages)
+    for route, file in pages.items():
+        original = file.read_text()
+        # Preserve the source templates and replace only alternate-link declarations.
+        clean = re.sub(r'^\s*<link\b[^>]*\bhreflang="[^"]*"[^>]*>\s*$', '', original, flags=re.M|re.I)
+        links = [f'  <link rel="alternate" data-static-locale hreflang="{lang}" href="{SITE}{localized(route, lang)}">' for lang in LANGUAGES]
+        links.append(f'  <link rel="alternate" hreflang="x-default" href="{SITE}{route}">')
+        clean = re.sub(r'\s*</head>', '\n' + '\n'.join(links) + '\n</head>', clean, count=1)
+        if original != clean:
+            file.write_text(clean)
+        source = html.fromstring(clean)
+        for lang in LANGUAGES[1:]:
+            address = localized(route, lang)
+            destination = ROOT / address.strip('/') / 'index.html'
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_text(render(source, route, lang, strings[lang], routes))
+            indexed.add(address)
+    sitemap = XML.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    for route in sorted(indexed):
+        XML.SubElement(XML.SubElement(sitemap, 'url'), 'loc').text = SITE + route
+    XML.indent(sitemap, space='  ')
+    (ROOT / 'sitemap.xml').write_bytes(XML.tostring(sitemap, encoding='UTF-8', xml_declaration=True) + b'\n')
+    print(f'{len(pages)} multilingual routes, {len(indexed)} sitemap URLs')
+
+
+if __name__ == '__main__':
+    build()

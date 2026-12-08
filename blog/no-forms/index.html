@@ -1,196 +1,58 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="system">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Philosophy of General Bots: NO FORMS | General Bots Blog</title>
-<meta name="description" content="Blog post about The Philosophy of General Bots: NO FORMS">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://generalbots.org/blog/no-forms/">
-<meta property="og:locale" content="en_US"/>
-<meta property="og:title" content="The Philosophy of General Bots: NO FORMS | General Bots Blog">
-<meta property="og:description" content="Blog post about The Philosophy of General Bots: NO FORMS">
-<meta property="og:type" content="article">
-    <meta property="article:author" content="General Bots"/>
-    <meta property="article:modified_time" content="2025-04-17"/>
-    <meta property="article:published_time" content="2025-04-17"/>
-<meta property="og:url" content="https://generalbots.org/blog/no-forms/">
-<meta property="og:image" content="https://generalbots.org/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="General Bots — Multi-Agent AI Platform &amp; Agentic Orchestration | Open Source">
-
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/svg+xml" href="/logo.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/site.min.css?v=7">
-<link rel="stylesheet" href="/css/blog.css?v=7">
-<link rel="stylesheet" href="/css/design-system.css">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
-
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "image": "https://generalbots.org/og-image.png",
-  "headline": "NO FORMS: Conversational AI That Works",
-  "description": "Blog post about The Philosophy of General Bots: NO FORMS",
-  "datePublished": "2025-04-17",
-  "dateModified": "2025-04-17",
-  "author": {
-    "@type": "Organization",
-    "name": "General Bots",
-    "url": "https://generalbots.org"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "General Bots",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://generalbots.org/logo-square.svg"
-    }
-  },
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://generalbots.org/blog/no-forms/"
-  }
-}</script>
-
-    <link rel="alternate" hreflang="x-default" href="https://generalbots.org/blog/no-forms/" />
-    <link rel="alternate" hreflang="pt" href="https://generalbots.org/pt/blog/no-forms/" />
-    <link rel="alternate" hreflang="es" href="https://generalbots.org/es/blog/no-forms/" />
-    <link rel="alternate" hreflang="fr" href="https://generalbots.org/fr/blog/no-forms/" />
-    <link rel="alternate" hreflang="de" href="https://generalbots.org/de/blog/no-forms/" />
-    <link rel="alternate" hreflang="ja" href="https://generalbots.org/ja/blog/no-forms/" />
-    <link rel="alternate" hreflang="zh-cn" href="https://generalbots.org/zh-cn/blog/no-forms/" />
-  
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://generalbots.org/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Blog",
-      "item": "https://generalbots.org/blog/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Post"
-    }
-  ]
-}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="standard.article_no_forms_meta">Designing a conversational intake workflow | General Bots Standard Journal</title>
+  <meta name="description" data-i18n="standard.article_no_forms_subtitle" content="Conversation can help someone describe a request in their own words. Structured fields still matter when the request reaches an operational system.">
+  <link rel="canonical" href="https://standard.generalbots.org/blog/no-forms/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" data-i18n="standard.article_no_forms_meta" content="Designing a conversational intake workflow | General Bots Standard Journal">
+  <meta property="og:description" data-i18n="standard.article_no_forms_subtitle" content="Conversation can help someone describe a request in their own words. Structured fields still matter when the request reaches an operational system.">
+  <meta property="og:url" content="https://standard.generalbots.org/blog/no-forms/">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/knowledge.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="General Bots Standard Journal">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/journal.css">
+  <link rel="stylesheet" href="/css/workflow-figure.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Designing a conversational intake workflow","description":"Conversation can help someone describe a request in their own words. Structured fields still matter when the request reaches an operational system.","author":{"@type":"Organization","name":"General Bots","url":"https://generalbots.org/"},"publisher":{"@type":"Organization","name":"General Bots","url":"https://generalbots.org/"},"datePublished":"2025-04-17","dateModified":"2026-12-07","image":"https://standard.generalbots.org/img/standard/knowledge.webp","mainEntityOfPage":"https://standard.generalbots.org/blog/no-forms/","isPartOf":{"@type":"Blog","url":"https://standard.generalbots.org/blog/"},"isBasedOn":"https://pragmatismo.com.br/blog/no-forms/"}</script>
+  <script src="/js/standard-theme.js"></script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/blog/no-forms/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/blog/no-forms/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/blog/no-forms/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/blog/no-forms/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/blog/no-forms/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/blog/no-forms/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/blog/no-forms/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/blog/no-forms/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/blog/no-forms/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/blog/no-forms/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/blog/no-forms/">
 </head>
-<body>
-<a href="#main-content" class="sr-only skip-link" data-i18n="common.skip_to_content">Skip to content</a>
-
-<div hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<main role="main">
-<section class="page-hero page-hero-purple">
-<div class="container">
-<a href="/blog" class="back-link back-link-light" data-i18n="common.back_to_blog">&larr; Back to Blog</a>
-<img loading="lazy" decoding="async" src="/og-image.png" alt="Conversation, no forms." width="270" height="270" class="hero-image-center">
-<h1 data-blog-title>The Philosophy of General Bots: NO FORMS</h1>
-<p data-blog-subtitle>Why conversational interfaces are replacing traditional UI paradigms</p>
-</div>
-</section>
-<div class="callout callout-gray" data-blog-attribution style="margin-bottom:1.5rem;font-size:0.875rem">
-  <p style="margin:0"><strong>Originally published on <a href="https://pragmatismo.com.br/blog/no-forms/" target="_blank" rel="noopener">pragmatismo.com.br</a></strong></p>
-</div>
-
-<div data-blog-body data-blog-slug="no-forms">
-<section class="section">
-<div class="container prose max-width">
-<p>In 2017 Pragmatismo started calling it No Forms. In the world of software design, we've long been constrained by traditional user interface paradigms. Forms, buttons, and menus have dominated our digital experiences for decades. Yet something revolutionary is happening that's challenging these fundamental design concepts&mdash;and it's making many traditional designers uncomfortable.</p>
-
-<h2>The Paradigm Shift</h2>
-<p>When customers approach us asking to "build an app," they're typically thinking in terms of conventional UI components&mdash;forms to capture data, buttons to trigger actions, screens to navigate between. This mental model has been so deeply ingrained that it's difficult to imagine alternatives.</p>
-<p>But our response has been transformative: we've delivered complete conversational bots in WhatsApp instead. This isn't just a different implementation&mdash;it's a fundamental rethinking of how users interact with digital services.</p>
-
-<blockquote>
-"Customer asked for building apps, we answered with a complete conversational bot in WhatsApp."
-</blockquote>
-
-<h2>Why 'NO FORMS' Matters</h2>
-<p>The "NO FORMS" philosophy represents a radical departure from conventional interface design. It embraces a simple yet powerful principle: human communication should be natural, not structured around artificial input fields. While this approach may unsettle designers who've built careers around crafting beautiful form layouts, it addresses fundamental problems in human-computer interaction.</p>
-
-<h3>Meeting Users Where They Already Are</h3>
-<p>Rather than forcing users to download yet another app, learn a new interface, and adjust to unfamiliar patterns, conversational bots integrate into platforms people already use daily. WhatsApp, with over 2 billion users worldwide, represents an established communication channel where people feel comfortable.</p>
-
-<h3>Natural Language as Interface</h3>
-<p>Humans have evolved over thousands of years to communicate through language. Forms, by contrast, are an artificial construct that require users to translate their needs into structured fields. Conversational interfaces eliminate this translation layer, allowing people to express their needs directly in natural language.</p>
-
-<h3>Adaptability and Intelligence</h3>
-<p>While forms are rigid and prescriptive, conversational bots can adapt to different user needs, follow contextual cues, and handle ambiguity. They can ask clarifying questions, provide suggestions, and guide users through complex processes without the constraints of predefined input fields.</p>
-
-<h2>Real-World Impact</h2>
-<p>We've seen remarkable results when implementing conversational bots for various business needs:</p>
-<ul>
-<li>A 67% increase in customer engagement compared to traditional form-based apps</li>
-<li>Reduced development time by eliminating complex UI design and validation logic</li>
-<li>Significantly lower barriers to entry for new users, especially those less technically inclined</li>
-<li>Greater flexibility to adapt to changing requirements without complete redesigns</li>
-<li>Access to valuable conversational data that reveals user intentions and pain points</li>
-</ul>
-
-<h2>The Future is Conversational</h2>
-<p>As large language models continue to advance, the capabilities of conversational bots will only increase. We're already seeing bots that can understand complex requests, maintain context across multiple interactions, and generate human-like responses that make the exchange feel natural and intuitive.</p>
-<p>The transition away from forms won't happen overnight, and there will always be scenarios where structured inputs make sense. But for many applications, especially those involving customer service, information gathering, and transaction processing, conversational interfaces represent a more natural, accessible, and efficient approach.</p>
-
-<h2>Conclusion</h2>
-<p>The philosophy of General Bots&mdash;NO FORMS&mdash;isn't just a design preference; it's a recognition that technology should adapt to humans, not the other way around. As we continue to build and refine conversational experiences, we're not just creating more convenient interfaces; we're fundamentally changing how people interact with digital services.</p>
-<p>This may be uncomfortable for designers and developers who've mastered traditional UI paradigms, but it represents an opportunity to create more human-centered experiences that better serve users' needs and expectations in the AI era.</p>
-</div>
-</section>
-
-
-</div><section class="section section-cta">
-<div class="container text-center">
-<h2 data-blog-cta-heading>Turn your business process into natural conversations</h2>
-<p data-blog-cta-text>Transform how you work with AI-powered assistants tailored to your exact needs.</p>
-<a href="/contact" class="btn btn-primary" data-i18n="blog.cta.contact">Contact</a>
-<p class="text-sm text-muted" style="margin-top:.75rem;" data-blog-cta-text>Our experts will help you create the perfect specialized bot for your requirements.</p>
-</div>
-</section>
-<section class="related-posts">
-<div class="container">
-  <h2 class="section-title" data-i18n="common.related_reading">Related Reading</h2>
-  <p class="section-desc" data-i18n="common.from_the_blog">From the General Bots blog</p>
-  <div class="related-posts-grid">
-<a href="/blog/beyond-chatbots/" class="related-post-card">
-  <time class="post-date" datetime="2025-04-15" data-blog-related-date>Apr 15, 2025</time>
-  <h3 data-i18n="blog.title.beyond_chatbots">Beyond Chatbots</h3>
-  <p data-blog-related-desc>Enterprise AI orchestration architecture for multi-step agents, ERP/CRM integration, and zero-friction enterprise automation.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/rcs-vs-whatsapp/" class="related-post-card">
-  <time class="post-date" datetime="2025-04-09" data-blog-related-date>Apr 9, 2025</time>
-  <h3 data-i18n="blog.title.rcs_vs_whatsapp">RCS vs WhatsApp</h3>
-  <p data-blog-related-desc>The architecture of reach comparing zero-install RCS with WhatsApp's interaction density for enterprise messaging.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/basic-for-everyone/" class="related-post-card">
-  <time class="post-date" datetime="2025-04-20" data-blog-related-date>Apr 20, 2025</time>
-  <h3 data-i18n="blog.title.basic_for_everyone">BASIC for Everyone</h3>
-  <p data-blog-related-desc>The sovereign gateway to AI using BASIC as a didactic orchestration language for web automation, data orchestration, and document synthesis.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-  </div>
-</div>
-</section>
-
-<!-- related-posts -->
-</main>
-<div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<script defer src="/lite/vendor/htmx.min.js"></script>
-<script defer src="/js/site.min.js?v=4"></script>
+<body class="standard-page">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-trigger="load" hx-swap="innerHTML"><nav class="st-container st-header-fallback"><a href="/">General Bots Standard</a><a href="/blog/"><span data-i18n="standard.journal">Journal</span></a><a href="/apps/"><span data-i18n="standard.nav_apps_short">Apps</span></a></nav></div>
+  <main id="main-content"><article class="journal-article st-container">
+    <header><a class="st-link" href="/blog/">← <span data-i18n="standard.journal">Journal</span></a>
+      <h1><span data-i18n="standard.article_no_forms_title">Designing a conversational intake workflow</span></h1>
+      <p class="journal-deck"><span data-i18n="standard.article_no_forms_subtitle">Conversation can help someone describe a request in their own words. Structured fields still matter when the request reaches an operational system.</span></p>
+      <p class="journal-byline">General Bots · <span data-i18n="standard.journal_updated">Updated</span> <time datetime="2026-12-07">2026-12-07</time></p>
+    </header>
+    <figure class="workflow-figure"><figcaption data-i18n="standard.figure_no_forms_caption">From a description to a support case</figcaption><ol role="list"><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#chat"></use></svg><span data-i18n="standard.figure_no_forms_0">Free-text request</span></li><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#file"></use></svg><span data-i18n="standard.figure_no_forms_1">Fields for review</span></li><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#ledger"></use></svg><span data-i18n="standard.figure_no_forms_2">Confirmed case number</span></li></ol></figure>
+    <div class="journal-prose" data-blog-body lang="en" data-blog-slug="no-forms" data-loaded-lang="en"><h2>Identify the minimum record</h2>
+<p>For a support case, capture the contact, problem and preferred follow-up channel. Let the person describe the problem freely. Ask a focused follow-up when a required field is missing or ambiguous.</p>
+<h2>Show the record before submission</h2>
+<p>Present the information in a form the requester can review and correct. After submission, show the case number and the next step. Test the flow with a person who changes an earlier answer midway through the conversation.</p></div>
+    <footer class="journal-reading"><h2><span data-i18n="standard.journal_reading">Further reading</span></h2>
+      <a href="/tickets/"><span data-i18n="standard.article_no_forms_reference">Tickets</span> <span aria-hidden="true">→</span></a>
+      <a href="https://github.com/generalbots/website/blob/main/blog/no-forms/index.html"><span data-i18n="standard.journal_original">Original Pragmatismo article in the General Bots archive</span> <span aria-hidden="true">↗</span></a>
+    </footer></article></main>
+  <div hx-get="/partials/footer.html" hx-trigger="load" hx-swap="innerHTML"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
 </body>
 </html>

@@ -1,66 +1,74 @@
 {
-    email hostmaster@generalbots.org
+	email hostmaster@generalbots.org
 }
 
 # Production
-generalbots.org, www.generalbots.org {
-    root * /home/ubuntu/src/generalbots.org
-    encode gzip
+standard.generalbots.org {
+	root * {$STANDARD_SITE_ROOT:.}
+	encode gzip
 
-@pt path /pt /pt/*
-    uri @pt strip_prefix /pt
-@es path /es /es/*
-    uri @es strip_prefix /es
-@fr path /fr /fr/*
-    uri @fr strip_prefix /fr
-@de path /de /de/*
-    uri @de strip_prefix /de
-@ja path /ja /ja/*
-    uri @ja strip_prefix /ja
-@zh-cn path /zh-cn /zh-cn/*
-    uri @zh-cn strip_prefix /zh-cn
+	@pt path /pt /pt/*
+	uri @pt strip_prefix /pt
+	@es path /es /es/*
+	uri @es strip_prefix /es
+	@fr path /fr /fr/*
+	uri @fr strip_prefix /fr
+	@de path /de /de/*
+	uri @de strip_prefix /de
+	@ja path /ja /ja/*
+	uri @ja strip_prefix /ja
+	@zh-cn path /zh-cn /zh-cn/*
+	uri @zh-cn strip_prefix /zh-cn
 
-    try_files {path} {path}/index.html /index.html
-    file_server
+	file_server
 
-    header {
-        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
-        X-Content-Type-Options "nosniff"
-        X-Frame-Options "DENY"
-        Referrer-Policy "strict-origin-when-cross-origin"
-        Permissions-Policy "camera=(), microphone=(), geolocation=()"
-        Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://translate.googleapis.com https://api.github.com"
-    }
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
 
-    tls {
-        protocols tls1.2 tls1.3
-    }
-    log {
-        output file /var/log/caddy/access.log
-        format json
-    }
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://translate.googleapis.com https://api.github.com"
+	}
+
+	tls {
+		protocols tls1.2 tls1.3
+	}
+	log {
+		output file /var/log/caddy/access.log
+		format json
+	}
 }
 
 # Local dev
 :8081 {
-    root * /home/a404010/src/generalbots.org
-    encode gzip
+	root * {$STANDARD_SITE_ROOT:.}
+	encode gzip
 
-@en path /en /en/*
-    uri @en strip_prefix /en
-@pt path /pt /pt/*
-    uri @pt strip_prefix /pt
-@es path /es /es/*
-    uri @es strip_prefix /es
-@fr path /fr /fr/*
-    uri @fr strip_prefix /fr
-@de path /de /de/*
-    uri @de strip_prefix /de
-@ja path /ja /ja/*
-    uri @ja strip_prefix /ja
-@zh-cn path /zh-cn /zh-cn/*
-    uri @zh-cn strip_prefix /zh-cn
+	@en path /en /en/*
+	uri @en strip_prefix /en
+	@pt path /pt /pt/*
+	uri @pt strip_prefix /pt
+	@es path /es /es/*
+	uri @es strip_prefix /es
+	@fr path /fr /fr/*
+	uri @fr strip_prefix /fr
+	@de path /de /de/*
+	uri @de strip_prefix /de
+	@ja path /ja /ja/*
+	uri @ja strip_prefix /ja
+	@zh-cn path /zh-cn /zh-cn/*
+	uri @zh-cn strip_prefix /zh-cn
 
-    try_files {path} {path}/index.html /index.html
-    file_server
+	file_server
+
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
 }

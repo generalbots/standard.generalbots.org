@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="system" data-page-language="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="standard.article_basic_llm_tools_meta">Progettazione di uno strumento di registrazione per un assistente AI | Diario · General Bots Standard</title>
+  <meta name="description" data-i18n="standard.article_basic_llm_tools_subtitle" content="Un assistente può raccogliere una richiesta di corso in conversazione. Uno strumento necessita di informazioni e autorità sufficienti per registrare la registrazione.">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/it/blog/basic-llm-tools/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" data-i18n="standard.article_basic_llm_tools_meta" content="Progettazione di uno strumento di registrazione per un assistente AI | Diario · General Bots Standard">
+  <meta property="og:description" data-i18n="standard.article_basic_llm_tools_subtitle" content="Un assistente può raccogliere una richiesta di corso in conversazione. Uno strumento necessita di informazioni e autorità sufficienti per registrare la registrazione.">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/it/blog/basic-llm-tools/">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/knowledge.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="General Bots Standard Journal">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/journal.css">
+  <link rel="stylesheet" href="/css/workflow-figure.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Progettazione di uno strumento di registrazione per un assistente AI", "description": "Un assistente può raccogliere una richiesta di corso in conversazione. Uno strumento necessita di informazioni e autorità sufficienti per registrare la registrazione.", "author": {"@type": "Organization", "name": "General Bots", "url": "https://generalbots.org/"}, "publisher": {"@type": "Organization", "name": "General Bots", "url": "https://generalbots.org/"}, "datePublished": "2025-04-17", "dateModified": "2026-12-07", "image": "https://standard.generalbots.org/img/standard/knowledge.webp", "mainEntityOfPage": "https://standard.generalbots.org/intl/it/blog/basic-llm-tools/", "isPartOf": {"@type": "Blog", "url": "https://standard.generalbots.org/intl/it/blog/"}, "isBasedOn": "https://pragmatismo.com.br/blog/basic-llm-tools/", "inLanguage": "it"}</script>
+  <script src="/js/standard-theme.js"></script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/blog/basic-llm-tools/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/blog/basic-llm-tools/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/blog/basic-llm-tools/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/blog/basic-llm-tools/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/blog/basic-llm-tools/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/blog/basic-llm-tools/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/blog/basic-llm-tools/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/blog/basic-llm-tools/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/blog/basic-llm-tools/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/blog/basic-llm-tools/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/blog/basic-llm-tools/">
+</head>
+<body class="standard-page">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Vai al contenuto</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-trigger="load" hx-swap="innerHTML"><nav class="st-container st-header-fallback"><a href="/intl/it/">General Bots Standard</a><a href="/intl/it/blog/"><span data-i18n="standard.journal">Diario</span></a><a href="/intl/it/apps/">App</a></nav></div>
+  <main id="main-content"><article class="journal-article st-container">
+    <header><a class="st-link" href="/intl/it/blog/">← <span data-i18n="standard.journal">Diario</span></a>
+      <h1><span data-i18n="standard.article_basic_llm_tools_title">Progettazione di uno strumento di registrazione per un assistente AI</span></h1>
+      <p class="journal-deck"><span data-i18n="standard.article_basic_llm_tools_subtitle">Un assistente può raccogliere una richiesta di corso in conversazione. Uno strumento necessita di informazioni e autorità sufficienti per registrare la registrazione.</span></p>
+      <p class="journal-byline">General Bots · <span data-i18n="standard.journal_updated">Aggiornato</span> <time datetime="2026-12-07">2026-12-07</time></p>
+    </header>
+    <figure class="workflow-figure"><figcaption data-i18n="standard.figure_basic_llm_tools_caption">Dalla conversazione all'iscrizione</figcaption><ol role="list"><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#chat"></use></svg><span data-i18n="standard.figure_basic_llm_tools_0">Corso richiesto</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#check"></use></svg><span data-i18n="standard.figure_basic_llm_tools_1">Studente e sessione convalidati</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#ledger"></use></svg><span data-i18n="standard.figure_basic_llm_tools_2">Registro di iscrizione</span></li></ol></figure>
+    <div class="journal-prose" data-blog-body lang="it" data-blog-slug="basic-llm-tools" data-loaded-lang="it"><h2>Definire il contratto dello strumento</h2>
+<p>Fornisci allo strumento input espliciti, come un identificatore dello studente e un identificatore del corso. Cerca il corso prima di modificare un record. Il nome di un corso in un messaggio di chat può fare riferimento a più sessioni e una persona potrebbe già essere iscritta.</p>
+<h2>Conferma ciò che è stato registrato</h2>
+<p>Mostra la sessione selezionata e chiedi conferma prima di confermarla. In caso di successo, restituire un identificatore di registrazione dal sistema di record. Se la connessione si interrompe dopo l'invio, verifica la presenza di una registrazione esistente prima di ripetere l'azione.</p></div>
+    <footer class="journal-reading"><h2><span data-i18n="standard.journal_reading">Ulteriori letture</span></h2>
+      <a href="/intl/it/technical/"><span data-i18n="standard.article_basic_llm_tools_reference">Compagno tecnico</span> <span aria-hidden="true">→</span></a>
+      <a href="https://github.com/generalbots/website/blob/main/blog/basic-llm-tools/index.html"><span data-i18n="standard.journal_original">Articolo originale Pragmatismo nell'archivio General Bots</span> <span aria-hidden="true">↗</span></a>
+    </footer></article></main>
+  <div hx-get="/partials/footer.html" hx-trigger="load" hx-swap="innerHTML"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

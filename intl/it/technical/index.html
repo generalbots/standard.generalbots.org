@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="system" data-page-language="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="standard.tech_meta">Architettura e flusso dei dati | General Bots Standard</title>
+  <meta name="description" content="Scopri come l'interfaccia HTMX, i servizi Rust, gli strumenti degli agenti, le basi di conoscenza e i modelli si incastrano in General Bots Standard." data-i18n="standard.tech_intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/it/technical/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Architettura e flusso dei dati | General Bots Standard" data-i18n="standard.tech_meta">
+  <meta property="og:description" content="Scopri come l'interfaccia HTMX, i servizi Rust, gli strumenti degli agenti, le basi di conoscenza e i modelli si incastrano in General Bots Standard." data-i18n="standard.tech_intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/it/technical/">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/workspace.webp">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <script src="/js/standard-theme.js"></script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/technical/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/technical/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/technical/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/technical/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/technical/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/technical/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/technical/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/technical/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/technical/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/technical/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/technical/">
+</head>
+<body class="standard-page">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Vai al contenuto</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu">
+      <a href="/intl/it/">General Bots Standard</a>
+      <a href="/intl/it/use-cases/">Casi d'uso</a>
+      <a href="/intl/it/apps/">App</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="technical-title">
+      <div class="st-container">
+        <p class="st-kicker" data-i18n="standard.docs">Guida tecnica</p>
+        <h1 id="technical-title" data-i18n="standard.tech_title">Come funziona General Bots Standard</h1>
+        <p data-i18n="standard.tech_intro">Scopri come l'interfaccia HTMX, i servizi Rust, gli strumenti degli agenti, le basi di conoscenza e i modelli si incastrano in General Bots Standard.</p>
+        <div class="st-actions">
+          <a class="st-button st-button-primary" href="#architecture"><span data-i18n="standard.tech_flow">Segui una richiesta</span> <span aria-hidden="true">↓</span></a>
+          <a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots"><span data-i18n="standard.source">Codice sorgente</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-container st-section" id="architecture" aria-labelledby="architecture-title">
+      <div class="st-section-head">
+        <div>
+          <p class="st-kicker" data-i18n="standard.tech_flow">Segui una richiesta</p>
+          <h2 id="architecture-title" data-i18n="standard.tech_path">Dall'ambiente di lavoro al modello</h2>
+        </div>
+        <p data-i18n="standard.tech_example">Esempio: un compagno di squadra chiede informazioni su una politica in Chat. Questo diagramma segue una richiesta che necessita sia del recupero che di un modello.</p>
+      </div>
+      <figure class="st-architecture">
+        <ol class="st-architecture-flow">
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#chat"></use></svg>
+            <span class="st-architecture-label" data-i18n="standard.tech_client">Spazio di lavoro</span>
+            <strong data-i18n="standard.tech_browser">Navigatore</strong>
+            <p data-i18n="standard.tech_browser_text">Il compagno di squadra invia una domanda da Chat.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#code"></use></svg>
+            <span class="st-architecture-label">Rust + HTMX</span>
+            <strong>botui</strong>
+            <p data-i18n="standard.tech_botui">Serve il desktop e i suoi frammenti HTML.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#server"></use></svg>
+            <span class="st-architecture-label">Rust + BASIC</span>
+            <strong>botserver</strong>
+            <p data-i18n="standard.tech_botserver">Esegue il bot, recupera i passaggi rilevanti e richiama gli strumenti configurati.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#model"></use></svg>
+            <span class="st-architecture-label" data-i18n="standard.tech_inference">Inferenza</span>
+            <strong data-i18n="standard.tech_model">Modello di intelligenza artificiale</strong>
+            <p data-i18n="standard.tech_model_text">Utilizza la domanda e il contesto recuperato per generare una risposta.</p>
+          </li>
+        </ol>
+        <figcaption data-i18n="standard.tech_return">La risposta torna a Chat. L'applicazione può mostrare citazioni che il compagno di squadra può controllare.</figcaption>
+      </figure>
+    </section>
+
+    <section class="st-workflows" aria-labelledby="boundaries-title">
+      <div class="st-container st-section">
+        <div class="st-section-head">
+          <div>
+            <p class="st-kicker" data-i18n="standard.deploy_kicker">Distribuzione</p>
+            <h2 id="boundaries-title" data-i18n="standard.tech_boundary">Scegli dove avviene l'elaborazione</h2>
+          </div>
+          <p data-i18n="standard.tech_boundary_text">Un'area di lavoro self-hosted può utilizzare un modello locale o un provider ospitato. Le integrazioni esterne influiscono anche sulla destinazione delle richieste e dei dati.</p>
+        </div>
+        <div class="st-app-grid st-tech-grid">
+          <article>
+            <p class="st-kicker" data-i18n="standard.tech_files">File e record</p>
+            <h3 data-i18n="standard.tech_storage">Archiviazione dell'area di lavoro</h3>
+            <p data-i18n="standard.tech_storage_text">Drive memorizza i file in un archivio di oggetti compatibile con S3. PostgreSQL memorizza i record dell'applicazione.</p>
+          </article>
+          <article>
+            <p class="st-kicker" data-i18n="standard.tech_context">Recupero</p>
+            <h3 data-i18n="standard.tech_kb">Basi di conoscenza</h3>
+            <p data-i18n="standard.tech_kb_text">Indicizzare il materiale di riferimento e recuperare i passaggi rilevanti per fornire il contesto del modello.</p>
+          </article>
+          <article>
+            <p class="st-kicker" data-i18n="standard.tech_inference">Inferenza</p>
+            <h3 data-i18n="standard.tech_route">Instradamento del modello</h3>
+            <p data-i18n="standard.tech_route_text">Utilizza un endpoint locale come llama.cpp o scegli un provider di modelli ospitati per il flusso di lavoro.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-container st-section" id="agent-workspace" aria-labelledby="agent-workspace-title">
+      <div class="st-section-head"><div><p class="st-kicker">Chat · Agent (VM)</p><h2 id="agent-workspace-title" data-i18n="standard.agent_heading">Da una richiesta di lavoro si può riaprire</h2></div>
+      <p data-i18n="standard.agent_intro">La chat sceglie tra i comandi disponibili per il ruolo e la build correnti. Un comando può leggere un record, eseguire un'azione autorizzata o aprire la sua app. L'abilitazione di Agent (VM) aggiunge uno spazio di lavoro per codice e file.</p></div>
+      <div class="st-agent-studies">
+        <article><h3 data-i18n="standard.agent_chart_title">Trasforma le misurazioni in un disegno Canvas modificabile</h3>
+        <p data-i18n="standard.agent_chart_input">Dai a Chat un CSV e chiedi a Python di disegnare i valori come semplici rettangoli ed etichette SVG. Un lavoro in background può continuare mentre usi un'altra conversazione. Il suo risultato appartiene alla conversazione che lo ha avviato.</p>
+        <figure><img src="/examples/review-times.svg" width="360" height="168" alt="" loading="lazy"><figcaption data-i18n="standard.agent_chart_caption">Tempi di revisione illustrativi in ​​minuti per i lotti da A a D. Le quattro barre corrispondono a 12, 18, 9 e 15 minuti.</figcaption></figure>
+        <p data-i18n="standard.agent_chart_output">La VM restituisce i file generati dalla sua cartella di output e li pubblica su Drive. Apri SVG in Canvas per spostare una barra o un'etichetta, quindi salva il tabellone come .draw. Gli effetti complessi SVG possono essere importati come un unico sfondo.</p>
+        <div class="st-agent-links"><a href="/examples/review-times.csv" download data-i18n="standard.agent_csv">Scarica l'esempio CSV</a><a href="/examples/review-times.svg" download data-i18n="standard.agent_svg">Scarica modificabile SVG</a><a href="/intl/it/canvas/">Canvas ↗</a></div></article>
+        <article><h3 data-i18n="standard.agent_billing_title">Crea un'app per la revisione della fatturazione in Vibe</h3>
+        <p data-i18n="standard.agent_billing_input">Seleziona un progetto Vibe in Chat, abilita Agent (VM) e chiedigli di creare un report dall'esportazione della fattura di esempio. Segui il cambiamento dello sfondo in Run Dock e controlla i file generati nell'editor del progetto.</p>
+        <figure class="st-billing-example"><table><thead><tr><th data-i18n="standard.agent_invoice">Fattura</th><th data-i18n="standard.agent_billed">Fatturato</th><th data-i18n="standard.agent_received">Ricevuto</th></tr></thead><tbody><tr><th>A-101</th><td>1,250 USD</td><td>1,250 USD</td></tr><tr><th>A-102</th><td>850 USD</td><td>800 USD</td></tr><tr><th>A-103</th><td>600 USD</td><td>600 USD</td></tr></tbody></table>
+        <figcaption data-i18n="standard.agent_billing_caption">Nell'esportazione di esempio, la fattura A-102 presenta una differenza di 50 USD. Utilizzare questo risultato noto per verificare il report generato.</figcaption></figure>
+        <p data-i18n="standard.agent_billing_output">Il dipartimento finanziario può verificare l'eccezione rispetto alla fonte, chiedere una modifica e rivedere il progetto rivisto. La registrazione di un pagamento in Fatturazione è un'azione separata per un utente autorizzato.</p>
+        <div class="st-agent-links"><a href="/examples/invoice-review.csv" download data-i18n="standard.agent_invoice_csv">Scarica fatture campione</a><a href="/intl/it/vibe/">Vibe ↗</a><a href="/intl/it/billing/">Billing ↗</a></div></article>
+      </div>
+      <div class="st-source-links"><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botserver/src/core/bot/pipeline/agent_vm_context.rs" data-i18n="standard.agent_vm_source">Implementazione dell'area di lavoro della VM</a><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botserver/src/core/bot/pipeline/vibe_route.rs" data-i18n="standard.agent_vibe_source">Vibe instradamento del progetto</a></div>
+    </section>
+
+    <section class="st-container st-section" aria-labelledby="technical-next">
+      <div class="st-section-head">
+        <div><h2 id="technical-next" data-i18n="standard.tech_read">Leggi l'implementazione</h2></div>
+        <p data-i18n="standard.tech_registry_note">Il registro del launcher di Rust descrive gli strumenti disponibili nell'area di lavoro. Il riferimento alle funzionalità documenta le loro capacità e prove. Una voce di avvio può essere un componente all'interno dell'area di lavoro, come il browser incorporato.</p>
+      </div>
+      <div class="st-source-links">
+        <a href="https://github.com/generalbots/generalbots/blob/main/botbook/src/02-architecture-packages/architecture.md"><span data-i18n="standard.tech_arch">Architettura della piattaforma</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="https://github.com/generalbots/generalbots/tree/main/botui"><span data-i18n="standard.tech_ui_code">Sorgente dell'interfaccia Web</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="https://github.com/generalbots/generalbots/tree/main/botserver/src/apps/registry"><span data-i18n="standard.catalog_source">Visualizza il registro dell'app su GitHub</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="https://generalbots.github.io/features-website/"><span data-i18n="standard.compare">Confronta le capacità</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="/hosting/"><span data-i18n="standard.partner_cta">Esplora le opzioni di hosting</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

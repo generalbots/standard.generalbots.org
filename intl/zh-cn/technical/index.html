@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-cn" data-theme="system" data-page-language="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="standard.tech_meta">架构和数据流| General Bots Standard</title>
+  <meta name="description" content="了解 HTMX 接口、Rust 服务、代理工具、知识库和模型如何在 General Bots Standard 中组合在一起。" data-i18n="standard.tech_intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/technical/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="架构和数据流| General Bots Standard" data-i18n="standard.tech_meta">
+  <meta property="og:description" content="了解 HTMX 接口、Rust 服务、代理工具、知识库和模型如何在 General Bots Standard 中组合在一起。" data-i18n="standard.tech_intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/technical/">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/workspace.webp">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <script src="/js/standard-theme.js"></script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/technical/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/technical/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/technical/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/technical/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/technical/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/technical/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/technical/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/technical/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/technical/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/technical/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/technical/">
+</head>
+<body class="standard-page">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu">
+      <a href="/intl/zh-cn/">General Bots Standard</a>
+      <a href="/intl/zh-cn/use-cases/">使用案例</a>
+      <a href="/intl/zh-cn/apps/">应用程序</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="technical-title">
+      <div class="st-container">
+        <p class="st-kicker" data-i18n="standard.docs">技术指南</p>
+        <h1 id="technical-title" data-i18n="standard.tech_title">了解 General Bots Standard 的内部架构</h1>
+        <p data-i18n="standard.tech_intro">了解 HTMX 接口、Rust 服务、代理工具、知识库和模型如何在 General Bots Standard 中组合在一起。</p>
+        <div class="st-actions">
+          <a class="st-button st-button-primary" href="#architecture"><span data-i18n="standard.tech_flow">遵循请求</span> <span aria-hidden="true">↓</span></a>
+          <a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots"><span data-i18n="standard.source">源代码</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-container st-section" id="architecture" aria-labelledby="architecture-title">
+      <div class="st-section-head">
+        <div>
+          <p class="st-kicker" data-i18n="standard.tech_flow">遵循请求</p>
+          <h2 id="architecture-title" data-i18n="standard.tech_path">从工作空间到模型</h2>
+        </div>
+        <p data-i18n="standard.tech_example">示例：队友询问Chat中的政策。该图遵循需要检索和模型的请求。</p>
+      </div>
+      <figure class="st-architecture">
+        <ol class="st-architecture-flow">
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#chat"></use></svg>
+            <span class="st-architecture-label" data-i18n="standard.tech_client">工作空间</span>
+            <strong data-i18n="standard.tech_browser">浏览器</strong>
+            <p data-i18n="standard.tech_browser_text">队友从Chat发来问题。</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#code"></use></svg>
+            <span class="st-architecture-label">Rust + HTMX</span>
+            <strong>botui</strong>
+            <p data-i18n="standard.tech_botui">为桌面及其 HTML 片段提供服务。</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#server"></use></svg>
+            <span class="st-architecture-label">Rust + BASIC</span>
+            <strong>botserver</strong>
+            <p data-i18n="standard.tech_botserver">运行机器人，检索相关段落并调用配置的工具。</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#model"></use></svg>
+            <span class="st-architecture-label" data-i18n="standard.tech_inference">推理</span>
+            <strong data-i18n="standard.tech_model">人工智能模型</strong>
+            <p data-i18n="standard.tech_model_text">使用问题和检索到的上下文来生成答复。</p>
+          </li>
+        </ol>
+        <figcaption data-i18n="standard.tech_return">回复流回Chat。该应用程序可以显示引文供队友检查。</figcaption>
+      </figure>
+    </section>
+
+    <section class="st-workflows" aria-labelledby="boundaries-title">
+      <div class="st-container st-section">
+        <div class="st-section-head">
+          <div>
+            <p class="st-kicker" data-i18n="standard.deploy_kicker">部署</p>
+            <h2 id="boundaries-title" data-i18n="standard.tech_boundary">选择处理发生的位置</h2>
+          </div>
+          <p data-i18n="standard.tech_boundary_text">自托管工作区可以使用本地模型或托管提供程序。外部集成也会影响请求和数据的去向。</p>
+        </div>
+        <div class="st-app-grid st-tech-grid">
+          <article>
+            <p class="st-kicker" data-i18n="standard.tech_files">文件和记录</p>
+            <h3 data-i18n="standard.tech_storage">工作区存储</h3>
+            <p data-i18n="standard.tech_storage_text">Drive 将文件存储在 S3 兼容的对象存储中。 PostgreSQL 存储申请记录。</p>
+          </article>
+          <article>
+            <p class="st-kicker" data-i18n="standard.tech_context">检索</p>
+            <h3 data-i18n="standard.tech_kb">知识库</h3>
+            <p data-i18n="standard.tech_kb_text">索引参考材料并检索相关段落以提供模型上下文。</p>
+          </article>
+          <article>
+            <p class="st-kicker" data-i18n="standard.tech_inference">推理</p>
+            <h3 data-i18n="standard.tech_route">模型路由</h3>
+            <p data-i18n="standard.tech_route_text">使用本地端点（例如 llama.cpp）或为工作流选择托管模型提供程序。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-container st-section" id="agent-workspace" aria-labelledby="agent-workspace-title">
+      <div class="st-section-head"><div><p class="st-kicker">Chat · Agent (VM)</p><h2 id="agent-workspace-title" data-i18n="standard.agent_heading">根据工作请求，您可以重新打开</h2></div>
+      <p data-i18n="standard.agent_intro">聊天从当前角色和构建可用的命令中进行选择。命令可以读取记录、执行授权操作或打开其应用程序。启用 Agent (VM) 会添加代码和文件的工作区。</p></div>
+      <div class="st-agent-studies">
+        <article><h3 data-i18n="standard.agent_chart_title">将测量结果转换为可编辑的 Canvas 绘图</h3>
+        <p data-i18n="standard.agent_chart_input">给 Chat 一个 CSV 并要求 Python 将值绘制为简单的 SVG 矩形和标签。当您使用另一个对话时，后台作业可以继续。其结果属于开始它的对话。</p>
+        <figure><img src="/examples/review-times.svg" width="360" height="168" alt="" loading="lazy"><figcaption data-i18n="standard.agent_chart_caption">A 至 D 批次的说明性审查时间（以分钟为单位）。四个条对应于 12、18、9 和 15 分钟。</figcaption></figure>
+        <p data-i18n="standard.agent_chart_output">虚拟机从其输出文件夹返回生成的文件并将其发布到Drive。打开Canvas中的SVG来移动条形或标签，然后将板保存为.draw。复杂的SVG效果可以作为单个背景导入。</p>
+        <div class="st-agent-links"><a href="/examples/review-times.csv" download data-i18n="standard.agent_csv">下载样本CSV</a><a href="/examples/review-times.svg" download data-i18n="standard.agent_svg">下载可编辑SVG</a><a href="/intl/zh-cn/canvas/">Canvas ↗</a></div></article>
+        <article><h3 data-i18n="standard.agent_billing_title">在 Vibe 中构建账单审核应用程序</h3>
+        <p data-i18n="standard.agent_billing_input">在聊天中选择一个Vibe项目，启用Agent (VM)并要求它从示例发票导出中构建报告。按照Run Dock中的背景变化并在项目编辑器中检查生成的文件。</p>
+        <figure class="st-billing-example"><table><thead><tr><th data-i18n="standard.agent_invoice">发票</th><th data-i18n="standard.agent_billed">已开具发票</th><th data-i18n="standard.agent_received">已收到</th></tr></thead><tbody><tr><th>A-101</th><td>1,250 USD</td><td>1,250 USD</td></tr><tr><th>A-102</th><td>850 USD</td><td>800 USD</td></tr><tr><th>A-103</th><td>600 USD</td><td>600 USD</td></tr></tbody></table>
+        <figcaption data-i18n="standard.agent_billing_caption">在出口样本中，发票 A-102 存在 50 美元的差异。使用此已知结果检查生成的报告。</figcaption></figure>
+        <p data-i18n="standard.agent_billing_output">财务人员可以根据来源检查异常情况，要求更改并审查修改后的项目。对于授权用户来说，在账单中记录付款是一项单独的操作。</p>
+        <div class="st-agent-links"><a href="/examples/invoice-review.csv" download data-i18n="standard.agent_invoice_csv">下载发票样本</a><a href="/intl/zh-cn/vibe/">Vibe ↗</a><a href="/intl/zh-cn/billing/">Billing ↗</a></div></article>
+      </div>
+      <div class="st-source-links"><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botserver/src/core/bot/pipeline/agent_vm_context.rs" data-i18n="standard.agent_vm_source">VM工作区实施</a><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botserver/src/core/bot/pipeline/vibe_route.rs" data-i18n="standard.agent_vibe_source">Vibe 项目路由</a></div>
+    </section>
+
+    <section class="st-container st-section" aria-labelledby="technical-next">
+      <div class="st-section-head">
+        <div><h2 id="technical-next" data-i18n="standard.tech_read">阅读实施</h2></div>
+        <p data-i18n="standard.tech_registry_note">Rust 启动器注册表描述了工作区中可用的工具。功能参考记录了它们的功能和证据。启动器条目可以是工作区内的组件，例如嵌入式浏览器。</p>
+      </div>
+      <div class="st-source-links">
+        <a href="https://github.com/generalbots/generalbots/blob/main/botbook/src/02-architecture-packages/architecture.md"><span data-i18n="standard.tech_arch">平台架构</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="https://github.com/generalbots/generalbots/tree/main/botui"><span data-i18n="standard.tech_ui_code">网页界面源码</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="https://github.com/generalbots/generalbots/tree/main/botserver/src/apps/registry"><span data-i18n="standard.catalog_source">查看 GitHub 上的应用程序注册表</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="https://generalbots.github.io/features-website/"><span data-i18n="standard.compare">比较能力</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

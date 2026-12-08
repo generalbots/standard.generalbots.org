@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="system" data-page-language="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="standard.tech_meta">아키텍처 및 데이터 흐름 | General Bots Standard</title>
+  <meta name="description" content="HTMX 인터페이스, Rust 서비스, 에이전트 도구, 지식 기반 및 모델이 General Bots Standard에서 어떻게 조화를 이루는지 확인하세요." data-i18n="standard.tech_intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ko/technical/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="아키텍처 및 데이터 흐름 | General Bots Standard" data-i18n="standard.tech_meta">
+  <meta property="og:description" content="HTMX 인터페이스, Rust 서비스, 에이전트 도구, 지식 기반 및 모델이 General Bots Standard에서 어떻게 조화를 이루는지 확인하세요." data-i18n="standard.tech_intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ko/technical/">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/workspace.webp">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <script src="/js/standard-theme.js"></script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/technical/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/technical/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/technical/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/technical/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/technical/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/technical/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/technical/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/technical/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/technical/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/technical/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/technical/">
+</head>
+<body class="standard-page">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu">
+      <a href="/intl/ko/">General Bots Standard</a>
+      <a href="/intl/ko/use-cases/">사용 사례</a>
+      <a href="/intl/ko/apps/">앱</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="technical-title">
+      <div class="st-container">
+        <p class="st-kicker" data-i18n="standard.docs">기술 가이드</p>
+        <h1 id="technical-title" data-i18n="standard.tech_title">General Bots Standard의 작동 방식</h1>
+        <p data-i18n="standard.tech_intro">HTMX 인터페이스, Rust 서비스, 에이전트 도구, 지식 기반 및 모델이 General Bots Standard에서 어떻게 조화를 이루는지 확인하세요.</p>
+        <div class="st-actions">
+          <a class="st-button st-button-primary" href="#architecture"><span data-i18n="standard.tech_flow">요청 따르기</span> <span aria-hidden="true">↓</span></a>
+          <a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots"><span data-i18n="standard.source">소스 코드</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-container st-section" id="architecture" aria-labelledby="architecture-title">
+      <div class="st-section-head">
+        <div>
+          <p class="st-kicker" data-i18n="standard.tech_flow">요청 따르기</p>
+          <h2 id="architecture-title" data-i18n="standard.tech_path">작업 공간에서 모델까지</h2>
+        </div>
+        <p data-i18n="standard.tech_example">예: 팀원이 Chat에서 정책에 대해 질문합니다. 이 다이어그램은 검색과 모델이 모두 필요한 요청을 따릅니다.</p>
+      </div>
+      <figure class="st-architecture">
+        <ol class="st-architecture-flow">
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#chat"></use></svg>
+            <span class="st-architecture-label" data-i18n="standard.tech_client">작업공간</span>
+            <strong data-i18n="standard.tech_browser">브라우저</strong>
+            <p data-i18n="standard.tech_browser_text">팀원이 Chat에서 질문을 보냅니다.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#code"></use></svg>
+            <span class="st-architecture-label">Rust + HTMX</span>
+            <strong>botui</strong>
+            <p data-i18n="standard.tech_botui">데스크탑과 해당 HTML 조각을 제공합니다.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#server"></use></svg>
+            <span class="st-architecture-label">Rust + BASIC</span>
+            <strong>botserver</strong>
+            <p data-i18n="standard.tech_botserver">봇을 실행하고, 관련 구절을 검색하고, 구성된 도구를 호출합니다.</p>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 64 44"><use href="/img/standard/workflows.svg#model"></use></svg>
+            <span class="st-architecture-label" data-i18n="standard.tech_inference">추론</span>
+            <strong data-i18n="standard.tech_model">AI 모델</strong>
+            <p data-i18n="standard.tech_model_text">질문과 검색된 컨텍스트를 사용하여 응답을 생성합니다.</p>
+          </li>
+        </ol>
+        <figcaption data-i18n="standard.tech_return">응답은 Chat로 다시 스트리밍됩니다. 애플리케이션은 팀원이 검사할 인용문을 표시할 수 있습니다.</figcaption>
+      </figure>
+    </section>
+
+    <section class="st-workflows" aria-labelledby="boundaries-title">
+      <div class="st-container st-section">
+        <div class="st-section-head">
+          <div>
+            <p class="st-kicker" data-i18n="standard.deploy_kicker">전개</p>
+            <h2 id="boundaries-title" data-i18n="standard.tech_boundary">처리가 이루어지는 위치 선택</h2>
+          </div>
+          <p data-i18n="standard.tech_boundary_text">자체 호스팅 작업 영역은 로컬 모델이나 호스팅 공급자를 사용할 수 있습니다. 외부 통합은 요청과 데이터가 이동하는 위치에도 영향을 미칩니다.</p>
+        </div>
+        <div class="st-app-grid st-tech-grid">
+          <article>
+            <p class="st-kicker" data-i18n="standard.tech_files">파일 및 기록</p>
+            <h3 data-i18n="standard.tech_storage">작업 공간 스토리지</h3>
+            <p data-i18n="standard.tech_storage_text">Drive S3 호환 객체 스토리지에 파일을 저장합니다. PostgreSQL 신청기록을 저장합니다.</p>
+          </article>
+          <article>
+            <p class="st-kicker" data-i18n="standard.tech_context">검색</p>
+            <h3 data-i18n="standard.tech_kb">지식 기반</h3>
+            <p data-i18n="standard.tech_kb_text">참조 자료를 색인화하고 관련 구절을 검색하여 모델 컨텍스트를 제공합니다.</p>
+          </article>
+          <article>
+            <p class="st-kicker" data-i18n="standard.tech_inference">추론</p>
+            <h3 data-i18n="standard.tech_route">모델 라우팅</h3>
+            <p data-i18n="standard.tech_route_text">llama.cpp과 같은 로컬 엔드포인트를 사용하거나 워크플로에 대해 호스팅된 모델 공급자를 선택하세요.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-container st-section" id="agent-workspace" aria-labelledby="agent-workspace-title">
+      <div class="st-section-head"><div><p class="st-kicker">Chat · Agent (VM)</p><h2 id="agent-workspace-title" data-i18n="standard.agent_heading">요청부터 업무 재개 가능</h2></div>
+      <p data-i18n="standard.agent_intro">Chat은 현재 역할 및 빌드에 사용할 수 있는 명령 중에서 선택합니다. 명령은 레코드를 읽고, 승인된 작업을 수행하거나 해당 앱을 열 수 있습니다. Agent (VM)를 활성화하면 코드와 파일을 위한 작업 공간이 추가됩니다.</p></div>
+      <div class="st-agent-studies">
+        <article><h3 data-i18n="standard.agent_chart_title">측정값을 편집 가능한 Canvas 도면으로 변환</h3>
+        <p data-i18n="standard.agent_chart_input">채팅에 CSV를 주고 Python에게 간단한 SVG 직사각형과 라벨로 값을 그려달라고 요청하세요. 다른 대화를 사용하는 동안 백그라운드 작업을 계속할 수 있습니다. 그 결과는 그것을 시작한 대화에 속합니다.</p>
+        <figure><img src="/examples/review-times.svg" width="360" height="168" alt="" loading="lazy"><figcaption data-i18n="standard.agent_chart_caption">배치 A부터 D까지의 검토 시간(분)을 보여줍니다. 4개의 막대는 12, 18, 9, 15분에 해당합니다.</figcaption></figure>
+        <p data-i18n="standard.agent_chart_output">VM은 출력 폴더에서 생성된 파일을 반환하고 이를 Drive에 게시합니다. Canvas에서 SVG를 열어 막대나 라벨을 이동한 다음 보드를 .draw로 저장하세요. 복잡한 SVG 효과를 단일 배경으로 가져올 수 있습니다.</p>
+        <div class="st-agent-links"><a href="/examples/review-times.csv" download data-i18n="standard.agent_csv">샘플 다운로드 CSV</a><a href="/examples/review-times.svg" download data-i18n="standard.agent_svg">편집 가능한 다운로드 SVG</a><a href="/intl/ko/canvas/">Canvas ↗</a></div></article>
+        <article><h3 data-i18n="standard.agent_billing_title">Vibe에서 청구 검토 앱 구축</h3>
+        <p data-i18n="standard.agent_billing_input">채팅에서 Vibe 프로젝트를 선택하고 Agent (VM)를 활성화한 다음 샘플 송장 내보내기에서 보고서를 작성하도록 요청하세요. Run Dock에서 배경 변경을 따르고 프로젝트 편집기에서 생성된 파일을 검사합니다.</p>
+        <figure class="st-billing-example"><table><thead><tr><th data-i18n="standard.agent_invoice">송장</th><th data-i18n="standard.agent_billed">송장 발행됨</th><th data-i18n="standard.agent_received">받았다</th></tr></thead><tbody><tr><th>A-101</th><td>1,250 USD</td><td>1,250 USD</td></tr><tr><th>A-102</th><td>850 USD</td><td>800 USD</td></tr><tr><th>A-103</th><td>600 USD</td><td>600 USD</td></tr></tbody></table>
+        <figcaption data-i18n="standard.agent_billing_caption">샘플 내보내기에서 송장 A-102의 차액은 50 USD입니다. 이 알려진 결과를 사용하여 생성된 보고서를 확인하세요.</figcaption></figure>
+        <p data-i18n="standard.agent_billing_output">재무팀에서는 소스를 기준으로 예외 사항을 확인하고, 변경을 요청하고, 수정된 프로젝트를 검토할 수 있습니다. Billing에 결제를 기록하는 것은 승인된 사용자에 대한 별도의 작업입니다.</p>
+        <div class="st-agent-links"><a href="/examples/invoice-review.csv" download data-i18n="standard.agent_invoice_csv">샘플 청구서 다운로드</a><a href="/intl/ko/vibe/">Vibe ↗</a><a href="/intl/ko/billing/">Billing ↗</a></div></article>
+      </div>
+      <div class="st-source-links"><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botserver/src/core/bot/pipeline/agent_vm_context.rs" data-i18n="standard.agent_vm_source">VM 작업공간 구현</a><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botserver/src/core/bot/pipeline/vibe_route.rs" data-i18n="standard.agent_vibe_source">Vibe 프로젝트 라우팅</a></div>
+    </section>
+
+    <section class="st-container st-section" aria-labelledby="technical-next">
+      <div class="st-section-head">
+        <div><h2 id="technical-next" data-i18n="standard.tech_read">구현 읽기</h2></div>
+        <p data-i18n="standard.tech_registry_note">Rust 실행 프로그램 레지스트리는 작업 공간에서 사용할 수 있는 도구를 설명합니다. 기능 참조는 해당 기능과 증거를 문서화합니다. 실행 프로그램 항목은 내장된 브라우저와 같은 작업공간 내부의 구성요소일 수 있습니다.</p>
+      </div>
+      <div class="st-source-links">
+        <a href="https://github.com/generalbots/generalbots/blob/main/botbook/src/02-architecture-packages/architecture.md"><span data-i18n="standard.tech_arch">플랫폼 아키텍처</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="https://github.com/generalbots/generalbots/tree/main/botui"><span data-i18n="standard.tech_ui_code">웹 인터페이스 소스</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="https://github.com/generalbots/generalbots/tree/main/botserver/src/apps/registry"><span data-i18n="standard.catalog_source">GitHub에서 앱 레지스트리 보기</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="https://generalbots.github.io/features-website/"><span data-i18n="standard.compare">기능 비교</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a href="/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>
