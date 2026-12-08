@@ -1,3 +1,4 @@
+# Verify every change and publish main to the SRV1 production proxy.
 name: Verify and deploy Standard
 
 on:
@@ -100,3 +101,13 @@ jobs:
               -o "$RUNNER_TEMP/standard-response"
             cmp "$path" "$RUNNER_TEMP/standard-response"
           done
+          curl --fail --silent --show-error --retry 4 --max-time 20 \
+            -H 'Cache-Control: no-cache' \
+            "https://standard.generalbots.org/apps/?revision=$GITHUB_SHA" \
+            -o "$RUNNER_TEMP/standard-apps.html"
+          grep -q 'App directory' "$RUNNER_TEMP/standard-apps.html"
+          curl --fail --silent --show-error --retry 4 --max-time 20 \
+            -H 'Cache-Control: no-cache' \
+            "https://standard.generalbots.org/partials/footer.html" \
+            -o "$RUNNER_TEMP/standard-footer.html"
+          grep -q 'STANDARD' "$RUNNER_TEMP/standard-footer.html"
