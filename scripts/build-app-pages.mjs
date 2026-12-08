@@ -251,7 +251,7 @@ function page(app) {
   const photo = copy.examplePhoto;
   const examplePhoto = photo ? `<figure class="app-documentary-photo">
     <img src="${esc(photo.image)}" width="1024" height="683" alt="${esc(photo.alt)}" data-i18n-attr="alt:${add(`${key}.example_photo_alt`, photo.alt)}" loading="lazy" decoding="async">
-    <figcaption><a href="${esc(photo.source)}">${esc(photo.title)}</a> · ${esc(photo.credit)} · <a rel="license" href="${esc(photo.licenseUrl)}">${esc(photo.license)}</a></figcaption>
+    <figcaption><details class="photo-credits"><summary data-i18n="standard.photo_credits">Photo credits</summary><p><a href="${esc(photo.source)}">${esc(photo.title)}</a> · ${esc(photo.credit)} · <a rel="license" href="${esc(photo.licenseUrl)}">${esc(photo.license)}</a></p></details></figcaption>
   </figure>` : '';
   const hints = copy.hints.map(([name, description], i) =>
     `<li><b aria-hidden="true">${i + 1}</b><div><strong>${guideText('control_' + i, name)}</strong><p>${guideText('control_hint_' + i, description)}</p></div></li>`
