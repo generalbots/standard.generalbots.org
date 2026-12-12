@@ -931,7 +931,7 @@ cd generalbots-${TAG#v}-linux-x86_64 &amp;&amp; ./install.sh</code></pre>
    that actually carries it, then render a searchable, filterable catalog. */
 (function () {
   var API = 'https://api.github.com/repos/generalbots/generalbots/releases?per_page=100';
-  var CACHE = 'gb_release_catalog_v4';
+  var CACHE = 'gb_release_catalog_v5';
   var TTL = 10 * 60 * 1000;
   var RELEASES = 'https://github.com/generalbots/generalbots/releases/';
   var GROUPS = ['linux', 'windows', 'macos', 'mobile', 'os', 'checksums'];
@@ -1115,11 +1115,16 @@ cd generalbots-${TAG#v}-linux-x86_64 &amp;&amp; ./install.sh</code></pre>
       .then(function (res) { return res.ok ? res.json() : Promise.reject(); })
       .then(function (releases) {
         var map = {}, patterns = {}, fallback = {}, meta = null;
+        var mobileMap = {}, mobilePatterns = {};
         (releases || []).forEach(function (rel) {
-          if (rel.draft || rel.prerelease || !rel.assets || !rel.assets.length || /gblite/i.test(rel.tag_name)) return;
-          // The catalog is exactly one release: the newest stable one.
-          // Older releases only serve as a fallback for a missing platform asset.
-          var primary = !meta && !rel.prerelease;
+          if (rel.draft || !rel.assets || !rel.assets.length || /gblite/i.test(rel.tag_name)) return;
+          // The catalog is exactly one release: the newest stable product
+          // release. Older releases only serve as a fallback for a missing
+          // platform asset. Mobile files may live in a `-mobile` pre-release
+          // (immutable releases cannot be extended after publication), so
+          // collect those assets without making that release the primary one.
+          var mobileTag = rel.prerelease || /-mobile$/i.test(rel.tag_name);
+          var primary = !meta && !rel.prerelease && !/-mobile$/i.test(rel.tag_name);
           (rel.assets || []).forEach(function (asset) {
             var name = asset.name;
             var entry = {
@@ -1133,6 +1138,11 @@ cd generalbots-${TAG#v}-linux-x86_64 &amp;&amp; ./install.sh</code></pre>
               PATTERNS.forEach(function (p) {
                 if (p[1].test(name) && !patterns[p[0]]) patterns[p[0]] = entry;
               });
+            } else if (mobileTag && /\.(apk|aab|ipa)$/i.test(name)) {
+              if (!mobileMap[name]) mobileMap[name] = entry;
+              PATTERNS.forEach(function (p) {
+                if (p[1].test(name) && !mobilePatterns[p[0]]) mobilePatterns[p[0]] = entry;
+              });
             } else if (!fallback[name]) {
               fallback[name] = entry;
               PATTERNS.forEach(function (p) {
@@ -1141,6 +1151,12 @@ cd generalbots-${TAG#v}-linux-x86_64 &amp;&amp; ./install.sh</code></pre>
             }
           });
           if (primary) meta = { tag: rel.tag_name, date: rel.published_at || rel.created_at || '' };
+        });
+        Object.keys(mobileMap).forEach(function (name) {
+          if (!map[name]) map[name] = mobileMap[name];
+        });
+        Object.keys(mobilePatterns).forEach(function (key) {
+          if (!patterns[key]) patterns[key] = mobilePatterns[key];
         });
         return { map: map, patterns: patterns, fallback: fallback, meta: meta };
       });
