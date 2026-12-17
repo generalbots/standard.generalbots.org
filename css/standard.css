@@ -527,3 +527,47 @@ body.standard-page {
 
 .photo-credits summary { cursor: pointer; width: fit-content; font-size: .75rem; line-height: 1.5; }
 .photo-credits p { font-size: .75rem; margin-block: 8px 0; line-height: 1.5; }
+
+/* The prism palette carries through the brand and the light and dark hero. */
+.st-brand-mark {
+    display: inline-block;
+    width: auto;
+    height: 16px;
+    margin-inline-end: 8px;
+    vertical-align: middle;
+    filter: var(--gb-logo-filter);
+}
+.st-prism { background-image: url("/img/standard/brand-prism.svg"), url("/img/standard/prism-grid.webp"); background-size: min(64vw, 850px) auto, cover; background-position: right center, center; background-repeat: no-repeat; }
+.st-prism gb-prism-hero { opacity: .65; }
+
+.standard-page { color-scheme: light dark; }
+html[data-theme="dark"] .standard-page { color-scheme: dark; }
+html[data-theme="light"] .standard-page { color-scheme: light; }
+.st-hero, .st-ready { border-color: light-dark(#e9e2f5, #392e37); }
+.st-prism { background-color: light-dark(#fff, #080808); }
+.st-hero::after { background: linear-gradient(90deg, light-dark(#fff, #050505ed) 2%, light-dark(#fffffff5, #050505bf) 36%, transparent 83%); }
+.st-hero h1, .st-ready h2 { color: light-dark(#211534, #f5f2ee); }
+.st-hero .st-kicker, .st-hero-lead, .st-hero-note, .st-ready p, .st-documentary-photo figcaption { color: light-dark(#50455e, #d0c8c4); }
+.st-hero h1 span + span { background-image: linear-gradient(105deg, light-dark(#6234bb, #ffd479), light-dark(#842caa, #e788f3) 52%, light-dark(#3757b2, #9fbaff)); }
+.st-ready { background: linear-gradient(104deg, light-dark(#fff, #0b0a09), light-dark(#faf7ff, #241a31)); }
+.st-hero .st-button-primary, .st-ready .st-button-primary { background: light-dark(#6336bc, #f5f2ee); color: light-dark(#fff, #090909); }
+.st-hero .st-button-primary:hover, .st-ready .st-button-primary:hover { background: light-dark(#4c258f, #efd7ff); }
+.st-hero .st-button-outline, .st-ready .st-button-outline { background: light-dark(#fff, #0c0c0d); color: light-dark(#352453, #f5f2ee); border-color: light-dark(#d9caee, #514747); }
+.st-hero .st-button-outline:hover, .st-ready .st-button-outline:hover { background: light-dark(#f4edff, #191616); }
+.st-hero :focus-visible, .st-ready :focus-visible { outline-color: light-dark(#6336bc, #fff); }
+html[data-theme="light"] .st-prism { background-image: url("/img/standard/brand-prism.svg"); }
+html[data-theme="light"] .st-prism gb-prism-hero { display: none; }
+
+@media (prefers-color-scheme: light) {
+    html[data-theme="system"] .st-prism { background-image: url("/img/standard/brand-prism.svg"); }
+    html[data-theme="system"] .st-prism gb-prism-hero { display: none; }
+}
+
+.st-hero { background-color: light-dark(#fff, #070707); }
+
+@media (max-width: 680px) {
+    .st-prism { background-size: min(94vw, 540px) auto, cover; }
+    .st-hero::after {
+        background: linear-gradient(180deg, light-dark(#fff, #070707) 0 53%, light-dark(#ffffff70, #07070745) 69%, transparent 87%);
+    }
+}
