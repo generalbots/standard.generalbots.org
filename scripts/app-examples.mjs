@@ -1,7 +1,63 @@
+import { readFileSync } from 'node:fs';
+
 // Text lives in the page, so the static language editions also work without scripts.
 export function appExample(id, labels, guideText) {
   if (!labels) return '';
   const t = key => guideText('sample_' + key, labels[key]);
+  if (id === 'canvas') {
+    const chart = readFileSync(new URL('../examples/review-times.svg', import.meta.url), 'utf8').trim();
+    return `
+<section class="app-sample app-artifact" aria-labelledby="sample-title">
+  <div>
+    <h3 id="sample-title">${t('title')}</h3>
+    <p>${t('note')}</p>
+    <label class="app-sample-control" hidden><input type="checkbox" data-labels-inside> ${t('inside')}</label>
+    <div class="app-actions">
+      <a class="app-btn app-btn--primary" href="/examples/review-times.svg" download="review-times.svg" data-save-chart>${t('svg')}</a>
+      <a class="app-btn" href="/examples/review-times.csv" download>${t('csv')}</a>
+    </div>
+  </div>
+  <figure class="app-measurements">
+    <div aria-hidden="true">${chart}</div>
+    <figcaption>${t('caption')}</figcaption>
+  </figure>
+</section>`;
+  }
+  if (id === 'vibe') {
+    const data = readFileSync(new URL('../examples/invoice-review.csv', import.meta.url), 'utf8').trim();
+    const [header, ...rows] = data.split(/\r?\n/);
+    if (header !== 'invoice,currency,invoiced,received') throw new Error('Unexpected invoice sample columns');
+    const invoices = rows.map(row => {
+      const [number, currency, billed, paid] = row.split(',');
+      if (!/^A-\d+$/.test(number) || currency !== 'USD' || ![billed, paid].every(v => /^\d+\.\d{2}$/.test(v))) {
+        throw new Error('Unexpected invoice sample row');
+      }
+      return { number, billed: Number(billed.replace('.', '')), paid: Number(paid.replace('.', '')) };
+    });
+    const initial = invoices.find(invoice => invoice.billed !== invoice.paid);
+    if (!initial) throw new Error('The invoice sample needs an outstanding balance');
+    const options = invoices.map(invoice =>
+      `<option value="${invoice.number}" data-billed="${invoice.billed}" data-paid="${invoice.paid}"${invoice === initial ? ' selected' : ''}>${invoice.number}</option>`
+    ).join('');
+    const bar = (key, color) => `<div class="app-budget-line"><span>${t(key)}</span><strong data-amount="${key}">${initial[key] / 100} USD</strong></div>
+    <svg viewBox="0 0 360 14" aria-hidden="true"><rect width="360" height="14" rx="4"/><rect data-invoice-bar="${key}" width="${360 * initial[key] / Math.max(initial.billed, initial.paid)}" height="14" rx="4" fill="${color}"/></svg>`;
+    return `
+<section class="app-sample app-artifact" aria-labelledby="sample-title">
+  <div>
+    <h3 id="sample-title">${t('title')}</h3>
+    <p>${t('note')}</p>
+    <label class="app-sample-control">${t('invoice')} <select id="invoice-number" data-invoices disabled>${options}</select></label>
+    <div class="app-actions"><a class="app-btn" href="/examples/invoice-review.csv" download>${t('csv')}</a></div>
+  </div>
+  <div class="app-budget-result">
+    ${bar('billed', '#9663ee')}
+    ${bar('paid', '#14b89b')}
+    <div class="app-budget-line app-difference"><span id="balance-label">${t('balance')}</span>
+      <output for="invoice-number" aria-labelledby="balance-label">${(initial.billed - initial.paid) / 100} USD</output>
+    </div>
+  </div>
+</section>`;
+  }
   if (id === 'sheet') {
     return `
 <section class="app-sample app-budget" aria-labelledby="sample-title">

@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-i18n="apppages.canvas.meta_title">在 Canvas 中绘制图表并可视化数据 | General Bots Standard</title>
-<meta name="description" content="从形状、标签和图层构建白板，或打开根据数据生成的绘图。" data-i18n="apppages.canvas.meta_description">
+<meta name="description" content="用 Chat 和 Python 将测量数据绘制成图表。将 SVG 导入 Canvas，单独移动柱形和标签，再保存画板以便日后编辑。" data-i18n="apppages.canvas.meta_description">
 <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/canvas/">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" data-i18n="apppages.canvas.meta_title" content="在 Canvas 中绘制图表并可视化数据 | General Bots Standard">
-<meta property="og:description" data-i18n="apppages.canvas.meta_description" content="从形状、标签和图层构建白板，或打开根据数据生成的绘图。">
+<meta property="og:description" data-i18n="apppages.canvas.meta_description" content="用 Chat 和 Python 将测量数据绘制成图表。将 SVG 导入 Canvas，单独移动柱形和标签，再保存画板以便日后编辑。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/canvas.webp">
 <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/canvas/">
@@ -31,7 +31,7 @@
 
 
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Canvas", "description": "从形状、标签和图层构建白板，或打开根据数据生成的绘图。", "url": "https://standard.generalbots.org/intl/zh-cn/canvas/", "isPartOf": {"@type": "WebSite", "name": "General Bots", "url": "https://standard.generalbots.org"}, "inLanguage": "zh-cn"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Canvas", "description": "用 Chat 和 Python 将测量数据绘制成图表。将 SVG 导入 Canvas，单独移动柱形和标签，再保存画板以便日后编辑。", "url": "https://standard.generalbots.org/intl/zh-cn/canvas/", "isPartOf": {"@type": "WebSite", "name": "General Bots", "url": "https://standard.generalbots.org"}, "inLanguage": "zh-cn"}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/canvas/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/canvas/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/canvas/">
@@ -62,10 +62,10 @@
 
 </div>
 <h1 data-i18n="apps.canvas.hero_title">在 Canvas 中绘制图表并可视化数据</h1>
-<p class="app-hero-lead" data-i18n="apppages.canvas.hero_lead">从形状、标签和图层构建白板，或打开根据数据生成的绘图。</p>
+<p class="app-hero-lead" data-i18n="apppages.canvas.hero_lead">用 Chat 和 Python 将测量数据绘制成图表。将 SVG 导入 Canvas，单独移动柱形和标签，再保存画板以便日后编辑。</p>
 <div class="app-actions">
 <a class="app-btn app-btn--primary" href="/intl/zh-cn/downloads/"><svg class="gb-download-glyph" viewbox="0 0 24 24" aria-hidden="true"><use href="/img/standard/download.svg#download"></use></svg><span data-i18n="standard.download_cta">下载 Standard</span></a>
-<a class="app-btn" href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botbook/src/07-user-interface/apps/canvas.md" hreflang="en" target="_blank" rel="noopener noreferrer"><span data-i18n="app_page.cta_guide">阅读英文指南</span><svg class="app-external-icon" aria-hidden="true" width="16" height="16" viewbox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"></path></svg></a>
+<a class="app-btn" href="https://github.com/generalbots/generalbots/blob/4836f842276096a37fc4d1a2fc4f01443b5ce980/botbook/src/07-user-interface/apps/canvas.md" hreflang="en" target="_blank" rel="noopener noreferrer"><span data-i18n="app_page.cta_guide">阅读英文指南</span><svg class="app-external-icon" aria-hidden="true" width="16" height="16" viewbox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"></path></svg></a>
 <a class="app-btn" href="https://features.generalbots.org/apps/canvas.html" data-i18n="app_page.cta_compare">比较能力</a>
 </div>
 </div>
@@ -86,27 +86,60 @@
 </nav>
 <section class="app-section" id="overview">
 <div class="container">
-<div class="app-section-head"><div><h2 id="overview-title" data-i18n="apppages.canvas.example_title">将测量文件转换为可编辑图表</h2></div></div>
+<div class="app-section-head"><div><h2 id="overview-title" data-i18n="apppages.canvas.example_title">比较四个批次的审核用时</h2></div></div>
 <div class="app-overview">
-<div class="app-prose"><p data-i18n="apppages.canvas.example">一位研究人员要求 Chat 绘制一组 Python 的测量结果。在 Canvas 打开生成的 SVG 后，她调整标签并保存面板，以便她的同事可以继续编辑。</p>
+<div class="app-prose"><p data-i18n="apppages.canvas.example">实验室记录了各批次的审核用时。B 批次用了 18 分钟，是 C 批次的两倍。将数值移到柱形内，再下载修改后的图表。</p>
 <figure class="workflow-figure"><figcaption data-i18n="standard.figure_canvas_caption">从测量数据到可编辑绘图</figcaption><ol role="list"><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#grid"></use></svg><span data-i18n="standard.figure_canvas_0">源测量</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#code"></use></svg><span data-i18n="standard.figure_canvas_1">Python 产生SVG</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#file"></use></svg><span data-i18n="standard.figure_canvas_2">重新打开并保存Canvas板</span></li></ol></figure></div>
-<aside class="app-audience"><h3 data-i18n="apppages.canvas.audience_title">它是为谁而设</h3><ul><li data-i18n="apppages.canvas.audience_0">知识工作者</li><li data-i18n="apppages.canvas.audience_1">团队领导</li><li data-i18n="apppages.canvas.audience_2">Workspace 管理员</li></ul></aside>
+<aside class="app-audience"><h3 data-i18n="apppages.canvas.audience_title">Canvas 适用人群</h3><ul><li data-i18n="apppages.canvas.audience_0">分析师和专业人员</li><li data-i18n="apppages.canvas.audience_1">团队负责人</li><li data-i18n="apppages.canvas.audience_2">工作区管理员</li></ul></aside>
 </div>
+<section class="app-sample app-artifact" aria-labelledby="sample-title">
+  <div>
+    <h3 id="sample-title"><span data-i18n="apppages.canvas.sample_title">编辑图表标签</span></h3>
+    <p><span data-i18n="apppages.canvas.sample_note">下载的 SVG 会保留你选择的标签位置。CSV 包含原始测量数据。</span></p>
+    <label class="app-sample-control" hidden><input type="checkbox" data-labels-inside> <span data-i18n="apppages.canvas.sample_inside">在柱形内显示数值</span></label>
+    <div class="app-actions">
+      <a class="app-btn app-btn--primary" href="/examples/review-times.svg" download="review-times.svg" data-save-chart><span data-i18n="apppages.canvas.sample_svg">下载 SVG</span></a>
+      <a class="app-btn" href="/examples/review-times.csv" download><span data-i18n="apppages.canvas.sample_csv">下载 CSV</span></a>
+    </div>
+  </div>
+  <figure class="app-measurements">
+    <div aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="360" height="168" viewbox="0 0 360 168">
+  <rect x="0" y="0" width="360" height="168" fill="#211638" stroke="#211638" stroke-width="1"></rect>
+  <line x1="20" x2="340" y1="46" y2="46" stroke="#43355f" stroke-width="1"></line>
+  <line x1="20" x2="340" y1="76" y2="76" stroke="#43355f" stroke-width="1"></line>
+  <line x1="20" x2="340" y1="106" y2="106" stroke="#43355f" stroke-width="1"></line>
+  <line x1="20" x2="340" y1="136" y2="136" stroke="#ae9aca" stroke-width="1"></line>
+  <rect x="34" y="64" width="52" height="72" fill="#76dec8" stroke="#76dec8" stroke-width="1"></rect>
+  <rect x="114" y="28" width="52" height="108" fill="#c497ff" stroke="#c497ff" stroke-width="1"></rect>
+  <rect x="194" y="82" width="52" height="54" fill="#ffb463" stroke="#ffb463" stroke-width="1"></rect>
+  <rect x="274" y="46" width="52" height="90" fill="#7bbcff" stroke="#7bbcff" stroke-width="1"></rect>
+  <text x="50" y="56" fill="#ffffff" font-size="17" font-family="sans-serif">12</text>
+  <text x="130" y="20" fill="#ffffff" font-size="17" font-family="sans-serif">18</text>
+  <text x="215" y="74" fill="#ffffff" font-size="17" font-family="sans-serif">9</text>
+  <text x="290" y="38" fill="#ffffff" font-size="17" font-family="sans-serif">15</text>
+  <text x="54" y="156" fill="#ece4ff" font-size="16" font-family="sans-serif">A</text>
+  <text x="134" y="156" fill="#ece4ff" font-size="16" font-family="sans-serif">B</text>
+  <text x="214" y="156" fill="#ece4ff" font-size="16" font-family="sans-serif">C</text>
+  <text x="294" y="156" fill="#ece4ff" font-size="16" font-family="sans-serif">D</text>
+</svg></div>
+    <figcaption><span data-i18n="apppages.canvas.sample_caption">A、B、C、D 四个批次的审核用时分别为 12、18、9 和 15 分钟。</span></figcaption>
+  </figure>
+</section>
 </div>
 </section>
 <section class="app-section app-section--alt" id="interface" aria-labelledby="interface-title">
 <div class="container app-ui-grid">
 <div><h2 id="interface-title" data-i18n="app_page.interface">界面指南</h2>
-<ol class="app-ui-hints"><li><b aria-hidden="true">1</b><div><strong><span data-i18n="apppages.canvas.control_0">选择</span></strong><p><span data-i18n="apppages.canvas.control_hint_0">导入后独立移动受支持的 SVG 形状或文本标签。</span></p></div></li><li><b aria-hidden="true">2</b><div><strong><span data-i18n="apppages.canvas.control_1">保存（.draw）</span></strong><p><span data-i18n="apppages.canvas.control_hint_1">使板保持其原始格式，以便其几何形状和样式重新打开以进行编辑。</span></p></div></li></ol></div>
+<ol class="app-ui-hints"><li><b aria-hidden="true">1</b><div><strong><span data-i18n="apppages.canvas.control_0">选择</span></strong><p><span data-i18n="apppages.canvas.control_hint_0">将 SVG 文件导入 Canvas，然后选择一个标签。直接从 Chat 打开的图可能会显示为背景，批注则放在单独的图层中。</span></p></div></li><li><b aria-hidden="true">2</b><div><strong><span data-i18n="apppages.canvas.control_1">保存（.draw）</span></strong><p><span data-i18n="apppages.canvas.control_hint_1">将画板保存为 .draw 文件，再次打开时即可继续调整位置、文字和颜色。</span></p></div></li></ol></div>
 <figure class="app-ui-plate"><svg viewbox="0 0 320 180" role="img" aria-labelledby="ui-caption"><use href="/img/standard/app-interfaces.svg#canvas"></use></svg>
 <figcaption id="ui-caption"><span>Canvas</span><span data-i18n="standard.ui_diagram">接口图</span></figcaption></figure>
 </div></section>
 <section class="app-section" id="with-chat" aria-labelledby="chat-guide-title"><div class="container app-chat-grid">
-<div><h2 id="chat-guide-title" data-i18n="app_page.with_chat">使用聊天功能</h2><p class="app-chat-result"><span data-i18n="apppages.canvas.chat_result">打开从Drive生成的SVG。简单的形状可以成为可编辑的元素。依赖滤镜或渐变的图稿将保留为您可以注释的背景。</span></p>
-<div class="app-chat-links"><a href="/intl/zh-cn/technical/#agent-workspace" data-i18n="standard.agent_explained">代理工作区的工作原理</a><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botui/ui/suite/canvas/modules/06_svg_import.js" data-i18n="standard.source">源代码</a></div></div>
+<div><h2 id="chat-guide-title" data-i18n="app_page.with_chat">使用聊天功能</h2><p class="app-chat-result"><span data-i18n="apppages.canvas.chat_result">将 CSV 文件附在 Chat 消息中。把保存在 Drive 中的 SVG 导入 Canvas。使用滤镜、渐变或变换可能会使整张图作为单一背景导入。</span></p>
+<div class="app-chat-links"><a href="/intl/zh-cn/technical/#agent-workspace" data-i18n="standard.agent_explained">代理工作区的工作原理</a><a href="https://github.com/generalbots/generalbots/blob/4836f842276096a37fc4d1a2fc4f01443b5ce980/botui/ui/suite/canvas/modules/06_svg_import.js" data-i18n="standard.source">源代码</a></div></div>
 <figure class="app-prompt">
   <figcaption data-i18n="standard.example_request">请求示例</figcaption>
-  <blockquote><span data-i18n="apppages.canvas.chat_prompt">使用 Python 将这些测量结果绘制为 SVG 圆圈、线条和文本。保存Canvas的图表。</span></blockquote>
+  <blockquote><span data-i18n="apppages.canvas.chat_prompt">请用 Python 读取 review-times.csv，为每个批次画一根柱子，标出用时，单位为分钟。保存为 output/review-times.svg，只使用矩形、线条和文字，不使用变换或渐变。</span></blockquote>
   <div class="app-copy-row" hidden>
     <button type="button" class="app-btn" data-copy-prompt>
       <svg width="17" height="17" viewbox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -129,14 +162,14 @@
 </div>
 <p class="app-empty-filter" id="capabilityEmpty" hidden data-i18n="app_page.no_matches">没有与此过滤器匹配的功能。</p>
 <div class="app-capability-groups">
-<section class="app-cap-group" data-cap-group aria-labelledby="cap-core"><header><h3 id="cap-core" data-i18n="app_page.group_core">核心工作区</h3><span class="app-count">19</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_select">选择</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_pen">笔</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_rectangle">矩形</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_ellipse">椭圆</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_line">线</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_arrow">箭头</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_text">文字</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_eraser">橡皮擦</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_add-layer">添加图层</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_delete-layer">删除图层</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_reorder">重新排序</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_visibility">能见度</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_lock">锁</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_rename">重命名</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_pdf">PDF</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_json">JSON</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_real-time">实时</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_cursor-view">Cursor 查看</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_history">历史</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-collab"><header><h3 id="cap-collab" data-i18n="app_page.group_collab">协作和工作流程</h3><span class="app-count">1</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_presence">存在感</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-interop"><header><h3 id="cap-interop" data-i18n="app_page.group_interop">导入、导出和互操作性</h3><span class="app-count">3</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_png">巴布亚新几内亚</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_svg">静止无功发生器</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_round-trip-and-svg-import">往返和 SVG 导入</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-governance"><header><h3 id="cap-governance" data-i18n="app_page.group_governance">治理和控制</h3><span class="app-count">1</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_permissions">权限</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article></div></section>
+<section class="app-cap-group" data-cap-group aria-labelledby="cap-core"><header><h3 id="cap-core" data-i18n="app_page.group_core">核心工作区</h3><span class="app-count">19</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_select">选择</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_pen">画笔</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_rectangle">矩形</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_ellipse">椭圆</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_line">直线</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_arrow">箭头</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_text">文字</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_eraser">橡皮擦</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_add-layer">添加图层</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_delete-layer">删除图层</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_reorder">调整图层顺序</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_visibility">显示与隐藏</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_lock">锁定</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_rename">重命名</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_pdf">PDF</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_json">JSON</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_real-time">实时协作</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_cursor-view">其他协作者的光标</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_history">编辑历史记录</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-collab"><header><h3 id="cap-collab" data-i18n="app_page.group_collab">协作和工作流程</h3><span class="app-count">1</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_presence">当前协作者</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-interop"><header><h3 id="cap-interop" data-i18n="app_page.group_interop">导入、导出和互操作性</h3><span class="app-count">3</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_png">PNG</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_svg">SVG</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_round-trip-and-svg-import">重新打开 .draw 画板并导入 SVG</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-governance"><header><h3 id="cap-governance" data-i18n="app_page.group_governance">治理和控制</h3><span class="app-count">1</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_permissions">权限</span><span class="app-state" data-i18n="app_page.state_shipped">可用</span></h4></article></div></section>
 </div>
 </div>
 </section>
 <section class="app-section" id="settings">
 <div class="container">
 <div class="app-section-head"><div><h2 id="settings-title" data-i18n="apppages.canvas.settings_title">开始之前</h2></div></div>
-<div class="app-prose"><p data-i18n="apppages.canvas.setup">启用 Canvas 预览。使用 Python 生成文件还需要 Agent (VM) 和预配置的工作空间。</p></div>
+<div class="app-prose"><p data-i18n="apppages.canvas.setup">打开 Preview 即可使用 Canvas。本页示例无需智能体即可操作。如需在 Chat 中使用 Python 生成新图表，请启用 Agent (VM) 并配置工作区。</p></div>
 </div>
 </section>
 <section class="app-section app-section--alt" id="compare">
@@ -172,5 +205,6 @@
 <script defer src="/lite/vendor/htmx.min.js"></script>
 <script defer src="/js/site.min.js?v=11"></script>
 <script defer src="/js/app-page.js?v=3"></script>
+<script defer src="/js/agent-example.js"></script>
 </body>
 </html>

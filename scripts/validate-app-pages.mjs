@@ -110,6 +110,11 @@ for (const lang of LANGS) {
   }
   for (const key of pageKeys) {
     const source = en[key] || '';
+    if (key.includes('.feature_')) {
+      for (const term of source.match(/\b(?:PNG|SVG|PDF|JSON|Git|CSV|SQL|HTML|PIX|Boleto|SLA)\b/g) || []) {
+        if (!catalog[key]?.includes(term)) error('catalog', `${lang} lost technical term ${term} in ${key}`);
+      }
+    }
     const tokens = source.match(/%[A-Za-z_]+%/g) || [];
     for (const token of tokens) {
       if (!String(catalog[key] || '').includes(token)) error('catalog', `${lang} lost placeholder ${token} in ${key}`);

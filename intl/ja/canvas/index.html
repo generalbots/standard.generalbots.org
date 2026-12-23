@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-i18n="apppages.canvas.meta_title">Canvas で図を作成してデータを可視化 | General Bots Standard</title>
-<meta name="description" content="図形、ラベル、レイヤーからホワイトボードを作成するか、データから生成された図面を開きます。" data-i18n="apppages.canvas.meta_description">
+<meta name="description" content="Chat と Python でデータをグラフにします。SVG を Canvas にインポートして棒やラベルを個別に移動し、後で編集できるようにボードを保存します。" data-i18n="apppages.canvas.meta_description">
 <link rel="canonical" href="https://standard.generalbots.org/intl/ja/canvas/">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" data-i18n="apppages.canvas.meta_title" content="Canvas で図を作成してデータを可視化 | General Bots Standard">
-<meta property="og:description" data-i18n="apppages.canvas.meta_description" content="図形、ラベル、レイヤーからホワイトボードを作成するか、データから生成された図面を開きます。">
+<meta property="og:description" data-i18n="apppages.canvas.meta_description" content="Chat と Python でデータをグラフにします。SVG を Canvas にインポートして棒やラベルを個別に移動し、後で編集できるようにボードを保存します。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/canvas.webp">
 <meta property="og:url" content="https://standard.generalbots.org/intl/ja/canvas/">
@@ -31,7 +31,7 @@
 
 
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Canvas", "description": "図形、ラベル、レイヤーからホワイトボードを作成するか、データから生成された図面を開きます。", "url": "https://standard.generalbots.org/intl/ja/canvas/", "isPartOf": {"@type": "WebSite", "name": "General Bots", "url": "https://standard.generalbots.org"}, "inLanguage": "ja"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Canvas", "description": "Chat と Python でデータをグラフにします。SVG を Canvas にインポートして棒やラベルを個別に移動し、後で編集できるようにボードを保存します。", "url": "https://standard.generalbots.org/intl/ja/canvas/", "isPartOf": {"@type": "WebSite", "name": "General Bots", "url": "https://standard.generalbots.org"}, "inLanguage": "ja"}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/canvas/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/canvas/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/canvas/">
@@ -62,10 +62,10 @@
 
 </div>
 <h1 data-i18n="apps.canvas.hero_title">Canvas で図を作成してデータを可視化</h1>
-<p class="app-hero-lead" data-i18n="apppages.canvas.hero_lead">図形、ラベル、レイヤーからホワイトボードを作成するか、データから生成された図面を開きます。</p>
+<p class="app-hero-lead" data-i18n="apppages.canvas.hero_lead">Chat と Python でデータをグラフにします。SVG を Canvas にインポートして棒やラベルを個別に移動し、後で編集できるようにボードを保存します。</p>
 <div class="app-actions">
 <a class="app-btn app-btn--primary" href="/intl/ja/downloads/"><svg class="gb-download-glyph" viewbox="0 0 24 24" aria-hidden="true"><use href="/img/standard/download.svg#download"></use></svg><span data-i18n="standard.download_cta">Standard をダウンロード</span></a>
-<a class="app-btn" href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botbook/src/07-user-interface/apps/canvas.md" hreflang="en" target="_blank" rel="noopener noreferrer"><span data-i18n="app_page.cta_guide">英語のガイドを読む</span><svg class="app-external-icon" aria-hidden="true" width="16" height="16" viewbox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"></path></svg></a>
+<a class="app-btn" href="https://github.com/generalbots/generalbots/blob/4836f842276096a37fc4d1a2fc4f01443b5ce980/botbook/src/07-user-interface/apps/canvas.md" hreflang="en" target="_blank" rel="noopener noreferrer"><span data-i18n="app_page.cta_guide">英語のガイドを読む</span><svg class="app-external-icon" aria-hidden="true" width="16" height="16" viewbox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"></path></svg></a>
 <a class="app-btn" href="https://features.generalbots.org/apps/canvas.html" data-i18n="app_page.cta_compare">機能を比較する</a>
 </div>
 </div>
@@ -86,27 +86,60 @@
 </nav>
 <section class="app-section" id="overview">
 <div class="container">
-<div class="app-section-head"><div><h2 id="overview-title" data-i18n="apppages.canvas.example_title">測定ファイルを編集可能なチャートに変換する</h2></div></div>
+<div class="app-section-head"><div><h2 id="overview-title" data-i18n="apppages.canvas.example_title">4 つのロットの検査時間を比較</h2></div></div>
 <div class="app-overview">
-<div class="app-prose"><p data-i18n="apppages.canvas.example">研究者はチャットに、Python を使用して一連の測定値をプロットするように依頼しました。結果の SVG を Canvas で開いた後、同僚が編集を続行できるように、ラベルを調整してボードを保存します。</p>
+<div class="app-prose"><p data-i18n="apppages.canvas.example">検査室でロットごとに検査時間を記録しました。ロット B は 18 分で、C の 2 倍です。数値を棒の内側に移動し、変更したグラフをダウンロードしてみましょう。</p>
 <figure class="workflow-figure"><figcaption data-i18n="standard.figure_canvas_caption">測定データから編集可能な図面へ</figcaption><ol role="list"><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#grid"></use></svg><span data-i18n="standard.figure_canvas_0">ソース測定</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#code"></use></svg><span data-i18n="standard.figure_canvas_1">Python は SVG を生成します</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#file"></use></svg><span data-i18n="standard.figure_canvas_2">Canvas ボードを再度開いて保存します</span></li></ol></figure></div>
-<aside class="app-audience"><h3 data-i18n="apppages.canvas.audience_title">誰のためのものなのか</h3><ul><li data-i18n="apppages.canvas.audience_0">知識労働者</li><li data-i18n="apppages.canvas.audience_1">チームリーダー</li><li data-i18n="apppages.canvas.audience_2">Workspace 管理者</li></ul></aside>
+<aside class="app-audience"><h3 data-i18n="apppages.canvas.audience_title">Canvas の対象ユーザー</h3><ul><li data-i18n="apppages.canvas.audience_0">分析担当者や専門職</li><li data-i18n="apppages.canvas.audience_1">チームリーダー</li><li data-i18n="apppages.canvas.audience_2">ワークスペース管理者</li></ul></aside>
 </div>
+<section class="app-sample app-artifact" aria-labelledby="sample-title">
+  <div>
+    <h3 id="sample-title"><span data-i18n="apppages.canvas.sample_title">ラベルの位置を変更</span></h3>
+    <p><span data-i18n="apppages.canvas.sample_note">SVG には選んだ位置が反映されます。CSV には元の測定値が入っています。</span></p>
+    <label class="app-sample-control" hidden><input type="checkbox" data-labels-inside> <span data-i18n="apppages.canvas.sample_inside">棒の内側に数値を表示</span></label>
+    <div class="app-actions">
+      <a class="app-btn app-btn--primary" href="/examples/review-times.svg" download="review-times.svg" data-save-chart><span data-i18n="apppages.canvas.sample_svg">SVG をダウンロード</span></a>
+      <a class="app-btn" href="/examples/review-times.csv" download><span data-i18n="apppages.canvas.sample_csv">CSV をダウンロード</span></a>
+    </div>
+  </div>
+  <figure class="app-measurements">
+    <div aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="360" height="168" viewbox="0 0 360 168">
+  <rect x="0" y="0" width="360" height="168" fill="#211638" stroke="#211638" stroke-width="1"></rect>
+  <line x1="20" x2="340" y1="46" y2="46" stroke="#43355f" stroke-width="1"></line>
+  <line x1="20" x2="340" y1="76" y2="76" stroke="#43355f" stroke-width="1"></line>
+  <line x1="20" x2="340" y1="106" y2="106" stroke="#43355f" stroke-width="1"></line>
+  <line x1="20" x2="340" y1="136" y2="136" stroke="#ae9aca" stroke-width="1"></line>
+  <rect x="34" y="64" width="52" height="72" fill="#76dec8" stroke="#76dec8" stroke-width="1"></rect>
+  <rect x="114" y="28" width="52" height="108" fill="#c497ff" stroke="#c497ff" stroke-width="1"></rect>
+  <rect x="194" y="82" width="52" height="54" fill="#ffb463" stroke="#ffb463" stroke-width="1"></rect>
+  <rect x="274" y="46" width="52" height="90" fill="#7bbcff" stroke="#7bbcff" stroke-width="1"></rect>
+  <text x="50" y="56" fill="#ffffff" font-size="17" font-family="sans-serif">12</text>
+  <text x="130" y="20" fill="#ffffff" font-size="17" font-family="sans-serif">18</text>
+  <text x="215" y="74" fill="#ffffff" font-size="17" font-family="sans-serif">9</text>
+  <text x="290" y="38" fill="#ffffff" font-size="17" font-family="sans-serif">15</text>
+  <text x="54" y="156" fill="#ece4ff" font-size="16" font-family="sans-serif">A</text>
+  <text x="134" y="156" fill="#ece4ff" font-size="16" font-family="sans-serif">B</text>
+  <text x="214" y="156" fill="#ece4ff" font-size="16" font-family="sans-serif">C</text>
+  <text x="294" y="156" fill="#ece4ff" font-size="16" font-family="sans-serif">D</text>
+</svg></div>
+    <figcaption><span data-i18n="apppages.canvas.sample_caption">ロット A、B、C、D の検査時間は順に 12 分、18 分、9 分、15 分です。</span></figcaption>
+  </figure>
+</section>
 </div>
 </section>
 <section class="app-section app-section--alt" id="interface" aria-labelledby="interface-title">
 <div class="container app-ui-grid">
 <div><h2 id="interface-title" data-i18n="app_page.interface">インターフェースガイド</h2>
-<ol class="app-ui-hints"><li><b aria-hidden="true">1</b><div><strong><span data-i18n="apppages.canvas.control_0">選択</span></strong><p><span data-i18n="apppages.canvas.control_hint_0">サポートされている SVG 図形またはテキスト ラベルをインポート後に個別に移動します。</span></p></div></li><li><b aria-hidden="true">2</b><div><strong><span data-i18n="apppages.canvas.control_1">保存 (.draw)</span></strong><p><span data-i18n="apppages.canvas.control_hint_1">ボードをネイティブ形式のままにして、ジオメトリとスタイルを再度編集できるようにします。</span></p></div></li></ol></div>
+<ol class="app-ui-hints"><li><b aria-hidden="true">1</b><div><strong><span data-i18n="apppages.canvas.control_0">選択</span></strong><p><span data-i18n="apppages.canvas.control_hint_0">SVG ファイルを Canvas にインポートし、ラベルを選択します。Chat から直接開いた図は背景になり、別のレイヤーに注釈を書く形式になることがあります。</span></p></div></li><li><b aria-hidden="true">2</b><div><strong><span data-i18n="apppages.canvas.control_1">保存 (.draw)</span></strong><p><span data-i18n="apppages.canvas.control_hint_1">ボードを .draw 形式で保存すると、開き直した後も配置や文字、色を編集できます。</span></p></div></li></ol></div>
 <figure class="app-ui-plate"><svg viewbox="0 0 320 180" role="img" aria-labelledby="ui-caption"><use href="/img/standard/app-interfaces.svg#canvas"></use></svg>
 <figcaption id="ui-caption"><span>Canvas</span><span data-i18n="standard.ui_diagram">インターフェース図</span></figcaption></figure>
 </div></section>
 <section class="app-section" id="with-chat" aria-labelledby="chat-guide-title"><div class="container app-chat-grid">
-<div><h2 id="chat-guide-title" data-i18n="app_page.with_chat">チャットで作業する</h2><p class="app-chat-result"><span data-i18n="apppages.canvas.chat_result">Driveから生成されたSVGを開きます。単純な形状を編集可能な要素にすることができます。フィルターまたはグラデーションに依存するアートワークは、注釈を付けることができる背景として保持されます。</span></p>
-<div class="app-chat-links"><a href="/intl/ja/technical/#agent-workspace" data-i18n="standard.agent_explained">エージェントワークスペースの仕組み</a><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botui/ui/suite/canvas/modules/06_svg_import.js" data-i18n="standard.source">ソースコード</a></div></div>
+<div><h2 id="chat-guide-title" data-i18n="app_page.with_chat">チャットで作業する</h2><p class="app-chat-result"><span data-i18n="apppages.canvas.chat_result">Chat のメッセージに CSV を添付します。Drive に保存された SVG を Canvas にインポートします。フィルターやグラデーション、座標変換があると、図全体が背景になる場合があります。</span></p>
+<div class="app-chat-links"><a href="/intl/ja/technical/#agent-workspace" data-i18n="standard.agent_explained">エージェントワークスペースの仕組み</a><a href="https://github.com/generalbots/generalbots/blob/4836f842276096a37fc4d1a2fc4f01443b5ce980/botui/ui/suite/canvas/modules/06_svg_import.js" data-i18n="standard.source">ソースコード</a></div></div>
 <figure class="app-prompt">
   <figcaption data-i18n="standard.example_request">リクエスト例</figcaption>
-  <blockquote><span data-i18n="apppages.canvas.chat_prompt">Python を使用して、これらの測定値を SVG 円、線、テキストとしてプロットします。 Canvas のチャートを保存します。</span></blockquote>
+  <blockquote><span data-i18n="apppages.canvas.chat_prompt">Python で review-times.csv を読み込み、ロットごとの検査時間を分単位で表示する棒グラフを作成してください。長方形、線、文字だけを使い、座標変換やグラデーションを使わずに output/review-times.svg として保存してください。</span></blockquote>
   <div class="app-copy-row" hidden>
     <button type="button" class="app-btn" data-copy-prompt>
       <svg width="17" height="17" viewbox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -129,14 +162,14 @@
 </div>
 <p class="app-empty-filter" id="capabilityEmpty" hidden data-i18n="app_page.no_matches">このフィルターに一致する機能はありません。</p>
 <div class="app-capability-groups">
-<section class="app-cap-group" data-cap-group aria-labelledby="cap-core"><header><h3 id="cap-core" data-i18n="app_page.group_core">コアワークスペース</h3><span class="app-count">19</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_select">選択</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_pen">ペン</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_rectangle">長方形</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_ellipse">楕円</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_line">ライン</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_arrow">矢印</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_text">テキスト</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_eraser">消しゴム</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_add-layer">レイヤーの追加</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_delete-layer">レイヤーの削除</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_reorder">再注文</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_visibility">可視性</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_lock">ロック</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_rename">名前の変更</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_pdf">PDF</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_json">JSON</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_real-time">リアルタイム</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_cursor-view">Cursorビュー</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_history">歴史</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-collab"><header><h3 id="cap-collab" data-i18n="app_page.group_collab">コラボレーションとワークフロー</h3><span class="app-count">1</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_presence">存在感</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-interop"><header><h3 id="cap-interop" data-i18n="app_page.group_interop">インポート、エクスポート、相互運用性</h3><span class="app-count">3</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_png">PNG</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_svg">SVG</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_round-trip-and-svg-import">ラウンドトリップとSVGインポート</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-governance"><header><h3 id="cap-governance" data-i18n="app_page.group_governance">ガバナンスと管理</h3><span class="app-count">1</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_permissions">権限</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article></div></section>
+<section class="app-cap-group" data-cap-group aria-labelledby="cap-core"><header><h3 id="cap-core" data-i18n="app_page.group_core">コアワークスペース</h3><span class="app-count">19</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_select">選択</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_pen">ペン</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_rectangle">長方形</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_ellipse">楕円</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_line">直線</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_arrow">矢印</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_text">テキスト</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_eraser">消しゴム</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_add-layer">レイヤーの追加</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_delete-layer">レイヤーの削除</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_reorder">レイヤーの並べ替え</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_visibility">表示と非表示</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_lock">ロック</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_rename">名前の変更</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_pdf">PDF</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_json">JSON</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_real-time">リアルタイム共同編集</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_cursor-view">他の参加者のカーソル</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_history">編集履歴</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-collab"><header><h3 id="cap-collab" data-i18n="app_page.group_collab">コラボレーションとワークフロー</h3><span class="app-count">1</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_presence">作業中の参加者</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-interop"><header><h3 id="cap-interop" data-i18n="app_page.group_interop">インポート、エクスポート、相互運用性</h3><span class="app-count">3</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_png">PNG</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_svg">SVG</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_round-trip-and-svg-import">.draw ボードの再編集と SVG の読み込み</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-governance"><header><h3 id="cap-governance" data-i18n="app_page.group_governance">ガバナンスと管理</h3><span class="app-count">1</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_permissions">権限</span><span class="app-state" data-i18n="app_page.state_shipped">利用可能</span></h4></article></div></section>
 </div>
 </div>
 </section>
 <section class="app-section" id="settings">
 <div class="container">
 <div class="app-section-head"><div><h2 id="settings-title" data-i18n="apppages.canvas.settings_title">利用前の確認事項</h2></div></div>
-<div class="app-prose"><p data-i18n="apppages.canvas.setup">Canvas プレビューを有効にします。 Python でファイルを生成するには、Agent (VM) とプロビジョニングされたワークスペースも必要です。</p></div>
+<div class="app-prose"><p data-i18n="apppages.canvas.setup">Canvas を使うには Preview モードを有効にします。この例はエージェントなしで試せます。Chat で Python を使う場合は Agent (VM) を有効にし、作業環境を設定します。</p></div>
 </div>
 </section>
 <section class="app-section app-section--alt" id="compare">
@@ -172,5 +205,6 @@
 <script defer src="/lite/vendor/htmx.min.js"></script>
 <script defer src="/js/site.min.js?v=11"></script>
 <script defer src="/js/app-page.js?v=3"></script>
+<script defer src="/js/agent-example.js"></script>
 </body>
 </html>

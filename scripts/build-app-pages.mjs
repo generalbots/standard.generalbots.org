@@ -258,6 +258,7 @@ function page(app) {
     const field = add(`${key}.${slot}`, value);
     return `<span data-i18n="${field}">${esc(value)}</span>`;
   };
+  const exampleScript = { sheet: 'sheet-example', canvas: 'agent-example', vibe: 'agent-example' }[app.id];
   const photo = copy.examplePhoto;
   const examplePhoto = photo ? `<figure class="app-documentary-photo">
     <img src="${esc(photo.image)}" width="1024" height="683" alt="${esc(photo.alt)}" data-i18n-attr="alt:${add(`${key}.example_photo_alt`, photo.alt)}" loading="lazy" decoding="async">
@@ -415,7 +416,9 @@ ${groupOrder.map((g) => {
   const gk = meta ? add(`${key}.group_${g}`, meta.title) : GROUP[g][0];
   const gt = meta ? meta.title : GROUP[g][1];
   return `<section class="app-cap-group" data-cap-group aria-labelledby="cap-${g}"><header><h3 id="cap-${g}" data-i18n="${gk}">${esc(gt)}</h3><span class="app-count">${esc(String(groups[g].length))}</span></header><div class="app-cap-list" role="list">${groups[g].map((f, i) => {
-  const nk = add(`${key}.feature_${slug(f.name)}`, f.name);
+  // Keep catalog keys stable when a guide clarifies an action from the registry.
+  const feature = slug(f.name);
+  const nk = add(`${key}.feature_${feature}`, copy.capabilityLabels?.[feature] ?? f.name);
   return `<article class="app-cap" role="listitem" data-capability><h4><span data-i18n="${nk}">${esc(EN[nk])}</span><span class="app-state${f.status === 'partial' ? ' app-state--partial' : ''}" data-i18n="app_page.state_${f.status}">${esc(EN[`app_page.state_${f.status}`])}</span></h4></article>`;
 }).join('')}</div></section>`;
 }).join('')}
@@ -464,7 +467,7 @@ ${groupOrder.map((g) => {
 <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
 <script defer src="/lite/vendor/htmx.min.js"></script>
 <script defer src="/js/site.min.js?v=11"></script>
-<script defer src="/js/app-page.js?v=3"></script>${app.id === 'sheet' ? '\n<script defer src="/js/sheet-example.js"></script>' : ''}
+<script defer src="/js/app-page.js?v=3"></script>${exampleScript ? `\n<script defer src="/js/${exampleScript}.js"></script>` : ''}
 </body>
 </html>
 `;

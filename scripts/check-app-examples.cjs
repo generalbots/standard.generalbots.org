@@ -1,5 +1,6 @@
 // Run against a local preview with Chromium and Playwright installed.
 const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
 const { chromium } = require('playwright');
 const apps = Object.keys(require('../data/app-guide-copy.json'));
 const origin = process.env.STANDARD_PREVIEW_URL || 'http://127.0.0.1:3000';
@@ -57,11 +58,49 @@ async function check() {
         assert.ok(await message.isVisible());
         assert.equal(await message.textContent(), strings['apppages.tasks.sample_' + status]);
       }
+
+      await page.goto(origin + prefix + 'canvas/', { waitUntil: 'domcontentloaded' });
+      const toggle = page.locator('[data-labels-inside]');
+      const save = page.locator('[data-save-chart]');
+      assert.equal(await save.getAttribute('href'), '/examples/review-times.svg');
+      await toggle.check();
+      const [download] = await Promise.all([page.waitForEvent('download'), save.click()]);
+      assert.equal(download.suggestedFilename(), 'review-times.svg');
+      const chart = await page.evaluate(xml => {
+        const svg = new DOMParser().parseFromString(xml, 'image/svg+xml');
+        return {
+          name: svg.documentElement.localName,
+          values: [...svg.querySelectorAll('text')].map(node => node.textContent),
+          positions: [...svg.querySelectorAll('text')].slice(0, 4).map(node => Number(node.getAttribute('y'))),
+          transforms: svg.querySelectorAll('[transform], linearGradient, radialGradient').length
+        };
+      }, readFileSync(await download.path(), 'utf8'));
+      assert.deepEqual(chart, {
+        name: 'svg', values: ['12', '18', '9', '15', 'A', 'B', 'C', 'D'],
+        positions: [86, 50, 104, 68], transforms: 0
+      });
+      await toggle.uncheck();
+      assert.equal(await save.getAttribute('href'), '/examples/review-times.svg');
+
+      await page.goto(origin + prefix + 'vibe/', { waitUntil: 'domcontentloaded' });
+      const invoice = page.locator('[data-invoices]');
+      const balance = page.locator('.app-artifact output');
+      assert.equal(await invoice.inputValue(), 'A-102');
+      const money = new Intl.NumberFormat(lang, {
+        style: 'currency', currency: 'USD', currencyDisplay: 'code', minimumFractionDigits: 0
+      });
+      for (const [number, billed, received] of [['A-101', 1250, 1250], ['A-102', 850, 800], ['A-103', 600, 600]]) {
+        await invoice.selectOption(number);
+        assert.equal(await balance.textContent(), money.format(billed - received));
+        assert.equal(await page.locator('[data-amount="paid"]').textContent(), money.format(received));
+        assert.equal(Number(await page.locator('[data-invoice-bar="paid"]').getAttribute('width')), 360 * received / billed);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), lang + ' overflows');
+      }
     }
   } finally {
     await browser.close();
   }
-  console.log('Verified copying, manual selection, budget calculations and inventory decisions in all ten languages.');
+  console.log('Verified copying, manual selection, budgets, inventory, SVG downloads and invoice balances in all ten languages.');
 }
 
 check().catch(error => { console.error(error); process.exitCode = 1; });

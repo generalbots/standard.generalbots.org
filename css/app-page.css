@@ -1153,3 +1153,41 @@ html[data-theme="system"] .app-page { color-scheme: light dark; }
 @media (max-width: 860px) {
   .app-budget, .app-inventory { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* The preview uses the same chart and invoice data as the agent guide downloads. */
+.app-artifact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+}
+.app-artifact .app-actions { margin-top: 14px; }
+.app-artifact h3 { scroll-margin-top: calc(var(--gb-header-height) + 76px); }
+.app-artifact a.app-btn--primary { color: var(--id-on-accent); }
+.app-sample-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-height: 44px;
+  margin-top: 16px;
+  font-weight: 600;
+}
+.app-sample-control:has(input) { cursor: pointer; flex-wrap: nowrap; }
+.app-sample-control input { margin: 0; width: 20px; height: 20px; flex: none; accent-color: light-dark(#6937c2, #cdadff); }
+.app-sample-control select {
+  min-height: 44px;
+  padding: 8px 14px;
+  font: inherit;
+  color: var(--id-ink);
+  background: var(--id-canvas);
+  border: 1px solid var(--id-text);
+  border-radius: var(--id-radius-control);
+}
+.app-sample-control select:focus-visible { outline: 3px solid light-dark(#6937c2, #cdadff); outline-offset: 4px; }
+.app-measurements { margin: 0; }
+.app-measurements svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+.app-measurements figcaption { margin-top: 12px; color: var(--id-text); line-height: 1.55; font-size: .9rem; }
+@media (max-width: 860px) {
+  .app-artifact { grid-template-columns: minmax(0, 1fr); }
+}

@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-i18n="apppages.canvas.meta_title">Canvas에서 다이어그램 작성 및 데이터 시각화하기 | General Bots Standard</title>
-<meta name="description" content="모양, 레이블 및 레이어로 화이트보드를 만들거나 데이터에서 생성된 그림을 엽니다." data-i18n="apppages.canvas.meta_description">
+<meta name="description" content="Chat과 Python으로 측정값을 차트로 만드세요. SVG 파일을 Canvas로 가져와 막대와 레이블을 각각 옮긴 뒤 나중에 편집할 수 있도록 보드를 저장하세요." data-i18n="apppages.canvas.meta_description">
 <link rel="canonical" href="https://standard.generalbots.org/intl/ko/canvas/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" data-i18n="apppages.canvas.meta_title" content="Canvas에서 다이어그램 작성 및 데이터 시각화하기 | General Bots Standard">
-<meta property="og:description" data-i18n="apppages.canvas.meta_description" content="모양, 레이블 및 레이어로 화이트보드를 만들거나 데이터에서 생성된 그림을 엽니다.">
+<meta property="og:description" data-i18n="apppages.canvas.meta_description" content="Chat과 Python으로 측정값을 차트로 만드세요. SVG 파일을 Canvas로 가져와 막대와 레이블을 각각 옮긴 뒤 나중에 편집할 수 있도록 보드를 저장하세요.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/canvas.webp">
 <meta property="og:url" content="https://standard.generalbots.org/intl/ko/canvas/">
@@ -31,7 +31,7 @@
 
 
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Canvas", "description": "모양, 레이블 및 레이어로 화이트보드를 만들거나 데이터에서 생성된 그림을 엽니다.", "url": "https://standard.generalbots.org/intl/ko/canvas/", "isPartOf": {"@type": "WebSite", "name": "General Bots", "url": "https://standard.generalbots.org"}, "inLanguage": "ko"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Canvas", "description": "Chat과 Python으로 측정값을 차트로 만드세요. SVG 파일을 Canvas로 가져와 막대와 레이블을 각각 옮긴 뒤 나중에 편집할 수 있도록 보드를 저장하세요.", "url": "https://standard.generalbots.org/intl/ko/canvas/", "isPartOf": {"@type": "WebSite", "name": "General Bots", "url": "https://standard.generalbots.org"}, "inLanguage": "ko"}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/canvas/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/canvas/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/canvas/">
@@ -62,10 +62,10 @@
 
 </div>
 <h1 data-i18n="apps.canvas.hero_title">Canvas에서 다이어그램 작성 및 데이터 시각화하기</h1>
-<p class="app-hero-lead" data-i18n="apppages.canvas.hero_lead">모양, 레이블 및 레이어로 화이트보드를 만들거나 데이터에서 생성된 그림을 엽니다.</p>
+<p class="app-hero-lead" data-i18n="apppages.canvas.hero_lead">Chat과 Python으로 측정값을 차트로 만드세요. SVG 파일을 Canvas로 가져와 막대와 레이블을 각각 옮긴 뒤 나중에 편집할 수 있도록 보드를 저장하세요.</p>
 <div class="app-actions">
 <a class="app-btn app-btn--primary" href="/intl/ko/downloads/"><svg class="gb-download-glyph" viewbox="0 0 24 24" aria-hidden="true"><use href="/img/standard/download.svg#download"></use></svg><span data-i18n="standard.download_cta">Standard 다운로드</span></a>
-<a class="app-btn" href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botbook/src/07-user-interface/apps/canvas.md" hreflang="en" target="_blank" rel="noopener noreferrer"><span data-i18n="app_page.cta_guide">영어 가이드 읽기</span><svg class="app-external-icon" aria-hidden="true" width="16" height="16" viewbox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"></path></svg></a>
+<a class="app-btn" href="https://github.com/generalbots/generalbots/blob/4836f842276096a37fc4d1a2fc4f01443b5ce980/botbook/src/07-user-interface/apps/canvas.md" hreflang="en" target="_blank" rel="noopener noreferrer"><span data-i18n="app_page.cta_guide">영어 가이드 읽기</span><svg class="app-external-icon" aria-hidden="true" width="16" height="16" viewbox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"></path></svg></a>
 <a class="app-btn" href="https://features.generalbots.org/apps/canvas.html" data-i18n="app_page.cta_compare">기능 비교</a>
 </div>
 </div>
@@ -86,27 +86,60 @@
 </nav>
 <section class="app-section" id="overview">
 <div class="container">
-<div class="app-section-head"><div><h2 id="overview-title" data-i18n="apppages.canvas.example_title">측정 파일을 편집 가능한 차트로 변환</h2></div></div>
+<div class="app-section-head"><div><h2 id="overview-title" data-i18n="apppages.canvas.example_title">네 개 배치의 검토 시간 비교</h2></div></div>
 <div class="app-overview">
-<div class="app-prose"><p data-i18n="apppages.canvas.example">연구원이 Chat에 Python를 사용하여 일련의 측정값을 플롯하도록 요청합니다. 결과 SVG를 Canvas에서 연 후 동료가 계속 편집할 수 있도록 레이블을 조정하고 보드를 저장합니다.</p>
+<div class="app-prose"><p data-i18n="apppages.canvas.example">실험실에서 배치별 검토 시간을 기록했습니다. B 배치는 18분으로 C 배치의 두 배가 걸렸습니다. 각 값을 막대 안으로 옮긴 뒤 수정한 차트를 다운로드하세요.</p>
 <figure class="workflow-figure"><figcaption data-i18n="standard.figure_canvas_caption">측정된 데이터에서 편집 가능한 도면까지</figcaption><ol role="list"><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#grid"></use></svg><span data-i18n="standard.figure_canvas_0">소스 측정</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#code"></use></svg><span data-i18n="standard.figure_canvas_1">Python는 SVG를 생성합니다.</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#file"></use></svg><span data-i18n="standard.figure_canvas_2">Canvas 보드를 다시 열고 저장하세요.</span></li></ol></figure></div>
-<aside class="app-audience"><h3 data-i18n="apppages.canvas.audience_title">누구를 위한 것인가</h3><ul><li data-i18n="apppages.canvas.audience_0">지식 근로자</li><li data-i18n="apppages.canvas.audience_1">팀 리더</li><li data-i18n="apppages.canvas.audience_2">Workspace 관리자</li></ul></aside>
+<aside class="app-audience"><h3 data-i18n="apppages.canvas.audience_title">Canvas 주요 사용자</h3><ul><li data-i18n="apppages.canvas.audience_0">분석가와 분야별 전문가</li><li data-i18n="apppages.canvas.audience_1">팀 리더</li><li data-i18n="apppages.canvas.audience_2">작업 공간 관리자</li></ul></aside>
 </div>
+<section class="app-sample app-artifact" aria-labelledby="sample-title">
+  <div>
+    <h3 id="sample-title"><span data-i18n="apppages.canvas.sample_title">차트 레이블 편집</span></h3>
+    <p><span data-i18n="apppages.canvas.sample_note">SVG에는 선택한 레이블 위치가 반영됩니다. CSV에는 원래 측정값이 들어 있습니다.</span></p>
+    <label class="app-sample-control" hidden><input type="checkbox" data-labels-inside> <span data-i18n="apppages.canvas.sample_inside">막대 안에 값 표시</span></label>
+    <div class="app-actions">
+      <a class="app-btn app-btn--primary" href="/examples/review-times.svg" download="review-times.svg" data-save-chart><span data-i18n="apppages.canvas.sample_svg">SVG 다운로드</span></a>
+      <a class="app-btn" href="/examples/review-times.csv" download><span data-i18n="apppages.canvas.sample_csv">CSV 다운로드</span></a>
+    </div>
+  </div>
+  <figure class="app-measurements">
+    <div aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="360" height="168" viewbox="0 0 360 168">
+  <rect x="0" y="0" width="360" height="168" fill="#211638" stroke="#211638" stroke-width="1"></rect>
+  <line x1="20" x2="340" y1="46" y2="46" stroke="#43355f" stroke-width="1"></line>
+  <line x1="20" x2="340" y1="76" y2="76" stroke="#43355f" stroke-width="1"></line>
+  <line x1="20" x2="340" y1="106" y2="106" stroke="#43355f" stroke-width="1"></line>
+  <line x1="20" x2="340" y1="136" y2="136" stroke="#ae9aca" stroke-width="1"></line>
+  <rect x="34" y="64" width="52" height="72" fill="#76dec8" stroke="#76dec8" stroke-width="1"></rect>
+  <rect x="114" y="28" width="52" height="108" fill="#c497ff" stroke="#c497ff" stroke-width="1"></rect>
+  <rect x="194" y="82" width="52" height="54" fill="#ffb463" stroke="#ffb463" stroke-width="1"></rect>
+  <rect x="274" y="46" width="52" height="90" fill="#7bbcff" stroke="#7bbcff" stroke-width="1"></rect>
+  <text x="50" y="56" fill="#ffffff" font-size="17" font-family="sans-serif">12</text>
+  <text x="130" y="20" fill="#ffffff" font-size="17" font-family="sans-serif">18</text>
+  <text x="215" y="74" fill="#ffffff" font-size="17" font-family="sans-serif">9</text>
+  <text x="290" y="38" fill="#ffffff" font-size="17" font-family="sans-serif">15</text>
+  <text x="54" y="156" fill="#ece4ff" font-size="16" font-family="sans-serif">A</text>
+  <text x="134" y="156" fill="#ece4ff" font-size="16" font-family="sans-serif">B</text>
+  <text x="214" y="156" fill="#ece4ff" font-size="16" font-family="sans-serif">C</text>
+  <text x="294" y="156" fill="#ece4ff" font-size="16" font-family="sans-serif">D</text>
+</svg></div>
+    <figcaption><span data-i18n="apppages.canvas.sample_caption">A, B, C, D 배치의 검토 시간은 각각 12분, 18분, 9분, 15분입니다.</span></figcaption>
+  </figure>
+</section>
 </div>
 </section>
 <section class="app-section app-section--alt" id="interface" aria-labelledby="interface-title">
 <div class="container app-ui-grid">
 <div><h2 id="interface-title" data-i18n="app_page.interface">인터페이스 가이드</h2>
-<ol class="app-ui-hints"><li><b aria-hidden="true">1</b><div><strong><span data-i18n="apppages.canvas.control_0">선택하다</span></strong><p><span data-i18n="apppages.canvas.control_hint_0">가져온 후 지원되는 SVG 모양 또는 텍스트 레이블을 독립적으로 이동합니다.</span></p></div></li><li><b aria-hidden="true">2</b><div><strong><span data-i18n="apppages.canvas.control_1">저장(.draw)</span></strong><p><span data-i18n="apppages.canvas.control_hint_1">편집을 위해 보드의 형상과 스타일을 다시 열 수 있도록 보드를 기본 형식으로 유지합니다.</span></p></div></li></ol></div>
+<ol class="app-ui-hints"><li><b aria-hidden="true">1</b><div><strong><span data-i18n="apppages.canvas.control_0">선택</span></strong><p><span data-i18n="apppages.canvas.control_hint_0">SVG 파일을 Canvas로 가져온 다음 레이블을 선택하세요. Chat에서 직접 연 그림은 배경으로 표시되고 주석은 별도 레이어에 추가될 수 있습니다.</span></p></div></li><li><b aria-hidden="true">2</b><div><strong><span data-i18n="apppages.canvas.control_1">저장(.draw)</span></strong><p><span data-i18n="apppages.canvas.control_hint_1">보드를 다시 열었을 때 위치와 텍스트, 색상을 편집하려면 .draw 형식으로 저장하세요.</span></p></div></li></ol></div>
 <figure class="app-ui-plate"><svg viewbox="0 0 320 180" role="img" aria-labelledby="ui-caption"><use href="/img/standard/app-interfaces.svg#canvas"></use></svg>
 <figcaption id="ui-caption"><span>Canvas</span><span data-i18n="standard.ui_diagram">인터페이스 다이어그램</span></figcaption></figure>
 </div></section>
 <section class="app-section" id="with-chat" aria-labelledby="chat-guide-title"><div class="container app-chat-grid">
-<div><h2 id="chat-guide-title" data-i18n="app_page.with_chat">채팅으로 작업하기</h2><p class="app-chat-result"><span data-i18n="apppages.canvas.chat_result">Drive에서 생성된 SVG을 엽니다. 단순한 모양은 편집 가능한 요소가 될 수 있습니다. 필터나 그라디언트를 사용하는 아트웍은 주석을 달 수 있는 배경으로 유지됩니다.</span></p>
-<div class="app-chat-links"><a href="/intl/ko/technical/#agent-workspace" data-i18n="standard.agent_explained">상담원 작업 영역 작동 방식</a><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botui/ui/suite/canvas/modules/06_svg_import.js" data-i18n="standard.source">소스 코드</a></div></div>
+<div><h2 id="chat-guide-title" data-i18n="app_page.with_chat">채팅으로 작업하기</h2><p class="app-chat-result"><span data-i18n="apppages.canvas.chat_result">Chat 메시지에 CSV 파일을 첨부하세요. Drive에 저장된 SVG를 Canvas로 가져오세요. 필터나 그라데이션, 변환이 있으면 그림 전체가 하나의 배경으로 처리될 수 있습니다.</span></p>
+<div class="app-chat-links"><a href="/intl/ko/technical/#agent-workspace" data-i18n="standard.agent_explained">상담원 작업 영역 작동 방식</a><a href="https://github.com/generalbots/generalbots/blob/4836f842276096a37fc4d1a2fc4f01443b5ce980/botui/ui/suite/canvas/modules/06_svg_import.js" data-i18n="standard.source">소스 코드</a></div></div>
 <figure class="app-prompt">
   <figcaption data-i18n="standard.example_request">예시 요청</figcaption>
-  <blockquote><span data-i18n="apppages.canvas.chat_prompt">Python를 사용하여 이러한 측정값을 SVG 원, 선 및 텍스트로 표시합니다. Canvas에 대한 차트를 저장합니다.</span></blockquote>
+  <blockquote><span data-i18n="apppages.canvas.chat_prompt">Python으로 review-times.csv를 읽고 배치별로 막대를 하나씩 그려 줘. 시간을 분 단위로 표시해 줘. 변환이나 그라데이션 없이 사각형과 선, 텍스트만 사용해서 output/review-times.svg 파일로 저장해 줘.</span></blockquote>
   <div class="app-copy-row" hidden>
     <button type="button" class="app-btn" data-copy-prompt>
       <svg width="17" height="17" viewbox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -129,14 +162,14 @@
 </div>
 <p class="app-empty-filter" id="capabilityEmpty" hidden data-i18n="app_page.no_matches">이 필터와 일치하는 기능이 없습니다.</p>
 <div class="app-capability-groups">
-<section class="app-cap-group" data-cap-group aria-labelledby="cap-core"><header><h3 id="cap-core" data-i18n="app_page.group_core">핵심 작업공간</h3><span class="app-count">19</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_select">선택</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_pen">펜</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_rectangle">직사각형</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_ellipse">타원</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_line">라인</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_arrow">화살표</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_text">텍스트</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_eraser">지우개</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_add-layer">레이어 추가</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_delete-layer">레이어 삭제</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_reorder">재정렬</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_visibility">가시성</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_lock">잠금</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_rename">이름 바꾸기</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_pdf">PDF</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_json">JSON</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_real-time">실시간</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_cursor-view">Cursor 보기</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_history">역사</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-collab"><header><h3 id="cap-collab" data-i18n="app_page.group_collab">협업 및 워크플로우</h3><span class="app-count">1</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_presence">존재</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-interop"><header><h3 id="cap-interop" data-i18n="app_page.group_interop">가져오기, 내보내기 및 상호 운용성</h3><span class="app-count">3</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_png">PNG</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_svg">SVG</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_round-trip-and-svg-import">왕복 및 SVG 가져오기</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-governance"><header><h3 id="cap-governance" data-i18n="app_page.group_governance">거버넌스 및 통제</h3><span class="app-count">1</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_permissions">권한</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article></div></section>
+<section class="app-cap-group" data-cap-group aria-labelledby="cap-core"><header><h3 id="cap-core" data-i18n="app_page.group_core">핵심 작업공간</h3><span class="app-count">19</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_select">선택</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_pen">펜</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_rectangle">직사각형</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_ellipse">타원</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_line">직선</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_arrow">화살표</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_text">텍스트</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_eraser">지우개</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_add-layer">레이어 추가</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_delete-layer">레이어 삭제</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_reorder">레이어 순서 변경</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_visibility">표시 여부</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_lock">잠금</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_rename">이름 바꾸기</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_pdf">PDF</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_json">JSON</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_real-time">실시간 공동 작업</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_cursor-view">다른 참여자의 커서</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_history">편집 기록</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-collab"><header><h3 id="cap-collab" data-i18n="app_page.group_collab">협업 및 워크플로우</h3><span class="app-count">1</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_presence">현재 참여자</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-interop"><header><h3 id="cap-interop" data-i18n="app_page.group_interop">가져오기, 내보내기 및 상호 운용성</h3><span class="app-count">3</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_png">PNG</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_svg">SVG</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_round-trip-and-svg-import">.draw 보드 다시 열기 및 SVG 가져오기</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-governance"><header><h3 id="cap-governance" data-i18n="app_page.group_governance">거버넌스 및 통제</h3><span class="app-count">1</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.canvas.feature_permissions">권한</span><span class="app-state" data-i18n="app_page.state_shipped">가능</span></h4></article></div></section>
 </div>
 </div>
 </section>
 <section class="app-section" id="settings">
 <div class="container">
 <div class="app-section-head"><div><h2 id="settings-title" data-i18n="apppages.canvas.settings_title">시작하기 전에</h2></div></div>
-<div class="app-prose"><p data-i18n="apppages.canvas.setup">Canvas 미리보기를 활성화하세요. Python로 파일을 생성하려면 Agent (VM) 및 프로비저닝된 작업 공간도 필요합니다.</p></div>
+<div class="app-prose"><p data-i18n="apppages.canvas.setup">Canvas를 사용하려면 Preview를 켜세요. 이 페이지의 예제는 에이전트 없이 작동합니다. Chat에서 Python으로 새 차트를 만들려면 Agent (VM)를 켜고 작업 공간을 설정하세요.</p></div>
 </div>
 </section>
 <section class="app-section app-section--alt" id="compare">
@@ -172,5 +205,6 @@
 <script defer src="/lite/vendor/htmx.min.js"></script>
 <script defer src="/js/site.min.js?v=11"></script>
 <script defer src="/js/app-page.js?v=3"></script>
+<script defer src="/js/agent-example.js"></script>
 </body>
 </html>

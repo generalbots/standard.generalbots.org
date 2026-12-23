@@ -481,52 +481,89 @@
   },
   "canvas": {
     "title": "Canvas for editable diagrams and data drawings",
-    "lead": "Build a whiteboard from shapes, labels and layers, or open a drawing generated from your data.",
-    "exampleTitle": "Turn a measurement file into an editable chart",
-    "example": "A researcher asks Chat to plot a set of measurements with Python. After opening the resulting SVG in Canvas, she adjusts a label and saves the board so her colleague can continue editing.",
-    "setup": "Enable the Canvas preview. Generating the file with Python also requires Agent (VM) and a provisioned workspace.",
+    "lead": "Turn measurements into a chart with Chat and Python. Import the SVG into Canvas to move individual bars and labels, then save an editable board.",
+    "exampleTitle": "Compare review times for four batches",
+    "example": "A lab recorded how long each batch took to review. Batch B took 18 minutes, twice as long as C. Move the values inside the bars and download the revised drawing.",
+    "setup": "Enable Preview for Canvas. The sample opens without an agent. To generate a new chart with Python in Chat, enable Agent (VM) and configure a workspace.",
     "photoAlt": "A data scientist works on a drawing tablet beside a second display of reference plots.",
     "hints": [
       [
         "Select",
-        "Move a supported SVG shape or text label independently after import."
+        "Import the SVG file into Canvas and select a label. A drawing sent directly from Chat can appear as a background with a separate layer for annotations."
       ],
       [
         "Save (.draw)",
-        "Keep the board in its native format so its geometry and styling reopen for editing."
+        "Save as .draw to keep the positions, text and colors editable when you reopen the board."
       ]
     ],
-    "prompt": "Use Python to plot these measurements as SVG circles, lines and text. Save the chart for Canvas.",
-    "result": "Open the generated SVG from Drive. Simple shapes can become editable elements. Artwork that relies on filters or gradients is kept as a background you can annotate.",
+    "prompt": "Use Python to read review-times.csv. Draw one bar per batch with its time in minutes. Save the chart as output/review-times.svg using only rectangles, lines and text, without transforms or gradients.",
+    "result": "Attach the CSV to your message. Import the SVG from Drive into Canvas. Filters, gradients and transforms can make the entire image a single background.",
     "source": "botui/ui/suite/canvas/modules/06_svg_import.js",
     "photoSize": [
       1152,
       768
-    ]
+    ],
+    "sourceRevision": "4836f842276096a37fc4d1a2fc4f01443b5ce980",
+    "sample": {
+      "title": "Edit the chart labels",
+      "note": "The SVG download keeps your label positions. The CSV contains the original measurements.",
+      "inside": "Place values inside the bars",
+      "svg": "Download SVG",
+      "csv": "Download CSV",
+      "caption": "Review time in minutes for batches A, B, C and D is 12, 18, 9 and 15 respectively."
+    },
+    "capabilityLabels": {
+      "real-time": "Real-time collaboration",
+      "history": "Edit history",
+      "cursor-view": "Collaborator cursors",
+      "presence": "Active collaborators",
+      "round-trip-and-svg-import": "Reopen .draw boards and import SVG"
+    }
   },
   "vibe": {
     "title": "Build and revise applications in Vibe",
-    "lead": "Describe a change to a project, follow the agent run and edit the resulting files in the workspace.",
-    "exampleTitle": "Build a billing exception report",
-    "example": "Finance supplies a sample invoice export and the rules for flagging a discrepancy. In a Vibe project, an engineer asks the agent to build a review screen. Finance checks the flagged rows against the source export before the team connects a live service.",
-    "setup": "Enable Preview mode and Agent (VM), select the intended project and confirm that your account can change its files.",
-    "photoAlt": "Two developers review application code beside a preview of an invoice report.",
+    "lead": "Build an app from a project request in Chat. Follow the agent in Vibe, inspect the files it changes and test the result before deployment.",
+    "exampleTitle": "Check an invoice report against the source file",
+    "example": "The finance team needs to find unpaid balances. Invoice A-102 shows 850 USD invoiced and 800 USD received. Use the 50 USD difference to test the app before connecting live data.",
+    "setup": "Select the Vibe project in Chat, enable Agent (VM) and check your access to the project files. If prompted, review the request and approve it to start the run.",
+    "photoAlt": "A developer points out a highlighted invoice beside the code for a report while a colleague reviews it.",
     "hints": [
       [
         "Run Dock",
-        "Follow the project run and inspect its reported result."
+        "Use Review changes to compare files and Output to check the run log."
       ],
       [
-        "Editor",
-        "Open the generated project files and revise the implementation before publishing."
+        "Run project",
+        "Test the app with the sample CSV. Deploy is a separate action that requires confirmation."
       ]
     ],
-    "prompt": "Build a billing review app in this project that flags discrepancies in my sample invoice export.",
-    "result": "Select the project in Chat and enable Agent (VM). Vibe runs the change in the project workspace. Review its files and output before connecting the app to live billing data.",
+    "prompt": "In this project, build a read-only report from invoice-review.csv. Subtract received from invoiced for each invoice. Highlight unpaid balances and show the invoice number and currency.",
+    "result": "Attach the CSV to the project request. Follow the run in Vibe and check the report against the three sample invoices. Recording payments is a separate action in Billing.",
     "source": "botserver/src/core/bot/pipeline/vibe_route.rs",
     "photoSize": [
-      1400,
-      700
-    ]
+      1152,
+      768
+    ],
+    "sourceRevision": "4836f842276096a37fc4d1a2fc4f01443b5ce980",
+    "sample": {
+      "title": "Check the outstanding balance",
+      "note": "Choose a sample invoice. The balance is the invoiced amount minus the amount received. This example uses a local copy of the CSV.",
+      "invoice": "Invoice",
+      "csv": "Download invoice CSV",
+      "billed": "Invoiced",
+      "paid": "Received",
+      "balance": "Balance due"
+    },
+    "capabilityLabels": {
+      "chat-driven-development": "Development through Chat",
+      "canvas-task-nodes": "Task nodes on the project canvas",
+      "clear-canvas": "Clear all task nodes",
+      "database-tool": "Database relationship diagram",
+      "code-editor": "Monaco code editor",
+      "terminal": "Embedded terminal",
+      "publish": "Deploy project",
+      "publishing": "Send project files to Forgejo",
+      "vm-hosting": "Project hosting with Incus"
+    }
   }
 }
