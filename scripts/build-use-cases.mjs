@@ -259,8 +259,8 @@ function caseContent(entry) {
         </div>
       </div>
     </section>
-    <section class="st-section st-container st-case-content" id="workflow" aria-labelledby="workflow-title">
-      <div>
+    <section class="st-section st-container st-case-content" aria-labelledby="workflow-title">
+      <div id="workflow">
         <h2 id="workflow-title" data-i18n="standard.case_how">How the workflow works</h2>
         ${figure(entry.id)}
         <ol class="st-case-steps">

@@ -23,6 +23,11 @@ def check():
     localized_alts = {}
     indexed = set()
     errors = []
+    for catalog in (ROOT / 'lang').rglob('*.json'):
+        # Duplicated zero-width spaces in imported translations break phrase searches.
+        for key, value in json.loads(catalog.read_text()).items():
+            if isinstance(value, str) and '\u200b\u200b' in value:
+                errors.append(f'{catalog.relative_to(ROOT)} has repeated zero-width spaces in {key}')
     files = sorted(ROOT.rglob('index.html')) + [ROOT / '404.html', *ROOT.glob('partials/*.html')]
     for file in files:
         route = '/' + file.relative_to(ROOT).as_posix().removesuffix('index.html')
