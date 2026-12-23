@@ -8,7 +8,10 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // The production proxy marks stylesheets immutable for a year.
-const appStyleVersion = createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'css/app-page.css'))).digest('hex').slice(0, 12);
+function assetVersion(file) {
+  return createHash('sha256').update(fs.readFileSync(path.join(ROOT, file))).digest('hex').slice(0, 12);
+}
+const appStyleVersion = assetVersion('css/app-page.css');
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-pages.json'), 'utf8'));
 const CATALOG = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-catalog.json'), 'utf8'));
 const guideCopy = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-guide-copy.json'), 'utf8'));
@@ -262,7 +265,12 @@ function page(app) {
     const field = add(`${key}.${slot}`, value);
     return `<span data-i18n="${field}">${esc(value)}</span>`;
   };
-  const exampleScript = { sheet: 'sheet-example', canvas: 'agent-example', vibe: 'agent-example', products: 'sales-example', crm: 'sales-example' }[app.id];
+  const exampleScript = {
+    calendar: 'calendar-example', sheet: 'sheet-example',
+    canvas: 'agent-example', vibe: 'agent-example',
+    products: 'sales-example', crm: 'sales-example'
+  }[app.id];
+  const scriptPath = exampleScript && `js/${exampleScript}.js`;
   const photo = copy.examplePhoto;
   const examplePhoto = photo ? `<figure class="app-documentary-photo">
     <img src="${esc(photo.image)}" width="1024" height="683" alt="${esc(photo.alt)}" data-i18n-attr="alt:${add(`${key}.example_photo_alt`, photo.alt)}" loading="lazy" decoding="async">${photo.source ? `
@@ -471,7 +479,7 @@ ${groupOrder.map((g) => {
 <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
 <script defer src="/lite/vendor/htmx.min.js"></script>
 <script defer src="/js/site.min.js?v=11"></script>
-<script defer src="/js/app-page.js?v=3"></script>${exampleScript ? `\n<script defer src="/js/${exampleScript}.js"></script>` : ''}
+<script defer src="/js/app-page.js?v=3"></script>${scriptPath ? `\n<script defer src="/${scriptPath}?v=${assetVersion(scriptPath)}"></script>` : ''}
 </body>
 </html>
 `;

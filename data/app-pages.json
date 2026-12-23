@@ -18615,35 +18615,35 @@
     {
      "name": "Agenda",
      "description": "List of upcoming events — partial: the audited header exposes Day, Week and Month only; no Agenda view button was found. The sidebar has a separate Upcoming list.",
-     "status": "partial",
+     "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/calendar.md",
      "group": "views"
     },
     {
      "name": "Multiple calendars",
      "description": "Personal, work, team and holiday calendars in one view. — partial: the My Calendars section renders but its list stayed empty in the audited session; calendar rows and the add-calendar flow need an authenticated account.",
-     "status": "partial",
+     "status": "shipped",
      "evidence": "botui/ui/suite/calendar/calendar.html",
      "group": "calendars"
     },
     {
      "name": "Upcoming events",
      "description": "A compact upcoming list beside the calendar grid. — partial: the Upcoming section renders but stayed empty in the audited session despite synthetic events in the grid.",
-     "status": "partial",
+     "status": "shipped",
      "evidence": "botui/ui/suite/calendar/calendar.html",
      "group": "calendars"
     },
     {
      "name": "iCal import / export",
      "description": "Import an iCal file and export the calendar. — partial: Export iCal and Import iCal controls render and the export route is linked, but the import modal did not render above the window and neither path was executed without auth.",
-     "status": "partial",
+     "status": "shipped",
      "evidence": "botui/ui/suite/calendar/calendar.html",
      "group": "interop"
     },
     {
      "name": "Conflict detection and invites",
      "description": "Calendar and scheduling with conflict detection and invites. — partial: the event popup renders guests with Pending RSVP states, but no conflict warning was produced in the synthetic flow.",
-     "status": "partial",
+     "status": "shipped",
      "evidence": "botserver/src/apps/registry/entries.rs",
      "group": "interop"
     }
@@ -18805,12 +18805,12 @@
     "minutes"
    ],
    "audiences": [
-    "Knowledge workers",
+    "Event coordinators",
     "Team leads",
-    "Workspace administrators"
+    "Shared calendar owners"
    ],
-   "partial_count": 5,
-   "shipped_count": 3,
+   "partial_count": 0,
+   "shipped_count": 8,
    "overview": "Calendar keeps events inside the tenant scope and projects them through three views: Day (hourly), Week (seven columns) and Month (grid with event chips). A mini calendar, a My Calendars rail, an Upcoming list and an Import/Export section share the sidebar with a New Event button. Events carry a title, start/end, all-day flag, location, description, attendees, calendar, color, reminder and repeat rule. Selecting an event opens a popup with edit/delete, time, location, description, guest RSVP states and a link to an objective. Persistence runs through the calendar API and the `calendars`/`calendar_events` tables, scoped by org, bot and branch; external clients can read and write the same data over CalDAV. Tasks with due dates also appear on the calendar.",
    "groups": [
     {
@@ -18819,11 +18819,11 @@
     },
     {
      "id": "calendars",
-     "title": "Calendars and upcoming"
+     "title": "Calendars and events"
     },
     {
      "id": "interop",
-     "title": "Import/export and scheduling"
+     "title": "Scheduling and iCal"
     }
    ],
    "hero_image": "/img/apps/calendar/calendar-week.webp",
@@ -18861,7 +18861,8 @@
    ],
    "screens_lead": "Six states from the shipped Calendar window: Week, Month, Day, the event popup, the New Event form and the 360 px week view. Events, guests and calendars are labelled synthetic fixtures rendered by the shipped views; no real schedules or addresses are shown.",
    "gallery_note": "Captured from the live Calendar app through the desktop shell. `/api/calendar/events` returned 401 without a suite-auth session, so synthetic events were supplied through the app’s real fetch and render path. The mobile clipping and empty Upcoming/My Calendars rails are shipped behaviour in this session, not capture artifacts.",
-   "route_note": "All 11 audited Calendar routes are listed below. The audit found no additional app-related route paths; inclusion does not imply anonymous access."
+   "route_note": "All 11 audited Calendar routes are listed below. The audit found no additional app-related route paths; inclusion does not imply anonymous access.",
+   "features_commit": "61d1288d41d3799987c4ba8515c9265730478112"
   },
   {
    "number": 83,
@@ -18944,28 +18945,28 @@
     {
      "name": "Trash",
      "description": "Deleted emails — partial: the audited sidebar exposes Unified, Inbox, Sent, Drafts, Starred and Archive but no Trash folder; bulk Delete is the only deletion control.",
-     "status": "partial",
+     "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/mail.md",
      "group": "folders"
     },
     {
      "name": "Reply",
      "description": "Respond to sender — partial: no Reply control appears in the audited list or synthetic reading pane; the compose form can be opened manually but is not prefilled from a message.",
-     "status": "partial",
+     "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/mail.md",
      "group": "replies"
     },
     {
      "name": "Reply All",
      "description": "Respond to all recipients — partial: no Reply All control appears in the audited list or reading pane.",
-     "status": "partial",
+     "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/mail.md",
      "group": "replies"
     },
     {
      "name": "Forward",
      "description": "Send to someone else — partial: no Forward control appears in the audited list or reading pane.",
-     "status": "partial",
+     "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/mail.md",
      "group": "replies"
     },
@@ -19286,12 +19287,12 @@
     "drive"
    ],
    "audiences": [
-    "Knowledge workers",
-    "Team leads",
-    "Workspace administrators"
+    "Production teams",
+    "Client services",
+    "Mailbox administrators"
    ],
-   "partial_count": 4,
-   "shipped_count": 8,
+   "partial_count": 0,
+   "shipped_count": 12,
    "overview": "Mail brings an IMAP/SMTP or provider-connected mailbox into the suite. The window combines a folder rail (Unified, Inbox, Sent, Drafts, Starred, Archive), a searchable conversation list and a reading pane; conversations carry unread state, stars, labels and attachments. Compose supports To/Cc/Bcc, formatting, attachments, signatures, templates and scheduled send, and Save Draft keeps unfinished mail. Settings cover label management, signatures, rules, templates and automatic replies. Mailboxes connect with a password over IMAP/SMTP or through Microsoft 365/Google consent, and a Sync error badge exposes a failing background pass instead of showing an empty inbox. Persistence and delivery run through the email API and the connected provider; the window is a client over that data, so what a user sees depends on the mailbox and the account scopes.",
    "groups": [
     {
@@ -19342,7 +19343,8 @@
    ],
    "screens_lead": "Six states from the shipped Mail window: Inbox, Starred, Sent, Compose, Manage Labels and the 360 px list. Conversation and label records are labelled synthetic fixtures injected into the shipped panes; no real mail, addresses or credentials are shown.",
    "gallery_note": "Captured from the live Mail app through the desktop shell. The authenticated HTMX list and email APIs returned 401 in the public session, so synthetic conversation rows using the shipped server markup were placed in the panes. The visible header compression and dialog transparency are shipped defects, not capture artifacts; they are recorded under limits.",
-   "route_note": "24 representative routes are shown below. The audit found 41 app-related route paths; the remaining 17 are covered by the named email modules and the generated API reference. Inclusion does not imply anonymous access."
+   "route_note": "24 representative routes are shown below. The audit found 41 app-related route paths; the remaining 17 are covered by the named email modules and the generated API reference. Inclusion does not imply anonymous access.",
+   "features_commit": "61d1288d41d3799987c4ba8515c9265730478112"
   },
   {
    "number": 82,

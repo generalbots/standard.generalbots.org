@@ -109,29 +109,46 @@
     }
   },
   "calendar": {
-    "title": "Calendar for meetings and invitations",
-    "lead": "Organize events across calendars, invite guests and review their responses in day, week or month views.",
-    "exampleTitle": "Coordinate a customer review",
-    "example": "Choose the calendar that owns the meeting, add the guests and check the start time. Review the responses before the meeting, especially when participants work in different time zones.",
-    "setup": "Choose the relevant calendar and verify its time zone before sending invitations or importing an iCal file.",
+    "title": "Check schedules and avoid conflicts in Calendar",
+    "lead": "Compare events on shared calendars, spot overlapping times and check guest responses before a rehearsal, meeting or appointment.",
+    "exampleTitle": "Fit a costume check around rehearsal",
+    "example": "Rehearsal runs from 14:30 to 15:30. A fitting at 15:15 would overlap by 15 minutes. Starting at 15:30 leaves the full half hour free.",
+    "setup": "Check the time zone and which shared calendars are visible. Confirm the guests and start time before sending the invitation.",
     "photoAlt": "Two theater coordinators review the rehearsal schedule backstage.",
     "hints": [
       [
-        "New Event",
-        "Choose the calendar and time before adding guests."
+        "New event",
+        "Select the calendar and enter the start and end times. Check the conflict warning before saving."
       ],
       [
-        "Upcoming",
-        "Check the next meetings alongside the main calendar."
+        "Agenda",
+        "Review upcoming events in order. Open an event to check guest responses."
       ]
     ],
-    "prompt": "Open Calendar so I can review the customer meetings for next week.",
-    "result": "Chat can direct you to the calendar workspace. Open the event there to inspect its time and guest responses.",
+    "prompt": "List tomorrow’s events from 14:00 to 16:00. Show their start and end times. Do not create any events.",
+    "result": "Chat can list events for a date range. Open Calendar to compare shared schedules and review any conflicts before inviting guests.",
     "source": "botserver/src/apps/commands/deep_link_params_for_app.rs",
     "photoSize": [
       1536,
       1024
-    ]
+    ],
+    "sourceRevision": "65af833d0816e418fac4a1acafce253eb0528b30",
+    "preview": true,
+    "examplePhoto": {
+      "image": "/img/standard/costume-fitting.webp",
+      "alt": "A stage manager and a performer check a tablet beside a rack of costumes."
+    },
+    "sample": {
+      "title": "Find a free half hour",
+      "note": "Move the fitting in 15-minute steps. If it starts when rehearsal ends, the two events do not overlap.",
+      "start": "Fitting start time",
+      "rehearsal": "Rehearsal",
+      "fitting": "Costume fitting",
+      "overlap": "Overlap",
+      "free": "No conflict",
+      "next": "Review the reply in Mail",
+      "initial": "15 minutes"
+    }
   },
   "chat": {
     "title": "Chat with an AI assistant",
@@ -300,29 +317,54 @@
     ]
   },
   "mail": {
-    "title": "Mail for team correspondence",
-    "lead": "Read and organize messages, prepare replies and manage drafts from a connected mailbox.",
-    "exampleTitle": "Reply to a customer inquiry",
-    "example": "Open the conversation, check the recipients and write a reply. Review attachments and the sending account before sending, then return to the thread for follow-up.",
-    "setup": "Connect the intended mailbox and check the sender identity, signature and provider requirements.",
-    "photoAlt": "A product designer drafts an email reply about a sample delivery.",
+    "title": "Reply, forward and review drafts in Mail",
+    "lead": "Choose who receives a reply in Mail. Check the sending account, recipients and quoted text before sharing an email with a new reader.",
+    "exampleTitle": "Arrange a costume fitting by email",
+    "example": "Ana asks for a 30-minute fitting and copies Leo, the stage manager. Check the rehearsal schedule before replying. If Ravi only needs the time, leave out the private notes.",
+    "setup": "Check the sender address and signature. To send from Chat, configure the SMTP relay or select a connected Gmail or Outlook account.",
+    "photoAlt": "A designer uses a laptop to reply to an email about fabric samples.",
     "hints": [
       [
-        "Compose",
-        "Select the sending account and check the recipients."
+        "Reply all",
+        "Check the To and Cc fields. Remove anyone who no longer needs the update."
       ],
       [
-        "Drafts",
-        "Reopen a message to revise its wording and attachments."
+        "Forward",
+        "Choose a new recipient and review the quoted message and attachments."
       ]
     ],
-    "prompt": "Draft a reply explaining the revised delivery date. Let me review the wording first.",
-    "result": "Chat can prepare the text. When you explicitly request delivery, the mail tool needs a connected account and the recipient details.",
+    "prompt": "Draft a short reply to Ana proposing a fitting from 15:30 to 16:00 after rehearsal. Ask her to confirm. Do not send it.",
+    "result": "Chat can draft the wording. Sending is a separate action that requires a recipient, a message and a configured account or relay.",
     "source": "botserver/src/core/bot/api_catalog/mail_send.rs",
     "photoSize": [
       1400,
       700
-    ]
+    ],
+    "sourceRevision": "65af833d0816e418fac4a1acafce253eb0528b30",
+    "examplePhoto": {
+      "image": "/img/standard/wardrobe-mail.webp",
+      "alt": "A costume designer reads a message on her phone while holding a turquoise stage costume."
+    },
+    "capabilityLabels": {
+      "starred": "Starred",
+      "star": "Add a star",
+      "label": "Apply a label",
+      "reply-all": "Reply all"
+    },
+    "sample": {
+      "title": "Who gets the message?",
+      "note": "Ana wrote to you and copied Leo. Compare the three options before you send.",
+      "reply": "Reply",
+      "reply_result": "Only Ana receives your answer. Use this for a question about the costume measurements.",
+      "all": "Reply all",
+      "all_result": "Ana and Leo both need the confirmed time. Keep them on the same thread.",
+      "forward": "Forward",
+      "forward_result": "You choose Ravi as the recipient. Check the quoted text for private details before sharing it.",
+      "next": "Check the rehearsal in Calendar",
+      "reply_value": "Ana",
+      "all_value": "Ana + Leo",
+      "forward_value": "Ravi"
+    }
   },
   "meet": {
     "title": "Video meetings and screen sharing with Meet",
