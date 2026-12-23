@@ -4,6 +4,55 @@ import { readFileSync } from 'node:fs';
 export function appExample(id, labels, guideText) {
   if (!labels) return '';
   const t = key => guideText('sample_' + key, labels[key]);
+  if (id === 'products' || id === 'crm') {
+    // Both guides use the same fictional price list. Only whole sets are offered.
+    const quote = { quantities: [24, 48, 72, 96], quantity: 48, perSet: 6, unit: 25, set: 135 };
+    const count = quote.quantity;
+    const sets = count / quote.perSet;
+    const total = sets * quote.set;
+    const catalog = id === 'products';
+    const stages = [['proposal', 50], ['negotiation', 75], ['won', 0]];
+    const choice = catalog
+      ? `<label class="app-sample-control">${t('quantity')}
+        <select id="mugs" disabled>${quote.quantities.map(q => `<option${q === count ? ' selected' : ''}>${q}</option>`).join('')}</select>
+      </label>`
+      : `<fieldset class="app-stage-options" disabled>
+        <legend>${t('stage')}</legend>
+        ${stages.map(([key, weight], i) => `<label><input name="stage" type="radio" value="${key}" data-weight="${weight}"${i === 0 ? ' checked' : ''}> ${t(key)}</label>`).join('')}
+      </fieldset>`;
+    const row = (key, value) => `<div class="app-budget-line">${t(key)}<strong data-sale="${key}">${value}</strong></div>`;
+    const results = catalog
+      ? `<img src="/img/standard/mug-set.svg" alt="" width="360" height="82" loading="lazy">
+        ${row('single', `${count} × ${quote.unit} USD`)}
+        ${row('sets', `${sets} × ${quote.set} USD`)}
+        ${row('saving', `${count * quote.unit - total} USD`)}`
+      : `${row('quantity', count)}
+        ${row('deal', total + ' USD')}
+        ${row('weight', stages[0][1] + '%')}
+        <svg viewBox="0 0 360 24" aria-hidden="true">
+          <defs><linearGradient id="forecast-spectrum" gradientUnits="userSpaceOnUse" x2="270">
+            <stop stop-color="#9864ea"/><stop offset=".55" stop-color="#567fed"/><stop offset="1" stop-color="#09988d"/>
+          </linearGradient></defs>
+          <rect width="360" height="24" rx="5"/>
+          <rect data-weight-bar width="${360 * stages[0][1] / 100}" height="24" rx="5" fill="url(#forecast-spectrum)"/>
+          <path d="M90 0v24m90-24v24m90-24v24" stroke="var(--id-canvas)" stroke-width="3"/>
+        </svg>`;
+    return `
+<section class="app-sample app-artifact app-sales" data-quote='${JSON.stringify(quote)}' aria-labelledby="sample-title">
+  <div>
+    <h3 id="sample-title">${t('title')}</h3>
+    <p>${t('note')}</p>
+    ${choice}
+    <div class="app-actions"><a class="app-btn" data-sale-link href="/${catalog ? 'crm' : 'products'}/#sample-title">${t('next')}</a></div>
+  </div>
+  <div class="app-budget-result">
+    ${results}
+    <div class="app-budget-line app-difference"><span id="sale-label">${t('total')}</span>
+      <output aria-labelledby="sale-label">${catalog ? total : total * stages[0][1] / 100} USD</output>
+    </div>
+  </div>
+</section>`;
+  }
   if (id === 'billing' || id === 'approvals') {
     const scenarios = id === 'billing' ? ['preview', 'new', 'linked'] : ['same', 'changed', 'unavailable'];
     return `

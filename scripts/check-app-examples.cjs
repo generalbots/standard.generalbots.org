@@ -97,6 +97,32 @@ async function check() {
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), lang + ' overflows');
       }
 
+      await page.goto(origin + prefix + 'products/#sample-title');
+      const mugs = page.locator('#mugs');
+      const quote = page.locator('.app-sales output');
+      const next = page.locator('[data-sale-link]');
+      assert.equal(await mugs.inputValue(), '48');
+      for (const count of [48, 96, 24, 72]) {
+        await mugs.selectOption(String(count));
+        const cost = count / 6 * 135;
+        assert.equal(await quote.textContent(), money.format(cost));
+        assert.equal(await page.locator('[data-sale="saving"]').textContent(), money.format(count * 25 - cost));
+      }
+      await next.click();
+      await page.waitForURL(origin + prefix + 'crm/?mugs=72#sample-title');
+      assert.equal(await page.locator('[data-sale="quantity"]').textContent(), '72');
+      for (const [stage, weight] of [['proposal', 50], ['negotiation', 75], ['won', 0]]) {
+        await page.locator(`input[name="stage"][value="${stage}"]`).check();
+        assert.equal(await page.locator('[data-sale="deal"]').textContent(), money.format(1620));
+        assert.equal(await quote.textContent(), money.format(1620 * weight / 100));
+        assert.equal(Number(await page.locator('[data-weight-bar]').getAttribute('width')), 360 * weight / 100);
+      }
+      await next.click();
+      await page.waitForURL(origin + prefix + 'products/?mugs=72#sample-title');
+      assert.equal(await mugs.inputValue(), '72');
+      await page.goto(origin + prefix + 'crm/?mugs=-6&stage=unknown#sample-title');
+      assert.equal(await quote.textContent(), money.format(540));
+
       for (const [guide, cases] of [
         ['billing', ['preview', 'new', 'linked']],
         ['approvals', ['same', 'changed', 'unavailable']]
@@ -129,7 +155,7 @@ async function check() {
   } finally {
     await browser.close();
   }
-  console.log('Verified copying, manual selection and all six app examples in ten languages.');
+  console.log('Verified copying, manual selection and all eight app examples in ten languages.');
 }
 
 check().catch(error => { console.error(error); process.exitCode = 1; });
