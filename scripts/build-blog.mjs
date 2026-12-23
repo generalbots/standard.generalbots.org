@@ -14,6 +14,9 @@ const text = (key, value) => `<span data-i18n="standard.${key}">${esc(value)}</s
 const key = entry => 'article_' + entry.slug.replaceAll('-', '_');
 const route = entry => '/blog/' + entry.slug + '/';
 const copy = entry => JSON.parse(fs.readFileSync(path.join(root, 'lang/blog', entry.slug, 'en.json')));
+const strings = JSON.parse(fs.readFileSync(path.join(root, 'lang/en.json')));
+const photo = entry => '/img/standard/' + entry.photo + '.webp';
+const thumbnail = entry => '/img/standard/thumbs/' + path.basename(photo(entry));
 const header = `<div class="st-header" hx-get="/partials/header.html" hx-trigger="load" hx-swap="innerHTML"><nav class="st-container st-header-fallback"><a href="/">General Bots Standard</a><a href="/blog/">${text('journal', 'Journal')}</a><a href="/apps/">${text('nav_apps_short', 'Apps')}</a></nav></div>`;
 const journalName = 'General Bots Standard Journal';
 const journalLead = 'Technical articles on AI operations, enterprise software and the decisions behind a self-hosted workspace.';
@@ -31,7 +34,7 @@ function layout(url, title, description, metaKey, descriptionKey, schema, main, 
   <meta property="og:title" data-i18n="standard.${metaKey}" content="${esc(title)}">
   <meta property="og:description" data-i18n="standard.${descriptionKey}" content="${esc(description)}">
   <meta property="og:url" content="${base + url}">
-  <meta property="og:image" content="${base}/img/standard/knowledge.webp">
+  <meta property="og:image" content="${schema.image}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="${journalName}">
   <link rel="icon" href="/favicon.ico">
@@ -61,15 +64,20 @@ function article(entry) {
   const url = route(entry);
   const schema = {
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description: subtitle,
-    author, publisher: author, datePublished: entry.date, dateModified: editionDate, image: base+'/img/standard/knowledge.webp',
+    author, publisher: author, datePublished: entry.date, dateModified: editionDate, image: base + photo(entry),
     mainEntityOfPage: base+url, isPartOf: { '@type': 'Blog', url: base+'/blog/' },
     isBasedOn: 'https://pragmatismo.com.br'+url,
   };
   const main = `<article class="journal-article st-container">
-    <header><a class="st-link" href="/blog/">← ${text('journal', 'Journal')}</a>
-      <h1>${text(prefix+'_title', title)}</h1>
-      <p class="journal-deck">${text(prefix+'_subtitle', subtitle)}</p>
-      <p class="journal-byline">General Bots · ${text('journal_updated', 'Updated')} <time datetime="${editionDate}">${editionDate}</time></p>
+    <header class="journal-mast">
+      <div>
+        <a class="st-link" href="/blog/">← ${text('journal', 'Journal')}</a>
+        <h1>${text(prefix+'_title', title)}</h1>
+        <p class="journal-deck">${text(prefix+'_subtitle', subtitle)}</p>
+        <p class="journal-byline">General Bots · ${text('journal_updated', 'Updated')} <time datetime="${editionDate}">${editionDate}</time></p>
+      </div>
+      <img src="${photo(entry)}" width="1120" height="630" fetchpriority="high" decoding="async"
+           alt="${esc(strings[entry.photoAlt])}" data-i18n-attr="alt:${entry.photoAlt}">
     </header>
     ${figure(entry.slug)}
     <div class="journal-prose" data-blog-body lang="en" data-blog-slug="${entry.slug}" data-loaded-lang="en">${body}</div>
@@ -83,13 +91,21 @@ for (const entry of entries) fs.writeFileSync(path.join(root, route(entry), 'ind
 
 const cards = entries.map(entry => {
   const { title, subtitle } = copy(entry);
-  return `<li><time datetime="${entry.date}">${entry.date}</time><div><h2><a href="${route(entry)}">${text(key(entry)+'_title',title)}</a></h2><p>${text(key(entry)+'_subtitle',subtitle)}</p></div></li>`;
+  return `<li>
+    <img src="${thumbnail(entry)}" alt="" width="448" height="252" loading="lazy" decoding="async">
+    <div>
+      <time datetime="${entry.date}">${entry.date}</time>
+      <h2><a href="${route(entry)}">${text(key(entry)+'_title',title)}</a></h2>
+      <p>${text(key(entry)+'_subtitle',subtitle)}</p>
+    </div>
+  </li>`;
 });
 const hub = `<header class="st-container journal-mast"><div><p class="st-kicker">General Bots Standard</p><h1>${text('journal', 'Journal')}</h1><p class="journal-deck">${text('journal_lead',journalLead)}</p></div>
   <img alt="" src="/img/standard/knowledge.webp" width="1120" height="630"></header>
   <div class="st-container"><ol role="list" class="journal-index">${cards.join('\n')}</ol><a class="st-link" href="/feed.xml">RSS</a></div>`;
 fs.writeFileSync(path.join(root, 'blog/index.html'), layout('/blog/', journalName, journalLead, 'journal_meta', 'journal_lead',
-  { '@context': 'https://schema.org', '@type': 'Blog', name: journalName, url: base+'/blog/', publisher: author }, hub, false));
+  { '@context': 'https://schema.org', '@type': 'Blog', name: journalName, url: base+'/blog/', publisher: author,
+    image: base + '/img/standard/knowledge.webp' }, hub, false));
 
 const feed = entries.map(entry => {
   const { title, subtitle } = copy(entry);

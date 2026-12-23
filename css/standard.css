@@ -310,7 +310,6 @@ body.standard-page {
 @media (prefers-reduced-motion: reduce) {
     html:has(.standard-page) { scroll-behavior: auto; }
     .st-button { transition: none; }
-    .st-hero h1 span:first-child { color: #f5f2ee; }
 }
 
 .st-diag { display: inline-block; transform: rotate(-45deg); }
@@ -570,4 +569,29 @@ html[data-theme="light"] .st-prism gb-prism-hero { display: none; }
     .st-hero::after {
         background: linear-gradient(180deg, light-dark(#fff, #070707) 0 53%, light-dark(#ffffff70, #07070745) 69%, transparent 87%);
     }
+}
+
+/* The app groups share a single photographic strip on wide screens. */
+.st-app-stories { overflow: hidden; background: light-dark(white, var(--st-surface)); }
+.st-app-stories article { --inset: clamp(20px, 2.7vw, 33px); padding: 0 var(--inset) var(--inset); overflow-wrap: anywhere; }
+.st-app-photo {
+    display: block;
+    width: calc(100% + 2 * var(--inset));
+    max-width: none;
+    margin-inline: calc(-1 * var(--inset));
+    margin-bottom: var(--inset);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-bottom: 3px solid transparent;
+    border-image: var(--gb-spectrum) 1;
+}
+.st-technical-hero h1 { overflow-wrap: anywhere; }
+.st-technical-hero .st-case-photo { aspect-ratio: 16 / 9; height: auto; }
+.st-tech-illustration { display: block; width: min(100%, 240px); height: auto; margin: 0 auto 24px; color: light-dark(#452678, #dfd4ff); }
+.st-tech-grid article { overflow-wrap: anywhere; }
+.st-section-head > .st-link { flex-shrink: 0; max-width: 100%; }
+.st-tech-grid { background: light-dark(white, var(--st-surface)); }
+.st-case-top:has(.st-technical-hero) {
+    background: radial-gradient(ellipse at 94% 18%, light-dark(#f4edff, #2d1a42), transparent 60%), light-dark(white, var(--st-surface));
 }

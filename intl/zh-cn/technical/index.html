@@ -10,7 +10,7 @@
   <meta property="og:title" content="架构和数据流| General Bots Standard" data-i18n="standard.tech_meta">
   <meta property="og:description" content="了解 HTMX 接口、Rust 服务、代理工具、知识库和模型如何在 General Bots Standard 中组合在一起。" data-i18n="standard.tech_intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/technical/">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/workspace.webp">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/systems-engineers.webp">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=11">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
@@ -39,14 +39,17 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="technical-title">
-      <div class="st-container">
-        <p class="st-kicker" data-i18n="standard.docs">技术指南</p>
-        <h1 id="technical-title" data-i18n="standard.tech_title">了解 General Bots Standard 的内部架构</h1>
-        <p data-i18n="standard.tech_intro">了解 HTMX 接口、Rust 服务、代理工具、知识库和模型如何在 General Bots Standard 中组合在一起。</p>
-        <div class="st-actions">
-          <a class="st-button st-button-primary" href="#architecture"><span data-i18n="standard.tech_flow">遵循请求</span> <span aria-hidden="true">↓</span></a>
-          <a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots"><span data-i18n="standard.source">源代码</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <p class="st-kicker" data-i18n="standard.docs">技术指南</p>
+          <h1 id="technical-title" data-i18n="standard.tech_title">了解 General Bots Standard 的内部架构</h1>
+          <p data-i18n="standard.tech_intro">了解 HTMX 接口、Rust 服务、代理工具、知识库和模型如何在 General Bots Standard 中组合在一起。</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#architecture"><span data-i18n="standard.tech_flow">遵循请求</span> <span aria-hidden="true">↓</span></a>
+            <a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots"><span data-i18n="standard.source">源代码</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
         </div>
+        <img class="st-case-photo" src="/img/standard/systems-engineers.webp" srcset="/img/standard/thumbs/systems-engineers.webp 448w, /img/standard/systems-engineers.webp 1200w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1200" height="675" fetchpriority="high" decoding="async" alt="两名工程师使用平板电脑检查服务器机架。" data-i18n-attr="alt:standard.systems_engineers_alt">
       </div>
     </section>
 
@@ -100,16 +103,19 @@
         </div>
         <div class="st-app-grid st-tech-grid">
           <article>
+            <svg class="st-tech-illustration" aria-hidden="true" viewbox="0 0 240 108"><use href="/img/standard/infrastructure.svg#storage"></use></svg>
             <p class="st-kicker" data-i18n="standard.tech_files">文件和记录</p>
             <h3 data-i18n="standard.tech_storage">工作区存储</h3>
             <p data-i18n="standard.tech_storage_text">Drive 将文件存储在 S3 兼容的对象存储中。 PostgreSQL 存储申请记录。</p>
           </article>
           <article>
+            <svg class="st-tech-illustration" aria-hidden="true" viewbox="0 0 240 108"><use href="/img/standard/infrastructure.svg#retrieval"></use></svg>
             <p class="st-kicker" data-i18n="standard.tech_context">检索</p>
             <h3 data-i18n="standard.tech_kb">知识库</h3>
             <p data-i18n="standard.tech_kb_text">索引参考材料并检索相关段落以提供模型上下文。</p>
           </article>
           <article>
+            <svg class="st-tech-illustration" aria-hidden="true" viewbox="0 0 240 108"><use href="/img/standard/infrastructure.svg#routing"></use></svg>
             <p class="st-kicker" data-i18n="standard.tech_inference">推理</p>
             <h3 data-i18n="standard.tech_route">模型路由</h3>
             <p data-i18n="standard.tech_route_text">使用本地端点（例如 llama.cpp）或为工作流选择托管模型提供程序。</p>

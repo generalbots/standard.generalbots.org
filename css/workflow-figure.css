@@ -3,15 +3,18 @@
   min-width: 0;
   margin: 0;
   padding: clamp(18px, 3vw, 32px);
-  border: 1px solid #3c3d4b;
+  color-scheme: light dark;
+  border: 1px solid light-dark(#ded5f2, #3c3d4b);
   border-radius: 6px;
-  background: radial-gradient(ellipse at 85% 0, #29263d, transparent 62%), #111319;
-  color: #f1eef5;
+  background: radial-gradient(ellipse at 85% 0, light-dark(#f6f2ff, #29263d), transparent 62%), light-dark(white, #111319);
+  color: light-dark(#211534, #f1eef5);
   text-align: start;
 }
+html[data-theme="light"] .workflow-figure { color-scheme: light; }
+html[data-theme="dark"] .workflow-figure { color-scheme: dark; }
 .workflow-figure figcaption {
   margin: 0 0 22px;
-  color: #f5f2f6;
+  color: inherit;
   font: 550 clamp(1rem, 2vw, 1.35rem)/1.35 'Geist', system-ui, sans-serif;
   letter-spacing: -.015em;
 }
@@ -24,16 +27,16 @@
   list-style: none;
 }
 .workflow-figure li {
-  --signal: #f4b481;
+  --signal: light-dark(#b14714, #f4b481);
   position: relative;
   min-width: 0;
   margin: 0;
-  color: #e1dfe7;
+  color: light-dark(#35294a, #e1dfe7);
   font: 450 .87rem/1.45 'Geist', system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
-.workflow-figure li:nth-child(2) { --signal: #a6d9ca; }
-.workflow-figure li:nth-child(3) { --signal: #c3b0ed; }
+.workflow-figure li:nth-child(2) { --signal: light-dark(#007561, #a6d9ca); }
+.workflow-figure li:nth-child(3) { --signal: light-dark(#6738bf, #c3b0ed); }
 .workflow-figure svg {
   display: block;
   width: 58px;
