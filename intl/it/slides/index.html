@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.min.css?v=11">
 <link rel="stylesheet" href="/css/design-system.css?v=11">
-<link rel="stylesheet" href="/css/app-page.css?v=10">
+<link rel="stylesheet" href="/css/app-page.css?v=11">
 <link rel="stylesheet" href="/css/workflow-figure.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
 
@@ -79,7 +79,7 @@
 <div class="app-fact"><span data-i18n="app_page.capabilities">Capacità</span><strong data-i18n="apppages.slides.fact_count">30 capacità</strong></div>
 </div>
 </div>
-<nav class="app-toc" aria-label="On this page">
+<nav class="app-toc" aria-label="In questa pagina" data-i18n-attr="aria-label:app_page.on_this_page">
 <div class="container"><ul>
 <li><a href="#overview" data-i18n="app_page.nav_overview">Panoramica</a></li><li><a href="#interface" data-i18n="app_page.interface">Guida all'interfaccia</a></li><li><a href="#with-chat" data-i18n="app_page.with_chat">Lavora con la chat</a></li><li><a href="#capabilities" data-i18n="app_page.nav_capabilities">Capacità</a></li><li><a href="#settings" data-i18n="app_page.nav_settings">Impostazioni</a></li><li><a href="#compare" data-i18n="app_page.nav_compare">Valutazione</a></li><li><a href="#related" data-i18n="app_page.nav_related">Relativo</a></li><li><a href="#faq" data-i18n="app_page.nav_faq">Domande frequenti</a></li>
 </ul></div>
@@ -104,7 +104,19 @@
 <section class="app-section" id="with-chat" aria-labelledby="chat-guide-title"><div class="container app-chat-grid">
 <div><h2 id="chat-guide-title" data-i18n="app_page.with_chat">Lavora con la chat</h2><p class="app-chat-result"><span data-i18n="apppages.slides.chat_result">La chat può creare un mazzo. Aprilo in Presentazioni per organizzare le pagine, modificare il contenuto e aggiungere note del relatore prima della presentazione.</span></p>
 <div class="app-chat-links"><a href="/intl/it/technical/#agent-workspace" data-i18n="standard.agent_explained">Come funziona l'area di lavoro dell'agente</a><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botserver/src/apps/commands/verb_endpoints/table/office_endpoints.rs" data-i18n="standard.source">Codice sorgente</a></div></div>
-<figure class="app-prompt"><figcaption data-i18n="standard.example_request">Richiesta di esempio</figcaption><blockquote><span data-i18n="apppages.slides.chat_prompt">Crea una presentazione per la nostra revisione trimestrale.</span></blockquote></figure>
+<figure class="app-prompt">
+  <figcaption data-i18n="standard.example_request">Richiesta di esempio</figcaption>
+  <blockquote><span data-i18n="apppages.slides.chat_prompt">Crea una presentazione per la nostra revisione trimestrale.</span></blockquote>
+  <div class="app-copy-row" hidden>
+    <button type="button" class="app-btn" data-copy-prompt>
+      <svg width="17" height="17" viewbox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="7" y="7" width="10" height="11" rx="2"></rect><path d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1"></path>
+      </svg>
+      <span data-i18n="standard.copy_prompt">Copia richiesta</span>
+    </button>
+    <span role="status" data-success="Copiato" data-fallback="Testo selezionato. Usa il comando Copia del dispositivo." data-i18n-attr="data-success:downloads.copied,data-fallback:standard.copy_fallback"></span>
+  </div>
+</figure>
 </div></section>
 <section class="app-section" id="capabilities">
 <div class="container">
@@ -159,6 +171,6 @@
 <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
 <script defer src="/lite/vendor/htmx.min.js"></script>
 <script defer src="/js/site.min.js?v=11"></script>
-<script defer src="/js/app-page.js?v=2"></script>
+<script defer src="/js/app-page.js?v=3"></script>
 </body>
 </html>
