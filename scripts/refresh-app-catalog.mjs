@@ -73,7 +73,7 @@ for (const file of files) {
         apps.push({
             id, title, category, description, keywords,
             preview: !always.has(id) && id !== 'about' && id !== 'settings',
-            comparison: featurePages.has(id) ? `https://generalbots.github.io/features-website/apps/${id}.html` : null,
+            comparison: featurePages.has(id) ? `https://features.generalbots.org/apps/${id}.html` : null,
             reference: source + (reference || `${relativePath}#L${line}`),
         });
     }

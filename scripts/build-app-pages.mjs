@@ -486,7 +486,7 @@ function directoryPage() {
     const titleAttr = page ? ` data-i18n="apps.${entry.id}.title"` : '';
     const summaryAttr = inGuide ? ` data-i18n="apppages.${entry.id}.hero_lead"` : ` data-i18n="standard.catalog_extra_${entry.id.replaceAll('-', '_')}"`;
     return `          <a class="st-directory-card" href="${esc(appLink(entry))}" data-search="${esc(search)}">
-${inGuide ? `            <img class="st-directory-photo" src="/img/standard/apps/${entry.id}.webp" alt="" width="360" height="180" loading="lazy" decoding="async">` : ''}
+${inGuide ? `            <img class="st-directory-photo" src="/img/standard/thumbs/${entry.id}.webp" alt="" width="448" height="224" loading="lazy" decoding="async">` : ''}
             <strong${titleAttr}>${esc(title)}</strong>
             <p${summaryAttr}>${esc(summary)}</p>
             <span class="st-card-meta">
@@ -544,7 +544,7 @@ ${entries.map(card).join('\n')}
       <p class="st-directory-lead" data-i18n="standard.catalog_intro">From AI chat and everyday office work to sales and operations, see what your team can use in the General Bots workspace.</p>
       <div class="st-actions">
         <a class="st-link" href="/use-cases/"><span data-i18n="standard.explore">Explore use cases</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="https://generalbots.github.io/features-website/"><span data-i18n="standard.compare">Compare capabilities</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="https://features.generalbots.org/"><span data-i18n="standard.compare">Compare capabilities</span> <span class="st-diag" aria-hidden="true">→</span></a>
       </div>
     </header>
     <div class="st-directory-tools" hidden>

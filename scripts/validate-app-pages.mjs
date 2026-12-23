@@ -117,7 +117,12 @@ for (const entry of catalog.apps) {
   if (!directoryLinks.includes(target)) error(entry.id, 'directory target is missing');
 }
 for (const [, key] of directory.matchAll(/data-i18n="([^"]+)"/g)) {
-  for (const lang of LANGS) if (!(key in catalogs[lang])) error('directory', `${lang} missing ${key}`);
+  for (const lang of LANGS) {
+    if (!(key in catalogs[lang])) error('directory', `${lang} missing ${key}`);
+    if (/^apps\.[\w-]+\.title$/.test(key) && catalogs[lang][key] !== en[key]) {
+      error('directory', `${lang} must keep the app name ${en[key]} for ${key}`);
+    }
+  }
 }
 console.log(`validated guides=${guides.size} redirects=${redirects} catalog_entries=${catalog.apps.length} languages=${LANGS.length} i18n_refs=${totalKeys} links=${totalLinks}`);
 console.log(`catalog_keys=${keys.length} warnings=${warnings.length} errors=${errors.length}`);

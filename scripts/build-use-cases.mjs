@@ -133,7 +133,13 @@ const stepList = entry => entry.apps.map(([name]) => `<li><b>${name}</b></li>`).
 const sharedCta = `<a class="st-button st-button-primary" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>`;
 
 function photo(entry, loading = 'lazy') {
-    return `<img class="st-case-photo" src="/img/standard/${entry.photo}.webp" width="1120" height="630" loading="${loading}" decoding="async" alt="${escape(entry.photoAlt)}" data-i18n-attr="alt:${caseKey(entry, 'alt')}">`;
+    const sizes = loading === 'lazy'
+        ? '(max-width: 680px) 90vw, (max-width: 1200px) 40vw, 448px'
+        : '(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 530px';
+    return `<img class="st-case-photo" src="/img/standard/${entry.photo}.webp"
+               srcset="/img/standard/thumbs/${entry.photo}.webp 448w, /img/standard/${entry.photo}.webp 1536w"
+               sizes="${sizes}" width="1536" height="1024" loading="${loading}" decoding="async"
+               alt="${escape(entry.photoAlt)}" data-i18n-attr="alt:${caseKey(entry, 'alt')}">`;
 }
 
 function page({ title, description, url, content, breadcrumbs, key, sharePhoto = 'workspace' }) {

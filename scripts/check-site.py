@@ -36,6 +36,11 @@ def check():
                 if not tag.get(attr) or (tag.tag == 'link' and tag.get('rel') in ('canonical','alternate')):
                     continue
                 references.append((file, tag.get(attr)))
+            if tag.get('srcset', '').startswith('/'):
+                for candidate in tag.get('srcset').split(','):
+                    references.append((file, candidate.strip().split()[0]))
+            if tag.tag == 'meta' and tag.get('property') == 'og:image':
+                references.append((file, tag.get('content', '')))
             for css_url in re.findall(r'url\(["\']?(/[^)"\']+)', tag.get('style','')):
                 references.append((file, css_url))
         if '/partials/' in route:
@@ -50,9 +55,15 @@ def check():
                 errors.append(f'{route} requires one {element}')
         for node in doc.xpath('//script[@type="application/ld+json"]'):
             try:
-                json.loads(node.text)
+                schema = json.loads(node.text)
             except (ValueError, TypeError):
                 errors.append(f'{route} has invalid JSON-LD')
+                continue
+            if isinstance(schema, dict) and schema.get('@type') == 'BlogPosting':
+                photo = doc.xpath('//main/article/header/img[normalize-space(@alt)]/@src')
+                share = doc.xpath('//meta[@property="og:image"]/@content')
+                if len(photo) != 1 or share != ['https://' + HOST + photo[0]] or share != [schema.get('image')]:
+                    errors.append(f'{route} needs an accessible cover matching its sharing metadata')
         if canonical == ['https://' + HOST + route] and not doc.xpath('//meta[contains(@content,"noindex")]'):
             indexed.add(canonical[0])
         pairs = doc.xpath('//link[@data-static-locale]')
@@ -86,6 +97,13 @@ def check():
         for url in targets.values():
             if alternates.get(urlsplit(url).path) != targets:
                 errors.append(f'{route} has a non-reciprocal language link to {url}')
+    for lang in alternates['/']:
+        shared = json.loads((ROOT / 'lang/shared' / (lang + '.json')).read_text())
+        strings = json.loads((ROOT / 'lang' / (lang + '.json')).read_text())
+        if not all(strings.get(key) == value for key, value in shared.items()):
+            errors.append(f'{lang} shared translations are stale, run build-localized-pages.py')
+        if 'Standard' not in shared.get('standard.download_cta', ''):
+            errors.append(f'{lang} download link must keep the Standard product name')
     sitemap = etree.parse(str(ROOT / 'sitemap.xml')).xpath('//*[local-name()="loc"]/text()')
     if indexed != set(sitemap) or len(sitemap) != len(set(sitemap)):
         errors.append('Sitemap entries must equal the set of unique indexable Standard canonical URLs')
