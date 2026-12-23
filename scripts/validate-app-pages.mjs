@@ -147,6 +147,28 @@ for (const lang of LANGS) {
 }
 
 const directory = fs.readFileSync(path.join(ROOT, 'apps/index.html'), 'utf8');
+const photos = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-photos.json'), 'utf8'));
+for (const name of [photos.default, ...Object.values(photos.categories), ...Object.values(photos.cards)]) {
+  if (!fs.existsSync(path.join(ROOT, 'img/standard/thumbs', name + '.webp'))) error('directory', `missing thumbnail ${name}`);
+}
+for (const lang of LANGS) {
+  const page = lang === 'en' ? directory : fs.readFileSync(path.join(ROOT, 'intl', lang, 'apps/index.html'), 'utf8');
+  const cards = [...page.matchAll(/<a class="st-directory-card"[^>]*>([\s\S]*?)<\/a>/g)];
+  if (cards.length !== catalog.apps.length) error('directory', `${lang} missing app cards`);
+  for (const [, card] of cards) {
+    const image = card.match(/<img class="st-directory-photo"[^>]*>/)?.[0] || '';
+    const src = image.match(/ src="([^"]+)"/)?.[1];
+    const fallback = image.match(/ data-fallback="([^"]+)"/)?.[1];
+    if (!src || !fallback || src === fallback || !image.includes('alt=""') || !image.includes('loading="lazy"')) {
+      error('directory', `${lang} invalid preview or fallback for ${card.match(/<strong[^>]*>(.*?)<\/strong>/)?.[1]}`);
+    }
+    for (const file of [src, fallback].filter(Boolean)) {
+      if (!fs.existsSync(path.join(ROOT, file))) error('directory', `${lang} missing ${file}`);
+      const credit = photos.photographs[path.basename(file, '.webp')];
+      if (credit && !page.includes(credit.source)) error('directory', `${lang} missing photo credit for ${file}`);
+    }
+  }
+}
 const directoryLinks = [...directory.matchAll(/class="st-directory-card" href="([^"]+)"/g)].map(match => match[1]);
 if (directoryLinks.length !== catalog.apps.length) error('directory', 'card count differs from Rust registry');
 for (const entry of catalog.apps) {

@@ -179,6 +179,14 @@ async function check() {
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       }
     }
+    // Exercise the recovery path even if the broken thumbnail was cached before startup.
+    await page.route('**/thumbs/jukebox.webp', route => route.abort());
+    await page.goto(origin + '/apps/');
+    await page.locator('[data-directory] input[type=search]').fill('jukebox');
+    const preview = page.locator('.st-directory-card[href$="/jukebox.html"] img');
+    await preview.scrollIntoViewIfNeeded();
+    await page.waitForFunction(img => img.getAttribute('src') === img.dataset.fallback && img.naturalWidth > 0,
+      await preview.elementHandle());
   } finally {
     await browser.close();
   }
