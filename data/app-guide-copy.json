@@ -1,28 +1,47 @@
 {
   "approvals": {
     "title": "Approvals for business requests",
-    "lead": "Route a request to the people responsible for the decision and review its approval history.",
-    "exampleTitle": "Review a purchase request",
-    "example": "A department submits a purchase for review. The assigned reviewer checks the request and records a decision. Finance can look up who approved it when reconciling the purchase.",
-    "setup": "Identify the reviewers, delegation rules and deadlines for the process before accepting requests.",
+    "lead": "Route a document for review in Approvals. Compare the current text with the submitted version and see who decided what, and when.",
+    "exampleTitle": "Check a fabric order before signing",
+    "example": "A buyer requests 40 metres of linen. The supplier revises the order to 45 metres while the team is reviewing it. The original request does not cover the extra five metres.",
+    "setup": "Choose the document, owner, reviewers, signer and deadline for each step. If you delegate a review, include the reason.",
     "photoAlt": "Two colleagues review a purchase request beside textile samples.",
     "hints": [
       [
-        "Request details",
-        "Compare the amount and purpose with the purchase request before deciding."
+        "Document revision",
+        "Compare the submitted text with the current document. Refresh the comparison if the file changes."
       ],
       [
         "Decision history",
-        "Review who handled the request and the decision already recorded."
+        "Read the recorded reasons. A private reviewer note stays separate from the decision and is not sent to Chat."
       ]
     ],
-    "prompt": "Summarize this purchase request and list the details a reviewer should check.",
-    "result": "Give Chat the request text to prepare a briefing. The designated reviewer signs off in the Approvals preview.",
-    "source": "botserver/src/apps/commands/mod.rs",
+    "prompt": "Compare the two order descriptions below. List the changes in quantity and delivery terms. Flag questions for the reviewer. Do not approve the order.",
+    "result": "Paste both versions into Chat to prepare a comparison. The assigned reviewer checks the actual document and records the decision in Approvals.",
+    "source": "botserver/crates/botconsent/src/approvals/engine.rs",
     "photoSize": [
       1536,
       1024
-    ]
+    ],
+    "sourceRevision": "06ac861a8269575375ef5c19a0dc70685167b07e",
+    "guidePath": "botbook/src/07-user-interface/apps/approvals.md",
+    "examplePhoto": {
+      "image": "/img/standard/textile-order.webp",
+      "alt": "Two colleagues check an order on a tablet while inspecting a roll of yellow fabric."
+    },
+    "sample": {
+      "title": "Which version can you approve?",
+      "note": "The submitted order is for 40 metres. Open each comparison to see the next step.",
+      "same": "Same version",
+      "same_value": "40 m",
+      "same_result": "The versions match. Check the terms before deciding whether to approve.",
+      "changed": "Quantity changed",
+      "changed_value": "45 m",
+      "changed_result": "Approval, signing and publication are blocked. Request changes and give a reason for reviewing the new quantity.",
+      "unavailable": "Comparison unavailable",
+      "unavailable_value": "Unknown",
+      "unavailable_result": "You can still read the submitted text. Restore access to the current file and refresh the comparison before deciding."
+    }
   },
   "automations": {
     "title": "Scheduled workflows with Automations",
@@ -51,28 +70,43 @@
   },
   "billing": {
     "title": "Billing for quotes, invoices and payments",
-    "lead": "Prepare customer quotes, issue invoices and record payments against outstanding balances.",
-    "exampleTitle": "Reconcile a customer payment",
-    "example": "When a customer pays an invoice, match the payment to the customer and amount due. Record the payment method and check the updated balance before closing the account review.",
-    "setup": "Agree on customer details, line items, prices and the payment methods your finance team records.",
+    "lead": "Prepare quotes and invoices in Billing. Match incoming bank credits to payments and check the balance before confirming a new entry.",
+    "exampleTitle": "Has this payment already been recorded?",
+    "example": "Invoice A-102 totals 850 USD. Payments of 800 USD leave 50 USD due. A bank credit for 50 USD appears. Check the reference before applying it.",
+    "setup": "To review imported credits, connect a bank feed in Integrations. Check the account, currency and invoice number. If the balance changes, review the new amount before confirming.",
     "photoAlt": "A finance lead points out an outstanding invoice amount to a colleague.",
     "hints": [
       [
-        "Invoices",
-        "Match the invoice number and account before checking the balance."
+        "Invoice balance",
+        "Select an incoming credit to preview the outstanding amount before and after applying it."
       ],
       [
-        "Record Payment",
-        "Choose the invoice and enter the amount and method after verifying the payment."
+        "Payment history",
+        "Compare the reference with previous payments. A matching payment can be linked as evidence without reducing the balance twice."
       ]
     ],
-    "prompt": "List our invoices and payments so I can compare the outstanding balances.",
-    "result": "Chat can read the invoice and payment lists for the current business scope. Review discrepancies in Billing before recording a payment.",
+    "prompt": "List the invoices and payments for this branch. Find A-102 and show the payment numbers, amounts and statuses linked to its invoice ID. Make no changes.",
+    "result": "Chat can list invoices and payments for your branch. Check the bank reference and confirm the allocation in Billing.",
     "source": "botserver/src/core/bot/api_catalog/list_people/billing.rs",
     "photoSize": [
       1400,
       700
-    ]
+    ],
+    "sourceRevision": "06ac861a8269575375ef5c19a0dc70685167b07e",
+    "preview": true,
+    "sample": {
+      "title": "Compare three ways to handle the credit",
+      "note": "Open each case to see the balance that would remain. These examples use sample data and record no payments.",
+      "preview": "Preview only",
+      "preview_value": "50 USD due",
+      "preview_result": "Opening or cancelling the preview leaves the invoice unchanged.",
+      "new": "New payment",
+      "new_value": "0 USD due",
+      "new_result": "The credit is a new payment. After you confirm it, the remaining 50 USD is paid in full.",
+      "linked": "Already recorded",
+      "linked_value": "50 USD due",
+      "linked_result": "This credit is part of the 800 USD already paid. Link it to that payment as evidence. The remaining 50 USD is still due."
+    }
   },
   "calendar": {
     "title": "Calendar for meetings and invitations",

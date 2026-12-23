@@ -4,6 +4,23 @@ import { readFileSync } from 'node:fs';
 export function appExample(id, labels, guideText) {
   if (!labels) return '';
   const t = key => guideText('sample_' + key, labels[key]);
+  if (id === 'billing' || id === 'approvals') {
+    const scenarios = id === 'billing' ? ['preview', 'new', 'linked'] : ['same', 'changed', 'unavailable'];
+    return `
+<section class="app-sample app-review" aria-labelledby="sample-title">
+  <h3 id="sample-title">${t('title')}</h3>
+  <p>${t('note')}</p>
+  <div class="app-inventory">${scenarios.map((scenario, index) => `
+    <details${index === 0 ? ' open' : ''}>
+      <summary>
+        <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" focusable="false"><use href="/img/standard/review-cases.svg#${scenario}"></use></svg>
+        <span class="app-bin"><b>${t(scenario)}</b><strong>${t(scenario + '_value')}</strong></span>
+      </summary>
+      <p>${t(scenario + '_result')}</p>
+    </details>`).join('')}
+  </div>
+</section>`;
+  }
   if (id === 'canvas') {
     const chart = readFileSync(new URL('../examples/review-times.svg', import.meta.url), 'utf8').trim();
     return `

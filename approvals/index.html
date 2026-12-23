@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-i18n="apppages.approvals.meta_title">Approvals for business requests | General Bots Standard</title>
-<meta name="description" content="Route a request to the people responsible for the decision and review its approval history." data-i18n="apppages.approvals.meta_description">
+<meta name="description" content="Route a document for review in Approvals. Compare the current text with the submitted version and see who decided what, and when." data-i18n="apppages.approvals.meta_description">
 <link rel="canonical" href="https://standard.generalbots.org/approvals/">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" data-i18n="apppages.approvals.meta_title" content="Approvals for business requests | General Bots Standard">
-<meta property="og:description" data-i18n="apppages.approvals.meta_description" content="Route a request to the people responsible for the decision and review its approval history.">
+<meta property="og:description" data-i18n="apppages.approvals.meta_description" content="Route a document for review in Approvals. Compare the current text with the submitted version and see who decided what, and when.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/approvals.webp">
 <meta property="og:url" content="https://standard.generalbots.org/approvals/">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.min.css?v=11">
 <link rel="stylesheet" href="/css/design-system.css?v=11">
-<link rel="stylesheet" href="/css/app-page.css?v=11">
+<link rel="stylesheet" href="/css/app-page.css?v=06b398ed1898">
 <link rel="stylesheet" href="/css/workflow-figure.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
 
@@ -31,7 +31,7 @@
 
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Approvals","description":"Route a request to the people responsible for the decision and review its approval history.","url":"https://standard.generalbots.org/approvals/","isPartOf":{"@type":"WebSite","name":"General Bots","url":"https://standard.generalbots.org"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Approvals","description":"Route a document for review in Approvals. Compare the current text with the submitted version and see who decided what, and when.","url":"https://standard.generalbots.org/approvals/","isPartOf":{"@type":"WebSite","name":"General Bots","url":"https://standard.generalbots.org"}}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/approvals/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/approvals/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/approvals/">
@@ -62,10 +62,10 @@
 
 </div>
 <h1 data-i18n="apps.approvals.hero_title">Approvals for business requests</h1>
-<p class="app-hero-lead" data-i18n="apppages.approvals.hero_lead">Route a request to the people responsible for the decision and review its approval history.</p>
+<p class="app-hero-lead" data-i18n="apppages.approvals.hero_lead">Route a document for review in Approvals. Compare the current text with the submitted version and see who decided what, and when.</p>
 <div class="app-actions">
 <a class="app-btn app-btn--primary" href="/downloads/"><svg class="gb-download-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="/img/standard/download.svg#download"></use></svg><span data-i18n="standard.download_cta">Download Standard</span></a>
-<a class="app-btn" href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botui/ui/suite/approvals/approvals.html" hreflang="en" target="_blank" rel="noopener noreferrer"><span data-i18n="app_page.cta_guide">Read the guide</span><svg class="app-external-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+<a class="app-btn" href="https://github.com/generalbots/generalbots/blob/06ac861a8269575375ef5c19a0dc70685167b07e/botbook/src/07-user-interface/apps/approvals.md" hreflang="en" target="_blank" rel="noopener noreferrer"><span data-i18n="app_page.cta_guide">Read the guide</span><svg class="app-external-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
 <a class="app-btn" href="https://features.generalbots.org/apps/approvals.html" data-i18n="app_page.cta_compare">Compare capabilities</a>
 </div>
 </div>
@@ -88,27 +88,56 @@
 </nav>
 <section class="app-section" id="overview">
 <div class="container">
-<div class="app-section-head"><div><h2 id="overview-title" data-i18n="apppages.approvals.example_title">Review a purchase request</h2></div></div>
+<div class="app-section-head"><div><h2 id="overview-title" data-i18n="apppages.approvals.example_title">Check a fabric order before signing</h2></div></div>
 <div class="app-overview">
-<div class="app-prose"><p data-i18n="apppages.approvals.example">A department submits a purchase for review. The assigned reviewer checks the request and records a decision. Finance can look up who approved it when reconciling the purchase.</p>
+<div class="app-prose"><p data-i18n="apppages.approvals.example">A buyer requests 40 metres of linen. The supplier revises the order to 45 metres while the team is reviewing it. The original request does not cover the extra five metres.</p>
 <figure class="workflow-figure"><figcaption data-i18n="standard.figure_approvals_caption">How an approval is recorded</figcaption><ol role="list"><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#file"></use></svg><span data-i18n="standard.figure_approvals_0">Submit a request</span></li><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#people"></use></svg><span data-i18n="standard.figure_approvals_1">Review the assigned request</span></li><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#check"></use></svg><span data-i18n="standard.figure_approvals_2">Record the decision</span></li></ol></figure></div>
-<aside class="app-audience"><h3 data-i18n="apppages.approvals.audience_title">Who it is for</h3><ul><li data-i18n="apppages.approvals.audience_0">Knowledge workers</li><li data-i18n="apppages.approvals.audience_1">Team leads</li><li data-i18n="apppages.approvals.audience_2">Workspace administrators</li></ul></aside>
+<aside class="app-audience"><h3 data-i18n="apppages.approvals.audience_title">Who it is for</h3><ul><li data-i18n="apppages.approvals.audience_0">Knowledge workers</li><li data-i18n="apppages.approvals.audience_1">Team leads</li><li data-i18n="apppages.approvals.audience_2">Workspace administrators</li></ul><figure class="app-documentary-photo">
+    <img src="/img/standard/textile-order.webp" width="1024" height="683" alt="Two colleagues check an order on a tablet while inspecting a roll of yellow fabric." data-i18n-attr="alt:apppages.approvals.example_photo_alt" loading="lazy" decoding="async">
+  </figure></aside>
 </div>
+<section class="app-sample app-review" aria-labelledby="sample-title">
+  <h3 id="sample-title"><span data-i18n="apppages.approvals.sample_title">Which version can you approve?</span></h3>
+  <p><span data-i18n="apppages.approvals.sample_note">The submitted order is for 40 metres. Open each comparison to see the next step.</span></p>
+  <div class="app-inventory">
+    <details open>
+      <summary>
+        <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" focusable="false"><use href="/img/standard/review-cases.svg#same"></use></svg>
+        <span class="app-bin"><b><span data-i18n="apppages.approvals.sample_same">Same version</span></b><strong><span data-i18n="apppages.approvals.sample_same_value">40 m</span></strong></span>
+      </summary>
+      <p><span data-i18n="apppages.approvals.sample_same_result">The versions match. Check the terms before deciding whether to approve.</span></p>
+    </details>
+    <details>
+      <summary>
+        <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" focusable="false"><use href="/img/standard/review-cases.svg#changed"></use></svg>
+        <span class="app-bin"><b><span data-i18n="apppages.approvals.sample_changed">Quantity changed</span></b><strong><span data-i18n="apppages.approvals.sample_changed_value">45 m</span></strong></span>
+      </summary>
+      <p><span data-i18n="apppages.approvals.sample_changed_result">Approval, signing and publication are blocked. Request changes and give a reason for reviewing the new quantity.</span></p>
+    </details>
+    <details>
+      <summary>
+        <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" focusable="false"><use href="/img/standard/review-cases.svg#unavailable"></use></svg>
+        <span class="app-bin"><b><span data-i18n="apppages.approvals.sample_unavailable">Comparison unavailable</span></b><strong><span data-i18n="apppages.approvals.sample_unavailable_value">Unknown</span></strong></span>
+      </summary>
+      <p><span data-i18n="apppages.approvals.sample_unavailable_result">You can still read the submitted text. Restore access to the current file and refresh the comparison before deciding.</span></p>
+    </details>
+  </div>
+</section>
 </div>
 </section>
 <section class="app-section app-section--alt" id="interface" aria-labelledby="interface-title">
 <div class="container app-ui-grid">
 <div><h2 id="interface-title" data-i18n="app_page.interface">Interface guide</h2>
-<ol class="app-ui-hints"><li><b aria-hidden="true">1</b><div><strong><span data-i18n="apppages.approvals.control_0">Request details</span></strong><p><span data-i18n="apppages.approvals.control_hint_0">Compare the amount and purpose with the purchase request before deciding.</span></p></div></li><li><b aria-hidden="true">2</b><div><strong><span data-i18n="apppages.approvals.control_1">Decision history</span></strong><p><span data-i18n="apppages.approvals.control_hint_1">Review who handled the request and the decision already recorded.</span></p></div></li></ol></div>
+<ol class="app-ui-hints"><li><b aria-hidden="true">1</b><div><strong><span data-i18n="apppages.approvals.control_0">Document revision</span></strong><p><span data-i18n="apppages.approvals.control_hint_0">Compare the submitted text with the current document. Refresh the comparison if the file changes.</span></p></div></li><li><b aria-hidden="true">2</b><div><strong><span data-i18n="apppages.approvals.control_1">Decision history</span></strong><p><span data-i18n="apppages.approvals.control_hint_1">Read the recorded reasons. A private reviewer note stays separate from the decision and is not sent to Chat.</span></p></div></li></ol></div>
 <figure class="app-ui-plate"><svg viewBox="0 0 320 180" role="img" aria-labelledby="ui-caption"><use href="/img/standard/app-interfaces.svg#approvals"></use></svg>
 <figcaption id="ui-caption"><span>Approvals</span><span data-i18n="standard.ui_diagram">Interface diagram</span></figcaption></figure>
 </div></section>
 <section class="app-section" id="with-chat" aria-labelledby="chat-guide-title"><div class="container app-chat-grid">
-<div><h2 id="chat-guide-title" data-i18n="app_page.with_chat">Work with Chat</h2><p class="app-chat-result"><span data-i18n="apppages.approvals.chat_result">Give Chat the request text to prepare a briefing. The designated reviewer signs off in the Approvals preview.</span></p>
-<div class="app-chat-links"><a href="/technical/#agent-workspace" data-i18n="standard.agent_explained">How the agent workspace works</a><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botserver/src/apps/commands/mod.rs" data-i18n="standard.source">Source code</a></div></div>
+<div><h2 id="chat-guide-title" data-i18n="app_page.with_chat">Work with Chat</h2><p class="app-chat-result"><span data-i18n="apppages.approvals.chat_result">Paste both versions into Chat to prepare a comparison. The assigned reviewer checks the actual document and records the decision in Approvals.</span></p>
+<div class="app-chat-links"><a href="/technical/#agent-workspace" data-i18n="standard.agent_explained">How the agent workspace works</a><a href="https://github.com/generalbots/generalbots/blob/06ac861a8269575375ef5c19a0dc70685167b07e/botserver/crates/botconsent/src/approvals/engine.rs" data-i18n="standard.source">Source code</a></div></div>
 <figure class="app-prompt">
   <figcaption data-i18n="standard.example_request">Example request</figcaption>
-  <blockquote><span data-i18n="apppages.approvals.chat_prompt">Summarize this purchase request and list the details a reviewer should check.</span></blockquote>
+  <blockquote><span data-i18n="apppages.approvals.chat_prompt">Compare the two order descriptions below. List the changes in quantity and delivery terms. Flag questions for the reviewer. Do not approve the order.</span></blockquote>
   <div class="app-copy-row" hidden>
     <button type="button" class="app-btn" data-copy-prompt>
       <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -138,7 +167,7 @@
 <section class="app-section" id="settings">
 <div class="container">
 <div class="app-section-head"><div><h2 id="settings-title" data-i18n="apppages.approvals.settings_title">Before you start</h2></div></div>
-<div class="app-prose"><p data-i18n="apppages.approvals.setup">Identify the reviewers, delegation rules and deadlines for the process before accepting requests.</p></div>
+<div class="app-prose"><p data-i18n="apppages.approvals.setup">Choose the document, owner, reviewers, signer and deadline for each step. If you delegate a review, include the reason.</p></div>
 </div>
 </section>
 <section class="app-section app-section--alt" id="compare">

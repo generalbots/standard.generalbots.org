@@ -96,11 +96,40 @@ async function check() {
         assert.equal(Number(await page.locator('[data-invoice-bar="paid"]').getAttribute('width')), 360 * received / billed);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), lang + ' overflows');
       }
+
+      for (const [guide, cases] of [
+        ['billing', ['preview', 'new', 'linked']],
+        ['approvals', ['same', 'changed', 'unavailable']]
+      ]) {
+        await page.goto(origin + prefix + guide + '/#sample-title');
+        await page.locator('.gb-standard-header').waitFor();
+        const sample = page.locator('.app-review');
+        const top = await sample.locator('h3').boundingBox();
+        const menu = await page.locator('.app-toc').boundingBox();
+        const gap = top.y - (menu.y + menu.height);
+        assert.ok(gap >= 0 && gap <= 70, `${lang}/${guide} sample offset: ${gap}`);
+        assert.equal(await page.locator('.app-chip--preview').textContent(), strings['app_page.preview']);
+        assert.equal(await sample.locator('use').count(), cases.length);
+        await page.waitForFunction(() => [...document.querySelectorAll('.app-review use')].every(el => el.getBBox().width > 85));
+        for (const [i, key] of cases.entries()) {
+          const card = sample.locator('details').nth(i);
+          const prefix = 'apppages.' + guide + '.sample_' + key;
+          const result = card.locator('p');
+          assert.equal(await card.locator('strong').textContent(), strings[prefix + '_value']);
+          assert.equal(await result.isVisible(), i === 0);
+          if (i > 0) await card.locator('summary').press('Enter');
+          assert.ok(await result.isVisible());
+          assert.equal(await result.textContent(), strings[prefix + '_result']);
+          await card.locator('summary').press('Space');
+          assert.ok(await result.isHidden());
+        }
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      }
     }
   } finally {
     await browser.close();
   }
-  console.log('Verified copying, manual selection, budgets, inventory, SVG downloads and invoice balances in all ten languages.');
+  console.log('Verified copying, manual selection and all six app examples in ten languages.');
 }
 
 check().catch(error => { console.error(error); process.exitCode = 1; });

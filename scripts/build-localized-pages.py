@@ -123,6 +123,8 @@ def render(original, route, lang, strings, routes):
                 schema['inLanguage'] = lang
                 if 'headline' in schema:
                     schema['headline'] = title
+                if kind == 'Blog':
+                    schema['name'] = doc.findtext('.//title')
                 if 'description' in schema:
                     schema['description'] = doc.xpath('//meta[@name="description"]/@content')[0]
                 if 'mainEntityOfPage' in schema:
