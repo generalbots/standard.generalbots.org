@@ -179,6 +179,8 @@
   text-decoration: none;
 }
 
+.app-external-icon { flex: none; margin-inline-start: 8px; }
+
 .app-btn:hover {
   border-color: var(--id-ink);
   background: var(--id-accent-soft);
@@ -1073,7 +1075,7 @@
 .app-page .app-section[id] { scroll-margin-top: calc(var(--gb-header-height) + 52px); }
 
 html[data-theme="system"] .app-page { color-scheme: light dark; }
-.app-editorial-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 5px; }
+.app-editorial-photo { display: block; width: 100%; height: auto; border-radius: 5px; }
 .app-overview .workflow-figure { margin-top: 22px; max-width: 640px; }
 .app-ui-grid, .app-chat-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 6vw, 78px); }
 .app-ui-grid h2, .app-chat-grid h2 { font-size: clamp(1.7rem, 4vw, 2.75rem); line-height: 1.1; letter-spacing: -.04em; }
@@ -1114,3 +1116,40 @@ html[data-theme="system"] .app-page { color-scheme: light dark; }
 
 .photo-credits summary { cursor: pointer; width: fit-content; font-size: .75rem; line-height: 1.5; }
 .photo-credits p { font-size: .75rem; margin-block: 8px 0; line-height: 1.5; }
+
+/* Worked examples. Keep the labels in HTML so long translations can wrap. */
+.app-sample {
+  margin-top: clamp(24px, 4vw, 48px);
+  padding: clamp(18px, 4vw, 44px);
+  border: 1px solid var(--id-line);
+  border-radius: var(--id-radius-card);
+  background: linear-gradient(130deg, light-dark(#f4efff, #281d3d), light-dark(white, #141219) 75%);
+}
+.app-sample h3 { margin: 0; font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.15; letter-spacing: -.025em; }
+.app-sample p { margin: 12px 0 0; color: var(--id-text); line-height: 1.6; }
+.app-budget { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(24px, 6vw, 80px); }
+.app-budget [data-adjust] { margin-top: 20px; }
+.app-budget label { font-weight: 600; }
+.app-budget input { display: block; width: 100%; margin: 2px 0 12px; height: 44px; accent-color: light-dark(#683fcc, #b694ff); cursor: pointer; }
+.app-budget-result { font-variant-numeric: tabular-nums; }
+.app-budget-line { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; }
+.app-budget-line strong { font-size: 1.25rem; }
+.app-budget-result svg { display: block; width: 100%; margin: 6px 0 18px; fill: light-dark(#e5def5, #39314c); }
+.app-difference { padding-top: 15px; border-top: 1px solid var(--id-line); }
+.app-difference code { display: block; color: var(--id-text); font: 500 1rem/1.6 var(--id-font-mono); }
+.app-difference output { font-weight: 650; font-size: 2rem; color: light-dark(#6031ba, #caaaff); }
+.app-inventory { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px; margin-top: 26px; }
+.app-inventory details { border: 1px solid var(--id-line); background: var(--id-canvas); border-radius: 8px; }
+.app-inventory details:is([open], :hover) { border-color: light-dark(#6841c5, #bda3ff); }
+.app-inventory summary { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 16px; cursor: pointer; list-style: none; }
+.app-inventory summary::-webkit-details-marker { display: none; }
+.app-inventory summary::after { content: ''; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin-inline-start: auto; }
+.app-inventory details[open] summary::after { transform: rotate(225deg); }
+.app-inventory svg { width: clamp(60px, 7vw, 104px); height: auto; }
+.app-bin { flex: 1 1 90px; display: grid; gap: 4px; }
+.app-bin > span { color: var(--id-text); font-size: .9rem; }
+.app-bin strong { color: var(--id-ink); }
+.app-inventory details p { margin: 0; padding: 0 16px 16px; }
+@media (max-width: 860px) {
+  .app-budget, .app-inventory { grid-template-columns: minmax(0, 1fr); }
+}

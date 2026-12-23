@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import { appExample } from './app-examples.mjs';
 import { figure } from './workflow-figure.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +12,12 @@ const guideCopy = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-guide-cop
 const entriesById = new Map(CATALOG.apps.map(entry => [entry.id, entry]));
 const guideIds = new Set(Object.keys(guideCopy));
 const guidePages = new Map(DATA.apps.filter(app => guideIds.has(app.id)).map(app => [app.id, app]));
+// Retain established guide names when the launcher uses a different label.
+// XRM is the CRM launcher in generalbots 4836f842 (botserver/src/apps/registry/entries.rs).
+function guideName(app) {
+  const launcher = guideCopy[app.id]?.launcherName || entriesById.get(app.id).title;
+  return app.title === launcher ? app.title : app.title + ' (' + launcher + ')';
+}
 function appLink(entry) {
   return guidePages.has(entry.id) ? `/${entry.id}/` : entry.comparison || entry.reference;
 }
@@ -34,7 +41,7 @@ const COMMON = {
   'app_page.preview': 'Preview',
   'app_page.alpha': 'Alpha',
   'app_page.cta_deploy': 'Deploy General Bots',
-  'app_page.cta_guide': 'Read the guide ↗',
+  'app_page.cta_guide': 'Read the guide',
   'app_page.cta_compare': 'Compare capabilities',
   'app_page.inspect_source': 'Inspect the source ↗',
   'app_page.breadcrumb': 'Breadcrumb',
@@ -94,7 +101,7 @@ const COMMON = {
   'app_page.workflow_title': 'Common workflows',
   'app_page.workflow_lead': 'How teams use the app in practice.',
   'app_page.settings_kicker': 'Configuration',
-  'app_page.settings_title': 'Settings and configuration',
+  'app_page.settings_title': 'Before you start',
   'app_page.settings_lead': 'The options users can configure in the app.',
   'app_page.settings_available': 'Available options',
   'app_page.settings_none': 'This app uses the suite-wide workspace settings.',
@@ -141,7 +148,7 @@ const COMMON = {
   'app_page.compare_lead': 'This app is often evaluated alongside the products below.',
   'app_page.compare_set': 'Common alternatives',
   'app_page.compare_note': 'Feature depth and fit vary by plan and region.',
-  'app_page.compare_cta': 'Open the capability comparison ↗',
+  'app_page.compare_cta': 'Open the capability comparison',
   'app_page.selfhost_title': 'Self-hosting',
   'app_page.selfhost_text': 'General Bots is MIT-licensed and can run on infrastructure you control.',
   'app_page.related_kicker': 'Continue',
@@ -150,7 +157,7 @@ const COMMON = {
   'app_page.faq_kicker': 'Questions',
   'app_page.faq_title': 'Frequently asked questions',
   'app_page.faq_status_q': 'Is this app supported?',
-  'app_page.faq_status_a': 'Check each capability’s status in the list below the overview. Preview apps require Preview mode in the workspace.',
+  'app_page.faq_status_a': 'Check the status beside each feature. Availability depends on the installed edition, permissions and connected services.',
   'app_page.faq_selfhost_q': 'Can this app be self-hosted?',
   'app_page.faq_selfhost_a': 'General Bots is MIT-licensed and can run on self-hosted or managed infrastructure.',
   'app_page.faq_data_q': 'Where can I learn more?',
@@ -236,6 +243,7 @@ const categoryKey = {
   Development: 'app_page.category_dev',
   'System & Tools': 'app_page.category_system',
 };
+const externalIcon = '<svg class="app-external-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg>';
 function page(app) {
   const key = `apppages.${app.id}`;
   const copy = guideCopy[app.id];
@@ -243,7 +251,9 @@ function page(app) {
   const metaDesc = add(`${key}.meta_description`, copy.lead);
   const ogDesc = EN[metaDesc];
   const entry = entriesById.get(app.id);
-  const source = 'https://github.com/generalbots/generalbots/blob/' + CATALOG.product_commit + '/' + copy.source;
+  const revision = copy.sourceRevision || CATALOG.product_commit;
+  const source = 'https://github.com/generalbots/generalbots/blob/' + revision + '/' + copy.source;
+  const reference = entry.reference.replace('/blob/' + CATALOG.product_commit + '/', '/blob/' + revision + '/');
   const guideText = (slot, value) => {
     const field = add(`${key}.${slot}`, value);
     return `<span data-i18n="${field}">${esc(value)}</span>`;
@@ -271,8 +281,8 @@ function page(app) {
   const heroLead = copy.lead;
   const heroLeadKey = add(`${key}.hero_lead`, heroLead);
   const faq = [
-    [add(`${key}.faq_status_q`, `Is ${app.title} supported?`), add(`app_page.faq_status_a`, COMMON['app_page.faq_status_a'])],
-    [add(`${key}.faq_selfhost_q`, `Can ${app.title} be self-hosted?`), 'app_page.faq_selfhost_a'],
+    [add(`${key}.faq_status_q`, `Which features are available in ${guideName(app)}?`), add(`app_page.faq_status_a`, COMMON['app_page.faq_status_a'])],
+    [add(`${key}.faq_selfhost_q`, `Can ${guideName(app)} be self-hosted?`), 'app_page.faq_selfhost_a'],
   ];
   return `<!DOCTYPE html>
 <html lang="en">
@@ -302,7 +312,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="https://standard
 <script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: app.title,
+  name: guideName(app),
   description: ogDesc,
   url: `https://standard.generalbots.org/${app.id}/`,
   isPartOf: { '@type': 'WebSite', name: 'General Bots', url: 'https://standard.generalbots.org' },
@@ -314,7 +324,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="https://standard
 <main id="main-content">
 <div class="container">
 <nav class="app-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:app_page.breadcrumb">
-<ol><li><a href="/" ${commonAttr('breadcrumb_home')}>${esc(EN['app_page.breadcrumb_home'])}</a></li><li><a href="/apps/" ${commonAttr('breadcrumb_apps')}>${esc(EN['app_page.breadcrumb_apps'])}</a></li><li aria-current="page">${esc(app.title)}</li></ol>
+<ol><li><a href="/" ${commonAttr('breadcrumb_home')}>${esc(EN['app_page.breadcrumb_home'])}</a></li><li><a href="/apps/" ${commonAttr('breadcrumb_apps')}>${esc(EN['app_page.breadcrumb_apps'])}</a></li><li aria-current="page">${esc(guideName(app))}</li></ol>
 </nav>
 </div>
 <header class="app-hero">
@@ -329,11 +339,13 @@ ${statusLabel ? `<span class="app-chip app-chip--preview">${statusLabel}</span>`
 <p class="app-hero-lead" data-i18n="${heroLeadKey}">${esc(heroLead)}</p>
 <div class="app-actions">
 <a class="app-btn app-btn--primary" href="/downloads/"><svg class="gb-download-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="/img/standard/download.svg#download"></use></svg><span data-i18n="standard.download_cta">Download Standard</span></a>
-<a class="app-btn" href="${esc(entry.reference)}" target="_blank" rel="noopener noreferrer" ${commonAttr('cta_guide')}>${esc(EN['app_page.cta_guide'])}</a>
+<a class="app-btn" href="${esc(reference)}" hreflang="en" target="_blank" rel="noopener noreferrer">${common('cta_guide')}${externalIcon}</a>
 <a class="app-btn" href="${esc(entry.comparison || entry.reference)}" ${commonAttr('cta_compare')}>${esc(EN['app_page.cta_compare'])}</a>
 </div>
 </div>
-<img class="app-editorial-photo" src="/img/standard/apps/${app.id}.webp" alt="${esc(copy.photoAlt)}" data-i18n-attr="alt:${add(`${key}.photo_alt`, copy.photoAlt)}" width="1152" height="768" fetchpriority="high" decoding="async">
+<img class="app-editorial-photo" src="/img/standard/apps/${app.id}.webp" alt="${esc(copy.photoAlt)}" data-i18n-attr="alt:${add(`${key}.photo_alt`, copy.photoAlt)}" width="${copy.photoSize[0]}" height="${copy.photoSize[1]}"
+     srcset="/img/standard/thumbs/${app.id}.webp 448w, /img/standard/apps/${app.id}.webp ${copy.photoSize[0]}w"
+     sizes="(max-width: 900px) calc(100vw - 40px), (max-width: 1220px) 44vw, 530px" fetchpriority="high" decoding="async">
 </div>
 </header>
 <div class="container">
@@ -360,7 +372,7 @@ ${figure(app.id)}</div>
   const k = add(`${key}.audience_${i}`, a);
   return `<li data-i18n="${k}">${esc(a)}</li>`;
 }).join('')}</ul>${examplePhoto}</aside>
-</div>
+</div>${appExample(app.id, copy.sample, guideText)}
 </div>
 </section>
 <section class="app-section app-section--alt" id="interface" aria-labelledby="interface-title">
@@ -368,7 +380,7 @@ ${figure(app.id)}</div>
 <div><h2 id="interface-title" ${commonAttr('interface')}>${esc(EN['app_page.interface'])}</h2>
 <ol class="app-ui-hints">${hints}</ol></div>
 <figure class="app-ui-plate"><svg viewBox="0 0 320 180" role="img" aria-labelledby="ui-caption"><use href="/img/standard/app-interfaces.svg#${app.id}"></use></svg>
-<figcaption id="ui-caption"><span>${esc(app.title)}</span><span data-i18n="standard.ui_diagram">Interface diagram</span></figcaption></figure>
+<figcaption id="ui-caption"><span>${esc(guideName(app))}</span><span data-i18n="standard.ui_diagram">Interface diagram</span></figcaption></figure>
 </div></section>
 <section class="app-section" id="with-chat" aria-labelledby="chat-guide-title"><div class="container app-chat-grid">
 <div><h2 id="chat-guide-title" ${commonAttr('with_chat')}>${esc(EN['app_page.with_chat'])}</h2><p class="app-chat-result">${guideText('chat_result', copy.result)}</p>
@@ -420,7 +432,7 @@ ${groupOrder.map((g) => {
 <div class="container">
 <div class="app-section-head"><div><p class="app-kicker" ${commonAttr('compare_kicker')}>${esc(EN['app_page.compare_kicker'])}</p>${h2(app.id, EN['app_page.compare_title'], 'compare_title', 'compare-title')}</div></div>
 <div class="app-compare">
-<article class="app-panel"><a class="app-btn" href="${esc(entry.comparison || entry.reference)}">${common('compare_cta')}</a></article>
+<article class="app-panel"><a class="app-btn" href="${esc(entry.comparison || entry.reference)}">${common('compare_cta')}${externalIcon}</a></article>
 <article class="app-panel">${h3(app.id, EN['app_page.selfhost_title'], 'selfhost_title')}<p>${common('selfhost_text')}</p></article>
 </div>
 </div>
@@ -431,7 +443,7 @@ ${groupOrder.map((g) => {
 <div class="app-related">${related.map((r) => {
   const summary = guideCopy[r.id]?.lead || entriesById.get(r.id).description;
   const rk = guideCopy[r.id] ? add(`apppages.${r.id}.hero_lead`, summary) : `standard.catalog_extra_${r.id.replaceAll('-', '_')}`;
-  return `<a href="${esc(appLink(entriesById.get(r.id)))}"><h3>${esc(r.title)}</h3><p data-i18n="${rk}">${esc(summary)}</p></a>`;
+  return `<a href="${esc(appLink(entriesById.get(r.id)))}"><h3>${esc(guideName(r))}</h3><p data-i18n="${rk}">${esc(summary)}</p></a>`;
 }).join('')}</div>
 </div>
 </section>
@@ -452,7 +464,7 @@ ${groupOrder.map((g) => {
 <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
 <script defer src="/lite/vendor/htmx.min.js"></script>
 <script defer src="/js/site.min.js?v=11"></script>
-<script defer src="/js/app-page.js?v=3"></script>
+<script defer src="/js/app-page.js?v=3"></script>${app.id === 'sheet' ? '\n<script defer src="/js/sheet-example.js"></script>' : ''}
 </body>
 </html>
 `;
@@ -492,10 +504,10 @@ function directoryPage() {
   const card = entry => {
     const page = appPages.get(entry.id);
     const inGuide = guidePages.has(entry.id);
-    const title = page?.title || entry.title;
+    const title = inGuide ? guideName(page) : page?.title || entry.title;
     const summary = inGuide ? guideCopy[entry.id].lead : entry.description;
-    const search = [entry.id, entry.title, entry.keywords, entry.description, summary].join(' ');
-    const titleAttr = page ? ` data-i18n="apps.${entry.id}.title"` : '';
+    const search = [entry.id, inGuide ? title : entry.title, entry.keywords, entry.description, summary].join(' ');
+    const titleAttr = page && title === page.title ? ` data-i18n="apps.${entry.id}.title"` : '';
     const summaryAttr = inGuide ? ` data-i18n="apppages.${entry.id}.hero_lead"` : ` data-i18n="standard.catalog_extra_${entry.id.replaceAll('-', '_')}"`;
     return `          <a class="st-directory-card" href="${esc(appLink(entry))}" data-search="${esc(search)}">
 ${inGuide ? `            <img class="st-directory-photo" src="/img/standard/thumbs/${entry.id}.webp" alt="" width="448" height="224" loading="lazy" decoding="async">` : ''}
