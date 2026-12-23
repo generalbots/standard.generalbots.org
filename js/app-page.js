@@ -1,6 +1,30 @@
 "use strict";
 
 (function () {
+  var copy = document.querySelector('[data-copy-prompt]');
+  if (copy) {
+    var request = document.querySelector('.app-prompt blockquote');
+    var status = document.querySelector('.app-copy-row [role="status"]');
+    var reset;
+    copy.parentElement.hidden = false;
+    copy.addEventListener('click', async function () {
+      clearTimeout(reset);
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(request.textContent.trim());
+        status.textContent = status.dataset.success;
+        reset = setTimeout(function () { status.textContent = ''; }, 3000);
+      } catch {
+        var selection = window.getSelection();
+        var range = document.createRange();
+        range.selectNodeContents(request);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = status.dataset.fallback;
+      }
+    });
+  }
+
   var input = document.getElementById("capabilitySearch");
   var clear = document.getElementById("capabilityClear");
   var empty = document.getElementById("capabilityEmpty");

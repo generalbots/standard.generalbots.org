@@ -294,7 +294,7 @@ function page(app) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.min.css?v=11">
 <link rel="stylesheet" href="/css/design-system.css?v=11">
-<link rel="stylesheet" href="/css/app-page.css?v=10">
+<link rel="stylesheet" href="/css/app-page.css?v=11">
 <link rel="stylesheet" href="/css/workflow-figure.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
 <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/${app.id}/">
@@ -343,7 +343,7 @@ ${statusLabel ? `<div class="app-fact"><strong>${statusLabel}</strong></div>` : 
 <div class="app-fact"><span ${commonAttr('capabilities')}>${esc(EN['app_page.capabilities'])}</span><strong data-i18n="${add(`${key}.fact_count`, `${app.features.length} capabilities`)}">${esc(`${app.features.length} capabilities`)}</strong></div>
 </div>
 </div>
-<nav class="app-toc" aria-label="On this page">
+<nav class="app-toc" aria-label="On this page" data-i18n-attr="aria-label:app_page.on_this_page">
 <div class="container"><ul>
 ${[
   ['overview', 'nav_overview'], ['interface', 'interface'], ['with-chat', 'with_chat'], ['capabilities', 'nav_capabilities'], ['settings', 'nav_settings'], ['compare', 'nav_compare'], ['related', 'nav_related'], ['faq', 'nav_faq'],
@@ -373,7 +373,19 @@ ${figure(app.id)}</div>
 <section class="app-section" id="with-chat" aria-labelledby="chat-guide-title"><div class="container app-chat-grid">
 <div><h2 id="chat-guide-title" ${commonAttr('with_chat')}>${esc(EN['app_page.with_chat'])}</h2><p class="app-chat-result">${guideText('chat_result', copy.result)}</p>
 <div class="app-chat-links"><a href="/technical/#agent-workspace" data-i18n="standard.agent_explained">How the agent workspace works</a><a href="${esc(source)}" data-i18n="standard.source">Source code</a></div></div>
-<figure class="app-prompt"><figcaption data-i18n="standard.example_request">Example request</figcaption><blockquote>${guideText('chat_prompt', copy.prompt)}</blockquote></figure>
+<figure class="app-prompt">
+  <figcaption data-i18n="standard.example_request">Example request</figcaption>
+  <blockquote>${guideText('chat_prompt', copy.prompt)}</blockquote>
+  <div class="app-copy-row" hidden>
+    <button type="button" class="app-btn" data-copy-prompt>
+      <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="7" y="7" width="10" height="11" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1"/>
+      </svg>
+      <span data-i18n="standard.copy_prompt">Copy request</span>
+    </button>
+    <span role="status" data-success="Copied" data-fallback="Text selected. Copy it manually." data-i18n-attr="data-success:downloads.copied,data-fallback:standard.copy_fallback"></span>
+  </div>
+</figure>
 </div></section>
 <section class="app-section" id="capabilities">
 <div class="container">
@@ -440,7 +452,7 @@ ${groupOrder.map((g) => {
 <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
 <script defer src="/lite/vendor/htmx.min.js"></script>
 <script defer src="/js/site.min.js?v=11"></script>
-<script defer src="/js/app-page.js?v=2"></script>
+<script defer src="/js/app-page.js?v=3"></script>
 </body>
 </html>
 `;
