@@ -68,6 +68,11 @@ def check():
             indexed.add(canonical[0])
         pairs = doc.xpath('//link[@data-static-locale]')
         if pairs:
+            for heading in doc.xpath('//title | //main//h1 | //main//h2 | //main//h3'):
+                if not heading.text_content().strip().strip('|'):
+                    errors.append(f'{route} has an empty {heading.tag} ({heading.get("data-i18n", "unkeyed")})')
+            if doc.findtext('.//title', '').strip().startswith('|'):
+                errors.append(f'{route} title lacks a page name before the brand')
             targets = {a.get('hreflang'): a.get('href') for a in pairs}
             alternates[route] = targets
             if len(targets) != 10 or targets.get(doc.get('lang')) != canonical[0]:
