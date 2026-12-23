@@ -10047,49 +10047,49 @@
     {
      "name": "Invoices Management",
      "description": "The invoice table lists number, account, date, due date, amount and status with status/period filters and Export. Six synthetic invoices were injected across all five statuses; the public invoices API answers 401 and no invoice was created or sent.",
-     "status": "partial",
+     "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/billing.md",
      "group": "invoices"
     },
     {
      "name": "Draft",
      "description": "A DRAFT badge renders on an invoice row. The synthetic INV-2026-001 is a draft; no draft was created.",
-     "status": "partial",
+     "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/billing.md",
      "group": "invoices"
     },
     {
      "name": "Sent",
      "description": "A SENT badge renders on an invoice row. The synthetic INV-2026-002 is sent; no send was executed.",
-     "status": "partial",
+     "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/billing.md",
      "group": "invoices"
     },
     {
      "name": "Paid",
      "description": "PAID badges render on invoice and payment rows. Synthetic INV-2026-004/005 and the five payment rows are paid; no payment was recorded.",
-     "status": "partial",
+     "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/billing.md",
      "group": "invoices"
     },
     {
      "name": "Overdue",
      "description": "An OVERDUE badge renders on the synthetic INV-2026-003, and the Overdue summary card shows $18,400. The overdue endpoint was not exercised.",
-     "status": "partial",
+     "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/billing.md",
      "group": "invoices"
     },
     {
      "name": "Cancelled",
      "description": "A CANCELLED badge renders on the synthetic INV-2026-006. No invoice was voided.",
-     "status": "partial",
+     "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/billing.md",
      "group": "invoices"
     },
     {
      "name": "Payments",
      "description": "The payments table lists payment ID, invoice, account, date, amount, method and actions, with a method filter and Record Payment. Five synthetic payments were injected; no payment was recorded.",
-     "status": "partial",
+     "status": "shipped",
      "evidence": "botbook/src/07-user-interface/apps/billing.md",
      "group": "payments"
     },
@@ -10521,7 +10521,8 @@
    ],
    "screens_lead": "Six states from the shipped Billing window: the invoice table, New Invoice, payments, quotes, Record Payment and the 360 px layout. The invoices, payments and quotes are labelled synthetic content injected into the shipped tables; no invoice, payment or quote was created or sent.",
    "gallery_note": "Captured from the live Billing app through the desktop shell with Preview mode enabled. The public billing and UI APIs answer 401, so the tables, summary cards and form selects are synthetic. No invoice, payment or quote was created, sent or recorded.",
-   "route_note": "All 27 /api/billing route paths are published below: 10 in the main table and 17 in the expandable details. The UI's /api/ui/billing/* fragments are separate; public requests answer 401. Inclusion does not imply anonymous access."
+   "route_note": "All 27 /api/billing route paths are published below: 10 in the main table and 17 in the expandable details. The UI's /api/ui/billing/* fragments are separate; public requests answer 401. Inclusion does not imply anonymous access.",
+   "features_commit": "61d1288d41d3799987c4ba8515c9265730478112"
   },
   {
    "number": 101,

@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-i18n="apppages.billing.meta_title">Billing for quotes, invoices and payments | General Bots Standard</title>
-<meta name="description" content="Prepare customer quotes, issue invoices and record payments against outstanding balances." data-i18n="apppages.billing.meta_description">
+<meta name="description" content="Prepare quotes and invoices in Billing. Match incoming bank credits to payments and check the balance before confirming a new entry." data-i18n="apppages.billing.meta_description">
 <link rel="canonical" href="https://standard.generalbots.org/billing/">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" data-i18n="apppages.billing.meta_title" content="Billing for quotes, invoices and payments | General Bots Standard">
-<meta property="og:description" data-i18n="apppages.billing.meta_description" content="Prepare customer quotes, issue invoices and record payments against outstanding balances.">
+<meta property="og:description" data-i18n="apppages.billing.meta_description" content="Prepare quotes and invoices in Billing. Match incoming bank credits to payments and check the balance before confirming a new entry.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/billing.webp">
 <meta property="og:url" content="https://standard.generalbots.org/billing/">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.min.css?v=11">
 <link rel="stylesheet" href="/css/design-system.css?v=11">
-<link rel="stylesheet" href="/css/app-page.css?v=11">
+<link rel="stylesheet" href="/css/app-page.css?v=06b398ed1898">
 <link rel="stylesheet" href="/css/workflow-figure.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
 
@@ -31,7 +31,7 @@
 
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Billing","description":"Prepare customer quotes, issue invoices and record payments against outstanding balances.","url":"https://standard.generalbots.org/billing/","isPartOf":{"@type":"WebSite","name":"General Bots","url":"https://standard.generalbots.org"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Billing","description":"Prepare quotes and invoices in Billing. Match incoming bank credits to payments and check the balance before confirming a new entry.","url":"https://standard.generalbots.org/billing/","isPartOf":{"@type":"WebSite","name":"General Bots","url":"https://standard.generalbots.org"}}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/billing/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/billing/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/billing/">
@@ -58,14 +58,14 @@
 <div>
 <div class="app-eyebrow-row">
 <span class="app-eyebrow" data-i18n="app_page.category_business">Business</span>
-
+<span class="app-chip app-chip--preview"><span data-i18n="app_page.preview">Preview</span></span>
 
 </div>
 <h1 data-i18n="apps.billing.hero_title">Billing for quotes, invoices and payments</h1>
-<p class="app-hero-lead" data-i18n="apppages.billing.hero_lead">Prepare customer quotes, issue invoices and record payments against outstanding balances.</p>
+<p class="app-hero-lead" data-i18n="apppages.billing.hero_lead">Prepare quotes and invoices in Billing. Match incoming bank credits to payments and check the balance before confirming a new entry.</p>
 <div class="app-actions">
 <a class="app-btn app-btn--primary" href="/downloads/"><svg class="gb-download-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="/img/standard/download.svg#download"></use></svg><span data-i18n="standard.download_cta">Download Standard</span></a>
-<a class="app-btn" href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botbook/src/07-user-interface/apps/billing.md" hreflang="en" target="_blank" rel="noopener noreferrer"><span data-i18n="app_page.cta_guide">Read the guide</span><svg class="app-external-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+<a class="app-btn" href="https://github.com/generalbots/generalbots/blob/06ac861a8269575375ef5c19a0dc70685167b07e/botbook/src/07-user-interface/apps/billing.md" hreflang="en" target="_blank" rel="noopener noreferrer"><span data-i18n="app_page.cta_guide">Read the guide</span><svg class="app-external-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
 <a class="app-btn" href="https://features.generalbots.org/apps/billing.html" data-i18n="app_page.cta_compare">Compare capabilities</a>
 </div>
 </div>
@@ -76,7 +76,7 @@
 </header>
 <div class="container">
 <div class="app-facts">
-
+<div class="app-fact"><strong><span data-i18n="app_page.preview">Preview</span></strong></div>
 <div class="app-fact"><span data-i18n="app_page.category">Category</span><strong data-i18n="app_page.category_business">Business</strong></div>
 <div class="app-fact"><span data-i18n="app_page.capabilities">Capabilities</span><strong data-i18n="apppages.billing.fact_count">13 capabilities</strong></div>
 </div>
@@ -88,27 +88,54 @@
 </nav>
 <section class="app-section" id="overview">
 <div class="container">
-<div class="app-section-head"><div><h2 id="overview-title" data-i18n="apppages.billing.example_title">Reconcile a customer payment</h2></div></div>
+<div class="app-section-head"><div><h2 id="overview-title" data-i18n="apppages.billing.example_title">Has this payment already been recorded?</h2></div></div>
 <div class="app-overview">
-<div class="app-prose"><p data-i18n="apppages.billing.example">When a customer pays an invoice, match the payment to the customer and amount due. Record the payment method and check the updated balance before closing the account review.</p>
+<div class="app-prose"><p data-i18n="apppages.billing.example">Invoice A-102 totals 850 USD. Payments of 800 USD leave 50 USD due. A bank credit for 50 USD appears. Check the reference before applying it.</p>
 <figure class="workflow-figure"><figcaption data-i18n="standard.figure_billing_caption">From an invoice to a recorded payment</figcaption><ol role="list"><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#ledger"></use></svg><span data-i18n="standard.figure_billing_0">Draft line items</span></li><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#check"></use></svg><span data-i18n="standard.figure_billing_1">Verify the amount due</span></li><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#ledger"></use></svg><span data-i18n="standard.figure_billing_2">Record the payment</span></li></ol></figure></div>
 <aside class="app-audience"><h3 data-i18n="apppages.billing.audience_title">Who it is for</h3><ul><li data-i18n="apppages.billing.audience_0">Finance and billing teams</li><li data-i18n="apppages.billing.audience_1">Business operators</li><li data-i18n="apppages.billing.audience_2">Workspace administrators</li></ul></aside>
 </div>
+<section class="app-sample app-review" aria-labelledby="sample-title">
+  <h3 id="sample-title"><span data-i18n="apppages.billing.sample_title">Compare three ways to handle the credit</span></h3>
+  <p><span data-i18n="apppages.billing.sample_note">Open each case to see the balance that would remain. These examples use sample data and record no payments.</span></p>
+  <div class="app-inventory">
+    <details open>
+      <summary>
+        <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" focusable="false"><use href="/img/standard/review-cases.svg#preview"></use></svg>
+        <span class="app-bin"><b><span data-i18n="apppages.billing.sample_preview">Preview only</span></b><strong><span data-i18n="apppages.billing.sample_preview_value">50 USD due</span></strong></span>
+      </summary>
+      <p><span data-i18n="apppages.billing.sample_preview_result">Opening or cancelling the preview leaves the invoice unchanged.</span></p>
+    </details>
+    <details>
+      <summary>
+        <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" focusable="false"><use href="/img/standard/review-cases.svg#new"></use></svg>
+        <span class="app-bin"><b><span data-i18n="apppages.billing.sample_new">New payment</span></b><strong><span data-i18n="apppages.billing.sample_new_value">0 USD due</span></strong></span>
+      </summary>
+      <p><span data-i18n="apppages.billing.sample_new_result">The credit is a new payment. After you confirm it, the remaining 50 USD is paid in full.</span></p>
+    </details>
+    <details>
+      <summary>
+        <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" focusable="false"><use href="/img/standard/review-cases.svg#linked"></use></svg>
+        <span class="app-bin"><b><span data-i18n="apppages.billing.sample_linked">Already recorded</span></b><strong><span data-i18n="apppages.billing.sample_linked_value">50 USD due</span></strong></span>
+      </summary>
+      <p><span data-i18n="apppages.billing.sample_linked_result">This credit is part of the 800 USD already paid. Link it to that payment as evidence. The remaining 50 USD is still due.</span></p>
+    </details>
+  </div>
+</section>
 </div>
 </section>
 <section class="app-section app-section--alt" id="interface" aria-labelledby="interface-title">
 <div class="container app-ui-grid">
 <div><h2 id="interface-title" data-i18n="app_page.interface">Interface guide</h2>
-<ol class="app-ui-hints"><li><b aria-hidden="true">1</b><div><strong><span data-i18n="apppages.billing.control_0">Invoices</span></strong><p><span data-i18n="apppages.billing.control_hint_0">Match the invoice number and account before checking the balance.</span></p></div></li><li><b aria-hidden="true">2</b><div><strong><span data-i18n="apppages.billing.control_1">Record Payment</span></strong><p><span data-i18n="apppages.billing.control_hint_1">Choose the invoice and enter the amount and method after verifying the payment.</span></p></div></li></ol></div>
+<ol class="app-ui-hints"><li><b aria-hidden="true">1</b><div><strong><span data-i18n="apppages.billing.control_0">Invoice balance</span></strong><p><span data-i18n="apppages.billing.control_hint_0">Select an incoming credit to preview the outstanding amount before and after applying it.</span></p></div></li><li><b aria-hidden="true">2</b><div><strong><span data-i18n="apppages.billing.control_1">Payment history</span></strong><p><span data-i18n="apppages.billing.control_hint_1">Compare the reference with previous payments. A matching payment can be linked as evidence without reducing the balance twice.</span></p></div></li></ol></div>
 <figure class="app-ui-plate"><svg viewBox="0 0 320 180" role="img" aria-labelledby="ui-caption"><use href="/img/standard/app-interfaces.svg#billing"></use></svg>
 <figcaption id="ui-caption"><span>Billing</span><span data-i18n="standard.ui_diagram">Interface diagram</span></figcaption></figure>
 </div></section>
 <section class="app-section" id="with-chat" aria-labelledby="chat-guide-title"><div class="container app-chat-grid">
-<div><h2 id="chat-guide-title" data-i18n="app_page.with_chat">Work with Chat</h2><p class="app-chat-result"><span data-i18n="apppages.billing.chat_result">Chat can read the invoice and payment lists for the current business scope. Review discrepancies in Billing before recording a payment.</span></p>
-<div class="app-chat-links"><a href="/technical/#agent-workspace" data-i18n="standard.agent_explained">How the agent workspace works</a><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botserver/src/core/bot/api_catalog/list_people/billing.rs" data-i18n="standard.source">Source code</a></div></div>
+<div><h2 id="chat-guide-title" data-i18n="app_page.with_chat">Work with Chat</h2><p class="app-chat-result"><span data-i18n="apppages.billing.chat_result">Chat can list invoices and payments for your branch. Check the bank reference and confirm the allocation in Billing.</span></p>
+<div class="app-chat-links"><a href="/technical/#agent-workspace" data-i18n="standard.agent_explained">How the agent workspace works</a><a href="https://github.com/generalbots/generalbots/blob/06ac861a8269575375ef5c19a0dc70685167b07e/botserver/src/core/bot/api_catalog/list_people/billing.rs" data-i18n="standard.source">Source code</a></div></div>
 <figure class="app-prompt">
   <figcaption data-i18n="standard.example_request">Example request</figcaption>
-  <blockquote><span data-i18n="apppages.billing.chat_prompt">List our invoices and payments so I can compare the outstanding balances.</span></blockquote>
+  <blockquote><span data-i18n="apppages.billing.chat_prompt">List the invoices and payments for this branch. Find A-102 and show the payment numbers, amounts and statuses linked to its invoice ID. Make no changes.</span></blockquote>
   <div class="app-copy-row" hidden>
     <button type="button" class="app-btn" data-copy-prompt>
       <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -131,14 +158,14 @@
 </div>
 <p class="app-empty-filter" id="capabilityEmpty" hidden data-i18n="app_page.no_matches">No capability matches this filter.</p>
 <div class="app-capability-groups">
-<section class="app-cap-group" data-cap-group aria-labelledby="cap-invoices"><header><h3 id="cap-invoices" data-i18n="apppages.billing.group_invoices">Invoices and statuses</h3><span class="app-count">6</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_invoices-management">Invoices Management</span><span class="app-state app-state--partial" data-i18n="app_page.state_partial">Limited</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_draft">Draft</span><span class="app-state app-state--partial" data-i18n="app_page.state_partial">Limited</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_sent">Sent</span><span class="app-state app-state--partial" data-i18n="app_page.state_partial">Limited</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_paid">Paid</span><span class="app-state app-state--partial" data-i18n="app_page.state_partial">Limited</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_overdue">Overdue</span><span class="app-state app-state--partial" data-i18n="app_page.state_partial">Limited</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_cancelled">Cancelled</span><span class="app-state app-state--partial" data-i18n="app_page.state_partial">Limited</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-payments"><header><h3 id="cap-payments" data-i18n="apppages.billing.group_payments">Payments and methods</h3><span class="app-count">6</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_payments">Payments</span><span class="app-state app-state--partial" data-i18n="app_page.state_partial">Limited</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_bank-transfer">Bank Transfer</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_credit-card">Credit Card</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_pix">PIX</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_boleto">Boleto</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_cash">Cash</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-quotes"><header><h3 id="cap-quotes" data-i18n="apppages.billing.group_quotes">Quotes</h3><span class="app-count">1</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_quotes">Quotes</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article></div></section>
+<section class="app-cap-group" data-cap-group aria-labelledby="cap-invoices"><header><h3 id="cap-invoices" data-i18n="apppages.billing.group_invoices">Invoices and statuses</h3><span class="app-count">6</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_invoices-management">Invoices Management</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_draft">Draft</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_sent">Sent</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_paid">Paid</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_overdue">Overdue</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_cancelled">Cancelled</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-payments"><header><h3 id="cap-payments" data-i18n="apppages.billing.group_payments">Payments and methods</h3><span class="app-count">6</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_payments">Payments</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_bank-transfer">Bank Transfer</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_credit-card">Credit Card</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_pix">PIX</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_boleto">Boleto</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_cash">Cash</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-quotes"><header><h3 id="cap-quotes" data-i18n="apppages.billing.group_quotes">Quotes</h3><span class="app-count">1</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.billing.feature_quotes">Quotes</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article></div></section>
 </div>
 </div>
 </section>
 <section class="app-section" id="settings">
 <div class="container">
 <div class="app-section-head"><div><h2 id="settings-title" data-i18n="apppages.billing.settings_title">Before you start</h2></div></div>
-<div class="app-prose"><p data-i18n="apppages.billing.setup">Agree on customer details, line items, prices and the payment methods your finance team records.</p></div>
+<div class="app-prose"><p data-i18n="apppages.billing.setup">To review imported credits, connect a bank feed in Integrations. Check the account, currency and invoice number. If the balance changes, review the new amount before confirming.</p></div>
 </div>
 </section>
 <section class="app-section app-section--alt" id="compare">

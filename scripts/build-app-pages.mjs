@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { appExample } from './app-examples.mjs';
 import { figure } from './workflow-figure.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// The production proxy marks stylesheets immutable for a year.
+const appStyleVersion = createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'css/app-page.css'))).digest('hex').slice(0, 12);
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-pages.json'), 'utf8'));
 const CATALOG = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-catalog.json'), 'utf8'));
 const guideCopy = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-guide-copy.json'), 'utf8'));
@@ -253,7 +256,8 @@ function page(app) {
   const entry = entriesById.get(app.id);
   const revision = copy.sourceRevision || CATALOG.product_commit;
   const source = 'https://github.com/generalbots/generalbots/blob/' + revision + '/' + copy.source;
-  const reference = entry.reference.replace('/blob/' + CATALOG.product_commit + '/', '/blob/' + revision + '/');
+  const reference = copy.guidePath ? 'https://github.com/generalbots/generalbots/blob/' + revision + '/' + copy.guidePath
+    : entry.reference.replace('/blob/' + CATALOG.product_commit + '/', '/blob/' + revision + '/');
   const guideText = (slot, value) => {
     const field = add(`${key}.${slot}`, value);
     return `<span data-i18n="${field}">${esc(value)}</span>`;
@@ -261,13 +265,13 @@ function page(app) {
   const exampleScript = { sheet: 'sheet-example', canvas: 'agent-example', vibe: 'agent-example' }[app.id];
   const photo = copy.examplePhoto;
   const examplePhoto = photo ? `<figure class="app-documentary-photo">
-    <img src="${esc(photo.image)}" width="1024" height="683" alt="${esc(photo.alt)}" data-i18n-attr="alt:${add(`${key}.example_photo_alt`, photo.alt)}" loading="lazy" decoding="async">
-    <figcaption><details class="photo-credits"><summary data-i18n="standard.photo_credits">Photo credits</summary><p><a href="${esc(photo.source)}">${esc(photo.title)}</a> · ${esc(photo.credit)} · <a rel="license" href="${esc(photo.licenseUrl)}">${esc(photo.license)}</a></p></details></figcaption>
+    <img src="${esc(photo.image)}" width="1024" height="683" alt="${esc(photo.alt)}" data-i18n-attr="alt:${add(`${key}.example_photo_alt`, photo.alt)}" loading="lazy" decoding="async">${photo.source ? `
+    <figcaption><details class="photo-credits"><summary data-i18n="standard.photo_credits">Photo credits</summary><p><a href="${esc(photo.source)}">${esc(photo.title)}</a> · ${esc(photo.credit)} · <a rel="license" href="${esc(photo.licenseUrl)}">${esc(photo.license)}</a></p></details></figcaption>` : ''}
   </figure>` : '';
   const hints = copy.hints.map(([name, description], i) =>
     `<li><b aria-hidden="true">${i + 1}</b><div><strong>${guideText('control_' + i, name)}</strong><p>${guideText('control_hint_' + i, description)}</p></div></li>`
   ).join('');
-  const statusLabel = entry.preview ? common('preview') : '';
+  const statusLabel = (copy.preview || entry.preview) ? common('preview') : '';
   const customGroups = Array.isArray(app.groups) && app.groups.length ? app.groups : null;
   const groups = {};
   app.features.forEach((feature) => {
@@ -305,7 +309,7 @@ function page(app) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.min.css?v=11">
 <link rel="stylesheet" href="/css/design-system.css?v=11">
-<link rel="stylesheet" href="/css/app-page.css?v=11">
+<link rel="stylesheet" href="/css/app-page.css?v=${appStyleVersion}">
 <link rel="stylesheet" href="/css/workflow-figure.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
 <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/${app.id}/">
@@ -517,7 +521,7 @@ ${inGuide ? `            <img class="st-directory-photo" src="/img/standard/thum
             <strong${titleAttr}>${esc(title)}</strong>
             <p${summaryAttr}>${esc(summary)}</p>
             <span class="st-card-meta">
-              <span>${entry.preview ? '<span class="st-card-preview" data-i18n="app_page.preview">Preview</span>' : ''}</span>
+              <span>${(entry.preview || guideCopy[entry.id]?.preview) ? '<span class="st-card-preview" data-i18n="app_page.preview">Preview</span>' : ''}</span>
               <span data-i18n="${inGuide ? 'standard.catalog_guide' : 'standard.catalog_reference'}">${inGuide ? 'Standard guide' : 'Feature reference'}</span>
             </span>
           </a>`;

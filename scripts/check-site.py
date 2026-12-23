@@ -20,7 +20,7 @@ def check():
     references = []
     alternates = {}
     inline_links = {}
-    localized_alts = {}
+    localized_attributes = {}
     indexed = set()
     errors = []
     for catalog in (ROOT / 'lang').rglob('*.json'):
@@ -66,6 +66,9 @@ def check():
             except (ValueError, TypeError):
                 errors.append(f'{route} has invalid JSON-LD')
                 continue
+            if isinstance(schema, dict) and schema.get('@type') == 'Blog':
+                if schema.get('name') != doc.findtext('.//title'):
+                    errors.append(f'{route} blog name differs from the localized page title')
             if isinstance(schema, dict) and schema.get('@type') == 'BlogPosting':
                 photo = doc.xpath('//main/article/header/img[normalize-space(@alt)]/@src')
                 share = doc.xpath('//meta[@property="og:image"]/@content')
@@ -80,8 +83,7 @@ def check():
                     attribute, key = pair.split(':', 1)
                     if not node.get(attribute, '').strip():
                         errors.append(f'{route} has an empty {attribute} ({key})')
-                    if attribute == 'alt':
-                        localized_alts.setdefault(doc.get('lang'), []).append((route, key, node.get('alt')))
+                    localized_attributes.setdefault(doc.get('lang'), []).append((route, key, attribute, node.get(attribute)))
             for node in doc.xpath('//*[@data-i18n-html]'):
                 key = node.get('data-i18n-html')
                 inline_links[route, key] = sorted(node.xpath('.//a/@href'))
@@ -137,9 +139,9 @@ def check():
     for lang in alternates['/']:
         shared = json.loads((ROOT / 'lang/shared' / (lang + '.json')).read_text())
         strings = json.loads((ROOT / 'lang' / (lang + '.json')).read_text())
-        for route, key, alt in localized_alts.get(lang, []):
-            if alt != strings.get(key):
-                errors.append(f'{route} image description does not match {key}')
+        for route, key, attribute, value in localized_attributes.get(lang, []):
+            if value != strings.get(key):
+                errors.append(f'{route} {attribute} does not match {key}')
         if not all(strings.get(key) == value for key, value in shared.items()):
             errors.append(f'{lang} shared translations are stale, run build-localized-pages.py')
         if 'Standard' not in shared.get('standard.download_cta', ''):
