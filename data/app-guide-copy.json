@@ -219,8 +219,8 @@
   "docs": {
     "title": "Collaborative document review in Docs",
     "lead": "Draft a document, collect comments and review tracked changes before sharing the next version.",
-    "exampleTitle": "Review a policy revision",
-    "example": "An editor proposes a change to the travel policy. The document owner reviews the wording alongside the comments, accepts the agreed edits and exports the revised document for circulation.",
+    "exampleTitle": "Review a change to the travel policy",
+    "example": "A team lead asks an editor to update the travel policy. A reviewer adds a comment, checks the proposed wording and accepts the agreed changes before exporting the document.",
     "setup": "Choose who can edit or review the document. Test the required export format with a representative file.",
     "photoAlt": "Two editors review a marked passage and a margin comment in a digital policy document.",
     "hints": [
@@ -233,19 +233,32 @@
         "Open an earlier version when you need to compare the wording."
       ]
     ],
-    "prompt": "Create a document called Supplier review for my team to edit.",
-    "result": "Chat can create a document and return its identifier. Open it in Docs to add the review text, comments and tracked changes.",
+    "prompt": "Create a blank document for our team to review the travel policy.",
+    "result": "Chat can start a document from a template. Open the draft in Docs to suggest changes and add comments. To export it as a PDF, identify the file first.",
     "source": "botserver/src/core/bot/api_catalog/docs_verbs.rs",
     "photoSize": [
       1400,
       700
-    ]
+    ],
+    "sourceRevision": "6547b39148666ec72a2f45a6fa722ee5156ced91",
+    "examplePhoto": {
+      "image": "/img/standard/review-meeting.webp",
+      "alt": "A reviewer listens to a colleague during a meeting with tablets and a shared display.",
+      "height": 684
+    },
+    "capabilityLabels": {
+      "large-document-load-path": "Loading large documents",
+      "pages-and-layout-computed": "Page layout calculation",
+      "collaborators-follow": "Follow collaborators",
+      "quick-parts-and-autotext": "Reusable text and AutoText",
+      "review-workflow": "Document review"
+    }
   },
   "drive": {
     "title": "Manage files and sharing in Drive (Explorer)",
     "lead": "Organize files into folders, find material shared with you and control who can access a file.",
-    "exampleTitle": "Share a project brief",
-    "example": "Upload the current brief, choose the recipients and check the access granted to each person. Ask a recipient to open the shared item before using the link in a project announcement.",
+    "exampleTitle": "Share the approved travel policy",
+    "example": "Find the approved PDF and keep the draft in the team folder. “Copy share link” creates a public link you can revoke. For an internal policy, share only with authorized colleagues.",
     "setup": "Choose the destination folder and review sharing permissions before uploading sensitive material.",
     "photoAlt": "An archivist and a colleague review project folders in a digital archive.",
     "hints": [
@@ -258,13 +271,29 @@
         "Review files that other people have made available to you."
       ]
     ],
-    "prompt": "Find the chart we saved for the delivery review.",
-    "result": "Chat can search Drive by name or topic. Open the matching result and use the appropriate editor for its format.",
+    "prompt": "Find files with “travel” and “policy” in the file name or path. Show the matching paths.",
+    "result": "Chat can list up to 100 files matching all the search terms in their names or paths. Check the folder and file extension before sharing.",
     "source": "botserver/src/core/bot/api_catalog/list_people/drive.rs",
     "photoSize": [
       1400,
       700
-    ]
+    ],
+    "sourceRevision": "6547b39148666ec72a2f45a6fa722ee5156ced91",
+    "capabilityLabels": {
+      "push": "Sync from device to cloud",
+      "pull": "Sync from cloud to device",
+      "bisync": "Two-way sync",
+      "star": "Add to favorites",
+      "starred-and-recent": "Favorites and recent files",
+      "start": "Start sync",
+      "stop": "Stop sync",
+      "status": "Sync status"
+    },
+    "examplePhoto": {
+      "image": "/img/standard/server-room.webp",
+      "alt": "An engineer consults a tablet beside a row of server racks.",
+      "height": 684
+    }
   },
   "handoff": {
     "title": "Handoff from an AI assistant to a person",
@@ -388,12 +417,7 @@
     "source": "botserver/src/apps/commands/deep_link_params_for_app.rs",
     "examplePhoto": {
       "image": "/img/standard/hybrid-meeting.webp",
-      "alt": "A team at a conference table listens to a colleague joining by video.",
-      "title": "Women In Tech - 59",
-      "source": "https://www.flickr.com/photos/wocintechchat/21910907593/",
-      "credit": "#WOCinTech Chat",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      "alt": "A team at a conference table listens to a colleague joining by video."
     },
     "photoSize": [
       1536,
@@ -528,10 +552,10 @@
   "tasks": {
     "title": "Assign work and review agent decisions in Tasks",
     "lead": "Set an owner and a deadline for a task. When an agent pauses for a decision, open the run in Tasks and review the options before continuing.",
-    "exampleTitle": "Check missing inventory counts",
-    "example": "A warehouse team needs to find items that have not been counted. A quantity of zero means the bin was checked and is empty. A blank field means the count is still unknown.",
+    "exampleTitle": "Delegate an inventory check",
+    "example": "The supervisor assigns one person to count the bins and another to review missing entries before the shift ends. A zero means the bin was checked and is empty. A blank means the count is still unknown.",
     "setup": "For a manual task, choose an owner, due date and priority. For an agent run, check that automation is enabled and the agent can read the inventory file.",
-    "photoAlt": "An operations lead reviews an inventory task paused for a decision.",
+    "photoAlt": "A woman in a yellow blouse leads a discussion with four colleagues.",
     "hints": [
       [
         "Awaiting Decision",
@@ -555,10 +579,15 @@
       "unknown": "The quantity is missing. Ask for a count before updating stock."
     },
     "photoSize": [
-      1400,
-      933
+      1024,
+      683
     ],
-    "sourceRevision": "4836f842276096a37fc4d1a2fc4f01443b5ce980"
+    "sourceRevision": "4836f842276096a37fc4d1a2fc4f01443b5ce980",
+    "heroPhoto": "team-discussion",
+    "examplePhoto": {
+      "image": "/img/standard/inventory-team.webp",
+      "alt": "A warehouse supervisor points out the bins to a colleague while another checks a tablet."
+    }
   },
   "tickets": {
     "title": "Tickets for customer support cases",

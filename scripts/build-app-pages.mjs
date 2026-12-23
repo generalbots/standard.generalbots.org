@@ -15,6 +15,23 @@ const appStyleVersion = assetVersion('css/app-page.css');
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-pages.json'), 'utf8'));
 const CATALOG = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-catalog.json'), 'utf8'));
 const guideCopy = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-guide-copy.json'), 'utf8'));
+const photos = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-photos.json'), 'utf8'));
+const thumbnail = name => `/img/standard/thumbs/${name}.webp`;
+function cardPhotos(entry) {
+  const preferred = photos.cards[entry.id] || entry.id;
+  const category = photos.categories[entry.category];
+  const choices = [...new Set([preferred, category, photos.default])]
+    .filter(name => name && fs.existsSync(path.join(ROOT, thumbnail(name))));
+  if (!choices.length) throw new Error(`Missing default directory image for ${entry.id}`);
+  return choices;
+}
+
+function photoCredits(names) {
+  const sources = [...new Set(names)].map(name => photos.photographs[name]).filter(Boolean);
+  if (!sources.length) return '';
+  const links = sources.map(item => `<a href="${esc(item.source)}">${esc(item.title)}</a>`);
+  return `<details class="photo-credits"><summary data-i18n="standard.photo_credits">Photo credits</summary><p>#WOCinTech Chat · <a rel="license" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · ${links.join(' · ')}</p></details>`;
+}
 const entriesById = new Map(CATALOG.apps.map(entry => [entry.id, entry]));
 const guideIds = new Set(Object.keys(guideCopy));
 const guidePages = new Map(DATA.apps.filter(app => guideIds.has(app.id)).map(app => [app.id, app]));
@@ -272,9 +289,13 @@ function page(app) {
   }[app.id];
   const scriptPath = exampleScript && `js/${exampleScript}.js`;
   const photo = copy.examplePhoto;
+  const cover = copy.heroPhoto || app.id;
+  const coverPath = copy.heroPhoto ? `/img/standard/${cover}.webp` : `/img/standard/apps/${cover}.webp`;
+  const coverCredit = photoCredits([cover]);
+  const extraCredit = photo && photoCredits([path.basename(photo.image, '.webp')]);
   const examplePhoto = photo ? `<figure class="app-documentary-photo">
-    <img src="${esc(photo.image)}" width="1024" height="683" alt="${esc(photo.alt)}" data-i18n-attr="alt:${add(`${key}.example_photo_alt`, photo.alt)}" loading="lazy" decoding="async">${photo.source ? `
-    <figcaption><details class="photo-credits"><summary data-i18n="standard.photo_credits">Photo credits</summary><p><a href="${esc(photo.source)}">${esc(photo.title)}</a> · ${esc(photo.credit)} · <a rel="license" href="${esc(photo.licenseUrl)}">${esc(photo.license)}</a></p></details></figcaption>` : ''}
+    <img src="${esc(photo.image)}" width="1024" height="${photo.height || 683}" alt="${esc(photo.alt)}" data-i18n-attr="alt:${add(`${key}.example_photo_alt`, photo.alt)}" loading="lazy" decoding="async">${extraCredit ? `
+    <figcaption>${extraCredit}</figcaption>` : ''}
   </figure>` : '';
   const hints = copy.hints.map(([name, description], i) =>
     `<li><b aria-hidden="true">${i + 1}</b><div><strong>${guideText('control_' + i, name)}</strong><p>${guideText('control_hint_' + i, description)}</p></div></li>`
@@ -309,7 +330,7 @@ function page(app) {
 <meta property="og:title" data-i18n="${metaTitle}" content="${esc(EN[metaTitle])}">
 <meta property="og:description" data-i18n="${metaDesc}" content="${esc(ogDesc)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/${app.id}.webp">
+<meta property="og:image" content="https://standard.generalbots.org${coverPath}">
 <meta property="og:url" content="https://standard.generalbots.org/${app.id}/">
 <meta name="robots" content="index, follow">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -356,9 +377,9 @@ ${statusLabel ? `<span class="app-chip app-chip--preview">${statusLabel}</span>`
 <a class="app-btn" href="${esc(entry.comparison || entry.reference)}" ${commonAttr('cta_compare')}>${esc(EN['app_page.cta_compare'])}</a>
 </div>
 </div>
-<img class="app-editorial-photo" src="/img/standard/apps/${app.id}.webp" alt="${esc(copy.photoAlt)}" data-i18n-attr="alt:${add(`${key}.photo_alt`, copy.photoAlt)}" width="${copy.photoSize[0]}" height="${copy.photoSize[1]}"
-     srcset="/img/standard/thumbs/${app.id}.webp 448w, /img/standard/apps/${app.id}.webp ${copy.photoSize[0]}w"
-     sizes="(max-width: 900px) calc(100vw - 40px), (max-width: 1220px) 44vw, 530px" fetchpriority="high" decoding="async">
+${coverCredit ? '<div>' : ''}<img class="app-editorial-photo" src="${coverPath}" alt="${esc(copy.photoAlt)}" data-i18n-attr="alt:${add(`${key}.photo_alt`, copy.photoAlt)}" width="${copy.photoSize[0]}" height="${copy.photoSize[1]}"
+     srcset="${thumbnail(cover)} 448w, ${coverPath} ${copy.photoSize[0]}w"
+     sizes="(max-width: 900px) calc(100vw - 40px), (max-width: 1220px) 44vw, 530px" fetchpriority="high" decoding="async">${coverCredit ? coverCredit + '</div>' : ''}
 </div>
 </header>
 <div class="container">
@@ -508,6 +529,7 @@ for (const app of DATA.apps) {
 
 function directoryPage() {
   const appPages = new Map(DATA.apps.map(app => [app.id, app]));
+  const credits = [];
   const categories = [
     ['ai', 'app_page.category_ai', 'AI & Assistants'],
     ['office', 'app_page.category_office', 'Office & Productivity'],
@@ -517,6 +539,8 @@ function directoryPage() {
   ];
   const catalogDescription = 'Explore General Bots Standard apps for AI, office work, customer operations and development.';
   const card = entry => {
+    const [image, fallback] = cardPhotos(entry);
+    credits.push(image, fallback);
     const page = appPages.get(entry.id);
     const inGuide = guidePages.has(entry.id);
     const title = inGuide ? guideName(page) : page?.title || entry.title;
@@ -525,7 +549,7 @@ function directoryPage() {
     const titleAttr = page && title === page.title ? ` data-i18n="apps.${entry.id}.title"` : '';
     const summaryAttr = inGuide ? ` data-i18n="apppages.${entry.id}.hero_lead"` : ` data-i18n="standard.catalog_extra_${entry.id.replaceAll('-', '_')}"`;
     return `          <a class="st-directory-card" href="${esc(appLink(entry))}" data-search="${esc(search)}">
-${inGuide ? `            <img class="st-directory-photo" src="/img/standard/thumbs/${entry.id}.webp" alt="" width="448" height="224" loading="lazy" decoding="async">` : ''}
+            <img class="st-directory-photo" src="${thumbnail(image)}"${fallback ? ` data-fallback="${thumbnail(fallback)}"` : ''} alt="" width="448" height="224" loading="lazy" decoding="async">
             <strong${titleAttr}>${esc(title)}</strong>
             <p${summaryAttr}>${esc(summary)}</p>
             <span class="st-card-meta">
@@ -603,12 +627,13 @@ ${filterButtons}
     <div id="catalog-entries">
 ${categorySections}
     </div>
+    ${photoCredits(credits)}
     <p class="st-directory-note"><a class="st-link" href="https://github.com/generalbots/generalbots/tree/${CATALOG.product_commit}/botserver/src/apps/registry"><span data-i18n="standard.catalog_source">View the app registry on GitHub</span> <span class="st-diag" aria-hidden="true">→</span></a></p>
   </main>
   <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
   <script defer src="/lite/vendor/htmx.min.js"></script>
   <script defer src="/js/site.min.js?v=11"></script>
-  <script defer src="/js/standard.js"></script>
+  <script defer src="/js/standard.js?v=${assetVersion('js/standard.js')}"></script>
 </body>
 </html>
 `;

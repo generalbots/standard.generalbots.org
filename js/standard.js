@@ -64,6 +64,15 @@ if (workflowOptions) {
 const directory = document.querySelector('[data-directory]');
 
 if (directory) {
+    // A cached page can outlive its thumbnail. Retry once with the category photo.
+    for (const image of directory.querySelectorAll('.st-directory-photo[data-fallback]')) {
+        const replace = () => {
+            image.removeEventListener('error', replace);
+            image.src = image.dataset.fallback;
+        };
+        image.addEventListener('error', replace);
+        if (image.complete && !image.naturalWidth) replace();
+    }
     const search = directory.querySelector('input[type="search"]');
     const filters = [...directory.querySelectorAll('[data-category-filter]')];
     const groups = [...directory.querySelectorAll('[data-category]')].map(element => ({
