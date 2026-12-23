@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-i18n="apppages.tasks.meta_title">Supervised agent execution with Tasks | General Bots Standard</title>
-<meta name="description" content="Describe a task or application, review its proposed plan and follow execution through status and decision controls." data-i18n="apppages.tasks.meta_description">
+<title data-i18n="apppages.tasks.meta_title">Assign work and review agent decisions in Tasks | General Bots Standard</title>
+<meta name="description" content="Set an owner and a deadline for a task. When an agent pauses for a decision, open the run in Tasks and review the options before continuing." data-i18n="apppages.tasks.meta_description">
 <link rel="canonical" href="https://standard.generalbots.org/tasks/">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" data-i18n="apppages.tasks.meta_title" content="Supervised agent execution with Tasks | General Bots Standard">
-<meta property="og:description" data-i18n="apppages.tasks.meta_description" content="Describe a task or application, review its proposed plan and follow execution through status and decision controls.">
+<meta property="og:title" data-i18n="apppages.tasks.meta_title" content="Assign work and review agent decisions in Tasks | General Bots Standard">
+<meta property="og:description" data-i18n="apppages.tasks.meta_description" content="Set an owner and a deadline for a task. When an agent pauses for a decision, open the run in Tasks and review the options before continuing.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/tasks.webp">
 <meta property="og:url" content="https://standard.generalbots.org/tasks/">
@@ -31,7 +31,7 @@
 
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Tasks","description":"Describe a task or application, review its proposed plan and follow execution through status and decision controls.","url":"https://standard.generalbots.org/tasks/","isPartOf":{"@type":"WebSite","name":"General Bots","url":"https://standard.generalbots.org"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Tasks","description":"Set an owner and a deadline for a task. When an agent pauses for a decision, open the run in Tasks and review the options before continuing.","url":"https://standard.generalbots.org/tasks/","isPartOf":{"@type":"WebSite","name":"General Bots","url":"https://standard.generalbots.org"}}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/tasks/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/tasks/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/tasks/">
@@ -61,15 +61,17 @@
 
 
 </div>
-<h1 data-i18n="apps.tasks.hero_title">Supervised agent execution with Tasks</h1>
-<p class="app-hero-lead" data-i18n="apppages.tasks.hero_lead">Describe a task or application, review its proposed plan and follow execution through status and decision controls.</p>
+<h1 data-i18n="apps.tasks.hero_title">Assign work and review agent decisions in Tasks</h1>
+<p class="app-hero-lead" data-i18n="apppages.tasks.hero_lead">Set an owner and a deadline for a task. When an agent pauses for a decision, open the run in Tasks and review the options before continuing.</p>
 <div class="app-actions">
 <a class="app-btn app-btn--primary" href="/downloads/"><svg class="gb-download-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="/img/standard/download.svg#download"></use></svg><span data-i18n="standard.download_cta">Download Standard</span></a>
-<a class="app-btn" href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botbook/src/07-user-interface/apps/tasks.md" target="_blank" rel="noopener noreferrer" data-i18n="app_page.cta_guide">Read the guide ↗</a>
+<a class="app-btn" href="https://github.com/generalbots/generalbots/blob/4836f842276096a37fc4d1a2fc4f01443b5ce980/botbook/src/07-user-interface/apps/tasks.md" hreflang="en" target="_blank" rel="noopener noreferrer"><span data-i18n="app_page.cta_guide">Read the guide</span><svg class="app-external-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
 <a class="app-btn" href="https://features.generalbots.org/apps/tasks.html" data-i18n="app_page.cta_compare">Compare capabilities</a>
 </div>
 </div>
-<img class="app-editorial-photo" src="/img/standard/apps/tasks.webp" alt="An operations lead reviews an inventory task paused for a decision." data-i18n-attr="alt:apppages.tasks.photo_alt" width="1152" height="768" fetchpriority="high" decoding="async">
+<img class="app-editorial-photo" src="/img/standard/apps/tasks.webp" alt="An operations lead reviews an inventory task paused for a decision." data-i18n-attr="alt:apppages.tasks.photo_alt" width="1400" height="933"
+     srcset="/img/standard/thumbs/tasks.webp 448w, /img/standard/apps/tasks.webp 1400w"
+     sizes="(max-width: 900px) calc(100vw - 40px), (max-width: 1220px) 44vw, 530px" fetchpriority="high" decoding="async">
 </div>
 </header>
 <div class="container">
@@ -86,12 +88,39 @@
 </nav>
 <section class="app-section" id="overview">
 <div class="container">
-<div class="app-section-head"><div><h2 id="overview-title" data-i18n="apppages.tasks.example_title">Evaluate a proposed application</h2></div></div>
+<div class="app-section-head"><div><h2 id="overview-title" data-i18n="apppages.tasks.example_title">Check missing inventory counts</h2></div></div>
 <div class="app-overview">
-<div class="app-prose"><p data-i18n="apppages.tasks.example">Describe the records a small application should manage. Review the proposed steps in supervised mode and inspect the result with sample data before using it for operational work.</p>
+<div class="app-prose"><p data-i18n="apppages.tasks.example">A warehouse team needs to find items that have not been counted. A quantity of zero means the bin was checked and is empty. A blank field means the count is still unknown.</p>
 <figure class="workflow-figure"><figcaption data-i18n="standard.figure_tasks_caption">How a supervised task runs</figcaption><ol role="list"><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#chat"></use></svg><span data-i18n="standard.figure_tasks_0">Describe the objective</span></li><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#plan"></use></svg><span data-i18n="standard.figure_tasks_1">Review the execution plan</span></li><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#check"></use></svg><span data-i18n="standard.figure_tasks_2">Inspect progress and decisions</span></li></ol></figure></div>
 <aside class="app-audience"><h3 data-i18n="apppages.tasks.audience_title">Who it is for</h3><ul><li data-i18n="apppages.tasks.audience_0">Operations and support teams</li><li data-i18n="apppages.tasks.audience_1">Founders and app builders</li><li data-i18n="apppages.tasks.audience_2">Workspace administrators</li></ul></aside>
 </div>
+<section class="app-sample" aria-labelledby="sample-title">
+  <h3 id="sample-title"><span data-i18n="apppages.tasks.sample_title">Which bin needs a count?</span></h3>
+  <p><span data-i18n="apppages.tasks.sample_note">Open each bin to check the recorded quantity. This is a sample inventory.</span></p>
+  <div class="app-inventory">
+    <details name="stock-example">
+      <summary>
+        <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true"><use href="/img/standard/inventory.svg#counted"></use></svg>
+        <span class="app-bin"><b><span data-i18n="apppages.tasks.sample_bin">Bin</span> A</b><span><span data-i18n="apppages.tasks.sample_quantity">Quantity</span> <strong>18</strong></span></span>
+      </summary>
+      <p><span data-i18n="apppages.tasks.sample_counted">The count is complete. Keep the 18 units on record.</span></p>
+    </details>
+    <details name="stock-example">
+      <summary>
+        <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true"><use href="/img/standard/inventory.svg#empty"></use></svg>
+        <span class="app-bin"><b><span data-i18n="apppages.tasks.sample_bin">Bin</span> B</b><span><span data-i18n="apppages.tasks.sample_quantity">Quantity</span> <strong>0</strong></span></span>
+      </summary>
+      <p><span data-i18n="apppages.tasks.sample_empty">Zero is a valid count. The bin was checked and is empty.</span></p>
+    </details>
+    <details name="stock-example">
+      <summary>
+        <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true"><use href="/img/standard/inventory.svg#unknown"></use></svg>
+        <span class="app-bin"><b><span data-i18n="apppages.tasks.sample_bin">Bin</span> C</b><span><span data-i18n="apppages.tasks.sample_quantity">Quantity</span> <strong>—</strong></span></span>
+      </summary>
+      <p><span data-i18n="apppages.tasks.sample_unknown">The quantity is missing. Ask for a count before updating stock.</span></p>
+    </details>
+  </div>
+</section>
 </div>
 </section>
 <section class="app-section app-section--alt" id="interface" aria-labelledby="interface-title">
@@ -102,11 +131,11 @@
 <figcaption id="ui-caption"><span>Tasks</span><span data-i18n="standard.ui_diagram">Interface diagram</span></figcaption></figure>
 </div></section>
 <section class="app-section" id="with-chat" aria-labelledby="chat-guide-title"><div class="container app-chat-grid">
-<div><h2 id="chat-guide-title" data-i18n="app_page.with_chat">Work with Chat</h2><p class="app-chat-result"><span data-i18n="apppages.tasks.chat_result">With automation tools enabled, Chat can create a task from an objective. Review the execution mode and inspect any decision requested during the run.</span></p>
-<div class="app-chat-links"><a href="/technical/#agent-workspace" data-i18n="standard.agent_explained">How the agent workspace works</a><a href="https://github.com/generalbots/generalbots/blob/3982f007ed32cc00ea8e4d075c71886021ea1d1b/botserver/src/core/bot/api_catalog/execute_command.rs" data-i18n="standard.source">Source code</a></div></div>
+<div><h2 id="chat-guide-title" data-i18n="app_page.with_chat">Work with Chat</h2><p class="app-chat-result"><span data-i18n="apppages.tasks.chat_result">With automation enabled, Chat can start an agent run. Follow its progress in Tasks. If it pauses, check the affected rows before choosing a response.</span></p>
+<div class="app-chat-links"><a href="/technical/#agent-workspace" data-i18n="standard.agent_explained">How the agent workspace works</a><a href="https://github.com/generalbots/generalbots/blob/4836f842276096a37fc4d1a2fc4f01443b5ce980/botserver/src/core/bot/api_catalog/execute_command.rs" data-i18n="standard.source">Source code</a></div></div>
 <figure class="app-prompt">
   <figcaption data-i18n="standard.example_request">Example request</figcaption>
-  <blockquote><span data-i18n="apppages.tasks.chat_prompt">Plan a task that checks a sample inventory file and lists rows with missing quantities.</span></blockquote>
+  <blockquote><span data-i18n="apppages.tasks.chat_prompt">Check the inventory file for missing quantities. List the affected rows and keep recorded zeros. Leave the original file unchanged.</span></blockquote>
   <div class="app-copy-row" hidden>
     <button type="button" class="app-btn" data-copy-prompt>
       <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -135,15 +164,15 @@
 </section>
 <section class="app-section" id="settings">
 <div class="container">
-<div class="app-section-head"><div><h2 id="settings-title" data-i18n="apppages.tasks.settings_title">Settings and configuration</h2></div></div>
-<div class="app-prose"><p data-i18n="apppages.tasks.setup">Enable Preview mode, select the execution mode and configure the model and tools the task needs.</p></div>
+<div class="app-section-head"><div><h2 id="settings-title" data-i18n="apppages.tasks.settings_title">Before you start</h2></div></div>
+<div class="app-prose"><p data-i18n="apppages.tasks.setup">For a manual task, choose an owner, due date and priority. For an agent run, check that automation is enabled and the agent can read the inventory file.</p></div>
 </div>
 </section>
 <section class="app-section app-section--alt" id="compare">
 <div class="container">
 <div class="app-section-head"><div><p class="app-kicker" data-i18n="app_page.compare_kicker">Alternatives</p><h2 id="compare-title" data-i18n="apppages.tasks.compare_title">How it compares</h2></div></div>
 <div class="app-compare">
-<article class="app-panel"><a class="app-btn" href="https://features.generalbots.org/apps/tasks.html"><span data-i18n="app_page.compare_cta">Open the capability comparison ↗</span></a></article>
+<article class="app-panel"><a class="app-btn" href="https://features.generalbots.org/apps/tasks.html"><span data-i18n="app_page.compare_cta">Open the capability comparison</span><svg class="app-external-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a></article>
 <article class="app-panel"><h3 data-i18n="apppages.tasks.selfhost_title">Self-hosting</h3><p><span data-i18n="app_page.selfhost_text">General Bots is MIT-licensed and can run on infrastructure you control.</span></p></article>
 </div>
 </div>
@@ -157,7 +186,7 @@
 <section class="app-section app-section--alt" id="faq">
 <div class="container">
 <div class="app-section-head"><div><p class="app-kicker" data-i18n="app_page.faq_kicker">Questions</p><h2 id="faq-title" data-i18n="apppages.tasks.faq_title">Frequently asked questions</h2></div></div>
-<div class="app-faq"><details open><summary data-i18n="apppages.tasks.faq_status_q">Is Tasks supported?</summary><p data-i18n="app_page.faq_status_a">Check each capability’s status in the list below the overview. Preview apps require Preview mode in the workspace.</p></details><details><summary data-i18n="apppages.tasks.faq_selfhost_q">Can Tasks be self-hosted?</summary><p data-i18n="app_page.faq_selfhost_a">General Bots is MIT-licensed and can run on self-hosted or managed infrastructure.</p></details></div>
+<div class="app-faq"><details open><summary data-i18n="apppages.tasks.faq_status_q">Which features are available in Tasks?</summary><p data-i18n="app_page.faq_status_a">Check the status beside each feature. Availability depends on the installed edition, permissions and connected services.</p></details><details><summary data-i18n="apppages.tasks.faq_selfhost_q">Can Tasks be self-hosted?</summary><p data-i18n="app_page.faq_selfhost_a">General Bots is MIT-licensed and can run on self-hosted or managed infrastructure.</p></details></div>
 </div>
 </section>
 <section class="app-final">

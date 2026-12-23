@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-pages.json'), 'utf8'));
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-catalog.json'), 'utf8'));
+const guideCopy = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-guide-copy.json'), 'utf8'));
 const entries = new Map(catalog.apps.map(entry => [entry.id, entry]));
 const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const LANGS = ['en', 'pt', 'es', 'fr', 'de', 'ja', 'zh-cn', 'it', 'ko', 'ru'];
@@ -97,6 +98,16 @@ for (const lang of LANGS) {
   const extra = Object.keys(catalog).filter((key) => !(key in en));
   if (missing.length) error('catalog', `${lang} missing ${missing.length} keys (${missing.slice(0, 3).join(', ')})`);
   if (extra.length) error('catalog', `${lang} has ${extra.length} extra keys`);
+  for (const id of guides) {
+    const names = new Set([en[`apps.${id}.title`], guideCopy[id].launcherName || entries.get(id).title]);
+    const fields = [`apps.${id}.hero_title`, `apppages.${id}.meta_title`,
+      `apppages.${id}.faq_status_q`, `apppages.${id}.faq_selfhost_q`];
+    for (const key of fields) {
+      for (const name of names) {
+        if (!catalog[key]?.includes(name)) error(id, `${lang} must retain the app name "${name}" in ${key}`);
+      }
+    }
+  }
   for (const key of pageKeys) {
     const source = en[key] || '';
     const tokens = source.match(/%[A-Za-z_]+%/g) || [];

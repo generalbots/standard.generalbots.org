@@ -33,11 +33,35 @@ async function check() {
       await status.getByText(strings['standard.copy_fallback'], { exact: true }).waitFor();
       assert.equal(await page.evaluate(() => window.getSelection().toString()), expected);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), lang + ' overflows');
+
+      await page.goto(origin + prefix + 'sheet/', { waitUntil: 'domcontentloaded' });
+      const slider = page.locator('#actual-amount');
+      const delta = page.locator('.app-budget output');
+      const signed = new Intl.NumberFormat(lang, { signDisplay: 'exceptZero' });
+      assert.equal(await delta.textContent(), signed.format(600));
+      for (const [value, amount] of [[0, -12000], [12000, 0], [18000, 6000]]) {
+        await slider.fill(String(value));
+        assert.equal(await delta.textContent(), signed.format(amount));
+        assert.equal(Number(await page.locator('[data-bar]').getAttribute('width')), value / 50);
+      }
+      await page.locator('[data-reset]').click();
+      assert.equal(await slider.inputValue(), '12600');
+      assert.equal(await delta.textContent(), signed.format(600));
+
+      await page.goto(origin + prefix + 'tasks/', { waitUntil: 'domcontentloaded' });
+      const bins = page.locator('.app-inventory details');
+      await page.waitForFunction(() => [...document.querySelectorAll('.app-inventory use')].every(el => el.getBBox().width > 0));
+      for (const [i, status] of ['counted', 'empty', 'unknown'].entries()) {
+        await bins.nth(i).locator('summary').press('Enter');
+        const message = bins.nth(i).locator('p');
+        assert.ok(await message.isVisible());
+        assert.equal(await message.textContent(), strings['apppages.tasks.sample_' + status]);
+      }
     }
   } finally {
     await browser.close();
   }
-  console.log('Verified copying and manual selection in all ten languages.');
+  console.log('Verified copying, manual selection, budget calculations and inventory decisions in all ten languages.');
 }
 
 check().catch(error => { console.error(error); process.exitCode = 1; });
