@@ -29,6 +29,22 @@ def localized(route, lang):
     return route if lang == 'en' else '/intl/' + lang + route
 
 
+def build_shared_catalogs(catalogs):
+    # Static editions already contain translated page copy. Only the injected
+    # header, footer and live directory counter need a dictionary at runtime.
+    keys = {'standard.catalog_count'}
+    for file in (ROOT / 'partials').glob('*.html'):
+        doc = html.fromstring(file.read_text())
+        keys.update(doc.xpath('//@data-i18n | //@data-i18n-html'))
+        for spec in doc.xpath('//@data-i18n-attr'):
+            keys.update(pair.split(':', 1)[1] for pair in spec.split(','))
+    destination = ROOT / 'lang/shared'
+    destination.mkdir(exist_ok=True)
+    for lang, strings in catalogs.items():
+        subset = {key: strings[key] for key in sorted(keys)}
+        (destination / (lang + '.json')).write_text(json.dumps(subset, ensure_ascii=False, indent=2) + '\n')
+
+
 def replace_content(node, value, markup=False):
     for child in list(node):
         node.remove(child)
@@ -133,6 +149,7 @@ def build():
         if doc.xpath('//title[@data-i18n]'):
             pages[route] = file
     strings = {lang: catalog(ROOT / 'lang' / (lang + '.json')) for lang in LANGUAGES}
+    build_shared_catalogs(strings)
     routes = set(pages)
     for route, file in pages.items():
         original = file.read_text()
