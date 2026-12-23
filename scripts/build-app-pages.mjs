@@ -262,7 +262,7 @@ function page(app) {
     const field = add(`${key}.${slot}`, value);
     return `<span data-i18n="${field}">${esc(value)}</span>`;
   };
-  const exampleScript = { sheet: 'sheet-example', canvas: 'agent-example', vibe: 'agent-example' }[app.id];
+  const exampleScript = { sheet: 'sheet-example', canvas: 'agent-example', vibe: 'agent-example', products: 'sales-example', crm: 'sales-example' }[app.id];
   const photo = copy.examplePhoto;
   const examplePhoto = photo ? `<figure class="app-documentary-photo">
     <img src="${esc(photo.image)}" width="1024" height="683" alt="${esc(photo.alt)}" data-i18n-attr="alt:${add(`${key}.example_photo_alt`, photo.alt)}" loading="lazy" decoding="async">${photo.source ? `
@@ -590,7 +590,7 @@ ${filterButtons}
       <p class="st-directory-count" role="status" data-directory-count></p>
     </div>
     <p class="st-directory-note" data-i18n="standard.catalog_scope">The directory includes workspace tools from the Rust launcher registry. Open a Standard guide or go to the feature reference for capability details.</p>
-    <p class="st-directory-note" data-i18n="standard.catalog_availability">Apps marked Preview appear when Preview mode is enabled. Availability also depends on the deployment and connected services.</p>
+    <p class="st-directory-note" data-i18n="standard.catalog_availability">Some apps marked Preview require Preview mode. Availability also depends on your installation and connected services.</p>
     <p class="st-empty" data-directory-empty hidden data-i18n="standard.catalog_empty">No apps match. Try another search or category.</p>
     <div id="catalog-entries">
 ${categorySections}

@@ -7,6 +7,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-pages.json'), 'utf8'));
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-catalog.json'), 'utf8'));
 const guideCopy = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-guide-copy.json'), 'utf8'));
+const figures = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/workflow-figures.json'), 'utf8'));
 const entries = new Map(catalog.apps.map(entry => [entry.id, entry]));
 const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const LANGS = ['en', 'pt', 'es', 'fr', 'de', 'ja', 'zh-cn', 'it', 'ko', 'ru'];
@@ -92,12 +93,27 @@ for (const app of DATA.apps) {
 // Catalog parity and English leakage in translated values.
 const keys = Object.keys(en);
 const pageKeys = Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-page-keys.json'), 'utf8')).keys);
+for (const [id, { caption, stages }] of Object.entries(figures)) {
+  const prefix = 'standard.figure_' + id.replaceAll('-', '_');
+  const labels = [['caption', caption], ...stages.map(([, label], i) => [i, label])];
+  for (const [suffix, label] of labels) {
+    const key = `${prefix}_${suffix}`;
+    if (!label.trim() || en[key] !== label) error(id, `diagram text and English catalog disagree for ${key}`);
+  }
+}
 for (const lang of LANGS) {
   const catalog = catalogs[lang];
   const missing = keys.filter((key) => !(key in catalog));
+  const blank = keys.filter(key => en[key].trim() && key in catalog && !catalog[key]?.trim());
   const extra = Object.keys(catalog).filter((key) => !(key in en));
   if (missing.length) error('catalog', `${lang} missing ${missing.length} keys (${missing.slice(0, 3).join(', ')})`);
+  if (blank.length) error('catalog', `${lang} has ${blank.length} blank translations (${blank.slice(0, 3).join(', ')})`);
   if (extra.length) error('catalog', `${lang} has ${extra.length} extra keys`);
+  if (catalog['apppages.products.feature_price-lists']?.toLowerCase() !== catalog['apppages.products.group_pricing']?.toLowerCase()) {
+    error('products', `${lang} price list labels differ between the heading and capability`);
+  }
+  if (!catalog['apppages.products.chat_prompt']?.includes('SKU')) error('products', `${lang} lost SKU in the catalog prompt`);
+  if (!catalog['apppages.crm.hero_lead']?.includes('XRM')) error('crm', `${lang} missing XRM launcher name in the guide introduction`);
   for (const id of guides) {
     const names = new Set([en[`apps.${id}.title`], guideCopy[id].launcherName || entries.get(id).title]);
     const fields = [`apps.${id}.hero_title`, `apppages.${id}.meta_title`,

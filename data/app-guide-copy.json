@@ -160,29 +160,44 @@
   },
   "crm": {
     "title": "Track accounts and opportunities in CRM (XRM)",
-    "lead": "Track accounts, contacts and opportunities through the stages of your sales pipeline.",
-    "exampleTitle": "Prepare a deal review",
-    "example": "Open the opportunity, check its value and identify the customer contact responsible for the next decision. Update the stage after the conversation so the next pipeline review reflects the current position.",
-    "setup": "Agree on stage definitions and who maintains the account and contact records.",
+    "lead": "Track accounts and opportunities in CRM. Open XRM to see how moving a deal changes the weighted sales forecast before you confirm the move.",
+    "exampleTitle": "Follow the hotel order from proposal to close",
+    "example": "The studio quotes 1,080 USD for eight sets of mugs. With a 50% chance of winning, the deal contributes 540 USD to the forecast. At 75%, its contribution rises to 810 USD.",
+    "setup": "Agree on the probability and required fields for each stage. Check the account, contact and expected close date before moving the deal.",
     "photoAlt": "An account manager and a studio owner review a sales opportunity on a digital pipeline board.",
     "hints": [
       [
-        "Pipeline",
-        "Look at the stage of the opportunity before planning the next contact."
+        "Move to stage",
+        "Select a stage to preview the new probability, forecast change and required fields."
       ],
       [
-        "Accounts",
-        "Check the account and contact associated with the deal."
+        "Move deal",
+        "Confirm after checking the preview. Won and lost deals leave the open forecast."
       ]
     ],
-    "prompt": "Find the contact for this account and show me the current pipeline forecast.",
-    "result": "Chat can search CRM contacts and retrieve the pipeline forecast. Open the relevant opportunity to verify the stage before a customer call.",
-    "source": "botserver/src/core/bot/api_catalog/execute_command.rs",
+    "prompt": "Show the total value of open opportunities for this branch and the weighted sales forecast for the next three months. Leave all stages unchanged.",
+    "result": "Chat can summarize the forecast for your branch. Open the opportunity in XRM to review the effect of a stage change on one deal.",
+    "source": "botserver/src/core/bot/xrm_commands/forecast.rs",
     "photoSize": [
       1400,
       933
     ],
-    "launcherName": "XRM"
+    "launcherName": "XRM",
+    "sourceRevision": "ae6048beea8232be08569252a8d0bbb39db69f60",
+    "preview": true,
+    "sample": {
+      "title": "Preview the open forecast",
+      "note": "Choose a stage. The sample weights come from the Chat forecast. A won deal keeps its value and leaves the open forecast.",
+      "stage": "Sales stage",
+      "proposal": "Proposal",
+      "negotiation": "Negotiation",
+      "won": "Won",
+      "quantity": "Mugs",
+      "deal": "Deal value",
+      "weight": "Weight in open forecast",
+      "total": "Forecast contribution",
+      "next": "Change quantity in Products"
+    }
   },
   "docs": {
     "title": "Collaborative document review in Docs",
@@ -370,28 +385,43 @@
   },
   "products": {
     "title": "Products and service price lists",
-    "lead": "Maintain the items, services and price lists your team uses when preparing a customer quote.",
-    "exampleTitle": "Check the price behind a quote",
-    "example": "Find the item or service in the catalog and review its price list. Check the unit and currency with the account owner before using the amount in a proposal.",
-    "setup": "Identify the people responsible for item definitions, pricing changes and review of published price lists.",
+    "lead": "Manage products, services and price lists. Check the sales unit, currency and effective dates before quoting a customer.",
+    "exampleTitle": "Quote 48 mugs for a hotel",
+    "example": "A ceramics studio sells a mug for 25 USD or a set of six for 135 USD. A hotel needs 48 mugs. Eight sets cost 1,080 USD, saving 120 USD compared with buying them individually.",
+    "setup": "Give each sales unit a distinct SKU. Check the currency and validity dates on the price list you plan to use.",
     "photoAlt": "A merchandising lead and a designer compare a glazed cup with its catalog image.",
     "hints": [
       [
         "Catalog",
-        "Check the item name, type and unit used for a sale."
+        "Compare the SKU and unit. One mug and a set of six have different prices."
       ],
       [
         "Price Lists",
-        "Choose the appropriate currency and review the dates before quoting."
+        "Filter by currency and check which list applies on the date of the quote."
       ]
     ],
-    "prompt": "List the catalog items so I can check which product belongs on this quote.",
-    "result": "Chat can list product records. Compare the item with its price list in Products before using it in a customer quote.",
+    "prompt": "List the catalog items with their SKUs, names, types, prices and stock quantities. Identify mugs sold individually and in sets. Flag any unclear units.",
+    "result": "Chat can return up to 20 catalog items at a time. Narrow the list by category, then check the sales unit and price list in Products.",
     "source": "botserver/src/core/bot/api_catalog/list_people/products.rs",
     "photoSize": [
       1400,
       933
-    ]
+    ],
+    "sourceRevision": "ae6048beea8232be08569252a8d0bbb39db69f60",
+    "examplePhoto": {
+      "image": "/img/standard/ceramic-set.webp",
+      "alt": "A studio owner points to one of six green mugs while a colleague checks the catalog on a tablet."
+    },
+    "sample": {
+      "title": "Compare unit and set prices",
+      "note": "Choose the number of mugs. The total covers complete sets only, before tax and shipping.",
+      "quantity": "Mugs",
+      "single": "Individual mugs",
+      "sets": "Sets of six",
+      "saving": "Savings",
+      "total": "Quote for sets",
+      "next": "Use this quote in CRM"
+    }
   },
   "sheet": {
     "title": "Compare planned and actual costs in Sheets",
