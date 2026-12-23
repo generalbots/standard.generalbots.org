@@ -114,6 +114,11 @@ for (const lang of LANGS) {
   }
   if (!catalog['apppages.products.chat_prompt']?.includes('SKU')) error('products', `${lang} lost SKU in the catalog prompt`);
   if (!catalog['apppages.crm.hero_lead']?.includes('XRM')) error('crm', `${lang} missing XRM launcher name in the guide introduction`);
+  for (const [sample, feature] of [['reply', 'reply'], ['all', 'reply-all'], ['forward', 'forward']]) {
+    if (catalog['apppages.mail.sample_' + sample] !== catalog['apppages.mail.feature_' + feature]) {
+      error('mail', `${lang} inconsistent action name for ${feature} in the recipient example`);
+    }
+  }
   for (const id of guides) {
     const names = new Set([en[`apps.${id}.title`], guideCopy[id].launcherName || entries.get(id).title]);
     const fields = [`apps.${id}.hero_title`, `apppages.${id}.meta_title`,
@@ -127,7 +132,7 @@ for (const lang of LANGS) {
   for (const key of pageKeys) {
     const source = en[key] || '';
     if (key.includes('.feature_')) {
-      for (const term of source.match(/\b(?:PNG|SVG|PDF|JSON|Git|CSV|SQL|HTML|PIX|Boleto|SLA)\b/g) || []) {
+      for (const term of source.match(/\b(?:PNG|SVG|PDF|JSON|Git|CSV|SQL|HTML|PIX|Boleto|SLA|iCal)\b/g) || []) {
         if (!catalog[key]?.includes(term)) error('catalog', `${lang} lost technical term ${term} in ${key}`);
       }
     }

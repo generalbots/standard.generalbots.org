@@ -53,8 +53,48 @@ export function appExample(id, labels, guideText) {
   </div>
 </section>`;
   }
-  if (id === 'billing' || id === 'approvals') {
-    const scenarios = id === 'billing' ? ['preview', 'new', 'linked'] : ['same', 'changed', 'unavailable'];
+  if (id === 'calendar') {
+    return `
+<section class="app-sample app-budget app-rehearsal" aria-labelledby="sample-title">
+  <div>
+    <h3 id="sample-title">${t('title')}</h3>
+    <p>${t('note')}</p>
+    <div data-adjust hidden>
+      <label class="app-budget-line" for="fitting-start">${t('start')}<strong data-start aria-hidden="true">15:15</strong></label>
+      <input type="range" id="fitting-start" min="840" max="930" step="15" value="915" aria-valuetext="15:15">
+      <div class="app-budget-line app-time-scale" aria-hidden="true"><span>14:00</span><span>14:30</span><span>15:00</span><span>15:30</span></div>
+    </div>
+    <div class="app-actions"><a class="app-btn" href="/mail/#sample-title">${t('next')}</a></div>
+  </div>
+  <div class="app-budget-result">
+    <div class="app-budget-line">${t('rehearsal')}<strong>14:30–15:30</strong></div>
+    <svg viewBox="0 0 360 102" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="collision" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+          <rect width="8" height="8" fill="#ffbd57"/><path d="M1 0V8" stroke="#542349" stroke-width="3"/>
+        </pattern>
+      </defs>
+      <rect width="360" height="102" rx="9" fill="#281d47"/>
+      <path d="M45 4V98 M90 4V98 M135 4V98 M180 4V98 M225 4V98 M270 4V98 M315 4V98" stroke="#554674" stroke-dasharray="3 3"/>
+      <rect x="90" y="13" width="180" height="30" rx="5" fill="#b995ff"/>
+      <rect data-slot x="225" y="59" width="90" height="30" rx="5" fill="#71dece"/>
+      <rect data-overlap x="225" y="13" width="45" height="76" fill="url(#collision)"/>
+    </svg>
+    <div class="app-budget-line">${t('fitting')}<strong data-period>15:15–15:45</strong></div>
+    <div class="app-budget-line app-difference">
+      <span id="overlap-label">${t('overlap')}</span>
+      <output for="fitting-start" aria-labelledby="overlap-label"><span data-duration>${t('initial')}</span><span data-free hidden>${t('free')}</span></output>
+    </div>
+  </div>
+</section>`;
+  }
+  if (['billing', 'approvals', 'mail'].includes(id)) {
+    const scenarios = {
+      billing: ['preview', 'new', 'linked'],
+      approvals: ['same', 'changed', 'unavailable'],
+      mail: ['reply', 'all', 'forward']
+    }[id];
+    const graphic = id === 'mail' ? 'mail-routes' : 'review-cases';
     return `
 <section class="app-sample app-review" aria-labelledby="sample-title">
   <h3 id="sample-title">${t('title')}</h3>
@@ -62,12 +102,13 @@ export function appExample(id, labels, guideText) {
   <div class="app-inventory">${scenarios.map((scenario, index) => `
     <details${index === 0 ? ' open' : ''}>
       <summary>
-        <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" focusable="false"><use href="/img/standard/review-cases.svg#${scenario}"></use></svg>
+        <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" focusable="false"><use href="/img/standard/${graphic}.svg#${scenario}"></use></svg>
         <span class="app-bin"><b>${t(scenario)}</b><strong>${t(scenario + '_value')}</strong></span>
       </summary>
       <p>${t(scenario + '_result')}</p>
     </details>`).join('')}
-  </div>
+  </div>${id === 'mail' ? `
+  <div class="app-actions"><a class="app-btn" href="/calendar/#sample-title">${t('next')}</a></div>` : ''}
 </section>`;
   }
   if (id === 'canvas') {

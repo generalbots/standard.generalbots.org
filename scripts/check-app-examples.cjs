@@ -123,18 +123,45 @@ async function check() {
       await page.goto(origin + prefix + 'crm/?mugs=-6&stage=unknown#sample-title');
       assert.equal(await quote.textContent(), money.format(540));
 
+      await page.goto(origin + prefix + 'calendar/#sample-title');
+      const fitting = page.locator('#fitting-start');
+      const result = page.locator('.app-rehearsal output');
+      const minutes = new Intl.NumberFormat(lang, { style: 'unit', unit: 'minute', unitDisplay: 'long' });
+      assert.equal(await fitting.getAttribute('aria-valuetext'), '15:15');
+      assert.equal(await result.innerText(), minutes.format(15));
+      await fitting.press('Home');
+      for (const [index, overlap] of [0, 15, 30, 30, 30, 15, 0].entries()) {
+        if (index) await fitting.press('ArrowRight');
+        const start = 840 + index * 15;
+        assert.equal(await fitting.inputValue(), String(start));
+        assert.equal(await page.locator('[data-start]').textContent(), await fitting.getAttribute('aria-valuetext'));
+        assert.equal(await result.innerText(), overlap ? minutes.format(overlap) : strings['apppages.calendar.sample_free']);
+        assert.equal(Number(await page.locator('[data-overlap]').getAttribute('width')), overlap * 3);
+        assert.equal(Number(await page.locator('[data-slot]').getAttribute('x')), index * 45);
+      }
+      assert.equal(new URL(page.url()).searchParams.get('fitting'), '930');
+      await page.reload();
+      assert.equal(await fitting.inputValue(), '930');
+      await page.locator('.app-rehearsal .app-btn').click();
+      await page.waitForURL(origin + prefix + 'mail/#sample-title');
+
       for (const [guide, cases] of [
+        ['mail', ['reply', 'all', 'forward']],
         ['billing', ['preview', 'new', 'linked']],
         ['approvals', ['same', 'changed', 'unavailable']]
       ]) {
-        await page.goto(origin + prefix + guide + '/#sample-title');
+        if (guide !== 'mail') await page.goto(origin + prefix + guide + '/#sample-title');
         await page.locator('.gb-standard-header').waitFor();
         const sample = page.locator('.app-review');
         const top = await sample.locator('h3').boundingBox();
         const menu = await page.locator('.app-toc').boundingBox();
         const gap = top.y - (menu.y + menu.height);
         assert.ok(gap >= 0 && gap <= 70, `${lang}/${guide} sample offset: ${gap}`);
-        assert.equal(await page.locator('.app-chip--preview').textContent(), strings['app_page.preview']);
+        if (guide === 'mail') {
+          assert.equal(await sample.locator('.app-btn').getAttribute('href'), prefix + 'calendar/#sample-title');
+        } else {
+          assert.equal(await page.locator('.app-chip--preview').textContent(), strings['app_page.preview']);
+        }
         assert.equal(await sample.locator('use').count(), cases.length);
         await page.waitForFunction(() => [...document.querySelectorAll('.app-review use')].every(el => el.getBBox().width > 85));
         for (const [i, key] of cases.entries()) {
@@ -155,7 +182,7 @@ async function check() {
   } finally {
     await browser.close();
   }
-  console.log('Verified copying, manual selection and all eight app examples in ten languages.');
+  console.log('Verified copying, manual selection and all ten app examples in ten languages.');
 }
 
 check().catch(error => { console.error(error); process.exitCode = 1; });
