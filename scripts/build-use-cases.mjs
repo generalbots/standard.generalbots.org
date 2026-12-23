@@ -6,13 +6,13 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const site = 'https://standard.generalbots.org';
-const productDocs = 'https://github.com/generalbots/generalbots/blob/main/botbook/src/07-user-interface/apps';
+const productDocs = 'https://docs.generalbots.org/standard/en';
 const brand = 'General Bots Standard';
 const cases = [
     {
         id: 'knowledge-assistant',
         photo: 'knowledge',
-        photoAlt: 'Two colleagues consulting a digital handbook together',
+        photoAlt: 'Two colleagues reviewing documents on a shared touchscreen',
         team: 'IT and knowledge management',
         label: 'Internal AI knowledge assistant',
         title: 'Answer questions from your organization’s documents.',
@@ -30,12 +30,12 @@ const cases = [
         ],
         example: ['Employee onboarding', 'An employee asks which expenses need prior approval. The assistant looks for the relevant policy, summarizes the rule and points to the source. HR can review the passage directly and decide how to handle exceptions.'],
         setup: 'A configured model, a knowledge base with the right document collection, and appropriate permissions. Decide which teams can access each collection and whether to use a local or hosted model.',
-        guide: ['Read the Chat guide', `${productDocs}/chat.md`],
+        guide: ['Read the Chat guide', `${productDocs}/02-talk/chat.html`],
     },
     {
         id: 'sales-pipeline',
         photo: 'sales',
-        photoAlt: 'Two colleagues reviewing a sales proposal on a shared laptop',
+        photoAlt: 'Two colleagues comparing sales figures on a laptop',
         team: 'Sales and finance',
         label: 'Sales pipeline and invoicing',
         title: 'Manage deals, follow-ups and invoices in one workspace.',
@@ -52,13 +52,13 @@ const cases = [
             ['Prepare the quote or invoice', 'Use <a href="/billing/">Billing</a> to prepare a quote or invoice. Review the customer, items and totals before sending, then record the payment when it arrives. Maintain prices and items in <a href="/products/">Products</a>.'],
         ],
         example: ['From proposal to payment', 'A services team is waiting for a customer to approve a revised proposal. The account owner checks the deal stage, schedules a follow-up and uses Billing to prepare the invoice once the scope and price are agreed.'],
-        setup: 'A workspace with CRM and Billing enabled, a product or service catalog, and access for the sales and finance roles that own each step. Confirm the invoice and payment process your team will use.',
-        guide: ['Read the CRM guide', `${productDocs}/crm.md`],
+        setup: 'Give sales and finance access to CRM and Billing, and set up a product or service catalog. If your launcher lists XRM, open it to find the sales pipeline.',
+        guide: ['Read the CRM guide', `${productDocs}/06-business/people-crm.html`],
     },
     {
         id: 'workflow-automation',
         photo: 'operations',
-        photoAlt: 'Two colleagues reviewing a scheduled run in an operations room',
+        photoAlt: 'Two colleagues checking timelines on an operations dashboard',
         team: 'Operations and delivery',
         label: 'Scheduled AI workflows',
         title: 'Turn a recurring review into a scheduled AI workflow.',
@@ -75,13 +75,13 @@ const cases = [
             ['Review exceptions and plan follow-up work', 'Compare the output with the source figures. If a follow-up needs an agent, describe it in <a href="/tasks/">Tasks</a> and review the proposed plan before execution.'],
         ],
         example: ['Weekly delivery review', 'An operations lead wants to review overdue items each Monday. A scheduled agent prepares a summary using the configured data tools. The lead checks each exception against the sheet and decides which items need follow-up.'],
-        setup: 'Automations and Tasks require Preview mode. Configure model access and give the agent the specific data tools it needs. Verify access and results with a small trial run.',
-        guide: ['Read the Automations guide', `${productDocs}/automations.md`],
+        setup: 'Enable Preview for Automations. Give the agent access to a model and the tools it needs to read the data. Test a small sample and check the result in the run dashboard.',
+        guide: ['Read the Automations guide', `${productDocs}/09-automate/automations.html`],
     },
     {
         id: 'whatsapp-business-assistant',
         photo: 'whatsapp',
-        photoAlt: 'Two women checking a customer conversation on a phone while on the move',
+        photoAlt: 'Two women reading a message on a phone at an outdoor market',
         team: 'Customer service',
         label: 'WhatsApp Business assistant',
         title: 'Answer customers on WhatsApp while your team is on the move.',
@@ -97,14 +97,14 @@ const cases = [
             ['Give the bot approved answers', 'Add current opening hours, collection instructions or product details to a knowledge base. Use <a href="/features/ai-search/">AI Search</a> to retrieve the material the bot can use when replying.'],
             ['Decide what a person handles', 'Define when a conversation needs a teammate. An agent can use a configured tool to open a record, or staff can record the follow-up in <a href="/tickets/">Tickets</a>.'],
         ],
-        example: ['Help a customer while you’re away', 'A customer asks where to collect an order. The configured assistant sends the standard collection instructions in the WhatsApp conversation. A request to change the order goes to the team to review.'],
+        example: ['Order pickup on WhatsApp', 'A customer asks where to collect an order. The configured assistant sends the standard collection instructions in the WhatsApp conversation. A request to change the order goes to the team to review.'],
         setup: 'The WhatsApp channel is in beta and requires a Meta WhatsApp Business account. This workflow uses inbound messages and text replies. Tickets is a Preview app.',
-        guide: ['Read the WhatsApp channel guide', 'https://github.com/generalbots/generalbots/blob/main/botbook/src/06-channels/whatsapp-channel.md'],
+        guide: ['Read the WhatsApp channel guide', `${productDocs}/10-channels/whatsapp.html`],
     },
     {
         id: 'daily-reflection',
         photo: 'reflection',
-        photoAlt: 'Two women reflecting together with an e-ink reader',
+        photoAlt: 'Two women looking over notes on a tablet at home',
         team: 'Personal practice',
         label: 'Mindful daily reflection',
         title: 'Make space for a few minutes of reflection.',
@@ -122,7 +122,7 @@ const cases = [
         ],
         example: ['A quiet end to the workday', 'Two partners make a few minutes for reflection after a busy day. They choose a prompt together, write separately, and share only the parts they want to discuss.'],
         setup: 'Access to Chat and a configured model. A local model is an option if you want to keep the prompts on infrastructure you control.',
-        guide: ['Read the Paper guide', `${productDocs}/paper.md`],
+        guide: ['Read the Paper guide', `${productDocs}/03-write/paper.html`],
     },
 ];
 
@@ -203,12 +203,20 @@ function breadcrumb(items) {
 }
 
 const commonBreadcrumbs = [[brand, '/'], ['Use cases', '/use-cases/', 'standard.nav_workflows']];
-const hubDescription = 'Explore practical General Bots workflows for internal knowledge, sales, scheduled automation, WhatsApp Business and daily reflection. See the apps and setup each workflow needs.';
+const hubDescription = 'Find a policy, follow up on a sale or answer a customer on WhatsApp. Explore five workflows with the apps, setup and steps for each one.';
 const hubContent = `    <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
         ${breadcrumb([[brand, '/'], ['Use cases', null, 'standard.nav_workflows']])}
-        <h1 id="case-title" data-i18n="standard.case_hub_title">General Bots use cases</h1>
-        <p data-i18n="standard.case_hub_description">${hubDescription}</p>
+        <div class="st-case-hero-grid st-case-hub">
+          <div>
+            <h1 id="case-title" data-i18n="standard.case_hub_title">General Bots use cases</h1>
+            <p data-i18n="standard.case_hub_description">${hubDescription}</p>
+          </div>
+          <img class="st-case-photo" src="/img/standard/use-cases.webp" width="1200" height="675"
+               srcset="/img/standard/thumbs/use-cases.webp 600w, /img/standard/use-cases.webp 1200w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 530px" fetchpriority="high"
+               alt="A team lead discussing a project with two colleagues around a tablet" data-i18n-attr="alt:standard.case_hub_alt">
+        </div>
       </div>
     </section>
     <section class="st-section st-container st-case-list" aria-label="Use cases by team" data-i18n-attr="aria-label:standard.case_by_team">
@@ -261,17 +269,22 @@ ${entry.steps.map(([heading, body], index) => `          <li>
             <p data-i18n-html="${caseKey(entry, `step_${index}_body`)}">${body}</p>
           </li>`).join('\n')}
         </ol>
-        <h2 data-i18n="${caseKey(entry, 'example_heading')}">${entry.example[0]}</h2>
-        <p data-i18n="${caseKey(entry, 'example_body')}">${entry.example[1]}</p>
       </div>
       <aside class="st-case-aside">
         <h2 data-i18n="standard.case_requirements">What you’ll need</h2>
         <p data-i18n="${caseKey(entry, 'setup')}">${entry.setup}</p>
         <nav aria-label="Apps and documentation" data-i18n-attr="aria-label:standard.case_apps_docs">
 ${entry.apps.map(([name, href]) => `          <a class="st-link" href="${href}">${name} <span aria-hidden="true">→</span></a>`).join('\n')}
-          <a class="st-link" href="${entry.guide[1]}"><span data-i18n="${caseKey(entry, 'guide')}">${entry.guide[0]}</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          <a class="st-link" href="${entry.guide[1]}" hreflang="en"><span data-i18n="${caseKey(entry, 'guide')}">${entry.guide[0]}</span> <span class="st-diag" aria-hidden="true">→</span></a>
         </nav>
       </aside>
+      <section class="st-case-example" aria-labelledby="example-title">
+        <svg viewBox="0 0 360 200" aria-hidden="true" focusable="false"><use href="/img/standard/case-examples.svg#${entry.id}"></use></svg>
+        <div>
+          <h2 id="example-title" data-i18n="${caseKey(entry, 'example_heading')}">${entry.example[0]}</h2>
+          <p data-i18n="${caseKey(entry, 'example_body')}">${entry.example[1]}</p>
+        </div>
+      </section>
     </section>
     <section class="st-case-related" aria-label="Other use cases" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">
@@ -293,6 +306,7 @@ writePage('/use-cases/', page({
     url: '/use-cases/',
     key: 'standard.case_hub',
     content: hubContent,
+    sharePhoto: 'use-cases',
     breadcrumbs: commonBreadcrumbs,
 }));
 

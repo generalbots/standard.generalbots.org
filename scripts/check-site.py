@@ -19,6 +19,8 @@ def check():
     known_ids = {}
     references = []
     alternates = {}
+    inline_links = {}
+    localized_alts = {}
     indexed = set()
     errors = []
     files = sorted(ROOT.rglob('index.html')) + [ROOT / '404.html', *ROOT.glob('partials/*.html')]
@@ -68,6 +70,16 @@ def check():
             indexed.add(canonical[0])
         pairs = doc.xpath('//link[@data-static-locale]')
         if pairs:
+            for node in doc.xpath('//*[@data-i18n-attr]'):
+                for pair in node.get('data-i18n-attr').split(','):
+                    attribute, key = pair.split(':', 1)
+                    if not node.get(attribute, '').strip():
+                        errors.append(f'{route} has an empty {attribute} ({key})')
+                    if attribute == 'alt':
+                        localized_alts.setdefault(doc.get('lang'), []).append((route, key, node.get('alt')))
+            for node in doc.xpath('//*[@data-i18n-html]'):
+                key = node.get('data-i18n-html')
+                inline_links[route, key] = sorted(node.xpath('.//a/@href'))
             for heading in doc.xpath('//title | //main//h1 | //main//h2 | //main//h3'):
                 if not heading.text_content().strip().strip('|'):
                     errors.append(f'{route} has an empty {heading.tag} ({heading.get("data-i18n", "unkeyed")})')
@@ -102,9 +114,27 @@ def check():
         for url in targets.values():
             if alternates.get(urlsplit(url).path) != targets:
                 errors.append(f'{route} has a non-reciprocal language link to {url}')
+    # A dropped link in a translated paragraph cannot be caught by a broken-link check.
+    for (route, key), links in inline_links.items():
+        if route.startswith('/intl/'):
+            continue
+        for lang, url in alternates[route].items():
+            translated = urlsplit(url).path
+            expected = []
+            for link in links:
+                parts = urlsplit(link)
+                if not parts.netloc and parts.path in alternates:
+                    path = urlsplit(alternates[parts.path][lang]).path
+                    link = parts._replace(path=path).geturl()
+                expected.append(link)
+            if inline_links.get((translated, key)) != sorted(expected):
+                errors.append(f'{translated} changed or lost a translated link in {key}')
     for lang in alternates['/']:
         shared = json.loads((ROOT / 'lang/shared' / (lang + '.json')).read_text())
         strings = json.loads((ROOT / 'lang' / (lang + '.json')).read_text())
+        for route, key, alt in localized_alts.get(lang, []):
+            if alt != strings.get(key):
+                errors.append(f'{route} image description does not match {key}')
         if not all(strings.get(key) == value for key, value in shared.items()):
             errors.append(f'{lang} shared translations are stale, run build-localized-pages.py')
         if 'Standard' not in shared.get('standard.download_cta', ''):
