@@ -23,12 +23,31 @@ async function check() {
           assert.equal(rect.height, 56, `${route} header height at ${width}px`);
         }
       }
+      await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' });
+      await page.goto(new URL('/?lang=pt#features', origin).href, { waitUntil: 'domcontentloaded' });
+      await page.waitForURL('**/intl/pt/#features');
+      await page.waitForSelector('.gb-download[aria-label="Baixar Standard"]');
+      assert.equal(await page.locator('.gb-download').getAttribute('href'), '/intl/pt/downloads/');
+      for (const mode of ['light', 'dark', 'system']) {
+        const contrast = await page.evaluate(theme => {
+          window.__setTheme(theme);
+          const luminance = rgb => {
+            const channels = rgb.match(/\d+/g).slice(0, 3).map(n => Number(n) / 255)
+              .map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+            return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
+          };
+          const text = luminance(getComputedStyle(document.querySelector('.st-hero h1 span')).color);
+          const bg = luminance(getComputedStyle(document.querySelector('.st-hero')).backgroundColor);
+          return (Math.max(text, bg) + .05) / (Math.min(text, bg) + .05);
+        }, mode);
+        assert.ok(contrast >= 4.5, `Low contrast for hero heading with reduced motion in ${mode} mode`);
+      }
       await page.close();
     }
   } finally {
     await browser.close();
   }
-  console.log('Header aligned before and after scrolling in 30 desktop and mobile checks.');
+  console.log('Verified header alignment, language routing and reduced-motion contrast on desktop and mobile.');
 }
 
 check().catch(error => { console.error(error); process.exitCode = 1; });
