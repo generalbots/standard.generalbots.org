@@ -80,6 +80,8 @@ if (directory) {
         cards: [...element.querySelectorAll('.st-directory-card')],
     }));
     const count = directory.querySelector('[data-directory-count]');
+    const comparison = directory.querySelector('.st-time-comparison');
+    const timeCards = [...directory.querySelectorAll('[data-app="clock"], [data-app="timer"], [data-app="timeclock"]')];
     const empty = directory.querySelector('[data-directory-empty]');
     const total = groups.reduce((sum, group) => sum + group.cards.length, 0);
     let category = 'all';
@@ -96,13 +98,15 @@ if (directory) {
             const inCategory = category === 'all' || element.dataset.category === category;
             let matching = 0;
             for (const card of cards) {
-                card.hidden = !inCategory || !searchable(card.dataset.search + ' ' + card.textContent).includes(query);
+                const terms = [card.dataset.search, card.dataset.aliases, card.textContent].join(' ');
+                card.hidden = !inCategory || !searchable(terms).includes(query);
                 matching += Number(!card.hidden);
             }
             element.hidden = matching === 0;
             visible += matching;
         }
 
+        if (comparison) comparison.hidden = timeCards.every(card => card.hidden);
         const message = window.gbT?.('standard.catalog_count', '%shown% of %total% apps') || '%shown% of %total% apps';
         count.textContent = message.replace('%shown%', visible).replace('%total%', total);
         empty.hidden = visible > 0;

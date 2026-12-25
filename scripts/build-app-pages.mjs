@@ -44,6 +44,14 @@ function guideName(app) {
 function appLink(entry) {
   return guidePages.has(entry.id) ? `/${entry.id}/` : entry.comparison || entry.reference;
 }
+// Search the current destination under the former launcher names too.
+const formerNames = {
+  clock: 'Clock Widget clock-widget',
+  meet: 'Minutes',
+  drive: 'File Preview',
+  integrations: 'Banking',
+  campaigns: 'Message Templates',
+};
 
 const EN_PATH = path.join(ROOT, 'lang/en.json');
 const EN = JSON.parse(fs.readFileSync(EN_PATH, 'utf8'));
@@ -477,8 +485,8 @@ ${groupOrder.map((g) => {
 <div class="container">
 <div class="app-section-head"><div><p class="app-kicker" ${commonAttr('related_kicker')}>${esc(EN['app_page.related_kicker'])}</p>${h2(app.id, EN['app_page.related_title'], 'related_title', 'related-title')}</div></div>
 <div class="app-related">${related.map((r) => {
-  const summary = guideCopy[r.id]?.lead || entriesById.get(r.id).description;
-  const rk = guideCopy[r.id] ? add(`apppages.${r.id}.hero_lead`, summary) : `standard.catalog_extra_${r.id.replaceAll('-', '_')}`;
+  const rk = guideCopy[r.id] ? add(`apppages.${r.id}.hero_lead`, guideCopy[r.id].lead) : `standard.catalog_extra_${r.id.replaceAll('-', '_')}`;
+  const summary = EN[rk];
   return `<a href="${esc(appLink(entriesById.get(r.id)))}"><h3>${esc(guideName(r))}</h3><p data-i18n="${rk}">${esc(summary)}</p></a>`;
 }).join('')}</div>
 </div>
@@ -509,14 +517,14 @@ ${groupOrder.map((g) => {
 for (const app of DATA.apps) {
   const out = path.join(ROOT, app.id, 'index.html');
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  const link = esc(appLink(entriesById.get(app.id)));
+  const link = esc(CATALOG.redirects[app.id] || appLink(entriesById.get(app.id)));
   const title = esc(app.title);
   const markup = guidePages.has(app.id) ? page(app) : `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${title} | General Bots Features</title>
+  <title>${title} | General Bots${link.startsWith('https://features.') ? ' Features' : ''}</title>
   <meta name="robots" content="noindex, follow">
   <meta http-equiv="refresh" content="0; url=${link}">
   <link rel="canonical" href="${link}">
@@ -525,6 +533,21 @@ for (const app of DATA.apps) {
 </html>
 `;
   fs.writeFileSync(out, markup);
+}
+
+function timeComparison() {
+  const examples = ['clock', 'timer', 'timeclock'].map(id => {
+    const entry = entriesById.get(id);
+    const key = 'standard.time_example_' + id;
+    return `<a href="${esc(appLink(entry))}">
+        <svg width="160" height="84" viewBox="0 0 160 84" aria-hidden="true"><use href="/img/standard/time-tools.svg#${id}"></use></svg>
+        <strong>${esc(entry.title)}</strong><span data-i18n="${key}">${esc(EN[key])}</span>
+      </a>`;
+  });
+  return `<details class="st-time-comparison">
+      <summary data-i18n="standard.time_compare">${esc(EN['standard.time_compare'])}</summary>
+      <div>${examples.join('\n      ')}</div>
+    </details>`;
 }
 
 function directoryPage() {
@@ -544,17 +567,21 @@ function directoryPage() {
     const page = appPages.get(entry.id);
     const inGuide = guidePages.has(entry.id);
     const title = inGuide ? guideName(page) : page?.title || entry.title;
-    const summary = inGuide ? guideCopy[entry.id].lead : entry.description;
-    const search = [entry.id, inGuide ? title : entry.title, entry.keywords, entry.description, summary].join(' ');
+    const summaryKey = inGuide ? `apppages.${entry.id}.hero_lead` : `standard.catalog_extra_${entry.id.replaceAll('-', '_')}`;
+    const summary = EN[summaryKey];
+    if (!summary) throw new Error(`Missing directory text: ${summaryKey}`);
+    const search = [entry.id, title, entry.keywords, formerNames[entry.id], summary].filter(Boolean).join(' ');
+    const aliasKey = 'standard.catalog_search_' + entry.id;
+    const aliases = EN[aliasKey] ? ` data-aliases="${esc(EN[aliasKey])}" data-i18n-attr="data-aliases:${aliasKey}"` : '';
     const titleAttr = page && title === page.title ? ` data-i18n="apps.${entry.id}.title"` : '';
-    const summaryAttr = inGuide ? ` data-i18n="apppages.${entry.id}.hero_lead"` : ` data-i18n="standard.catalog_extra_${entry.id.replaceAll('-', '_')}"`;
-    return `          <a class="st-directory-card" href="${esc(appLink(entry))}" data-search="${esc(search)}">
+    const label = inGuide ? 'standard.catalog_guide' : entry.comparison ? 'standard.catalog_reference' : 'standard.catalog_manual';
+    return `          <a class="st-directory-card" href="${esc(appLink(entry))}" data-app="${entry.id}" data-search="${esc(search)}"${aliases}>
             <img class="st-directory-photo" src="${thumbnail(image)}"${fallback ? ` data-fallback="${thumbnail(fallback)}"` : ''} alt="" width="448" height="224" loading="lazy" decoding="async">
             <strong${titleAttr}>${esc(title)}</strong>
-            <p${summaryAttr}>${esc(summary)}</p>
+            <p data-i18n="${summaryKey}">${esc(summary)}</p>
             <span class="st-card-meta">
               <span>${(entry.preview || guideCopy[entry.id]?.preview) ? '<span class="st-card-preview" data-i18n="app_page.preview">Preview</span>' : ''}</span>
-              <span data-i18n="${inGuide ? 'standard.catalog_guide' : 'standard.catalog_reference'}">${inGuide ? 'Standard guide' : 'Feature reference'}</span>
+              <span data-i18n="${label}">${esc(EN[label])}</span>
             </span>
           </a>`;
   };
@@ -565,7 +592,7 @@ function directoryPage() {
     const entries = CATALOG.apps.filter(entry => entry.category === id)
       .sort((first, second) => Number(guidePages.has(second.id)) - Number(guidePages.has(first.id)));
     return `    <section class="st-directory-group" data-category="${id}" aria-labelledby="dir-${id}">
-      <h2 id="dir-${id}" data-i18n="${key}">${esc(title)}</h2>
+      <h2 id="dir-${id}" data-i18n="${key}">${esc(title)}</h2>${id === 'office' ? '\n    ' + timeComparison() : ''}
       <div class="st-directory-grid">
 ${entries.map(card).join('\n')}
       </div>
@@ -588,7 +615,7 @@ ${entries.map(card).join('\n')}
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=11">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
-  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/standard.css?v=${assetVersion('css/standard.css')}">
   <script src="/js/standard-theme.js"></script>
 </head>
 <body class="standard-page">
