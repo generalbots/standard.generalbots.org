@@ -179,6 +179,19 @@ async function check() {
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       }
     }
+    await page.goto(origin + '/intl/pt/apps/');
+    const search = page.locator('[data-directory] input[type=search]');
+    for (const [term, id] of [['atas', 'meet'], ['bancos', 'integrations'], ['relógio de ponto', 'timeclock'], ['clock-widget', 'clock']]) {
+      await search.fill(term);
+      assert.ok(await page.locator(`[data-app="${id}"]`).isVisible(), term);
+    }
+    const comparison = page.locator('.st-time-comparison');
+    await comparison.locator('summary').press('Enter');
+    assert.equal(await comparison.locator('use').count(), 3);
+    await page.waitForFunction(() => [...document.querySelectorAll('.st-time-comparison use')].every(el => el.getBBox().width > 90));
+    await search.fill('evento');
+    assert.ok(await comparison.isHidden());
+    assert.ok(await page.locator('[data-category="system"] [data-app="events"]').isVisible());
     // Exercise the recovery path even if the broken thumbnail was cached before startup.
     await page.route('**/thumbs/jukebox.webp', route => route.abort());
     await page.goto(origin + '/apps/');
@@ -190,7 +203,7 @@ async function check() {
   } finally {
     await browser.close();
   }
-  console.log('Verified copying, manual selection and all ten app examples in ten languages.');
+  console.log('Verified copying, ten localized app examples, directory search, time diagrams and thumbnail recovery.');
 }
 
 check().catch(error => { console.error(error); process.exitCode = 1; });

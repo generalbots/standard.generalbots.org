@@ -32,14 +32,14 @@ for (const app of DATA.apps) {
   const html = fs.readFileSync(file, 'utf8');
   const entry = entries.get(app.id);
   const ownUrl = `https://standard.generalbots.org/${app.id}/`;
-  if (!entry) { error(app.id, 'missing Rust registry entry'); continue; }
   if (html.includes('name="robots" content="noindex, follow"')) {
     redirects += 1;
-    const target = entry.comparison || entry.reference;
-    if (!html.includes(`http-equiv="refresh" content="0; url=${target}"`)) error(app.id, 'redirect target differs from catalog');
+    const target = catalog.redirects[app.id] || entry?.comparison || entry?.reference;
+    if (!target || !html.includes(`http-equiv="refresh" content="0; url=${target}"`)) error(app.id, 'redirect target differs from catalog');
     if (sitemap.includes(`<loc>${ownUrl}</loc>`)) error(app.id, 'redirect appears in the sitemap');
     continue;
   }
+  if (!entry) { error(app.id, 'missing Rust registry entry'); continue; }
   if (!sitemap.includes(`<loc>${ownUrl}</loc>`)) error(app.id, 'guide is missing from sitemap');
   guides.add(app.id);
   const h1 = [...html.matchAll(/<h1\b/g)].length;
@@ -148,6 +148,16 @@ for (const lang of LANGS) {
 
 const directory = fs.readFileSync(path.join(ROOT, 'apps/index.html'), 'utf8');
 const photos = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-photos.json'), 'utf8'));
+for (const id of Object.keys(photos.cards)) {
+  if (!entries.has(id)) error(id, 'photo override without a directory entry');
+}
+for (const id of ['clock-widget', 'preview', ...Object.keys(catalog.redirects)]) {
+  if (entries.has(id)) error(id, 'retired or embedded tool listed as a separate app');
+}
+if (entries.get('events')?.category !== 'system' || entries.get('events')?.title !== 'Event stream (Admin)') {
+  error('events', 'expected the administrative event stream');
+}
+if (entries.get('crm')?.launcherId !== 'xrm') error('crm', 'expected XRM launcher alias');
 for (const name of [photos.default, ...Object.values(photos.categories), ...Object.values(photos.cards)]) {
   if (!fs.existsSync(path.join(ROOT, 'img/standard/thumbs', name + '.webp'))) error('directory', `missing thumbnail ${name}`);
 }
@@ -155,6 +165,15 @@ for (const lang of LANGS) {
   const page = lang === 'en' ? directory : fs.readFileSync(path.join(ROOT, 'intl', lang, 'apps/index.html'), 'utf8');
   const cards = [...page.matchAll(/<a class="st-directory-card"[^>]*>([\s\S]*?)<\/a>/g)];
   if (cards.length !== catalog.apps.length) error('directory', `${lang} missing app cards`);
+  for (const { id } of catalog.apps) {
+    const aliases = catalogs[lang]['standard.catalog_search_' + id];
+    if (aliases && !page.includes(`data-aliases="${aliases}"`)) error(id, `${lang} missing localized search terms`);
+  }
+  for (const id of ['timer', 'clock', 'timeclock']) {
+    if (!page.includes(`/time-tools.svg#${id}`) || !page.includes(`data-i18n="standard.time_example_${id}"`)) {
+      error('directory', `${lang} incomplete time comparison for ${id}`);
+    }
+  }
   for (const [, card] of cards) {
     const image = card.match(/<img class="st-directory-photo"[^>]*>/)?.[0] || '';
     const src = image.match(/ src="([^"]+)"/)?.[1];
@@ -177,7 +196,10 @@ for (const entry of catalog.apps) {
 }
 for (const [, key] of directory.matchAll(/data-i18n="([^"]+)"/g)) {
   for (const lang of LANGS) {
-    if (!(key in catalogs[lang])) error('directory', `${lang} missing ${key}`);
+    if (!catalogs[lang][key]?.trim()) error('directory', `${lang} missing ${key}`);
+    if (lang !== 'en' && /^standard\.(catalog_extra_|time_example_)/.test(key) && catalogs[lang][key] === en[key]) {
+      error('directory', `${lang} still English in ${key}`);
+    }
     if (/^apps\.[\w-]+\.title$/.test(key) && catalogs[lang][key] !== en[key]) {
       error('directory', `${lang} must keep the app name ${en[key]} for ${key}`);
     }
