@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="system" data-page-language="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="enterprise.sharepoint.meta">Importe um CSV para uma lista do SharePoint | General Bots Standard</title>
+  <meta name="description" content="Associe os dados do estoque às colunas do SharePoint e identifique uma quantidade inválida. Cada transferência ocorre uma única vez, no sentido escolhido." data-i18n="enterprise.sharepoint.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/sharepoint/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Importe um CSV para uma lista do SharePoint | General Bots Standard" data-i18n="enterprise.sharepoint.meta">
+  <meta property="og:description" content="Associe os dados do estoque às colunas do SharePoint e identifique uma quantidade inválida. Cada transferência ocorre uma única vez, no sentido escolhido." data-i18n="enterprise.sharepoint.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/pt/integrations/enterprise/sharepoint/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/enterprise-sharepoint.webp">
+  <meta property="og:image:alt" content="A gerente de estoque aponta um item no monitor para um colega em um mostruário de peças." data-i18n="enterprise.sharepoint.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/pt/integrations/enterprise/sharepoint/", "headline": "Importe um CSV para uma lista do SharePoint", "name": "Importe um CSV para uma lista do SharePoint | General Bots Standard", "inLanguage": "pt", "description": "Associe os dados do estoque às colunas do SharePoint e identifique uma quantidade inválida. Cada transferência ocorre uma única vez, no sentido escolhido.", "image": "https://standard.generalbots.org/img/standard/enterprise-sharepoint.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/sharepoint/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/sharepoint/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/sharepoint/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/enterprise/sharepoint/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/enterprise/sharepoint/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/enterprise/sharepoint/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/sharepoint/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/enterprise/sharepoint/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/enterprise/sharepoint/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/sharepoint/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/sharepoint/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Pular para o conteúdo</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/pt/">General Bots Standard</a>
+      <a href="/intl/pt/resources/" data-i18n="gb.nav.resources">Recursos</a>
+      <a href="/intl/pt/apps/" data-i18n="nav.apps">Aplicativos</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/pt/integrations/enterprise/" data-i18n="enterprise.series">Integrações empresariais</a>
+          <h1 id="guide-title" data-i18n="enterprise.sharepoint.title">Importe um CSV para uma lista do SharePoint</h1>
+          <p data-i18n="enterprise.sharepoint.intro">Associe os dados do estoque às colunas do SharePoint e identifique uma quantidade inválida. Cada transferência ocorre uma única vez, no sentido escolhido.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver exemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botdrive/src/external/sharepoint/columns.rs"><span data-i18n="features.reference">Referência técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/enterprise-sharepoint.webp" srcset="/img/standard/thumbs/enterprise-sharepoint.webp 448w, /img/standard/enterprise-sharepoint.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="A gerente de estoque aponta um item no monitor para um colega em um mostruário de peças." data-i18n-attr="alt:enterprise.sharepoint.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">Como funciona</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#list"></use>
+            </svg>
+            <span data-i18n="enterprise.sharepoint.step1">Escolha uma lista de teste e confira se a conexão permite gravar nela.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#mapping"></use>
+            </svg>
+            <span data-i18n="enterprise.sharepoint.step2">Associe cada cabeçalho do CSV ao nome interno de uma coluna da lista.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#validate"></use>
+            </svg>
+            <span data-i18n="enterprise.sharepoint.step3">Confira os campos obrigatórios e os tipos de dados antes de importar as linhas.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridSP">
+          <h2 id="question" data-i18n="enterprise.sharepoint.question">Qual quantidade precisa de correção?</h2>
+          <table>
+            <caption data-i18n="enterprise.sharepoint.caption">Amostra de estoque para uma coluna numérica</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="enterprise.sharepoint.item">Peça</th>
+              <th scope="col" data-i18n="enterprise.sharepoint.value">Quantidade</th>
+            </tr></thead>
+            <tbody><tr><th scope="row">AX-17</th><td>12</td></tr><tr><th scope="row">BX-04</th><td><span data-i18n="enterprise.sharepoint.quantity">12 peças</span></td></tr></tbody>
+          </table>
+          <details>
+            <summary><span data-i18n="enterprise.explain">Ver explicação</span></summary>
+            <p data-i18n="enterprise.sharepoint.answer">Para a peça BX-04, informe 12 e coloque a unidade em uma coluna de texto separada. O campo numérico rejeita letras. Após a importação, compare os dois registros com o CSV.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/pt/hosting/"><span data-i18n="standard.partner_cta">Ver opções de hospedagem</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/pt/contact/#demo"><span data-i18n="standard.book">Solicitar demonstração</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="enterprise.series">Integrações empresariais</h2>
+        <a class="st-link" href="/intl/pt/integrations/enterprise/minio/"><span data-i18n="enterprise.minio.title">Copie arquivos do MinIO para o Drive</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">Importe um cronograma do Microsoft Project</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/integrations/"><span data-i18n="apps.integrations.title">Integrations</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/resources/"><span data-i18n="guide.all">Todos os recursos</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Leitura Relacionada</h2>
+        <a class="st-link" href="/intl/pt/blog/deswindonization/"><span data-i18n="standard.article_deswindonization_title">Como testar a migração para ferramentas de código aberto</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">Como avaliar alternativas de código aberto</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/blog/marginalized-e-mail-services/"><span data-i18n="standard.article_marginalized_e_mail_services_title">Como conectar um provedor de e-mail independente</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

@@ -277,6 +277,7 @@ const categoryKey = {
 };
 const externalIcon = '<svg class="app-external-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg>';
 function page(app) {
+  const initialCount = EN['app_page.count'].replace(/%(shown|total)%/g, String(app.features.length));
   const key = `apppages.${app.id}`;
   const copy = guideCopy[app.id];
   const metaTitle = add(`${key}.meta_title`, `${copy.title} | General Bots Standard`);
@@ -452,7 +453,7 @@ ${figure(app.id)}</div>
 <label class="sr-only" for="capabilitySearch" data-i18n="app_page.search">${esc(EN['app_page.search'])}</label>
 <input class="app-search" id="capabilitySearch" type="search" placeholder="${esc(EN['app_page.search'])}" data-i18n-attr="placeholder:app_page.search">
 <button class="app-btn" type="button" id="capabilityClear" ${commonAttr('clear')}>${esc(EN['app_page.clear'])}</button>
-<span class="app-filter-note" id="capabilityCount" role="status" aria-live="polite" data-i18n="app_page.count" data-template="${esc(EN['app_page.count'])}"></span>
+<span class="app-filter-note" id="capabilityCount" role="status" aria-live="polite" data-i18n="app_page.count" data-template="${esc(EN['app_page.count'])}">${esc(initialCount)}</span>
 </div>
 <p class="app-empty-filter" id="capabilityEmpty" hidden data-i18n="app_page.no_matches">${esc(EN['app_page.no_matches'])}</p>
 <div class="app-capability-groups">

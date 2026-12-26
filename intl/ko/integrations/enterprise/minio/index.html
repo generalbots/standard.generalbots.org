@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="system" data-page-language="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="enterprise.minio.meta">MinIO에서 Drive로 파일 복사하기 | General Bots Standard</title>
+  <meta name="description" content="이전하기 전에 파일 하나를 복사해 보세요. Drive의 기본 저장소는 OtterIO이며 저장소 설정에는 MinIO 전용 옵션이 없습니다." data-i18n="enterprise.minio.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ko/integrations/enterprise/minio/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MinIO에서 Drive로 파일 복사하기 | General Bots Standard" data-i18n="enterprise.minio.meta">
+  <meta property="og:description" content="이전하기 전에 파일 하나를 복사해 보세요. Drive의 기본 저장소는 OtterIO이며 저장소 설정에는 MinIO 전용 옵션이 없습니다." data-i18n="enterprise.minio.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ko/integrations/enterprise/minio/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/enterprise-minio.webp">
+  <meta property="og:image:alt" content="파란 셔츠를 입은 엔지니어가 서버 랙 사이에서 태블릿을 확인하고 있습니다." data-i18n="enterprise.minio.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/integrations/enterprise/minio/", "headline": "MinIO에서 Drive로 파일 복사하기", "name": "MinIO에서 Drive로 파일 복사하기 | General Bots Standard", "inLanguage": "ko", "description": "이전하기 전에 파일 하나를 복사해 보세요. Drive의 기본 저장소는 OtterIO이며 저장소 설정에는 MinIO 전용 옵션이 없습니다.", "image": "https://standard.generalbots.org/img/standard/enterprise-minio.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/minio/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/minio/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/ko/">General Bots Standard</a>
+      <a href="/intl/ko/resources/" data-i18n="gb.nav.resources">자료실</a>
+      <a href="/intl/ko/apps/" data-i18n="nav.apps">앱</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/ko/integrations/enterprise/" data-i18n="enterprise.series">기업용 연동</a>
+          <h1 id="guide-title" data-i18n="enterprise.minio.title">MinIO에서 Drive로 파일 복사하기</h1>
+          <p data-i18n="enterprise.minio.intro">이전하기 전에 파일 하나를 복사해 보세요. Drive의 기본 저장소는 OtterIO이며 저장소 설정에는 MinIO 전용 옵션이 없습니다.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">예시 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botdrive/src/storage_backends.rs"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/enterprise-minio.webp" srcset="/img/standard/thumbs/enterprise-minio.webp 448w, /img/standard/enterprise-minio.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="파란 셔츠를 입은 엔지니어가 서버 랙 사이에서 태블릿을 확인하고 있습니다." data-i18n-attr="alt:enterprise.minio.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">작동 방식</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#bucket"></use>
+            </svg>
+            <span data-i18n="enterprise.minio.step1">MinIO에서 작은 파일을 선택하고 크기와 체크섬을 기록합니다.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#transfer"></use>
+            </svg>
+            <span data-i18n="enterprise.minio.step2">파일을 다운로드하고 복사본을 Drive의 비공개 폴더에 업로드합니다.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#compare"></use>
+            </svg>
+            <span data-i18n="enterprise.minio.step3">권한이 있는 계정으로 복사본을 다운로드하고 두 파일을 바이트 단위로 비교합니다.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridMinio">
+          <h2 id="question" data-i18n="enterprise.minio.question">원본을 삭제해도 될까요?</h2>
+          <table>
+            <caption data-i18n="enterprise.minio.caption">복사 전후의 test.csv 크기</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="enterprise.minio.item">저장 위치</th>
+              <th scope="col" data-i18n="enterprise.minio.value">바이트 수</th>
+            </tr></thead>
+            <tbody><tr><th scope="row">MinIO</th><td>8192</td></tr><tr><th scope="row">Drive</th><td>8120</td></tr></tbody>
+          </table>
+          <details>
+            <summary><span data-i18n="enterprise.explain">설명 보기</span></summary>
+            <p data-i18n="enterprise.minio.answer">원본을 보관하세요. 복사본이 72바이트 더 작습니다. 다시 전송한 후 크기가 같더라도 체크섬을 비교하세요. 누가 복사본을 열 수 있는지도 확인하세요.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="enterprise.series">기업용 연동</h2>
+        <a class="st-link" href="/intl/ko/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">SharePoint 목록으로 CSV 가져오기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">Microsoft Project 일정 가져오기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/drive/"><span data-i18n="apps.drive.title">Drive</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/resources/"><span data-i18n="guide.all">전체 자료</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">관련 독서</h2>
+        <a class="st-link" href="/intl/ko/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">오픈 소스 엔터프라이즈 스택 평가</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/blog/saas-hidden-costs/"><span data-i18n="standard.article_saas_hidden_costs_title">AI 작업 영역의 총 비용 계산</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/blog/the-economic-impact-of-us-tariffs-on-ai/"><span data-i18n="standard.article_the_economic_impact_of_us_tariffs_on_ai_title">AI 인프라 예산의 관세 노출 모델링</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

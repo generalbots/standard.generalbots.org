@@ -14,9 +14,19 @@ from lxml import etree, html
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = 'standard.generalbots.org'
+GUIDE_DIRECTORIES = ('/features/', '/integrations/channels/', '/integrations/enterprise/')
 
 
 def check_downloads(doc, route, errors):
+    # Keep architecture identifiers searchable in every language, including Latin x in x64.
+    platforms = {
+        'linux_title': 'Linux x86_64', 'req_os_t': 'Linux x86_64',
+        'windows_title': 'Windows x64', 'req_win_t': 'Windows x64', 'macos_title': 'macOS arm64',
+    }
+    for suffix, name in platforms.items():
+        key = 'downloads.' + suffix
+        if doc.xpath(f'//*[@data-i18n="{key}"]/text()') != [name]:
+            errors.append(f'{route} {key} should be {name}')
     assets = {}
     for row in doc.xpath('//*[@id="dl-static-fallback"]//tr[@data-bytes]'):
         url = row.xpath('string(.//a/@href)')
@@ -58,7 +68,7 @@ def check_guide(doc, route, errors):
         if (doc.xpath('//meta[@property="og:image"]/@content') != ['https://' + HOST + photo.get('src', '')]
                 or doc.xpath('//meta[@property="og:image:alt"]/@content') != [photo.get('alt')]):
             errors.append(f'{route} cover differs from its social image or alt text')
-    directory = next((path for path in ('/features/', '/integrations/channels/') if path in route), None)
+    directory = next((path for path in GUIDE_DIRECTORIES if path in route), None)
     if directory and route.endswith(directory):
         # Every guide should be reachable exactly once from its local edition.
         expected = sorted(route + path.parent.name + '/' for path in (ROOT / directory.strip('/')).glob('*/index.html'))
@@ -67,7 +77,11 @@ def check_guide(doc, route, errors):
     elif directory or route.endswith('/general-bots/llm/'):
         if directory == '/features/':
             sample = 'code[normalize-space()]'
-        elif directory:
+        elif directory == '/integrations/enterprise/':
+            sample = ('table[caption[@data-i18n and normalize-space()] and count(thead/tr/th[@scope="col" '
+                      'and @data-i18n]) = 2 and count(tbody/tr[th[@scope="row" and normalize-space()] '
+                      'and td[normalize-space()]]) = 2]')
+        elif directory == '/integrations/channels/':
             sample = 'figure[figcaption[@data-i18n] and blockquote[@data-i18n and normalize-space()]]'
         else:
             sample = 'table[caption[@data-i18n] and count(tbody/tr) = 2]'
@@ -98,6 +112,7 @@ def check():
     runtime_keys = set()
     inline_links = {}
     localized_attributes = {}
+    localized_text = {}
     guide_photos = {}
     indexed = set()
     errors = []
@@ -166,8 +181,7 @@ def check():
                     errors.append(f'{route} requires matching translation keys for {field} and og:{field}')
         if route.endswith('/downloads/'):
             check_downloads(doc, route, errors)
-        guide = any(section in route for section in (
-            '/resources/', '/features/', '/integrations/channels/', '/general-bots/llm/'))
+        guide = any(section in route for section in (*GUIDE_DIRECTORIES, '/resources/', '/general-bots/llm/'))
         if guide:
             check_guide(doc, route, errors)
         for element in ('//title', '//main', '//h1', '//meta[@name="description"]'):
@@ -230,6 +244,18 @@ def check():
                     errors.append(f'{route} has an incomplete order review example')
             for href in doc.xpath('//main//a[starts-with(@href, "/")]/@href'):
                 edition_links.append((route, doc.get('lang'), href, None))
+            # A key can exist in every catalog while a generated page still shows old copy.
+            for node in doc.xpath('//*[@data-i18n and not(*)]'):
+                key = node.get('data-i18n')
+                attr = {'meta': 'content', 'input': 'placeholder', 'textarea': 'placeholder', 'img': 'alt'}.get(node.tag)
+                actual = node.get(attr, '') if attr else node.text_content()
+                if 'data-template' in node.attrib:
+                    total = str(len(doc.xpath('//*[@data-capability]')))
+                    template = node.get('data-template')
+                    if actual != template.replace('%shown%', total).replace('%total%', total):
+                        errors.append(f'{route} incorrect initial count for {key}')
+                    actual = template
+                localized_text.setdefault(doc.get('lang'), []).append((route, key, actual))
             for node in doc.xpath('//*[@data-i18n-attr]'):
                 for pair in node.get('data-i18n-attr').split(','):
                     attribute, key = pair.split(':', 1)
@@ -311,6 +337,9 @@ def check():
                 errors.append(f'{lang} missing or empty translation for {key}')
             elif re.search(r'roGeneral Bots|General Botss', strings[key]):
                 errors.append(f'{lang} malformed General Bots name in {key}')
+        for route, key, value in localized_text.get(lang, []):
+            if value.split() != strings.get(key, '').split():
+                errors.append(f'{route} rendered text does not match {key}')
         for route, key, attribute, value in localized_attributes.get(lang, []):
             if value != strings.get(key):
                 errors.append(f'{route} {attribute} does not match {key}')
