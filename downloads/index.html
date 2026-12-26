@@ -26,8 +26,8 @@
 <link rel="stylesheet" href="/css/site.min.css?v=11">
 <link rel="stylesheet" href="/css/design-system.css?v=11">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Download General Bots Standard for Linux, Windows, macOS, iOS and Android", "description": "Choose a desktop installer, an iOS or Android client, or the bootable General Bots OS image. Compare platforms, find versioned release files and verify each download with SHA-256.", "url": "https://standard.generalbots.org/downloads/", "isPartOf": {"@type": "WebSite", "name": "General Bots Standard", "url": "https://standard.generalbots.org/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "General Bots Desktop", "applicationCategory": "BusinessApplication", "operatingSystem": ["Linux x86_64", "Windows x64", "macOS arm64", "iOS", "Android"], "softwareRequirements": "Linux: WebKitGTK 4.1, libpq, FUSE 2 for the AppImage. Windows: WebView2. iOS: an unsigned .ipa that you sign with Xcode, Sideloadly or AltStore. Android: Android 8+, sideload the debug-signed APK.", "url": "https://standard.generalbots.org/downloads/", "downloadUrl": "https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-linux-x86_64.tar.gz", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "General Bots", "url": "https://generalbots.org/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Download General Bots Standard for Linux, Windows, macOS, iOS and Android", "description": "Choose a desktop installer, an iOS or Android client, or the bootable General Bots OS image. Compare platforms, find versioned release files and verify each download with SHA-256.", "url": "https://standard.generalbots.org/downloads/", "isPartOf": {"@type": "WebSite", "name": "General Bots Standard", "url": "https://standard.generalbots.org/"}, "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "General Bots Desktop", "applicationCategory": "BusinessApplication", "operatingSystem": ["Linux x86_64", "Windows x64", "macOS arm64", "iOS", "Android"], "softwareRequirements": "Linux x86_64 with glibc 2.35 or later, WebKitGTK 4.1, GTK 3, libpq5 and OpenSSL 3. The DEB and RPM packages declare these dependencies. Windows 10 / 11 with the bundled WebView2 runtime. The installer is published on a best-effort basis. iPhone and iPad client built without a signing certificate. Sign the .ipa with Xcode, Sideloadly or AltStore before installing. A debug-signed APK and an app bundle that open your botserver in a native WebView. Sideload the APK or publish the bundle.", "url": "https://standard.generalbots.org/downloads/", "downloadUrl": "https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-linux-x86_64.tar.gz", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "General Bots", "url": "https://generalbots.org/"}}</script>
 
 <style>
 /* ── hero ───────────────────────────────────────────── */
@@ -321,6 +321,15 @@ html[data-theme="system"] .dl-hero,html[data-theme="system"] #choose{color-schem
 .dl-os-part-name{text-decoration:underline;text-underline-offset:3px}
 .dl-catalog-tools[hidden],#dl-catalog [hidden],#dl-catalog[hidden],#dl-static-fallback[hidden]{display:none!important}
 @media(max-width:740px){.dl-intro{grid-template-columns:1fr;gap:1.25rem}.dl-intro img{max-height:280px}.dl-hero{padding-top:2rem}}
+.dl-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;list-style:none;padding:0;margin:0 0 2rem}
+.dl-steps li{display:flex;gap:1rem;align-items:center;color:var(--fg);font-size:1rem;font-weight:600;line-height:1.45}
+.dl-steps svg{flex:none;width:clamp(70px,7vw,96px);height:auto}
+@media(max-width:900px){.dl-steps{grid-template-columns:1fr}}
+.dl-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem;line-height:1.65}
+.dl-asset-copy{flex:none;width:2.25rem;height:2.25rem}
+.dl-asset-get{min-height:44px}
+.dl-asset-size{line-height:1.5}
+#dl-feedback:not(:empty){position:fixed;inset:auto 50% 1.5rem auto;transform:translateX(50%);z-index:80;width:max-content;max-width:90%;padding:.75rem 1rem;border-radius:.5rem;background:#52299b;color:#fff}
 </style>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/downloads/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/downloads/">
@@ -342,6 +351,8 @@ html[data-theme="system"] .dl-hero,html[data-theme="system"] #choose{color-schem
 <div hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load"></div>
 
 <main id="main-content" role="main">
+<span id="dl-manual" data-i18n="standard.copy_fallback" hidden>Text selected. Copy it manually.</span>
+<div id="dl-feedback" role="status" aria-atomic="true"></div>
 
 <!-- ═══════════════ HERO + TILES ═══════════════ -->
 <section class="dl-hero" id="tiles">
@@ -369,7 +380,7 @@ html[data-theme="system"] .dl-hero,html[data-theme="system"] #choose{color-schem
       <span class="dl-release-sep" aria-hidden="true"></span>
       <span class="dl-release-meta"><span data-i18n="downloads.release_published">Published</span> <span id="dl-release-date">2026-11-21</span></span>
       <span class="dl-release-sep" aria-hidden="true"></span>
-      <span class="dl-release-meta"><span id="dl-release-count">31</span> <span data-i18n="downloads.release_assets">assets</span></span>
+      <span class="dl-release-meta"><span id="dl-release-count">35</span> <span data-i18n="downloads.release_assets">assets</span></span>
       <a id="dl-release-notes" href="https://github.com/generalbots/generalbots/releases/tag/v7.0.36" target="_blank" rel="noopener noreferrer" data-i18n="downloads.release_notes">Release notes</a>
       <a class="dl-api-pill" href="https://github.com/generalbots/generalbots/tree/main/botbook/src/08-rest-api-tools" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg><span data-i18n="downloads.api_link">API docs</span></a>
     </div>
@@ -387,11 +398,11 @@ html[data-theme="system"] .dl-hero,html[data-theme="system"] #choose{color-schem
       <div class="dl-tile">
         <div class="dl-tile-top">
           <div class="dl-tile-icon"><img src="/icons/platform-linux.svg" alt="" width="38" height="38" loading="lazy"></div>
-          <div><h2 data-i18n="downloads.linux_title">Linux x86_64</h2><p class="dl-tile-sub" data-i18n="downloads.linux_tile_meta">.tar.gz · no root</p></div>
+          <div><h2 data-i18n="downloads.linux_title">Linux x86_64</h2><p class="dl-tile-sub" data-i18n="downloads.linux_tile_meta">generalbots-linux-x86_64.tar.gz · no root</p></div>
         </div>
         <p data-i18n="downloads.linux_tile_desc">Tarball with the shell, local server, suite and a per-user installer. Unpack it and the wizard takes over.</p>
         <a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-linux-x86_64.tar.gz" class="btn btn-primary btn-lg" data-gh-asset="generalbots-linux-x86_64.tar.gz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="downloads.hero_cta_primary">Download for Linux</span></a>
-        <a class="dl-tile-cmd" href="#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span data-i18n="downloads.tile_cmd_linux">…or one line in a terminal — see below</span></a>
+        <a class="dl-tile-cmd" href="#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span data-i18n="downloads.tile_cmd_linux">Install with Bash</span></a>
         <div class="dl-badge-row"><span class="badge" data-i18n="downloads.chip_recommended">Recommended</span><span class="badge" data-i18n="downloads.chip_gtk">GTK / WebKitGTK 4.1</span><span class="badge" data-gh-tag="linux" hidden></span></div>
       </div>
 
@@ -402,8 +413,8 @@ html[data-theme="system"] .dl-hero,html[data-theme="system"] #choose{color-schem
           <div><h2 data-i18n="downloads.windows_title">Windows x64</h2><p class="dl-tile-sub" data-i18n="downloads.windows_tile_meta">.exe · .msi</p></div>
         </div>
         <p data-i18n="downloads.windows_tile_desc">Use the setup executable for Windows x64. The release also includes an MSI package for managed installations.</p>
-        <a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-x64-setup.exe" class="btn btn-primary btn-lg" data-gh-asset="win-setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="downloads.hero_cta_windows">Download for Windows</span></a>
-        <a class="dl-tile-cmd" href="#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span data-i18n="downloads.tile_cmd_windows">…or one line in PowerShell — see below</span></a>
+        <a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-7.0.36-windows-x64-setup.exe" class="btn btn-primary btn-lg" data-gh-asset="win-setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="downloads.hero_cta_windows">Download for Windows</span></a>
+        <a class="dl-tile-cmd" href="#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span data-i18n="downloads.tile_cmd_windows">Install with PowerShell</span></a>
         <div class="dl-badge-row"><span class="badge" data-i18n="downloads.chip_winver">Windows 10 / 11</span><span class="badge" data-gh-tag="windows" hidden></span></div>
       </div>
 
@@ -426,7 +437,7 @@ html[data-theme="system"] .dl-hero,html[data-theme="system"] #choose{color-schem
           <div><h2 data-i18n="downloads.ios_title">iOS</h2><p class="dl-tile-sub" data-i18n="downloads.ios_tile_meta">.ipa · unsigned</p></div>
         </div>
         <p data-i18n="downloads.ios_tile_desc">iPhone and iPad client built without a signing certificate. Sign the .ipa with Xcode, Sideloadly or AltStore before installing.</p>
-        <a href="https://github.com/generalbots/generalbots/releases/tag/v7.0.36-mobile" class="btn btn-primary btn-lg" data-gh-asset="ios-ipa" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="downloads.ios_cta">Download for iOS</span></a>
+        <a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36-mobile/generalbots-7.0.36-ios.ipa" class="btn btn-primary btn-lg" data-gh-asset="ios-ipa" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="downloads.ios_cta">Download for iOS</span></a>
         <a class="dl-tile-cmd" href="https://github.com/generalbots/generalbots/releases" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span>github.com/generalbots/generalbots/releases</span></a>
         <div class="dl-badge-row"><span class="badge" data-i18n="downloads.ios_chip">iPhone / iPad</span><span class="badge" data-i18n="downloads.ios_status">Unsigned</span></div>
       </div>
@@ -438,7 +449,7 @@ html[data-theme="system"] .dl-hero,html[data-theme="system"] #choose{color-schem
           <div><h2 data-i18n="downloads.android_title">Android</h2><p class="dl-tile-sub" data-i18n="downloads.android_tile_meta">.apk · .aab</p></div>
         </div>
         <p data-i18n="downloads.android_tile_desc">A debug-signed APK and an app bundle that open your botserver in a native WebView. Sideload the APK or publish the bundle.</p>
-        <a href="https://github.com/generalbots/generalbots/releases/tag/v7.0.36-mobile" class="btn btn-primary btn-lg" data-gh-asset="android-apk" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="downloads.android_cta">Download for Android</span></a>
+        <a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36-mobile/generalbots-7.0.36-android.apk" class="btn btn-primary btn-lg" data-gh-asset="android-apk" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="downloads.android_cta">Download for Android</span></a>
         <a class="dl-tile-cmd" href="https://github.com/generalbots/generalbots/releases" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span>github.com/generalbots/generalbots/releases</span></a>
         <div class="dl-badge-row"><span class="badge" data-i18n="downloads.android_chip">Android 8+</span><span class="badge" data-i18n="downloads.android_status">Debug signed</span></div>
       </div>
@@ -517,7 +528,7 @@ html[data-theme="system"] .dl-hero,html[data-theme="system"] #choose{color-schem
   <div class="container">
     <div class="dl-os-grid">
       <div>
-        <img class="dl-os-logo" src="/icons/general-bots-os-logo.svg" alt="General Bots OS logo" width="128" height="128" loading="lazy">
+        <img class="dl-os-logo" src="/icons/general-bots-os-logo.svg" alt="General Bots OS" data-i18n-attr="alt:downloads.os_title" width="128" height="128" loading="lazy">
         <span class="dl-os-kicker" data-i18n="downloads.os_market_kicker">Sovereign AI operating system</span>
         <h2 class="dl-os-title" data-i18n="downloads.os_market_title">One ISO. <span class="gradient-word">Your whole operation.</span></h2>
         <p class="dl-os-lede" data-i18n="downloads.os_market_lede">Turn any x86_64 machine into an AI-first workstation or kiosk. Chat, Drive, agents, the local LLM runtime and every service are preinstalled and offline-capable. Boot it, sign in, work — no cloud tenant, no per-seat subscription, no telemetry.</p>
@@ -557,8 +568,8 @@ html[data-theme="system"] .dl-hero,html[data-theme="system"] #choose{color-schem
   <div class="container">
     <div class="section-header centered">
       <span class="overline" data-i18n="downloads.oneline_overline">Install</span>
-      <h2 data-i18n="downloads.oneline_title">One line installs it</h2>
-      <p data-i18n="downloads.oneline_sub">The command fetches the newest build, unpacks it and runs the per-user installer. Nothing is written outside your home directory, and no daemon is registered.</p>
+      <h2 data-i18n="downloads.oneline_title">Install from the terminal</h2>
+      <p data-i18n="downloads.oneline_sub">Choose the commands for your system. They download the installer and compare its SHA-256 value with the release before running it.</p>
     </div>
 
     <div class="dl-onelines">
@@ -567,12 +578,20 @@ html[data-theme="system"] .dl-hero,html[data-theme="system"] #choose{color-schem
           <span class="dl-dot"></span><span class="dl-dot"></span><span class="dl-dot"></span>
           <svg class="dl-os" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="m6 8 2.5 2.5L6 13"/><path d="M11 13h4"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>
           <span class="dl-lang" data-i18n="downloads.code_title_linux">bash</span>
-          <button class="dl-copy" type="button" data-copy-target="cmd-linux" aria-label="Copy the Linux command">
+          <button class="dl-copy" type="button" data-copy-target="cmd-linux" data-i18n-attr="aria-label:downloads.copy_linux" aria-label="Copy Linux installation commands">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             <span data-i18n="downloads.copy">Copy</span>
           </button>
         </div>
-        <pre class="dl-pre" id="cmd-linux"><code>curl -fL <span class="dl-hl" id="dl-linux-url">https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-linux-x86_64.tar.gz</span> | tar -xz &amp;&amp; <span class="dl-hl">./generalbots-*-linux-x86_64/install.sh</span></code></pre>
+        <pre class="dl-pre" id="cmd-linux"><code>(
+  set -e
+  dir=$(mktemp -d ./gb.XXXXXXXX)
+  cd "$dir"
+  curl -fL <span class="dl-hl" id="dl-linux-url">https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-linux-x86_64.tar.gz</span> -o desktop.tar.gz
+  printf '%s  desktop.tar.gz\n' <span class="dl-hl" id="dl-linux-sha">6b136ef80f0f8e54084c46c1fce1833dc9336d598b40514c11ff99aeeb8ce99f</span> | sha256sum -c -
+  tar -xzf desktop.tar.gz
+  ./generalbots-<span class="dl-hl" id="dl-linux-version">7.0.36</span>-linux-x86_64/install.sh
+)</code></pre>
       </div>
 
       <div class="dl-code">
@@ -580,12 +599,22 @@ html[data-theme="system"] .dl-hero,html[data-theme="system"] #choose{color-schem
           <span class="dl-dot"></span><span class="dl-dot"></span><span class="dl-dot"></span>
           <svg class="dl-os" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg>
           <span class="dl-lang" data-i18n="downloads.code_title_windows">powershell</span>
-          <button class="dl-copy" type="button" data-copy-target="cmd-windows" aria-label="Copy the Windows command">
+          <button class="dl-copy" type="button" data-copy-target="cmd-windows" data-i18n-attr="aria-label:downloads.copy_windows" aria-label="Copy Windows installation commands">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             <span data-i18n="downloads.copy">Copy</span>
           </button>
         </div>
-        <pre class="dl-pre" id="cmd-windows"><code>iwr <span class="dl-hl" id="dl-windows-url">https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-x64-setup.exe</span> -OutFile "$env:TEMP\gb-setup.exe"; &amp; "$env:TEMP\gb-setup.exe"</code></pre>
+        <pre class="dl-pre" id="cmd-windows"><code>&amp; {
+  $ErrorActionPreference = 'Stop'
+  $file = Join-Path $env:TEMP "$(New-Guid).exe"
+  $url = '<span class="dl-hl" id="dl-windows-url">https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-7.0.36-windows-x64-setup.exe</span>'
+  $expected = '<span class="dl-hl" id="dl-windows-sha">12b42994129cfcbb09bb6f449df7f928647a76b4001391572cbb62ab962ec17d</span>'
+  Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $file
+  if ((Get-FileHash $file -Algorithm SHA256).Hash -ne $expected) {
+    throw 'SHA-256'
+  }
+  &amp; $file
+}</code></pre>
       </div>
     </div>
 
@@ -671,8 +700,8 @@ html[data-theme="system"] .dl-hero,html[data-theme="system"] #choose{color-schem
   <div class="container">
     <div class="section-header centered">
       <span class="overline" data-i18n="downloads.all_overline">All assets</span>
-      <h2 data-i18n="downloads.all_title">Every file in the release</h2>
-      <p data-i18n="downloads.all_sub_v2">Browse installers, binaries, boot images and checksums from the stable General Bots release.</p>
+      <h2 data-i18n="downloads.all_title">Release files</h2>
+      <p data-i18n="downloads.all_sub_v2">The catalog lists the stable desktop release and separately published mobile builds. Check the tag on each file.</p>
     </div>
 
     <div class="dl-catalog-tools" hidden>
@@ -682,13 +711,13 @@ html[data-theme="system"] .dl-hero,html[data-theme="system"] #choose{color-schem
       </label>
       <div class="dl-filters" role="group" aria-labelledby="dl-filter-label">
         <span id="dl-filter-label" class="sr-only" data-i18n="downloads.filter_group_aria">Filter by platform</span>
-        <button class="dl-filter" type="button" data-filter="all" aria-pressed="true"><span data-i18n="downloads.filter_all">All</span> <span class="dl-count" id="cnt-all">31</span></button>
+        <button class="dl-filter" type="button" data-filter="all" aria-pressed="true"><span data-i18n="downloads.filter_all">All</span> <span class="dl-count" id="cnt-all">35</span></button>
         <button class="dl-filter" type="button" data-filter="linux" aria-pressed="false"><span data-i18n="downloads.group_linux">Linux</span> <span class="dl-count" id="cnt-linux">9</span></button>
         <button class="dl-filter" type="button" data-filter="windows" aria-pressed="false"><span data-i18n="downloads.group_windows">Windows</span> <span class="dl-count" id="cnt-windows">8</span></button>
         <button class="dl-filter" type="button" data-filter="macos" aria-pressed="false"><span data-i18n="downloads.group_macos">macOS</span> <span class="dl-count" id="cnt-macos">2</span></button>
-        <button class="dl-filter" type="button" data-filter="mobile" aria-pressed="false"><span data-i18n="downloads.group_mobile">Mobile</span> <span class="dl-count" id="cnt-mobile">0</span></button>
+        <button class="dl-filter" type="button" data-filter="mobile" aria-pressed="false"><span data-i18n="downloads.group_mobile">Mobile</span> <span class="dl-count" id="cnt-mobile">3</span></button>
         <button class="dl-filter" type="button" data-filter="os" aria-pressed="false"><span data-i18n="downloads.group_os">OS image</span> <span class="dl-count" id="cnt-os">5</span></button>
-        <button class="dl-filter" type="button" data-filter="checksums" aria-pressed="false"><span data-i18n="downloads.group_checksums">Checksums</span> <span class="dl-count" id="cnt-checksums">7</span></button>
+        <button class="dl-filter" type="button" data-filter="checksums" aria-pressed="false"><span data-i18n="downloads.group_checksums">Checksums</span> <span class="dl-count" id="cnt-checksums">8</span></button>
       </div>
     </div>
 
@@ -718,12 +747,12 @@ html[data-theme="system"] .dl-hero,html[data-theme="system"] #choose{color-schem
         <div class="dl-asset-grid" id="dl-group-checksums"><div class="dl-skeleton"></div><div class="dl-skeleton"></div><div class="dl-skeleton"></div></div>
       </div>
 
-      <p class="dl-empty" id="dl-empty" hidden data-i18n="downloads.asset_empty">No files match this filter.</p>
+      <p class="dl-empty" id="dl-empty" role="status" hidden data-i18n="downloads.asset_empty">No files match this filter.</p>
     </div>
 
     <div id="dl-static-fallback" class="dl-table-wrap" style="margin-top:1.5rem">
       <table class="dl-table">
-        <caption class="sr-only" data-i18n="downloads.all_caption">Release assets — static snapshot of v7.0.36</caption>
+        <caption class="sr-only" data-i18n="downloads.all_caption">Release assets</caption>
         <thead><tr>
           <th scope="col" data-i18n="downloads.all_col_file">File</th>
           <th scope="col" data-i18n="downloads.all_col_platform">Platform</th>
@@ -731,13 +760,13 @@ html[data-theme="system"] .dl-hero,html[data-theme="system"] #choose{color-schem
           <th scope="col" data-i18n="downloads.all_col_get">Download</th>
         </tr></thead>
         <tbody>
-          <tr data-bytes="4661"><td><code>MANIFEST.json</code></td><td><span class="badge" data-i18n="downloads.group_checksums">Checksums</span></td><td><code class="dl-sha">39210d0091cd9f9a00681f95a67107c7e99c3246f89a2b76d74c6418e51a6615</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/MANIFEST.json" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
-          <tr data-bytes="2678"><td><code>SHA256SUMS</code></td><td><span class="badge" data-i18n="downloads.group_checksums">Checksums</span></td><td><code class="dl-sha">c7c866f3032f80fcd35b80c78668e388d56d27083b9602d09a47dc824acf082b</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/SHA256SUMS" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
-          <tr data-bytes="857"><td><code>SHA256SUMS-linux</code></td><td><span class="badge" data-i18n="downloads.group_checksums">Checksums</span></td><td><code class="dl-sha">b276da1907949829b85f30cf6ca88c6349dcdcad1fd415cc9c2abdb34ab95349</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/SHA256SUMS-linux" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
-          <tr data-bytes="210"><td><code>SHA256SUMS-macos</code></td><td><span class="badge" data-i18n="downloads.group_checksums">Checksums</span></td><td><code class="dl-sha">382e03a2679e760e062c59a1c7bcb6494ff8da5d886940aecdff867a6abe6567</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/SHA256SUMS-macos" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
-          <tr data-bytes="291"><td><code>SHA256SUMS-os</code></td><td><span class="badge" data-i18n="downloads.group_checksums">Checksums</span></td><td><code class="dl-sha">d2828c37bfd3fc3b4b2f3286f4389655f24c89beb4801bf23ab8b40a3482d09d</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/SHA256SUMS-os" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
-          <tr data-bytes="90"><td><code>SHA256SUMS-payload</code></td><td><span class="badge" data-i18n="downloads.group_checksums">Checksums</span></td><td><code class="dl-sha">b16c75712680a8c2d849b39b92b7efe11e5e3e75fa375aff546ffa0ca53fff86</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/SHA256SUMS-payload" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
-          <tr data-bytes="927"><td><code>SHA256SUMS-windows.txt</code></td><td><span class="badge" data-i18n="downloads.group_checksums">Checksums</span></td><td><code class="dl-sha">21fde0691b0a6086810348abd657d0cf515c98bf022e34989bef3a7ced49bcb6</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/SHA256SUMS-windows.txt" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
+          <tr data-bytes="4661"><td><code>MANIFEST.json</code></td><td><span class="badge" data-i18n="downloads.group_checksums">Checksums &amp; manifests</span></td><td><code class="dl-sha">39210d0091cd9f9a00681f95a67107c7e99c3246f89a2b76d74c6418e51a6615</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/MANIFEST.json" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
+          <tr data-bytes="2678"><td><code>SHA256SUMS</code></td><td><span class="badge" data-i18n="downloads.group_checksums">Checksums &amp; manifests</span></td><td><code class="dl-sha">c7c866f3032f80fcd35b80c78668e388d56d27083b9602d09a47dc824acf082b</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/SHA256SUMS" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
+          <tr data-bytes="857"><td><code>SHA256SUMS-linux</code></td><td><span class="badge" data-i18n="downloads.group_checksums">Checksums &amp; manifests</span></td><td><code class="dl-sha">b276da1907949829b85f30cf6ca88c6349dcdcad1fd415cc9c2abdb34ab95349</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/SHA256SUMS-linux" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
+          <tr data-bytes="210"><td><code>SHA256SUMS-macos</code></td><td><span class="badge" data-i18n="downloads.group_checksums">Checksums &amp; manifests</span></td><td><code class="dl-sha">382e03a2679e760e062c59a1c7bcb6494ff8da5d886940aecdff867a6abe6567</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/SHA256SUMS-macos" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
+          <tr data-bytes="291"><td><code>SHA256SUMS-os</code></td><td><span class="badge" data-i18n="downloads.group_checksums">Checksums &amp; manifests</span></td><td><code class="dl-sha">d2828c37bfd3fc3b4b2f3286f4389655f24c89beb4801bf23ab8b40a3482d09d</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/SHA256SUMS-os" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
+          <tr data-bytes="90"><td><code>SHA256SUMS-payload</code></td><td><span class="badge" data-i18n="downloads.group_checksums">Checksums &amp; manifests</span></td><td><code class="dl-sha">b16c75712680a8c2d849b39b92b7efe11e5e3e75fa375aff546ffa0ca53fff86</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/SHA256SUMS-payload" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
+          <tr data-bytes="927"><td><code>SHA256SUMS-windows.txt</code></td><td><span class="badge" data-i18n="downloads.group_checksums">Checksums &amp; manifests</span></td><td><code class="dl-sha">21fde0691b0a6086810348abd657d0cf515c98bf022e34989bef3a7ced49bcb6</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/SHA256SUMS-windows.txt" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
           <tr data-bytes="108844968"><td><code>botserver-linux-x86_64</code></td><td><span class="badge" data-i18n="downloads.group_linux">Linux</span></td><td><code class="dl-sha">71b5bdd72fbe4d0696ebe9930c183b9fce4d2c052dda3e3e95013eb5221fc24e</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/botserver-linux-x86_64" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
           <tr data-bytes="4684672"><td><code>botui-linux-x86_64</code></td><td><span class="badge" data-i18n="downloads.group_linux">Linux</span></td><td><code class="dl-sha">8f383ffc0a26a03c541834a003ec82cfce227da0f443049e64047bfe5cc94baa</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/botui-linux-x86_64" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
           <tr data-bytes="1799332563"><td><code>generalbots</code></td><td><span class="badge" data-i18n="downloads.group_linux">Linux</span></td><td><code class="dl-sha">585d18c6cdf78af8d6af8a18b6100f7eff9e455e1dc149578f19f13e6ed48c59</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
@@ -747,13 +776,13 @@ html[data-theme="system"] .dl-hero,html[data-theme="system"] #choose{color-schem
           <tr data-bytes="1831274681"><td><code>generalbots-7.0.36-linux-x86_64.tar.gz</code></td><td><span class="badge" data-i18n="downloads.group_linux">Linux</span></td><td><code class="dl-sha">6b136ef80f0f8e54084c46c1fce1833dc9336d598b40514c11ff99aeeb8ce99f</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-7.0.36-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
           <tr data-bytes="18731840"><td><code>generalbots-linux-x86_64</code></td><td><span class="badge" data-i18n="downloads.group_linux">Linux</span></td><td><code class="dl-sha">58e92c848a7c2173ee915806bc300dcbbc371280307d8f21e991d3f27e76cd8c</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-linux-x86_64" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
           <tr data-bytes="1831274681"><td><code>generalbots-linux-x86_64.tar.gz</code></td><td><span class="badge" data-i18n="downloads.group_linux">Linux</span></td><td><code class="dl-sha">6b136ef80f0f8e54084c46c1fce1833dc9336d598b40514c11ff99aeeb8ce99f</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
-          <tr data-bytes="77126448"><td><code>generalbots-7.0.36-macos-arm64.app.zip</code></td><td><span class="badge" data-i18n="downloads.group_macos">Macos</span></td><td><code class="dl-sha">3d7fb777be6ff78039fe01a0d6bdc31badc6d8ae8cb83f1a9dada34247b76f23</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-7.0.36-macos-arm64.app.zip" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
-          <tr data-bytes="76179994"><td><code>generalbots-7.0.36-macos-arm64.dmg</code></td><td><span class="badge" data-i18n="downloads.group_macos">Macos</span></td><td><code class="dl-sha">2da5524e1015d82019178b91e0bc32070292e122c8abc83adc72b45a5867c56d</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-7.0.36-macos-arm64.dmg" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
-          <tr data-bytes="1048576000"><td><code>generalbots-os.iso.zst.00.part</code></td><td><span class="badge" data-i18n="downloads.group_os">Os</span></td><td><code class="dl-sha">5368ed4c9150aae52cc1b7256351e495ac21a16dcff7e7a2c367b503bfa1eed4</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-os.iso.zst.00.part" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
-          <tr data-bytes="1048576000"><td><code>generalbots-os.iso.zst.01.part</code></td><td><span class="badge" data-i18n="downloads.group_os">Os</span></td><td><code class="dl-sha">9182d37f75d98bb551901bb44e87456918af32393076969f8e37113e6d41483e</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-os.iso.zst.01.part" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
-          <tr data-bytes="210027148"><td><code>generalbots-os.iso.zst.02.part</code></td><td><span class="badge" data-i18n="downloads.group_os">Os</span></td><td><code class="dl-sha">f85a4718874b7c818667041f81aeda0abadd5ffa90bc17c94628a02defba1188</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-os.iso.zst.02.part" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
-          <tr data-bytes="418"><td><code>generalbots-os.iso.zst.sha256</code></td><td><span class="badge" data-i18n="downloads.group_os">Os</span></td><td><code class="dl-sha">e3bffc38bd35ed604011fef11f9acac680d23cbbf3f97c6352c86ec56bfc6a14</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-os.iso.zst.sha256" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
-          <tr data-bytes="2121029632"><td><code>generalbots-payload.iso</code></td><td><span class="badge" data-i18n="downloads.group_os">Os</span></td><td><code class="dl-sha">b4c56d4519ddfd9c93a228f76b2409d8a981ddcd4be812e32ab9661bdf1ab94a</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-payload.iso" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
+          <tr data-bytes="77126448"><td><code>generalbots-7.0.36-macos-arm64.app.zip</code></td><td><span class="badge" data-i18n="downloads.group_macos">macOS</span></td><td><code class="dl-sha">3d7fb777be6ff78039fe01a0d6bdc31badc6d8ae8cb83f1a9dada34247b76f23</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-7.0.36-macos-arm64.app.zip" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
+          <tr data-bytes="76179994"><td><code>generalbots-7.0.36-macos-arm64.dmg</code></td><td><span class="badge" data-i18n="downloads.group_macos">macOS</span></td><td><code class="dl-sha">2da5524e1015d82019178b91e0bc32070292e122c8abc83adc72b45a5867c56d</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-7.0.36-macos-arm64.dmg" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
+          <tr data-bytes="1048576000"><td><code>generalbots-os.iso.zst.00.part</code></td><td><span class="badge" data-i18n="downloads.group_os">OS image</span></td><td><code class="dl-sha">5368ed4c9150aae52cc1b7256351e495ac21a16dcff7e7a2c367b503bfa1eed4</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-os.iso.zst.00.part" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
+          <tr data-bytes="1048576000"><td><code>generalbots-os.iso.zst.01.part</code></td><td><span class="badge" data-i18n="downloads.group_os">OS image</span></td><td><code class="dl-sha">9182d37f75d98bb551901bb44e87456918af32393076969f8e37113e6d41483e</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-os.iso.zst.01.part" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
+          <tr data-bytes="210027148"><td><code>generalbots-os.iso.zst.02.part</code></td><td><span class="badge" data-i18n="downloads.group_os">OS image</span></td><td><code class="dl-sha">f85a4718874b7c818667041f81aeda0abadd5ffa90bc17c94628a02defba1188</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-os.iso.zst.02.part" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
+          <tr data-bytes="418"><td><code>generalbots-os.iso.zst.sha256</code></td><td><span class="badge" data-i18n="downloads.group_os">OS image</span></td><td><code class="dl-sha">e3bffc38bd35ed604011fef11f9acac680d23cbbf3f97c6352c86ec56bfc6a14</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-os.iso.zst.sha256" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
+          <tr data-bytes="2121029632"><td><code>generalbots-payload.iso</code></td><td><span class="badge" data-i18n="downloads.group_os">OS image</span></td><td><code class="dl-sha">b4c56d4519ddfd9c93a228f76b2409d8a981ddcd4be812e32ab9661bdf1ab94a</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-payload.iso" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
           <tr data-bytes="130392064"><td><code>botserver-x64.exe</code></td><td><span class="badge" data-i18n="downloads.group_windows">Windows</span></td><td><code class="dl-sha">1dc9bee009e1fbeaef66a153b804988aee55174bbe195b3614f26df0d666b76a</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/botserver-x64.exe" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
           <tr data-bytes="4668416"><td><code>botui-x64.exe</code></td><td><span class="badge" data-i18n="downloads.group_windows">Windows</span></td><td><code class="dl-sha">5f3a61aec93a24440b0ac727063b24bd991991eb2fa82549b490d2224bb49fcd</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/botui-x64.exe" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
           <tr data-bytes="205119348"><td><code>generalbots-7.0.36-windows-x64-setup.exe</code></td><td><span class="badge" data-i18n="downloads.group_windows">Windows</span></td><td><code class="dl-sha">12b42994129cfcbb09bb6f449df7f928647a76b4001391572cbb62ab962ec17d</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-7.0.36-windows-x64-setup.exe" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
@@ -762,6 +791,10 @@ html[data-theme="system"] .dl-hero,html[data-theme="system"] #choose{color-schem
           <tr data-bytes="19438592"><td><code>generalbots-x64.exe</code></td><td><span class="badge" data-i18n="downloads.group_windows">Windows</span></td><td><code class="dl-sha">986c2e4723758091f2e284223bdba4589895074f5b3d900daedd70800f0e7af7</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-x64.exe" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
           <tr data-bytes="241894202"><td><code>generalbots-x64.msi</code></td><td><span class="badge" data-i18n="downloads.group_windows">Windows</span></td><td><code class="dl-sha">596769ad462ac8b86f3eadeb40ad79c77d0095ca85e1282a397b18d7e16b0367</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-x64.msi" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
           <tr data-bytes="760916963"><td><code>generalbots.exe</code></td><td><span class="badge" data-i18n="downloads.group_windows">Windows</span></td><td><code class="dl-sha">1c00726346db64e2710ac7da890dadd8afd8aed8450d6abaee3b8832825987fc</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots.exe" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
+          <tr data-bytes="89945106"><td><code>generalbots-7.0.36-android.aab</code></td><td><span class="badge" data-i18n="downloads.group_mobile">Mobile</span></td><td><code class="dl-sha">6d3479f8703de41decdfe66990b9825699d1e76b686b071d7128beaa52b92401</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36-mobile/generalbots-7.0.36-android.aab" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
+          <tr data-bytes="173496719"><td><code>generalbots-7.0.36-android.apk</code></td><td><span class="badge" data-i18n="downloads.group_mobile">Mobile</span></td><td><code class="dl-sha">848f530414eee44d50db594a4d4fccf10537a99fdff81e8e9a18739c7478696b</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36-mobile/generalbots-7.0.36-android.apk" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
+          <tr data-bytes="15269603"><td><code>generalbots-7.0.36-ios.ipa</code></td><td><span class="badge" data-i18n="downloads.group_mobile">Mobile</span></td><td><code class="dl-sha">620580c6d9d4680c89eade184c81ec45ee717304abd126028146929a0cfe76fa</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36-mobile/generalbots-7.0.36-ios.ipa" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
+          <tr data-bytes="287"><td><code>SHA256SUMS-mobile</code></td><td><span class="badge" data-i18n="downloads.group_checksums">Checksums &amp; manifests</span></td><td><code class="dl-sha">fd4e2c91350d244aaf249530af47273608d3b1c080bb7e2f5ba1dea8fd486e88</code></td><td class="dl-get"><a href="https://github.com/generalbots/generalbots/releases/download/v7.0.36-mobile/SHA256SUMS-mobile" target="_blank" rel="noopener noreferrer"><span data-i18n="downloads.asset_download">Download</span></a></td></tr>
         </tbody>
       </table>
     </div>
@@ -784,27 +817,28 @@ html[data-theme="system"] .dl-hero,html[data-theme="system"] #choose{color-schem
 <!-- ═══════════════ VERIFY ═══════════════ -->
 <section class="section" id="verify">
   <div class="container">
+    <ol class="dl-steps" role="list">
+<li><svg viewBox="0 0 96 60" aria-hidden="true"><use href="/img/standard/download-check.svg#file"></use></svg><span data-i18n="downloads.step_file">Match the filename and tag</span></li>
+<li><svg viewBox="0 0 96 60" aria-hidden="true"><use href="/img/standard/download-check.svg#hash"></use></svg><span data-i18n="downloads.step_hash">Calculate SHA-256 locally</span></li>
+<li><svg viewBox="0 0 96 60" aria-hidden="true"><use href="/img/standard/download-check.svg#match"></use></svg><span data-i18n="downloads.step_match">Compare all 64 characters</span></li>
+    </ol>
     <div class="dl-verify">
       <div>
         <span class="overline" style="font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-light);display:inline-flex;align-items:center;gap:.5rem;margin-bottom:.75rem" data-i18n="downloads.verify_overline">Integrity</span>
         <h2 style="font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.03em;margin:0 0 .75rem" data-i18n="downloads.verify_title">Check what you downloaded</h2>
-        <p style="font-size:.9375rem;color:var(--fg-secondary);line-height:1.7;margin:0 0 .75rem" data-i18n="downloads.verify_sub">Each release publishes one SHA-256 manifest covering every asset. One command, no keys, no extra tooling.</p>
-        <p style="font-size:.8125rem;color:var(--fg-muted);line-height:1.6;margin:0" data-i18n="downloads.verify_note">The manifest lists the tarball, the single-file executable and the packages; --ignore-missing skips whichever you did not download. The table above reads the same hashes from the release API.</p>
+        <p style="font-size:.9375rem;color:var(--fg-secondary);line-height:1.7;margin:0 0 .75rem" data-i18n="downloads.verify_sub">For the Linux archive, run this command in the download folder. Compare the full result with the SHA-256 shown for that filename and release.</p>
+        <p style="font-size:.8125rem;color:var(--fg-muted);line-height:1.6;margin:0" data-i18n="downloads.verify_note">If the values differ, stop. Check the release and download the file again before installing.</p>
       </div>
       <div class="dl-code">
         <div class="dl-code-head">
           <span class="dl-dot"></span><span class="dl-dot"></span><span class="dl-dot"></span>
           <span class="dl-lang" data-i18n="downloads.code_title_verify">bash</span>
-          <button class="dl-copy" type="button" data-copy-target="cmd-verify" aria-label="Copy the verification command">
+          <button class="dl-copy" type="button" data-copy-target="cmd-verify" data-i18n-attr="aria-label:downloads.copy_verify" aria-label="Copy the Linux verification command">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             <span data-i18n="downloads.copy">Copy</span>
           </button>
         </div>
-        <pre class="dl-pre" id="cmd-verify"><code>BASE=<span class="dl-hl" id="dl-verify-base">https://github.com/generalbots/generalbots/releases/download/v7.0.36</span>
-curl -fLO "$BASE/SHA256SUMS-linux"
-sha256sum -c SHA256SUMS-linux --ignore-missing
-
-<span class="dl-cm"># generalbots-linux-x86_64.tar.gz: OK</span></code></pre>
+        <pre class="dl-pre" id="cmd-verify"><code>sha256sum generalbots-linux-x86_64.tar.gz</code></pre>
       </div>
     </div>
   </div>
@@ -823,7 +857,7 @@ sha256sum -c SHA256SUMS-linux --ignore-missing
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>
         <div>
           <h3 data-i18n="downloads.req_os_t">Linux x86_64</h3>
-          <p data-i18n="downloads.req_os_d">Ubuntu 22.04+ or an equivalent with GTK / WebKitGTK 4.1. libwebkit2gtk-4.1-0 is the only required library.</p>
+          <p data-i18n="downloads.req_os_d">Linux x86_64 with glibc 2.35 or later, WebKitGTK 4.1, GTK 3, libpq5 and OpenSSL 3. The DEB and RPM packages declare these dependencies.</p>
         </div>
       </div>
       <div class="dl-req">
@@ -860,14 +894,24 @@ sha256sum -c SHA256SUMS-linux --ignore-missing
           <div class="dl-code-head">
             <span class="dl-dot"></span><span class="dl-dot"></span><span class="dl-dot"></span>
             <span class="dl-lang" data-i18n="downloads.code_title_pinned">bash</span>
-            <button class="dl-copy" type="button" data-copy-target="cmd-pinned" aria-label="Copy the pinned install command">
+            <button class="dl-copy" type="button" data-copy-target="cmd-pinned" data-i18n-attr="aria-label:downloads.copy_pinned" aria-label="Copy commands for a specific release">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span data-i18n="downloads.copy">Copy</span>
             </button>
           </div>
-          <pre class="dl-pre" id="cmd-pinned"><code>TAG=<span id="dl-pinned-tag">v7.0.36</span>
-curl -fL <span class="dl-hl">https://github.com/generalbots/generalbots/releases/download/$TAG/generalbots-${TAG#v}-linux-x86_64.tar.gz</span> | tar -xz
-cd generalbots-${TAG#v}-linux-x86_64 &amp;&amp; ./install.sh</code></pre>
+          <pre class="dl-pre" id="cmd-pinned"><code>(
+  set -e
+  TAG=v7.0.36
+  NAME=generalbots-$(printf '%s' "$TAG" | cut -c2-)-linux-x86_64
+  BASE=https://github.com/generalbots/generalbots/releases/download/$TAG
+  dir=$(mktemp -d ./gb.XXXXXXXX)
+  cd "$dir"
+  curl -fLO "$BASE/$NAME.tar.gz"
+  curl -fLO "$BASE/SHA256SUMS-linux"
+  awk -v file="$NAME.tar.gz" '$2 == file' SHA256SUMS-linux | sha256sum -c -
+  tar -xzf "$NAME.tar.gz"
+  "./$NAME/install.sh"
+)</code></pre>
         </div>
       </div>
     </details>
@@ -937,11 +981,17 @@ cd generalbots-${TAG#v}-linux-x86_64 &amp;&amp; ./install.sh</code></pre>
 <script defer src="/lite/vendor/htmx.min.js"></script>
 <script defer src="/js/site.min.js?v=11"></script>
 <script>
+function showCopyStatus(copied) {
+  var status = document.getElementById('dl-feedback');
+  status.textContent = document.getElementById(copied ? 'dl-copied-label' : 'dl-manual').textContent;
+  clearTimeout(showCopyStatus.timer);
+  showCopyStatus.timer = setTimeout(function () { status.textContent = ''; }, 3000);
+}
 /* Release catalog: resolve every deliverable from the newest GitHub release
    that actually carries it, then render a searchable, filterable catalog. */
 (function () {
   var API = 'https://api.github.com/repos/generalbots/generalbots/releases?per_page=100';
-  var CACHE = 'gb_release_catalog_v5';
+  var CACHE = 'gb_release_catalog_v6';
   var TTL = 10 * 60 * 1000;
   var RELEASES = 'https://github.com/generalbots/generalbots/releases/';
   var GROUPS = ['linux', 'windows', 'macos', 'mobile', 'os', 'checksums'];
@@ -1021,13 +1071,13 @@ cd generalbots-${TAG#v}-linux-x86_64 &amp;&amp; ./install.sh</code></pre>
     var sha = item.sha || '';
     var id = 'dl-live-sha-' + index;
     var shaHTML = sha
-      ? '<code id="' + id + '">' + esc(sha) + '</code><button class="dl-asset-copy" type="button" data-copy-sha="' + id + '" aria-label="' + esc(label('copy') + ' SHA-256') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>'
+      ? '<code id="' + id + '">' + esc(sha) + '</code><button class="dl-asset-copy" type="button" data-copy-sha="' + id + '" aria-label="' + esc(label('copy') + ' SHA-256 · ' + item.name) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>'
       : '<code>—</code>';
     return '<article class="dl-asset-card" data-group="' + item.group + '" data-name="' + esc(item.name.toLowerCase()) + '">' +
       '<div class="dl-asset-head">' + groupIcon(item.group) + '<p class="dl-asset-name">' + esc(item.name) + '</p></div>' +
       '<div class="dl-asset-sha"><span class="sr-only">' + esc(label('sha')) + ' </span>' + shaHTML + '</div>' +
-      '<div class="dl-asset-foot"><span class="dl-asset-size">' + esc(human(item.size)) + '</span>' +
-      '<a class="dl-asset-get" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(label('download')) +
+      '<div class="dl-asset-foot"><span class="dl-asset-size">' + esc(human(item.size)) + '<br>' + esc(item.tag) + '</span>' +
+      '<a class="dl-asset-get" aria-label="' + esc(label('download') + ' · ' + item.name) + '" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(label('download')) +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></a></div></article>';
   }
 
@@ -1091,15 +1141,17 @@ cd generalbots-${TAG#v}-linux-x86_64 &amp;&amp; ./install.sh</code></pre>
     }
     var linux = resolve('generalbots-linux-x86_64.tar.gz', state.map, state.patterns);
     var win = resolve('win-setup', state.map, state.patterns);
-    var lu = document.getElementById('dl-linux-url');
-    var wu = document.getElementById('dl-windows-url');
-    var pt = document.getElementById('dl-pinned-tag');
-    if (linux && lu) lu.textContent = linux.url;
-    if (win && wu) wu.textContent = win.url;
-    if (linux && pt) pt.textContent = linux.tag;
-    var sums = state.map['SHA256SUMS-linux'];
-    var base = document.getElementById('dl-verify-base');
-    if (sums && base) base.textContent = RELEASES.replace(/releases\/$/, 'releases/download/') + sums.tag;
+    // Never mix an updated installer URL with a digest or directory from another version.
+    function setInstaller(platform, asset, namePattern) {
+      if (!asset || !/^v\d+\.\d+\.\d+$/.test(asset.tag) || !/^[a-f0-9]{64}$/i.test(asset.sha)) return;
+      var name = asset.url.split('/').pop();
+      if (!namePattern.test(name) || asset.url !== RELEASES + 'download/' + asset.tag + '/' + name) return;
+      document.getElementById('dl-' + platform + '-url').textContent = asset.url;
+      document.getElementById('dl-' + platform + '-sha').textContent = asset.sha;
+      if (platform === 'linux') document.getElementById('dl-linux-version').textContent = asset.tag.slice(1);
+    }
+    setInstaller('linux', linux, /^generalbots-linux-x86_64\.tar\.gz$/);
+    setInstaller('windows', win, /^generalbots-\d+\.\d+\.\d+-windows-x64-setup\.exe$/);
     var tags = document.querySelectorAll('[data-gh-tag]');
     var keys = { linux: 'generalbots-linux-x86_64.tar.gz', windows: 'win-setup' };
     for (var j = 0; j < tags.length; j++) {
@@ -1126,15 +1178,15 @@ cd generalbots-${TAG#v}-linux-x86_64 &amp;&amp; ./install.sh</code></pre>
       .then(function (releases) {
         var map = {}, patterns = {}, fallback = {}, meta = null;
         var mobileMap = {}, mobilePatterns = {};
+        var mobileRelease = releases.find(function (rel) {
+          return !rel.draft && /^v\d+\.\d+\.\d+-mobile$/.test(rel.tag_name) &&
+            rel.assets && rel.assets.some(function (a) { return /\.(apk|aab|ipa)$/i.test(a.name); });
+        });
         (releases || []).forEach(function (rel) {
           if (rel.draft || !rel.assets || !rel.assets.length || /gblite/i.test(rel.tag_name)) return;
-          // The catalog is exactly one release: the newest stable product
-          // release. Older releases only serve as a fallback for a missing
-          // platform asset. Mobile files may live in a `-mobile` pre-release
-          // (immutable releases cannot be extended after publication), so
-          // collect those assets without making that release the primary one.
-          var mobileTag = rel.prerelease || /-mobile$/i.test(rel.tag_name);
-          var primary = !meta && !rel.prerelease && !/-mobile$/i.test(rel.tag_name);
+          // Product releases and their mobile companions are published independently.
+          var mobileTag = rel === mobileRelease;
+          var primary = !meta && !rel.prerelease && /^v\d+\.\d+\.\d+$/.test(rel.tag_name);
           (rel.assets || []).forEach(function (asset) {
             var name = asset.name;
             var entry = {
@@ -1148,12 +1200,12 @@ cd generalbots-${TAG#v}-linux-x86_64 &amp;&amp; ./install.sh</code></pre>
               PATTERNS.forEach(function (p) {
                 if (p[1].test(name) && !patterns[p[0]]) patterns[p[0]] = entry;
               });
-            } else if (mobileTag && /\.(apk|aab|ipa)$/i.test(name)) {
+            } else if (mobileTag && (/\.(apk|aab|ipa)$/i.test(name) || name === 'SHA256SUMS-mobile')) {
               if (!mobileMap[name]) mobileMap[name] = entry;
               PATTERNS.forEach(function (p) {
                 if (p[1].test(name) && !mobilePatterns[p[0]]) mobilePatterns[p[0]] = entry;
               });
-            } else if (!fallback[name]) {
+            } else if (!fallback[name] && !/-mobile$/i.test(rel.tag_name)) {
               fallback[name] = entry;
               PATTERNS.forEach(function (p) {
                 if (!fallback[p[0]] && p[1].test(name)) fallback[p[0]] = entry;
@@ -1186,10 +1238,11 @@ cd generalbots-${TAG#v}-linux-x86_64 &amp;&amp; ./install.sh</code></pre>
       var target = document.getElementById(copy.getAttribute('data-copy-sha'));
       if (!target) return;
       var text = target.textContent;
-      var done = function () { copy.classList.add('done'); setTimeout(function () { copy.classList.remove('done'); }, 1600); };
+      var done = function () { showCopyStatus(true); copy.classList.add('done'); setTimeout(function () { copy.classList.remove('done'); }, 1600); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(function () { selectDigest(); });
       else selectDigest();
       function selectDigest() {
+        showCopyStatus(false);
         var range = document.createRange();
         range.selectNodeContents(target);
         var selection = window.getSelection();
@@ -1201,12 +1254,17 @@ cd generalbots-${TAG#v}-linux-x86_64 &amp;&amp; ./install.sh</code></pre>
   var search = document.getElementById('dl-asset-search');
   if (search) search.addEventListener('input', function () { state.query = search.value; applyFilters(); });
 
-  var snapshot = {};
+  var snapshot = {}, snapshotPatterns = {};
   document.querySelectorAll('#dl-static-fallback tbody tr').forEach(function (row) {
     var name = row.cells[0].textContent.trim();
-    snapshot[name] = { url: row.querySelector('a').href, sha: row.cells[2].textContent.trim(), size: Number(row.dataset.bytes), tag: 'v7.0.36' };
+    var link = row.querySelector('a');
+    var item = { url: link.href, sha: row.cells[2].textContent.trim(), size: Number(row.dataset.bytes), tag: link.pathname.split('/').slice(-2)[0] };
+    snapshot[name] = item;
+    PATTERNS.forEach(function (p) {
+      if (p[1].test(name)) snapshotPatterns[p[0]] = item;
+    });
   });
-  apply({ map: snapshot, meta: { tag: 'v7.0.36', date: '2026-11-21' } });
+  apply({ map: snapshot, patterns: snapshotPatterns, meta: { tag: 'v7.0.36', date: '2026-11-21' } });
 
   try {
     var raw = sessionStorage.getItem(CACHE);
@@ -1243,13 +1301,14 @@ document.addEventListener('DOMContentLoaded', function () {
       var target = document.getElementById(btn.getAttribute('data-copy-target'));
       if (!target) return;
       var label = btn.querySelector('span');
-      var original = label ? label.textContent : '';
+      var original = document.querySelector('[data-label="copy"]').textContent;
       var copiedNode = document.getElementById('dl-copied-label');
       var doneText = copiedNode ? copiedNode.textContent : 'Copied';
       var write = navigator.clipboard && navigator.clipboard.writeText
         ? navigator.clipboard.writeText(target.innerText)
         : Promise.reject();
       write.then(function () {
+        showCopyStatus(true);
         if (label) label.textContent = doneText;
         btn.classList.add('done');
         setTimeout(function () {
@@ -1257,6 +1316,7 @@ document.addEventListener('DOMContentLoaded', function () {
           btn.classList.remove('done');
         }, 1800);
       })['catch'](function () {
+        showCopyStatus(false);
         // Clipboard blocked: select the command so a manual copy still works.
         var range = document.createRange();
         range.selectNodeContents(target);

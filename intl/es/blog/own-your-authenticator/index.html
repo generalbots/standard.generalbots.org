@@ -10,7 +10,7 @@
   <meta property="og:title" data-i18n="standard.article_own_your_authenticator_meta" content="Elegir y recuperar un segundo factor | Diario · General Bots Standard">
   <meta property="og:description" data-i18n="standard.article_own_your_authenticator_subtitle" content="La elección del factor de autenticación afecta la resistencia al phishing, la accesibilidad y cómo una persona recupera el acceso después de perder un dispositivo.">
   <meta property="og:url" content="https://standard.generalbots.org/intl/es/blog/own-your-authenticator/">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/download.webp">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/backup-key.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="General Bots Standard Journal">
   <link rel="icon" href="/favicon.ico">
@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/journal.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Elegir y recuperar un segundo factor", "description": "La elección del factor de autenticación afecta la resistencia al phishing, la accesibilidad y cómo una persona recupera el acceso después de perder un dispositivo.", "author": {"@type": "Organization", "name": "General Bots", "url": "https://generalbots.org/"}, "publisher": {"@type": "Organization", "name": "General Bots", "url": "https://generalbots.org/"}, "datePublished": "2025-06-17", "dateModified": "2026-12-07", "image": "https://standard.generalbots.org/img/standard/apps/download.webp", "mainEntityOfPage": "https://standard.generalbots.org/intl/es/blog/own-your-authenticator/", "isPartOf": {"@type": "Blog", "url": "https://standard.generalbots.org/intl/es/blog/"}, "isBasedOn": "https://pragmatismo.com.br/blog/own-your-authenticator/", "inLanguage": "es"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Elegir y recuperar un segundo factor", "description": "La elección del factor de autenticación afecta la resistencia al phishing, la accesibilidad y cómo una persona recupera el acceso después de perder un dispositivo.", "author": {"@type": "Organization", "name": "General Bots", "url": "https://generalbots.org/"}, "publisher": {"@type": "Organization", "name": "General Bots", "url": "https://generalbots.org/"}, "datePublished": "2025-06-17", "dateModified": "2026-12-26", "image": "https://standard.generalbots.org/img/standard/backup-key.webp", "mainEntityOfPage": "https://standard.generalbots.org/intl/es/blog/own-your-authenticator/", "isPartOf": {"@type": "Blog", "url": "https://standard.generalbots.org/intl/es/blog/"}, "isBasedOn": "https://pragmatismo.com.br/blog/own-your-authenticator/", "inLanguage": "es"}</script>
   <script src="/js/standard-theme.js"></script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/blog/own-your-authenticator/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/blog/own-your-authenticator/">
@@ -42,15 +42,15 @@
         <a class="st-link" href="/intl/es/blog/">← <span data-i18n="standard.journal">Blog técnico</span></a>
         <h1><span data-i18n="standard.article_own_your_authenticator_title">Elegir y recuperar un segundo factor</span></h1>
         <p class="journal-deck"><span data-i18n="standard.article_own_your_authenticator_subtitle">La elección del factor de autenticación afecta la resistencia al phishing, la accesibilidad y cómo una persona recupera el acceso después de perder un dispositivo.</span></p>
-        <p class="journal-byline">General Bots · <span data-i18n="standard.journal_updated">Actualizado</span> <time datetime="2026-12-07">2026-12-07</time></p>
+        <p class="journal-byline">General Bots · <span data-i18n="standard.journal_updated">Actualizado</span> <time datetime="2026-12-26">2026-12-26</time></p>
       </div>
-      <img src="/img/standard/apps/download.webp" width="1120" height="630" fetchpriority="high" decoding="async" alt="Un ingeniero instala una estación de trabajo compacta en un estudio." data-i18n-attr="alt:standard.download_alt">
+      <img src="/img/standard/backup-key.webp" width="1120" height="630" fetchpriority="high" decoding="async" alt="Una responsable de TI sostiene una llave de seguridad USB junto a su portátil." data-i18n-attr="alt:standard.backup_key_alt">
     </header>
     <figure class="workflow-figure"><figcaption data-i18n="standard.figure_own_your_authenticator_caption">Probando la recuperación de la cuenta</figcaption><ol role="list"><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#key"></use></svg><span data-i18n="standard.figure_own_your_authenticator_0">factor inscrito</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#people"></use></svg><span data-i18n="standard.figure_own_your_authenticator_1">Solicitud de recuperación verificada</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#shield"></use></svg><span data-i18n="standard.figure_own_your_authenticator_2">Reemplazo y revocación</span></li></ol></figure>
-    <div class="journal-prose" data-blog-body lang="es" data-blog-slug="own-your-authenticator" data-loaded-lang="es"><h2>Haga coincidir el factor con la cuenta</h2>
-<p>Las claves de acceso y las claves de seguridad que utilizan WebAuthn vinculan una ceremonia de autenticación a la parte que confía. Los códigos basados en tiempo y los códigos SMS tienen diferentes requisitos de inscripción y recuperación. Documente qué factores admite su proveedor de identidad para el personal y los administradores.</p>
-<h2>Ejercer el proceso de recuperación</h2>
-<p>Inscriba un factor de repuesto cuando sea compatible. En una cuenta de prueba, simule un dispositivo perdido y verifique las comprobaciones de recuperación, notificaciones y revocación de la antigua credencial. Nombra el equipo que puede autorizar la recuperación de una cuenta privilegiada.</p></div>
+    <div class="journal-prose" data-blog-body lang="es" data-blog-slug="own-your-authenticator" data-loaded-lang="es"><h2>Elija el método adecuado para cada cuenta</h2>
+<p>Con WebAuthn, una clave de acceso o una llave de seguridad solo funciona para el servicio en el que se registró. Esto ayuda a proteger al usuario frente a sitios falsos. Los códigos temporales de una aplicación y los códigos por SMS requieren procedimientos de recuperación distintos. Consulte qué métodos admite su proveedor de identidad para el personal y los administradores.</p>
+<h2>Pruebe la recuperación antes de perder el dispositivo</h2>
+<p>Si el proveedor lo permite, registre un segundo método y guárdelo por separado. Simule la pérdida del dispositivo en una cuenta de prueba. Compruebe cómo se verifica la identidad, quién recibe el aviso y si la credencial anterior deja de funcionar. Defina quién puede autorizar la recuperación de una cuenta de administrador.</p></div>
     <footer class="journal-reading"><h2><span data-i18n="standard.journal_reading">Lectura adicional</span></h2>
       <a href="https://www.w3.org/TR/webauthn-2/"><span data-i18n="standard.article_own_your_authenticator_reference">WebAuthn especificación</span> <span aria-hidden="true">→</span></a>
       <a href="https://github.com/generalbots/website/blob/main/blog/own-your-authenticator/index.html"><span data-i18n="standard.journal_original">Artículo original Pragmatismo en el archivo General Bots</span> <span aria-hidden="true">↗</span></a>

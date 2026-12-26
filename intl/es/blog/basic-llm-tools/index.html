@@ -10,7 +10,7 @@
   <meta property="og:title" data-i18n="standard.article_basic_llm_tools_meta" content="Diseño de una herramienta de inscripción para un asistente de IA | Diario · General Bots Standard">
   <meta property="og:description" data-i18n="standard.article_basic_llm_tools_subtitle" content="Un asistente puede recoger una solicitud de curso en una conversación. Una herramienta necesita suficiente información y autoridad para registrar la inscripción.">
   <meta property="og:url" content="https://standard.generalbots.org/intl/es/blog/basic-llm-tools/">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/calendar.webp">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/course-session.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="General Bots Standard Journal">
   <link rel="icon" href="/favicon.ico">
@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/journal.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Diseño de una herramienta de inscripción para un asistente de IA", "description": "Un asistente puede recoger una solicitud de curso en una conversación. Una herramienta necesita suficiente información y autoridad para registrar la inscripción.", "author": {"@type": "Organization", "name": "General Bots", "url": "https://generalbots.org/"}, "publisher": {"@type": "Organization", "name": "General Bots", "url": "https://generalbots.org/"}, "datePublished": "2025-04-17", "dateModified": "2026-12-07", "image": "https://standard.generalbots.org/img/standard/apps/calendar.webp", "mainEntityOfPage": "https://standard.generalbots.org/intl/es/blog/basic-llm-tools/", "isPartOf": {"@type": "Blog", "url": "https://standard.generalbots.org/intl/es/blog/"}, "isBasedOn": "https://pragmatismo.com.br/blog/basic-llm-tools/", "inLanguage": "es"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Diseño de una herramienta de inscripción para un asistente de IA", "description": "Un asistente puede recoger una solicitud de curso en una conversación. Una herramienta necesita suficiente información y autoridad para registrar la inscripción.", "author": {"@type": "Organization", "name": "General Bots", "url": "https://generalbots.org/"}, "publisher": {"@type": "Organization", "name": "General Bots", "url": "https://generalbots.org/"}, "datePublished": "2025-04-17", "dateModified": "2026-12-26", "image": "https://standard.generalbots.org/img/standard/course-session.webp", "mainEntityOfPage": "https://standard.generalbots.org/intl/es/blog/basic-llm-tools/", "isPartOf": {"@type": "Blog", "url": "https://standard.generalbots.org/intl/es/blog/"}, "isBasedOn": "https://pragmatismo.com.br/blog/basic-llm-tools/", "inLanguage": "es"}</script>
   <script src="/js/standard-theme.js"></script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/blog/basic-llm-tools/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/blog/basic-llm-tools/">
@@ -42,15 +42,15 @@
         <a class="st-link" href="/intl/es/blog/">← <span data-i18n="standard.journal">Blog técnico</span></a>
         <h1><span data-i18n="standard.article_basic_llm_tools_title">Diseño de una herramienta de inscripción para un asistente de IA</span></h1>
         <p class="journal-deck"><span data-i18n="standard.article_basic_llm_tools_subtitle">Un asistente puede recoger una solicitud de curso en una conversación. Una herramienta necesita suficiente información y autoridad para registrar la inscripción.</span></p>
-        <p class="journal-byline">General Bots · <span data-i18n="standard.journal_updated">Actualizado</span> <time datetime="2026-12-07">2026-12-07</time></p>
+        <p class="journal-byline">General Bots · <span data-i18n="standard.journal_updated">Actualizado</span> <time datetime="2026-12-26">2026-12-26</time></p>
       </div>
-      <img src="/img/standard/apps/calendar.webp" width="1120" height="630" fetchpriority="high" decoding="async" alt="Dos miembros del equipo técnico consultan el calendario de ensayos en una pantalla entre bastidores." data-i18n-attr="alt:apppages.calendar.photo_alt">
+      <img src="/img/standard/course-session.webp" width="1120" height="630" fetchpriority="high" decoding="async" alt="Un orientador señala los horarios de clase en una tableta mientras una estudiante compara las opciones." data-i18n-attr="alt:standard.course_session_alt">
     </header>
     <figure class="workflow-figure"><figcaption data-i18n="standard.figure_basic_llm_tools_caption">De una conversación a una inscripción</figcaption><ol role="list"><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#chat"></use></svg><span data-i18n="standard.figure_basic_llm_tools_0">Curso solicitado</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#check"></use></svg><span data-i18n="standard.figure_basic_llm_tools_1">Estudiante y sesión validados.</span></li><li><svg viewbox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#ledger"></use></svg><span data-i18n="standard.figure_basic_llm_tools_2">Registro de inscripción</span></li></ol></figure>
-    <div class="journal-prose" data-blog-body lang="es" data-blog-slug="basic-llm-tools" data-loaded-lang="es"><h2>Definir el contrato de herramienta</h2>
-<p>Proporcione a la herramienta entradas explícitas, como un identificador de estudiante y un identificador de curso. Busque el curso antes de cambiar un registro. El nombre de un curso en un mensaje de chat puede hacer referencia a varias sesiones y es posible que una persona ya esté inscrita.</p>
-<h2>Confirmar lo grabado</h2>
-<p>Muestra la sesión seleccionada y pide confirmación antes de realizarla. Si tiene éxito, devolverá un identificador de inscripción del sistema de registro. Si una conexión se interrumpe después del envío, verifique si hay una inscripción existente antes de repetir la acción.</p></div>
+    <div class="journal-prose" data-blog-body lang="es" data-blog-slug="basic-llm-tools" data-loaded-lang="es"><h2>Identifique al estudiante y el grupo</h2>
+<p>Una solicitud como «Quiero hacer el curso de Excel» puede corresponder a varios grupos. Use los identificadores del estudiante y del curso para consultar las fechas y los horarios disponibles. Antes de registrar la matrícula, compruebe si el estudiante ya está inscrito y si la herramienta tiene permiso para hacerlo.</p>
+<h2>Evite las inscripciones duplicadas</h2>
+<p>Muestre el grupo, la fecha y la hora en el chat. Pida al estudiante que confirme su elección antes de enviar la solicitud. Si se completa la inscripción, comunique el número de matrícula que generó el sistema académico. Si se pierde la conexión después del envío, consulte el registro antes de volver a intentarlo.</p></div>
     <footer class="journal-reading"><h2><span data-i18n="standard.journal_reading">Lectura adicional</span></h2>
       <a href="/intl/es/technical/"><span data-i18n="standard.article_basic_llm_tools_reference">Guía técnica</span> <span aria-hidden="true">→</span></a>
       <a href="https://github.com/generalbots/website/blob/main/blog/basic-llm-tools/index.html"><span data-i18n="standard.journal_original">Artículo original Pragmatismo en el archivo General Bots</span> <span aria-hidden="true">↗</span></a>

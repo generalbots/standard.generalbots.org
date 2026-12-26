@@ -6,7 +6,7 @@ import { figure } from './workflow-figure.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const base = 'https://standard.generalbots.org';
-const editionDate = '2026-12-07';
+const defaultEdition = '2026-12-07';
 const entries = JSON.parse(fs.readFileSync(path.join(root, 'data/blog-index.json')))
   .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 const esc = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -59,6 +59,7 @@ function layout(url, title, description, metaKey, descriptionKey, schema, main, 
 }
 const author = { '@type': 'Organization', name: 'General Bots', url: 'https://generalbots.org/' };
 function article(entry) {
+  const editionDate = entry.updated || defaultEdition;
   const { title, subtitle, body } = copy(entry);
   const prefix = key(entry);
   const url = route(entry);
@@ -107,6 +108,7 @@ fs.writeFileSync(path.join(root, 'blog/index.html'), layout('/blog/', journalNam
   { '@context': 'https://schema.org', '@type': 'Blog', name: journalName, url: base+'/blog/', publisher: author,
     image: base + '/img/standard/knowledge.webp' }, hub, false));
 
+const latestUpdate = entries.map(entry => entry.updated || defaultEdition).sort().at(-1);
 const feed = entries.map(entry => {
   const { title, subtitle } = copy(entry);
   const address = base + route(entry);
@@ -115,7 +117,7 @@ const feed = entries.map(entry => {
 fs.writeFileSync(path.join(root, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
     <title>${journalName}</title><link>${base}/blog/</link><description>${journalLead}</description><language>en</language>
-    <lastBuildDate>${new Date(editionDate).toUTCString()}</lastBuildDate><atom:link href="${base}/feed.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>${new Date(latestUpdate).toUTCString()}</lastBuildDate><atom:link href="${base}/feed.xml" rel="self" type="application/rss+xml"/>
 ${feed.join('\n')}
 </channel></rss>
 `);
