@@ -145,8 +145,10 @@ async function check() {
       await page.locator('.app-rehearsal .app-btn').click();
       await page.waitForURL(origin + prefix + 'mail/#sample-title');
 
-      for (const [guide, cases] of [
-        ['mail', ['reply', 'all', 'forward']],
+      for (const [guide, cases, next] of [
+        ['mail', ['reply', 'all', 'forward'], 'calendar/#sample-title'],
+        ['meet', ['window', 'screen', 'stop'], 'slides/#interface'],
+        ['paper', ['original', 'promise', 'estimate'], 'docs/#interface'],
         ['automations', ['load', 'check', 'send']],
         ['billing', ['preview', 'new', 'linked']],
         ['approvals', ['same', 'changed', 'unavailable']]
@@ -158,9 +160,10 @@ async function check() {
         const menu = await page.locator('.app-toc').boundingBox();
         const gap = top.y - (menu.y + menu.height);
         assert.ok(gap >= 0 && gap <= 70, `${lang}/${guide} sample offset: ${gap}`);
-        if (guide === 'mail') {
-          assert.equal(await sample.locator('.app-btn').getAttribute('href'), prefix + 'calendar/#sample-title');
-        } else {
+        if (next) {
+          assert.equal(await sample.locator('.app-btn').getAttribute('href'), prefix + next);
+        }
+        if (['meet', 'automations', 'billing', 'approvals'].includes(guide)) {
           assert.equal(await page.locator('.app-chip--preview').textContent(), strings['app_page.preview']);
         }
         assert.equal(await sample.locator('use').count(), cases.length);

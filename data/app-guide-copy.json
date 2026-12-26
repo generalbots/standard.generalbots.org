@@ -291,9 +291,12 @@
     "capabilityLabels": {
       "large-document-load-path": "Loading large documents",
       "pages-and-layout-computed": "Page layout calculation",
-      "collaborators-follow": "Follow collaborators",
+      "collaborators-follow": "Follow a collaborator’s cursor",
       "quick-parts-and-autotext": "Reusable text and AutoText",
-      "review-workflow": "Document review"
+      "review-workflow": "Accept or reject individual edits",
+      "presence": "Presence indicators when real-time collaboration is configured",
+      "sharing": "Manage access and read-only public links",
+      "from-template": "Create a document from a template"
     }
   },
   "drive": {
@@ -329,7 +332,9 @@
       "starred-and-recent": "Favorites and recent files",
       "start": "Start sync",
       "stop": "Stop sync",
-      "status": "Sync status"
+      "status": "Sync status",
+      "copy-share-link": "Create a public link you can revoke",
+      "version-history": "View or restore earlier versions"
     },
     "examplePhoto": {
       "image": "/img/standard/server-room.webp",
@@ -469,19 +474,53 @@
     "result": "Give Chat the meeting objective and the open questions. Use the agenda in Meet and choose which window participants can see.",
     "source": "botserver/src/apps/commands/deep_link_params_for_app.rs",
     "examplePhoto": {
-      "image": "/img/standard/hybrid-meeting.webp",
-      "alt": "A team at a conference table listens to a colleague joining by video."
+      "image": "/img/standard/proposal-call.webp",
+      "thumbnail": "/img/standard/thumbs/proposal-call.webp",
+      "height": 752,
+      "alt": "A project lead explains a chart to three colleagues on a video call."
     },
     "photoSize": [
       1536,
       1024
-    ]
+    ],
+    "sample": {
+      "title": "What can the client see?",
+      "note": "Compare the sharing options for a proposal. This example never captures your screen.",
+      "window": "One window",
+      "window_value": "Proposal only",
+      "window_result": "If your browser offers window sharing, choose the proposal. Keep your private notes in another window.",
+      "screen": "Entire screen",
+      "screen_value": "Everything visible",
+      "screen_result": "The client can also see other windows and notifications that appear on this screen.",
+      "stop": "Stop sharing",
+      "stop_value": "Call continues",
+      "stop_result": "Stop the share before opening the budget. You can keep talking in the same meeting.",
+      "next": "Prepare the presentation in Slides"
+    },
+    "capabilityLabels": {
+      "mute": "Mute or unmute the microphone",
+      "video": "Turn the camera on or off",
+      "share": "Start or stop sharing",
+      "raise-hand": "Raise or lower your hand",
+      "chat": "Open meeting chat",
+      "participants": "View participants",
+      "settings": "Audio and video settings",
+      "leave": "Leave the call",
+      "screen-sharing": "Share a window or the entire screen",
+      "recording": "Host recording with consent",
+      "chat-messages": "Send messages during a meeting",
+      "reactions": "Reactions",
+      "hand-queue": "Queue of raised hands",
+      "breakout-rooms": "Breakout rooms for small groups",
+      "ai-notes": "AI-generated meeting notes",
+      "transcription": "Live captions"
+    }
   },
   "paper": {
     "title": "Writing and revision in Paper",
     "lead": "Draft a document, format its pages and use the writing assistant to summarize, expand or revise selected text.",
-    "exampleTitle": "Edit a project update",
-    "example": "Select a paragraph and ask for a shorter version. Check the suggested wording against the dates, decisions and commitments in the original before incorporating it into the document.",
+    "exampleTitle": "Shorten a delivery update",
+    "example": "The supplier has yet to confirm stock. Select the paragraph in Paper and check whether the shorter version preserves both the date and the condition.",
     "setup": "Choose the document location and configure model access for writing assistance.",
     "photoAlt": "A writer revises a draft on a laptop in a quiet theater.",
     "hints": [
@@ -490,17 +529,45 @@
         "Select the passage you want help revising."
       ],
       [
-        "History",
+        "Version history",
         "Review the note’s earlier wording as you edit."
       ]
     ],
-    "prompt": "Suggest a shorter version of this paragraph and keep the delivery date unchanged.",
+    "prompt": "Shorten this update. Keep May 16 as an estimate and make it clear that delivery depends on the supplier confirming stock.",
     "result": "Paste the passage into Chat and review the suggestion. Keep the final wording in the editable Paper note.",
     "source": "botserver/src/apps/commands/deep_link_params_for_app.rs",
     "photoSize": [
       1400,
       933
-    ]
+    ],
+    "sample": {
+      "title": "Did the rewrite change the commitment?",
+      "note": "Open the draft and both suggestions. The date stays the same, but one version drops a condition.",
+      "original": "Original",
+      "original_value": "Estimated date",
+      "original_result": "We expect to deliver on May 16, provided the supplier confirms stock.",
+      "promise": "Suggestion A",
+      "promise_value": "A firm promise",
+      "promise_result": "We will deliver on May 16.",
+      "estimate": "Suggestion B",
+      "estimate_value": "Condition kept",
+      "estimate_result": "Delivery expected May 16 if the supplier confirms stock.",
+      "next": "Review changes in Docs"
+    },
+    "examplePhoto": {
+      "image": "/img/standard/wording-review.webp",
+      "thumbnail": "/img/standard/thumbs/wording-review.webp",
+      "height": 752,
+      "alt": "An editor and a colleague review a passage highlighted on a tablet."
+    },
+    "capabilityLabels": {
+      "creating-a-new-document": "Create a document",
+      "document-organization": "Organize documents",
+      "menu": "Type / to open the command menu",
+      "ai-writing-assistant": "Summarize, expand or translate selected text",
+      "link-image-table-code-block-quote": "Insert a link, image, table, code block or quotation",
+      "bullet-numbered-to-do-list": "Bulleted, numbered and task lists"
+    }
   },
   "products": {
     "title": "Products and service price lists",
@@ -600,7 +667,15 @@
     "photoSize": [
       1536,
       1024
-    ]
+    ],
+    "capabilityLabels": {
+      "insert-hub": "Search and preview items to insert",
+      "delivery-tools": "Local tools for timing and rehearsal",
+      "presenter-view": "Presenter view with notes and the next slide",
+      "collaborators-follow": "Follow a collaborator’s position in the presentation",
+      "sharing": "Share a presentation",
+      "notes": "Speaker notes"
+    }
   },
   "tasks": {
     "title": "Assign work and review agent decisions in Tasks",
