@@ -95,6 +95,10 @@ def check():
         known_ids[file] = set(ids) | set(doc.xpath('//a[@name]/@name'))
         if len(ids) != len(set(ids)):
             errors.append(f'{route} has duplicate IDs')
+        # Multiple images are valid, but a preview should have one title and description.
+        for prop, count in Counter(doc.xpath('//head/meta/@property')).items():
+            if count > 1 and prop in ('og:title', 'og:description', 'og:type', 'og:locale', 'og:url'):
+                errors.append(f'{route} has duplicate {prop} metadata')
         for tag in doc.iter():
             if not isinstance(tag.tag, str):
                 continue
