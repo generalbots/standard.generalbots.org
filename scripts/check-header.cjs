@@ -62,7 +62,15 @@ async function check() {
       await page.locator('a[data-edition-link="/resources/"]:visible').click();
       await page.waitForURL('**/intl/de/resources/');
       assert.equal(await page.locator('main a[href*="basic-course"]').getAttribute('href'),
-        '/resources/community/basic-course/?lang=de');
+        '/intl/de/resources/community/basic-course/');
+      await page.locator('main a[href*="basic-course"]').click();
+      await page.waitForURL('**/intl/de/resources/community/basic-course/');
+      await page.locator('.counts input[value="11"]').check();
+      assert.equal(await page.locator('[data-left]').first().textContent(), '1');
+      assert.equal(await page.locator('.lesson code [data-workshop-booked]').textContent(), '11');
+      await page.locator('.counts input[value="12"]').check();
+      assert.ok(await page.locator('[data-full]').isVisible());
+      assert.equal(await page.locator('.seat-map use[href$="#booked"]').count(), 12);
       await page.locator('a[data-edition-link="/contact/#demo"]').first().waitFor({ state: 'attached' });
       if (!await page.locator('a[data-edition-link="/contact/#demo"]').first().isVisible()) {
         await page.locator('[data-mobile-menu]').click();
@@ -77,7 +85,7 @@ async function check() {
           window.firstRelatedLink = document.querySelector('.related-post-card')?.pathname;
         }, { once: true });
       });
-      await page.goto(new URL('/resources/community/basic-course/?lang=es', origin).href, { waitUntil: 'domcontentloaded' });
+      await page.goto(new URL('/features/ai-search/?lang=es', origin).href, { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => window.gbT && document.documentElement.lang === 'es');
       assert.match(await page.evaluate(() => window.firstRelatedLink), /^\/intl\/es\/blog\//);
       await page.close();

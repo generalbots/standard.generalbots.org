@@ -1,130 +1,126 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="system">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BASIC Course | General Bots</title>
-<meta property="og:locale" content="en_US"/>
-<meta property="og:title" content="BASIC Course | General Bots">
-<meta property="og:description" content="Learn BASIC programming for General Bots — from conversational flows to LLM tool integration, no prior programming experience required.">
-<meta property="og:type" content="website">
-<link rel="canonical" href="https://generalbots.org/resources/community/basic-course/">
-<meta property="og:url" content="https://generalbots.org/resources/community/basic-course/">
-<meta property="og:image" content="https://generalbots.org/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="General Bots — Multi-Agent AI Platform &amp; Agentic Orchestration | Open Source">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Learn BASIC programming for General Bots — from conversational flows to LLM tool integration, no prior programming experience required.">
-<link rel="stylesheet" href="/css/site.min.css?v=11">
-<link rel="stylesheet" href="/css/design-system.css?v=11">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/svg+xml" href="/logo.svg">
-
-    <link rel="alternate" hreflang="x-default" href="https://generalbots.org/resources/community/basic-course/" />
-    <link rel="alternate" hreflang="pt" href="https://generalbots.org/pt/resources/community/basic-course/" />
-    <link rel="alternate" hreflang="es" href="https://generalbots.org/es/resources/community/basic-course/" />
-    <link rel="alternate" hreflang="fr" href="https://generalbots.org/fr/resources/community/basic-course/" />
-    <link rel="alternate" hreflang="de" href="https://generalbots.org/de/resources/community/basic-course/" />
-    <link rel="alternate" hreflang="ja" href="https://generalbots.org/ja/resources/community/basic-course/" />
-    <link rel="alternate" hreflang="zh-cn" href="https://generalbots.org/zh-cn/resources/community/basic-course/" />
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "BASIC Course",
-  "description": "Learn BASIC programming for General Bots — from conversational flows to LLM tool integration, no prior programming experience required.",
-  "url": "https://generalbots.org/resources/community/basic-course/",
-  "isPartOf": {"@type": "WebSite", "name": "General Bots", "url": "https://generalbots.org"}
-}
-</script>
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="guide.basic.meta">BASIC course for chat automations | General Bots Standard</title>
+  <meta name="description" content="Use IF and TALK to tell someone whether a workshop has room. Test the last available seat before you connect the script to a live conversation." data-i18n="guide.basic.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/resources/community/basic-course/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="BASIC course for chat automations | General Bots Standard" data-i18n="guide.basic.meta">
+  <meta property="og:description" content="Use IF and TALK to tell someone whether a workshop has room. Test the last available seat before you connect the script to a live conversation." data-i18n="guide.basic.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/resources/community/basic-course/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/guide-basic.webp">
+  <meta property="og:image:alt" content="A developer in an orange sweater types a script on her laptop." data-i18n="guide.basic.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/resources/community/basic-course/", "headline": "Write your first BASIC rule", "name": "BASIC course for chat automations | General Bots Standard", "inLanguage": "en", "description": "Use IF and TALK to tell someone whether a workshop has room. Test the last available seat before you connect the script to a live conversation.", "image": "https://standard.generalbots.org/img/standard/guide-basic.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/resources/community/basic-course/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/resources/community/basic-course/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/resources/community/basic-course/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/resources/community/basic-course/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/resources/community/basic-course/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/resources/community/basic-course/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/resources/community/basic-course/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/resources/community/basic-course/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/resources/community/basic-course/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/resources/community/basic-course/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/resources/community/basic-course/">
 </head>
-<body>
-<a href="#main-content" class="sr-only skip-link" data-i18n="common.skip_to_content">Skip to content</a>
-
-<div hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<div id="mobile-menu" class="hidden"><a href="/" class="mobile-nav-link" data-i18n="resources.community.basic-course.home">Home</a><div><button class="mobile-dropdown-trigger" data-i18n="resources.community.basic-course.general_bots">General Bots <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M3 5l3 3 3-3"/></svg></button><div class="mobile-dropdown-content hidden"><a href="/general-bots/llm" class="mobile-nav-link" data-i18n="resources.community.basic-course.llms">LLMs</a><a href="/features/advanced-rag" class="mobile-nav-link" data-i18n="resources.community.basic-course.vector_retrieval">Advanced RAG</a><a href="/general-bots/open-source" class="mobile-nav-link" data-i18n="resources.community.basic-course.open_source">Open Source</a></div></div><div><button class="mobile-dropdown-trigger" data-i18n="resources.community.basic-course.features">Features <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M3 5l3 3 3-3"/></svg></button><div class="mobile-dropdown-content hidden"><a href="/features/ai-search" class="mobile-nav-link" data-i18n="resources.community.basic-course.ai_search">AI Search</a><a href="/features/content-generation" class="mobile-nav-link" data-i18n="resources.community.basic-course.content_generation">Content Generation</a><a href="/features/bot-factory" class="mobile-nav-link" data-i18n="resources.community.basic-course.bot_factory">Bot Factory</a><a href="/features/talk-to-data" class="mobile-nav-link" data-i18n="resources.community.basic-course.talk_to_data">Talk to data</a><a href="/features/broadcast" class="mobile-nav-link" data-i18n="resources.community.basic-course.broadcast">Broadcast</a><a href="/features/training" class="mobile-nav-link" data-i18n="resources.community.basic-course.train">Train</a><a href="/features/web-automation" class="mobile-nav-link" data-i18n="resources.community.basic-course.web_automation">Web Automation</a><a href="/features/llm-tools" class="mobile-nav-link" data-i18n="resources.community.basic-course.llm_tools">LLM Tools</a><a href="/features/create-apis-in-word" class="mobile-nav-link" data-i18n="resources.community.basic-course.calling_apis">Calling APIs</a></div></div><div><button class="mobile-dropdown-trigger" data-i18n="resources.community.basic-course.integrations">Integrations <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M3 5l3 3 3-3"/></svg></button><div class="mobile-dropdown-content hidden"><a href="/integrations/channels/whatsapp" class="mobile-nav-link" data-i18n="resources.community.basic-course.whatsapp">WhatsApp</a><a href="/integrations/channels/sms" class="mobile-nav-link" data-i18n="resources.community.basic-course.4cecb21b44">SMS</a><a href="/integrations/channels/web-chat" class="mobile-nav-link" data-i18n="resources.community.basic-course.web_chat">Web Chat</a><a href="/integrations/channels/instagram" class="mobile-nav-link" data-i18n="resources.community.basic-course.instagram">Instagram</a><a href="/integrations/channels/email" class="mobile-nav-link" data-i18n="resources.community.basic-course.e_mail">E-mail</a><a href="/integrations/channels/microsoft-teams" class="mobile-nav-link" data-i18n="resources.community.basic-course.microsoft_teams">MS Teams</a><a href="/integrations/channels/google-chat" class="mobile-nav-link" data-i18n="resources.community.basic-course.google_chat">Google Chat</a><a href="/integrations/channels/facebook-pages" class="mobile-nav-link" data-i18n="resources.community.basic-course.facebook_pages">Facebook Pages</a><a href="/integrations/channels/slack" class="mobile-nav-link" data-i18n="resources.community.basic-course.slack">Slack</a></div></div><a href="/templates" class="mobile-nav-link" data-i18n="resources.community.basic-course.templates">Templates</a><div><button class="mobile-dropdown-trigger" data-i18n="resources.community.basic-course.resources">Resources <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M3 5l3 3 3-3"/></svg></button><div class="mobile-dropdown-content hidden"><a href="/resources/considering" class="mobile-nav-link" data-i18n="resources.community.basic-course.considering">Considering</a><a href="/resources/already-using" class="mobile-nav-link" data-i18n="resources.community.basic-course.already_using">Already Using</a><a href="/resources/community" class="mobile-nav-link" data-i18n="resources.community.basic-course.community">Community</a></div></div><a href="/hosting" class="mobile-nav-link" data-i18n="resources.community.basic-course.hosting">Hosting</a><a href="/contact" class="mobile-nav-link" data-i18n="resources.community.basic-course.contact">Contact</a><a href="tel:+552140402160" class="mobile-phone" data-i18n="resources.community.basic-course.55_21_4040_2160">+55 21 4040-2160</a></div>
-<main id="main-content" role="main" style="padding-top:5rem">
-<section class="page-section vitral-bg">
-<div class="max-w-3xl mx-auto" style="padding:0 1rem">
-<div class="reveal">
-<span class="badge badge-featured mb-4" style="display:inline-flex" data-i18n="resources.community.basic-course.community_">Community</span>
-<h1 class="text-4xl font-bold tracking-tight mb-4" data-i18n="resources.community.basic-course.basic_course">BASIC course</h1>
-</div>
-<div class="reveal">
-<h2 style="font-size:1.5rem;font-weight:700;margin-top:2rem;margin-bottom:1rem;font-family:var(--font-display),sans-serif" data-i18n="resources.community.basic-course.why_basic_for_bot_programming">Why BASIC for Bot Programming</h2>
-<p style="margin-bottom:1rem;font-size:1.0625rem;line-height:1.75;color:var(--foreground)" data-i18n="resources.community.basic-course.basic_was_designed_in_1964_at_dartmouth_college_with_a_singl">BASIC was designed in 1964 at Dartmouth College with a single purpose: to make programming accessible to people who were not computer scientists. That purpose is more relevant today than ever. The people who know what a bot should say, how it should handle errors, and what data it should retrieve are domain experts — support agents, HR managers, operations analysts — not software engineers. General Bots uses BASIC because it lets the people who understand the work also program the tool that does the work. A BASIC program reads like pseudocode: each line does one thing, and the entire program fits in a single screen.</p>
-<ul class="feature-list" style="margin-bottom:1.5rem">
-<li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Designed for non-programmers: reads like pseudocode</li>
-<li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Domain experts program the tools they use daily</li>
-<li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Each line does one thing; programs fit on a single screen</li>
-<li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>No compilation, no frameworks, no build tools required</li>
-</ul>
-
-<h2 style="font-size:1.5rem;font-weight:700;margin-top:2.5rem;margin-bottom:1rem;font-family:var(--font-display),sans-serif" data-i18n="resources.community.basic-course.course_structure">Course Structure</h2>
-<p style="margin-bottom:1rem;font-size:1.0625rem;line-height:1.75;color:var(--foreground)" data-i18n="resources.community.basic-course.the_basic_course_progresses_from_conversational_flows_to_ful">The BASIC Course progresses from conversational flows to full LLM tool integration. Module one covers the fundamentals: dialog trees, user input handling, and response formatting. Module two introduces data operations: reading from databases, calling REST APIs, and transforming results. Module three covers LLM integration: defining tools that the language model can call, managing conversation context, and handling multi-step reasoning. Module four addresses production concerns: error handling, logging, testing, and deployment. Each module includes hands-on exercises that build on the previous one, culminating in a complete, production-ready bot.</p>
-<ul class="feature-list" style="margin-bottom:1.5rem">
-<li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Module 1: Dialog trees, user input, and response formatting</li>
-<li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Module 2: Database reads, REST API calls, and data transformation</li>
-<li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Module 3: LLM tool definitions, context management, and multi-step reasoning</li>
-<li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Module 4: Error handling, logging, testing, and production deployment</li>
-</ul>
-
-<h2 style="font-size:1.5rem;font-weight:700;margin-top:2.5rem;margin-bottom:1rem;font-family:var(--font-display),sans-serif" data-i18n="resources.community.basic-course.from_course_to_production">From Course to Production</h2>
-<p style="margin-bottom:1rem;font-size:1.0625rem;line-height:1.75;color:var(--foreground)" data-i18n="resources.community.basic-course.the_course_is_not_an_academic_exercise_it_is_a_production">The course is not an academic exercise — it is a production on-ramp. By the end of Module four, participants have a working bot deployed on a real channel with real users. The course emphasizes the same patterns used in production deployments: modular BASIC scripts, tool abstractions that separate business logic from LLM interaction, and configuration-driven channel setup. Participants who complete the course can independently build, modify, and operate General Bots deployments. They do not need to wait for engineering resources, file tickets, or rely on external consultants. They own the full stack from conversation design to deployment.</p>
-<ul class="feature-list" style="margin-bottom:1.5rem">
-<li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Course completion results in a live, production-deployed bot</li>
-<li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Production patterns: modular scripts, tool abstractions, configuration-driven setup</li>
-<li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Independence from engineering teams and external consultants</li>
-<li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Full ownership from conversation design to deployment</li>
-</ul>
-</div>
-<div class="glass-card-bright text-center reveal" style="padding:3rem 2rem;margin-top:3rem">
-<h3 class="text-2xl font-bold tracking-tight mb-2" data-i18n="resources.community.basic-course.we_will_set_up_your_first_automation_for_free">We will set up your first automation for free.</h3>
-<p class="text-muted mb-6" style="max-width:28rem;margin-left:auto;margin-right:auto" data-i18n="resources.community.basic-course.get_started_with_general_bots_or_reach_out_with_your_questio">Get started with General Bots or reach out with your questions.</p>
-<div class="flex items-center justify-center gap-4 flex-wrap">
-<a href="https://github.com/GeneralBots/BotServer" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-i18n="resources.community.basic-course.try_it_now">Try It Now</a>
-<a href="/contact" class="btn btn-outline btn-lg" data-i18n="resources.community.basic-course.ask_questions">Ask Questions</a>
-</div>
-</div>
-</div>
-</section>
-<section class="related-posts">
-<div class="container">
-  <h2 class="section-title" data-i18n="common.related_reading">Related Reading</h2>
-  <p class="section-desc" data-i18n="common.from_the_blog">From the General Bots blog</p>
-  <div class="related-posts-grid">
-<a href="/blog/basic-for-everyone/" data-edition-link="/blog/basic-for-everyone/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.basic_for_everyone">Apr 20, 2025</time>
-  <h3 data-i18n="standard.article_basic_for_everyone_title">Writing a first automation in BASIC</h3>
-  <p data-i18n="standard.article_basic_for_everyone_subtitle">A short script can make a business rule legible to the people responsible for it. Start with a decision they can check by hand.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/basic-llm-tools/" data-edition-link="/blog/basic-llm-tools/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.basic_llm_tools">Apr 17, 2025</time>
-  <h3 data-i18n="standard.article_basic_llm_tools_title">Designing an enrollment tool for an AI assistant</h3>
-  <p data-i18n="standard.article_basic_llm_tools_subtitle">An assistant can collect a course request in conversation. A tool needs enough information and authority to record the enrollment.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/sdg-ai/" data-edition-link="/blog/sdg-ai/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.sdg_ai">2025</time>
-  <h3 data-i18n="standard.article_sdg_ai_title">Measuring an AI project against a development goal</h3>
-  <p data-i18n="standard.article_sdg_ai_subtitle">A project can support a Sustainable Development Goal when the team defines a local outcome and measures who benefits.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
+<body class="standard-page workshop">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/">General Bots Standard</a>
+      <a href="/resources/" data-i18n="gb.nav.resources">Resources</a>
+      <a href="/apps/" data-i18n="nav.apps">Apps</a>
+    </nav>
   </div>
-</div>
-</section>
-
-<!-- related-posts -->
-</main>
-<div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<style>@media(min-width:768px){#header-phone{display:inline-flex !important}}</style>
-<script defer src="/lite/vendor/htmx.min.js"></script>
-<script defer src="/js/site.min.js?v=11"></script>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/resources/" data-i18n="guide.series">Practical guides</a>
+          <h1 id="guide-title" data-i18n="guide.basic.title">Write your first BASIC rule</h1>
+          <p data-i18n="guide.basic.intro">Use IF and TALK to tell someone whether a workshop has room. Test the last available seat before you connect the script to a live conversation.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">Try the example</span> <span aria-hidden="true">↓</span></a>
+            <a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/04-basic-scripting/keyword-talk.md"><span data-i18n="guide.basic.source">TALK reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/guide-basic.webp"
+             srcset="/img/standard/thumbs/guide-basic.webp 448w, /img/standard/guide-basic.webp 944w"
+             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+             width="944" height="531" fetchpriority="high" decoding="async"
+             alt="A developer in an orange sweater types a script on her laptop." data-i18n-attr="alt:guide.basic.alt">
+      </div>
+    </section>
+        <section id="exercise" class="st-container" aria-labelledby="question" data-guide="basic">
+      <div class="st-section-head">
+        <h2 id="question" data-i18n="guide.basic.question">When is a group full?</h2>
+        <p data-i18n="guide.basic.action">Change the booking count. The example shows which reply the script would send. It does not reserve a seat.</p>
+      </div>
+      <div class="workbench">
+        <div class="seat-panel">
+          <fieldset hidden>
+            <legend data-i18n="guide.booked">Bookings in group A</legend>
+            <div class="counts"><label><input type="radio" name="seats" value="8" checked><span>8</span></label><label><input type="radio" name="seats" value="11"><span>11</span></label><label><input type="radio" name="seats" value="12"><span>12</span></label></div>
+          </fieldset>
+          <svg class="seat-map" viewBox="0 0 296 96" aria-hidden="true"><use x="0" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="50" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="100" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="150" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="200" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="250" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="0" y="50" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="50" y="50" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="100" y="50" width="46" height="46" href="/img/standard/workshop.svg#free"></use><use x="150" y="50" width="46" height="46" href="/img/standard/workshop.svg#free"></use><use x="200" y="50" width="46" height="46" href="/img/standard/workshop.svg#free"></use><use x="250" y="50" width="46" height="46" href="/img/standard/workshop.svg#free"></use></svg>
+          <div role="status" aria-atomic="true">
+            <div><span data-i18n="guide.booked">Bookings in group A</span> <b data-workshop-booked>8</b></div>
+            <div><span data-i18n="guide.free">Seats left</span> <b data-left>4</b></div>
+            <div class="result"><span data-i18n="guide.check">Expected answer</span> <strong><span data-open data-i18n="guide.basic.open">Seats available</span><span data-full hidden data-i18n="guide.basic.full">Full</span></strong></div>
+          </div>
+          <small data-i18n="guide.lab">This example runs in your browser with sample data.</small>
+        </div>
+        <div class="lesson">
+          <section aria-labelledby="step-1">
+          <h3 id="step-1" data-i18n="guide.basic.step1">Read the condition</h3>
+          <p data-i18n="guide.basic.explain1">The group has 12 seats. When bookings reach or exceed that limit, IF selects the first reply. Otherwise ELSE selects the second. TALK sends the text to the current conversation.</p>
+          <pre><code>capacity = 12
+booked = <span data-workshop-booked>8</span>
+<b>IF</b> booked &gt;= capacity <b>THEN</b>
+    <b>TALK</b> "<span data-i18n="guide.basic.full">Full</span>"
+<b>ELSE</b>
+    <b>TALK</b> "<span data-i18n="guide.basic.open">Seats available</span>"
+<b>END IF</b></code></pre>
+        </section>
+          <section aria-labelledby="step-2">
+          <h3 id="step-2" data-i18n="guide.basic.step2">Test the boundary</h3>
+          <p data-i18n="guide.basic.explain2">In a test dialog, set booked to 11 and then to 12. The reply should change only at 12. Try 13 to check that an overbooked group still counts as full.</p>
+        </section>
+          <div class="st-source-links">
+            <a class="st-link" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/04-basic-scripting/keyword-talk.md"><span data-i18n="guide.basic.source">TALK reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            <a class="st-link" href="/contact/"><span data-i18n="nav.contact">Contact</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="guide.series">Practical guides</h2>
+        <a class="st-link" href="/resources/considering/onboard-support/"><span data-i18n="guide.first.label">Getting started</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/resources/already-using/data-science/"><span data-i18n="guide.science.label">Data science</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/resources/"><span data-i18n="guide.all">All resources</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Related Reading</h2>
+        <a class="st-link" href="/blog/basic-for-everyone/"><span data-i18n="standard.article_basic_for_everyone_title">Writing a first automation in BASIC</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/blog/basic-llm-tools/"><span data-i18n="standard.article_basic_llm_tools_title">Designing an enrollment tool for an AI assistant</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/blog/sdg-ai/"><span data-i18n="standard.article_sdg_ai_title">Measuring an AI project against a development goal</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+  <script defer src="/js/workshop.js?v=097f279f1ab3"></script>
 </body>
 </html>

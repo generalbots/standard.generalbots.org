@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="system" data-page-language="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="guide.science.meta">Ciencia de datos en Sheets: tasa de ocupación | General Bots Standard</title>
+  <meta name="description" content="Calcula el porcentaje de plazas reservadas en dos grupos de distinto tamaño. Verifica los totales antes de incluir el dato en un informe." data-i18n="guide.science.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/es/resources/already-using/data-science/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ciencia de datos en Sheets: tasa de ocupación | General Bots Standard" data-i18n="guide.science.meta">
+  <meta property="og:description" content="Calcula el porcentaje de plazas reservadas en dos grupos de distinto tamaño. Verifica los totales antes de incluir el dato en un informe." data-i18n="guide.science.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/es/resources/already-using/data-science/">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/guide-analysis.webp">
+  <meta property="og:image:alt" content="Un analista con camisa morada señala una tendencia en una pantalla grande." data-i18n="guide.science.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/es/resources/already-using/data-science/", "headline": "Calcula la ocupación en Sheets", "name": "Ciencia de datos en Sheets: tasa de ocupación | General Bots Standard", "inLanguage": "es", "description": "Calcula el porcentaje de plazas reservadas en dos grupos de distinto tamaño. Verifica los totales antes de incluir el dato en un informe.", "image": "https://standard.generalbots.org/img/standard/guide-analysis.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/resources/already-using/data-science/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/resources/already-using/data-science/">
+</head>
+<body class="standard-page workshop">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Saltar al contenido</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menú" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/es/">General Bots Standard</a>
+      <a href="/intl/es/resources/" data-i18n="gb.nav.resources">Recursos</a>
+      <a href="/intl/es/apps/" data-i18n="nav.apps">Aplicaciones</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/es/resources/" data-i18n="guide.series">Guías prácticas</a>
+          <h1 id="guide-title" data-i18n="guide.science.title">Calcula la ocupación en Sheets</h1>
+          <p data-i18n="guide.science.intro">Calcula el porcentaje de plazas reservadas en dos grupos de distinto tamaño. Verifica los totales antes de incluir el dato en un informe.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">Probar el ejemplo</span> <span aria-hidden="true">↓</span></a>
+            <a class="st-button st-button-outline" href="https://features.generalbots.org/apps/sheet.html"><span data-i18n="guide.science.source">Funciones de Sheets</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/guide-analysis.webp" srcset="/img/standard/thumbs/guide-analysis.webp 448w, /img/standard/guide-analysis.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Un analista con camisa morada señala una tendencia en una pantalla grande." data-i18n-attr="alt:guide.science.alt">
+      </div>
+    </section>
+        <section id="exercise" class="st-container" aria-labelledby="question" data-guide="science">
+      <div class="st-section-head">
+        <h2 id="question" data-i18n="guide.science.question">¿Qué porcentaje de plazas se ha reservado?</h2>
+        <p data-i18n="guide.science.action">El grupo A tiene 12 plazas. Las cuatro del grupo B ya están reservadas. Cambia las reservas de A y observa cómo varía la tasa global.</p>
+      </div>
+      <div class="workbench">
+        <div class="seat-panel">
+          <fieldset hidden>
+            <legend data-i18n="guide.booked">Reservas en el grupo A</legend>
+            <div class="counts"><label><input type="radio" name="seats" value="8" checked><span>8</span></label><label><input type="radio" name="seats" value="11"><span>11</span></label><label><input type="radio" name="seats" value="12"><span>12</span></label></div>
+          </fieldset>
+          <svg class="seat-map" viewbox="0 0 296 96" aria-hidden="true"><use x="0" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="50" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="100" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="150" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="200" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="250" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="0" y="50" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="50" y="50" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="100" y="50" width="46" height="46" href="/img/standard/workshop.svg#free"></use><use x="150" y="50" width="46" height="46" href="/img/standard/workshop.svg#free"></use><use x="200" y="50" width="46" height="46" href="/img/standard/workshop.svg#free"></use><use x="250" y="50" width="46" height="46" href="/img/standard/workshop.svg#free"></use></svg>
+          <div role="status" aria-atomic="true">
+            <div><span data-i18n="guide.booked">Reservas en el grupo A</span> <b data-workshop-booked>8</b></div>
+            <div><span data-i18n="guide.free">Plazas libres</span> <b data-left>4</b></div>
+            <div class="result"><span data-i18n="guide.science.rate">Ocupación global</span> <strong><span data-rate>75%</span></strong></div>
+          </div>
+          <small data-i18n="guide.lab">El ejemplo se ejecuta en tu navegador con datos ficticios.</small>
+        </div>
+        <div class="lesson">
+          <section aria-labelledby="step-1">
+          <h3 id="step-1" data-i18n="guide.science.step1">Crea la tabla</h3>
+          <p data-i18n="guide.science.explain1">En Sheets (versión preliminar), escribe los encabezados en la fila 1 y los grupos en las filas 2 y 3. Introduce esta fórmula en una celda vacía y aplica el formato de porcentaje.</p>
+          <table aria-labelledby="step-1">
+              <thead><tr><th data-i18n="guide.science.group">Grupo</th><th data-i18n="guide.science.bookings">Reservas</th><th data-i18n="guide.science.capacity">Capacidad</th></tr></thead>
+              <tbody><tr><th scope="row">A</th><td data-workshop-booked>8</td><td>12</td></tr>
+                <tr><th scope="row">B</th><td>4</td><td>4</td></tr></tbody>
+            </table>
+            <pre><code>=SUM(B2:B3)/SUM(C2:C3)</code></pre>
+        </section>
+          <section aria-labelledby="step-2">
+          <h3 id="step-2" data-i18n="guide.science.step2">Comprueba el denominador</h3>
+          <p data-i18n="guide.science.explain2">Con 8 reservas en A, hay 12 plazas ocupadas de un total de 16. La ocupación es del 75 %. La media simple de los dos porcentajes daría demasiado peso al grupo menor.</p>
+        </section>
+          <div class="st-source-links">
+            <a class="st-link" href="https://features.generalbots.org/apps/sheet.html"><span data-i18n="guide.science.source">Funciones de Sheets</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/es/contact/"><span data-i18n="nav.contact">Contacto</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="guide.series">Guías prácticas</h2>
+        <a class="st-link" href="/intl/es/resources/considering/onboard-support/"><span data-i18n="guide.first.label">Primeros pasos</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/resources/community/basic-course/"><span data-i18n="guide.basic.label">Curso de BASIC</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/resources/"><span data-i18n="guide.all">Todos los recursos</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Lectura relacionada</h2>
+        <a class="st-link" href="/intl/es/blog/digital-twins/"><span data-i18n="standard.article_digital_twins_title">Probar un modelo de proceso frente a operaciones reales</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/blog/illusion-of-intelligence/"><span data-i18n="standard.article_illusion_of_intelligence_title">Verificar una respuesta generada por IA</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/blog/what-is-llm/"><span data-i18n="standard.article_what_is_llm_title">Cómo un modelo de lenguaje utiliza el contexto</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+  <script defer src="/js/workshop.js?v=097f279f1ab3"></script>
+</body>
+</html>
