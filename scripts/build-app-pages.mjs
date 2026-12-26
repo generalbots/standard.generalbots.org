@@ -302,8 +302,11 @@ function page(app) {
   const coverPath = copy.heroPhoto ? `/img/standard/${cover}.webp` : `/img/standard/apps/${cover}.webp`;
   const coverCredit = photoCredits([cover]);
   const extraCredit = photo && photoCredits([path.basename(photo.image, '.webp')]);
+  const exampleSizes = photo?.thumbnail
+    ? ` srcset="${esc(photo.thumbnail)} 512w, ${esc(photo.image)} 1024w" sizes="(max-width: 900px) calc(100vw - 80px), (max-width: 1220px) 32vw, 360px"`
+    : '';
   const examplePhoto = photo ? `<figure class="app-documentary-photo">
-    <img src="${esc(photo.image)}" width="1024" height="${photo.height || 683}" alt="${esc(photo.alt)}" data-i18n-attr="alt:${add(`${key}.example_photo_alt`, photo.alt)}" loading="lazy" decoding="async">${extraCredit ? `
+    <img src="${esc(photo.image)}"${exampleSizes} width="1024" height="${photo.height || 683}" alt="${esc(photo.alt)}" data-i18n-attr="alt:${add(`${key}.example_photo_alt`, photo.alt)}" loading="lazy" decoding="async">${extraCredit ? `
     <figcaption>${extraCredit}</figcaption>` : ''}
   </figure>` : '';
   const hints = copy.hints.map(([name, description], i) =>

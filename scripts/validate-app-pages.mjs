@@ -113,6 +113,18 @@ for (const lang of LANGS) {
     error('products', `${lang} price list labels differ between the heading and capability`);
   }
   if (!catalog['apppages.products.chat_prompt']?.includes('SKU')) error('products', `${lang} lost SKU in the catalog prompt`);
+  for (const term of ['BASIC', '.bas']) {
+    if (!catalog['standard.catalog_extra_designer']?.includes(term)) error('designer', `${lang} missing ${term} in the directory`);
+  }
+  if (!catalog['apppages.paper.feature_menu']?.includes('/')) error('paper', `${lang} missing slash command`);
+  // Each wording intentionally changes only the commitment, never the delivery date.
+  const deliveryDate = new Intl.DateTimeFormat(lang, { month: 'long', day: 'numeric', timeZone: 'UTC' })
+    .format(new Date('2000-05-16')).replace(/\s/g, '');
+  for (const key of ['sample_original_result', 'sample_promise_result', 'sample_estimate_result', 'chat_prompt']) {
+    if (!catalog['apppages.paper.' + key]?.replace(/\s/g, '').includes(deliveryDate)) {
+      error('paper', `${lang} lost the delivery date in ${key}`);
+    }
+  }
   for (const step of ['load', 'check']) {
     if (!catalog[`apppages.automations.sample_${step}_result`]?.includes('D-104')) {
       error('automations', `${lang} missing shipment D-104 in ${step}`);

@@ -88,14 +88,16 @@ export function appExample(id, labels, guideText) {
   </div>
 </section>`;
   }
-  if (['billing', 'approvals', 'mail', 'automations'].includes(id)) {
-    const scenarios = {
-      automations: ['load', 'check', 'send'],
-      billing: ['preview', 'new', 'linked'],
-      approvals: ['same', 'changed', 'unavailable'],
-      mail: ['reply', 'all', 'forward']
-    }[id];
-    const graphic = { mail: 'mail-routes', automations: 'delivery-run' }[id] || 'review-cases';
+  const review = {
+    automations: ['delivery-run', ['load', 'check', 'send']],
+    billing: ['review-cases', ['preview', 'new', 'linked']],
+    approvals: ['review-cases', ['same', 'changed', 'unavailable']],
+    mail: ['mail-routes', ['reply', 'all', 'forward'], '/calendar/#sample-title'],
+    meet: ['meeting-share', ['window', 'screen', 'stop'], '/slides/#interface'],
+    paper: ['writing-review', ['original', 'promise', 'estimate'], '/docs/#interface'],
+  }[id];
+  if (review) {
+    const [graphic, scenarios, next] = review;
     return `
 <section class="app-sample app-review" aria-labelledby="sample-title">
   <h3 id="sample-title">${t('title')}</h3>
@@ -108,8 +110,8 @@ export function appExample(id, labels, guideText) {
       </summary>
       <p>${t(scenario + '_result')}</p>
     </details>`).join('')}
-  </div>${id === 'mail' ? `
-  <div class="app-actions"><a class="app-btn" href="/calendar/#sample-title">${t('next')}</a></div>` : ''}
+  </div>${next ? `
+  <div class="app-actions"><a class="app-btn" href="${next}">${t('next')}</a></div>` : ''}
 </section>`;
   }
   if (id === 'canvas') {
