@@ -90,6 +90,7 @@ export function appExample(id, labels, guideText) {
   }
   const review = {
     automations: ['delivery-run', ['load', 'check', 'send']],
+    drive: ['file-recovery', ['changed', 'deleted', 'occupied'], '/apps/#dir-system'],
     billing: ['review-cases', ['preview', 'new', 'linked']],
     approvals: ['review-cases', ['same', 'changed', 'unavailable']],
     mail: ['mail-routes', ['reply', 'all', 'forward'], '/calendar/#sample-title'],

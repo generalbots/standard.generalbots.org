@@ -40,6 +40,10 @@ def check():
         for tag in doc.iter():
             if not isinstance(tag.tag, str):
                 continue
+            for attr in ('aria-labelledby', 'aria-describedby', 'aria-controls'):
+                for target in tag.get(attr, '').split():
+                    if target not in known_ids[file]:
+                        errors.append(f'{route} {attr} refers to missing ID {target}')
             for attr in ('href', 'src', 'hx-get'):
                 if not tag.get(attr) or (tag.tag == 'link' and tag.get('rel') in ('canonical','alternate')):
                     continue

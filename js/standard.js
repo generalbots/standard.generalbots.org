@@ -83,15 +83,17 @@ if (directory) {
     });
     const count = directory.querySelector('[data-directory-count]');
     const empty = directory.querySelector('[data-directory-empty]');
+    const reset = directory.querySelector('[data-directory-reset]');
     const total = groups.reduce((sum, group) => sum + group.cards.length, 0);
     let category = 'all';
 
     function searchable(text) {
-        return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+        // Fold Latin accents, but keep marks that distinguish kana and Cyrillic letters.
+        return text.toLowerCase().normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu, '$1').normalize('NFC');
     }
 
     function filterCatalog() {
-        const query = searchable(search.value.trim());
+        const words = searchable(search.value).split(/\s+/).filter(Boolean);
         let visible = 0;
 
         for (const { element, cards, comparison, compared } of groups) {
@@ -99,7 +101,8 @@ if (directory) {
             let matching = 0;
             for (const card of cards) {
                 const terms = [card.dataset.search, card.dataset.aliases, card.textContent].join(' ');
-                card.hidden = !inCategory || !searchable(terms).includes(query);
+                const haystack = inCategory && words.length ? searchable(terms) : '';
+                card.hidden = !inCategory || !words.every(word => haystack.includes(word));
                 matching += Number(!card.hidden);
             }
             element.hidden = matching === 0;
@@ -110,14 +113,22 @@ if (directory) {
         const message = window.gbT?.('standard.catalog_count', '%shown% of %total% apps') || '%shown% of %total% apps';
         count.textContent = message.replace('%shown%', visible).replace('%total%', total);
         empty.hidden = visible > 0;
+        if (reset) reset.hidden = !search.value && category === 'all';
+    }
+
+    function selectCategory(value) {
+        category = value;
+        filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter.dataset.categoryFilter === category)));
+        filterCatalog();
     }
 
     search.addEventListener('input', filterCatalog);
-    filters.forEach(button => button.addEventListener('click', () => {
-        category = button.dataset.categoryFilter;
-        filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
-        filterCatalog();
-    }));
+    filters.forEach(button => button.addEventListener('click', () => selectCategory(button.dataset.categoryFilter)));
+    reset?.addEventListener('click', () => {
+        search.value = '';
+        selectCategory('all');
+        search.focus();
+    });
     document.addEventListener('gb-i18n-ready', filterCatalog);
     filterCatalog();
     directory.querySelector('.st-directory-tools').hidden = false;
