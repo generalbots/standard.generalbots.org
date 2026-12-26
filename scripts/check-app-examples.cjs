@@ -147,6 +147,7 @@ async function check() {
 
       for (const [guide, cases, next] of [
         ['mail', ['reply', 'all', 'forward'], 'calendar/#sample-title'],
+        ['drive', ['changed', 'deleted', 'occupied'], 'apps/#dir-system'],
         ['meet', ['window', 'screen', 'stop'], 'slides/#interface'],
         ['paper', ['original', 'promise', 'estimate'], 'docs/#interface'],
         ['automations', ['load', 'check', 'send']],
@@ -200,7 +201,7 @@ async function check() {
       await search.fill(term);
       assert.ok(await page.locator(`[data-app="${id}"]`).isVisible(), term);
     }
-    for (const [topic, term] of [['time', 'clock-widget'], ['retail', 'PDV']]) {
+    for (const [topic, term] of [['time', 'clock-widget'], ['retail', 'PDV'], ['files', 'lixeira']]) {
       await search.fill(term);
       const comparison = page.locator(`[data-compare="${topic}"]`);
       assert.equal(await page.locator('[data-compare]:visible').count(), 1);
@@ -212,6 +213,19 @@ async function check() {
     await search.fill('evento');
     assert.equal(await page.locator('[data-compare]:visible').count(), 0);
     assert.ok(await page.locator('[data-category="system"] [data-app="events"]').isVisible());
+    const system = page.locator('[data-category-filter="system"]');
+    await system.click();
+    await search.fill('versoes drive');
+    assert.equal(await page.locator('[data-app]:visible').count(), 1);
+    assert.ok(await page.locator('[data-app="drive"]').isVisible());
+    await search.fill('inexistente987');
+    assert.ok(await page.locator('[data-directory-empty]').isVisible());
+    const reset = page.locator('[data-directory-reset]');
+    await reset.press('Enter');
+    assert.ok(await reset.isHidden());
+    assert.ok(await search.evaluate(input => input === document.activeElement && !input.value));
+    assert.equal(await page.locator('[data-category-filter="all"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('[data-app]:visible').count(), 67);
     // Exercise the recovery path even if the broken thumbnail was cached before startup.
     await page.route('**/thumbs/jukebox.webp', route => route.abort());
     await page.goto(origin + '/apps/');
@@ -223,7 +237,7 @@ async function check() {
   } finally {
     await browser.close();
   }
-  console.log('Verified copying, ten localized app examples, directory search, time and retail diagrams, and thumbnail recovery.');
+  console.log('Verified copying, ten localized app examples, directory search, filter reset, time, retail and file diagrams, and thumbnail recovery.');
 }
 
 check().catch(error => { console.error(error); process.exitCode = 1; });

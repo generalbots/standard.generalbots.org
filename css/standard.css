@@ -247,7 +247,21 @@ body.standard-page {
 }
 .st-filters { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px; }
 .st-directory-count, .st-directory-note { color: var(--st-muted); font-size: 14px; line-height: 1.5; }
-.st-directory-count { margin: 10px 0 0; }
+.st-directory-feedback { display: flex; align-items: center; flex-wrap: wrap; gap: 0 18px; min-height: 44px; margin-top: 6px; }
+.st-directory-count { margin: 0; }
+.st-directory-feedback button {
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    color: light-dark(#5c30ad, #cdb2ff);
+    font: 600 14px/1.4 "Geist", system-ui, sans-serif;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+.st-directory :focus-visible { outline-color: light-dark(#6530af, #d2bdff); }
+.st-directory .st-filters button[aria-pressed="true"] { border-color: light-dark(#6d3ac2, #b797fa); }
 .st-directory-note { margin: 19px 0 0; }
 .st-directory-group { margin-top: 40px; }
 .st-directory-group h2 { margin: 0 0 14px; font-size: clamp(23px, 3vw, 32px); font-weight: 620; letter-spacing: -.035em; }
@@ -276,7 +290,7 @@ body.standard-page {
 .st-directory-card p { margin: 0; color: var(--st-muted); font-size: 14px; line-height: 1.45; }
 .st-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; color: var(--st-muted); font: 500 11px/1.5 "Geist Mono", monospace; }
 .st-card-preview { border: 1px solid var(--st-border); padding: 2px 5px; border-radius: 4px; }
-.st-empty { padding: 24px 0; color: var(--st-muted); }
+.st-empty { margin: 4px 0 0; color: var(--st-muted); line-height: 1.5; }
 
 @media (max-width: 900px) {
     .st-hero-copy { max-width: 490px; }

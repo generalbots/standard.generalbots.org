@@ -113,6 +113,7 @@ for (const lang of LANGS) {
     error('products', `${lang} price list labels differ between the heading and capability`);
   }
   if (!catalog['apppages.products.chat_prompt']?.includes('SKU')) error('products', `${lang} lost SKU in the catalog prompt`);
+  if (!catalog['apppages.drive.sample_changed_result']?.includes('20')) error('drive', `${lang} lost version history limit`);
   for (const term of ['BASIC', '.bas']) {
     if (!catalog['standard.catalog_extra_designer']?.includes(term)) error('designer', `${lang} missing ${term} in the directory`);
   }
@@ -130,7 +131,7 @@ for (const lang of LANGS) {
       error('automations', `${lang} missing shipment D-104 in ${step}`);
     }
   }
-  for (const [id, term] of [['database', 'SQL'], ['database', 'CSV'], ['plugins', 'JSON']]) {
+  for (const [id, term] of [['database', 'SQL'], ['database', 'CSV'], ['plugins', 'JSON'], ['desktop', 'VNC']]) {
     if (!catalog['standard.catalog_extra_' + id]?.includes(term)) error(id, `${lang} missing ${term}`);
   }
   if (!catalog['apppages.crm.hero_lead']?.includes('XRM')) error('crm', `${lang} missing XRM launcher name in the guide introduction`);
@@ -189,7 +190,7 @@ for (const lang of LANGS) {
     const aliases = catalogs[lang]['standard.catalog_search_' + id];
     if (aliases && !page.includes(`data-aliases="${aliases}"`)) error(id, `${lang} missing localized search terms`);
   }
-  for (const [topic, ids] of [['time', ['clock', 'timer', 'timeclock']], ['retail', ['products', 'pos', 'retail']]]) {
+  for (const [topic, ids] of [['time', ['clock', 'timer', 'timeclock']], ['retail', ['products', 'pos', 'retail']], ['files', ['drive', 'photos', 'recycle']]]) {
     for (const id of ids) {
       if (!page.includes(`/${topic}-tools.svg#${id}`) || !page.includes(`data-i18n="standard.${topic}_example_${id}"`)) {
         error('directory', `${lang} incomplete ${topic} comparison for ${id}`);
@@ -223,7 +224,7 @@ for (const entry of catalog.apps) {
 for (const [, key] of directory.matchAll(/data-i18n="([^"]+)"/g)) {
   for (const lang of LANGS) {
     if (!catalogs[lang][key]?.trim()) error('directory', `${lang} missing ${key}`);
-    if (lang !== 'en' && /^standard\.(catalog_extra_|(?:time|retail)_(?:example_|compare))/.test(key) && catalogs[lang][key] === en[key]) {
+    if (lang !== 'en' && /^standard\.(catalog_extra_|(?:time|retail|files)_(?:example_|compare))/.test(key) && catalogs[lang][key] === en[key]) {
       error('directory', `${lang} still English in ${key}`);
     }
     if (/^apps\.[\w-]+\.title$/.test(key) && catalogs[lang][key] !== en[key]) {

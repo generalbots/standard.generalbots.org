@@ -542,6 +542,7 @@ for (const app of DATA.apps) {
 const comparisons = {
   office: { topic: 'time', apps: ['clock', 'timer', 'timeclock'] },
   business: { topic: 'retail', apps: ['products', 'pos', 'retail'] },
+  system: { topic: 'files', apps: ['drive', 'photos', 'recycle'] },
 };
 function comparisonFor(category) {
   if (!comparisons[category]) return '';
@@ -549,10 +550,11 @@ function comparisonFor(category) {
   const heading = 'standard.' + topic + '_compare';
   const examples = apps.map(id => {
     const entry = entriesById.get(id);
+    const title = guidePages.has(id) ? guideName(guidePages.get(id)) : entry.title;
     const key = 'standard.' + topic + '_example_' + id;
     return `<a href="${esc(appLink(entry))}">
         <svg width="160" height="84" viewBox="0 0 160 84" aria-hidden="true"><use href="/img/standard/${topic}-tools.svg#${id}"></use></svg>
-        <strong>${esc(entry.title)}</strong><span data-i18n="${key}">${esc(EN[key])}</span>
+        <strong>${esc(title)}</strong><span data-i18n="${key}">${esc(EN[key])}</span>
       </a>`;
   });
   return `\n    <details class="st-app-comparison" data-compare="${topic}">
@@ -572,7 +574,7 @@ function directoryPage() {
     ['dev', 'app_page.category_dev', 'Development'],
     ['system', 'app_page.category_system', 'System & Tools'],
   ];
-  const catalogDescription = 'Explore General Bots Standard apps for AI, office work, customer operations and development.';
+  const catalogDescription = EN['standard.catalog_meta_description'];
   const card = entry => {
     const [image, fallback] = cardPhotos(entry);
     credits.push(image, fallback);
@@ -589,11 +591,11 @@ function directoryPage() {
     const aliases = EN[aliasKey] ? ` data-aliases="${esc(EN[aliasKey])}" data-i18n-attr="data-aliases:${aliasKey}"` : '';
     const titleAttr = page && title === page.title ? ` data-i18n="apps.${entry.id}.title"` : '';
     const label = inGuide ? 'standard.catalog_guide' : entry.comparison ? 'standard.catalog_reference' : 'standard.catalog_manual';
-    return `          <a class="st-directory-card" href="${esc(appLink(entry))}" data-app="${entry.id}" data-search="${esc(search)}"${aliases}>
+    return `          <a class="st-directory-card" href="${esc(appLink(entry))}" data-app="${entry.id}" aria-labelledby="name-${entry.id} meta-${entry.id}" aria-describedby="description-${entry.id}" data-search="${esc(search)}"${aliases}>
             <img class="st-directory-photo" src="${thumbnail(image)}"${fallback ? ` data-fallback="${thumbnail(fallback)}"` : ''} alt="" width="448" height="224" loading="lazy" decoding="async">
-            <strong${titleAttr}>${esc(title)}</strong>
-            <p data-i18n="${summaryKey}">${esc(summary)}</p>
-            <span class="st-card-meta">
+            <strong id="name-${entry.id}"${titleAttr}>${esc(title)}</strong>
+            <p id="description-${entry.id}" data-i18n="${summaryKey}">${esc(summary)}</p>
+            <span class="st-card-meta" id="meta-${entry.id}">
               <span>${(entry.preview || guideCopy[entry.id]?.preview) ? '<span class="st-card-preview" data-i18n="app_page.preview">Preview</span>' : ''}</span>
               <span data-i18n="${label}">${esc(EN[label])}</span>
             </span>
@@ -667,11 +669,14 @@ ${entries.map(card).join('\n')}
         <button type="button" data-category-filter="all" aria-pressed="true" data-i18n="standard.catalog_all">All apps</button>
 ${filterButtons}
       </div>
-      <p class="st-directory-count" role="status" data-directory-count></p>
+      <div class="st-directory-feedback">
+        <p class="st-directory-count" role="status" aria-atomic="true" data-directory-count></p>
+        <button type="button" data-directory-reset hidden data-i18n="standard.catalog_reset">${esc(EN['standard.catalog_reset'])}</button>
+      </div>
+      <p class="st-empty" data-directory-empty hidden data-i18n="standard.catalog_empty">No apps match. Try another search or category.</p>
     </div>
-    <p class="st-directory-note" data-i18n="standard.catalog_scope">The directory includes workspace tools from the Rust launcher registry. Open a Standard guide or go to the feature reference for capability details.</p>
+    <p class="st-directory-note" data-i18n="standard.catalog_scope">${esc(EN['standard.catalog_scope'])}</p>
     <p class="st-directory-note" data-i18n="standard.catalog_availability">Some apps marked Preview require Preview mode. Availability also depends on your installation and connected services.</p>
-    <p class="st-empty" data-directory-empty hidden data-i18n="standard.catalog_empty">No apps match. Try another search or category.</p>
     <div id="catalog-entries">
 ${categorySections}
     </div>
