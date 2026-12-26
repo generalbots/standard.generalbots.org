@@ -109,6 +109,16 @@ async function check() {
       await page.locator('#gridSP summary').focus();
       await page.keyboard.press('Enter');
       assert.match(await page.locator('#gridSP details[open] p').innerText(), /BX-04/);
+      await page.goto(new URL('/integrations/team-work/whatsapp-facebook-workplace/?lang=pt&ref=old#gridWP', origin).href);
+      await page.waitForURL('**/intl/pt/integrations/team-work/whatsapp-facebook-workplace/?ref=old#gridWP');
+      assert.match(await page.locator('.st-case-top p').innerText(), /maio de 2026/);
+      await page.locator('#gridWP summary').focus();
+      await page.keyboard.press('Enter');
+      assert.ok(await page.locator('#gridWP details blockquote').isVisible());
+      await page.locator('.gb-language-control summary').click();
+      await page.locator('.gb-language-menu button[data-lang="ja"]').click();
+      await page.waitForURL('**/intl/ja/integrations/team-work/whatsapp-facebook-workplace/?ref=old#gridWP');
+      assert.equal(await page.locator('#gridWP figure').count(), 2);
       // Runtime translations must not expose English links while the translated cards are visible.
       await page.addInitScript(() => {
         localStorage.setItem('gb_translations_es_v5', JSON.stringify({ 'gb.nav.menu': 'Menú' }));

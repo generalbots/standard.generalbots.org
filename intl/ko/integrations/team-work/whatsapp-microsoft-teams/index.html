@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="system" data-page-language="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="teamwork.teams.meta">WhatsApp과 Microsoft Teams로 수리 문의 처리하기 | General Bots Standard</title>
+  <meta name="description" content="고객이 수리 진행 상황을 문의합니다. Teams에서 정비사에게 확인한 뒤 원래 WhatsApp 대화에서 답하세요. 두 대화는 별도로 관리됩니다." data-i18n="teamwork.teams.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ko/integrations/team-work/whatsapp-microsoft-teams/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="WhatsApp과 Microsoft Teams로 수리 문의 처리하기 | General Bots Standard" data-i18n="teamwork.teams.meta">
+  <meta property="og:description" content="고객이 수리 진행 상황을 문의합니다. Teams에서 정비사에게 확인한 뒤 원래 WhatsApp 대화에서 답하세요. 두 대화는 별도로 관리됩니다." data-i18n="teamwork.teams.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ko/integrations/team-work/whatsapp-microsoft-teams/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/team-repair.webp">
+  <meta property="og:image:alt" content="휴대전화를 든 고객 서비스 책임자가 자전거 앞 브레이크 옆에서 정비사와 상의합니다." data-i18n="teamwork.teams.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/integrations/team-work/whatsapp-microsoft-teams/", "headline": "WhatsApp과 Microsoft Teams로 수리 문의 처리하기", "name": "WhatsApp과 Microsoft Teams로 수리 문의 처리하기 | General Bots Standard", "inLanguage": "ko", "description": "고객이 수리 진행 상황을 문의합니다. Teams에서 정비사에게 확인한 뒤 원래 WhatsApp 대화에서 답하세요. 두 대화는 별도로 관리됩니다.", "image": "https://standard.generalbots.org/img/standard/team-repair.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/team-work/whatsapp-microsoft-teams/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/ko/">General Bots Standard</a>
+      <a href="/intl/ko/resources/" data-i18n="gb.nav.resources">자료실</a>
+      <a href="/intl/ko/apps/" data-i18n="nav.apps">앱</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/ko/integrations/team-work/" data-i18n="teamwork.series">팀 커뮤니케이션</a>
+          <h1 id="guide-title" data-i18n="teamwork.teams.title">WhatsApp과 Microsoft Teams로 수리 문의 처리하기</h1>
+          <p data-i18n="teamwork.teams.intro">고객이 수리 진행 상황을 문의합니다. Teams에서 정비사에게 확인한 뒤 원래 WhatsApp 대화에서 답하세요. 두 대화는 별도로 관리됩니다.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">예시 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botmsteams/src/webhook.rs"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/team-repair.webp" srcset="/img/standard/thumbs/team-repair.webp 448w, /img/standard/team-repair.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="휴대전화를 든 고객 서비스 책임자가 자전거 앞 브레이크 옆에서 정비사와 상의합니다." data-i18n-attr="alt:teamwork.teams.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">작동 방식</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/team-flow.svg#repair"></use>
+            </svg>
+            <span data-i18n="teamwork.teams.step1">WhatsApp에서 고객과 수리 접수 번호를 확인합니다.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/team-flow.svg#case"></use>
+            </svg>
+            <span data-i18n="teamwork.teams.step2">Teams로 정비 담당자에게 접수 번호와 질문만 보냅니다.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/team-flow.svg#reply"></use>
+            </svg>
+            <span data-i18n="teamwork.teams.step3">정비사의 확인을 받은 뒤 WhatsApp으로 답합니다.</span>
+          </li></ol>
+          <p class="channel-beta" data-i18n="teamwork.beta">이 실습에는 테스트 계정을 사용하세요. WhatsApp과 Microsoft Teams 어댑터는 베타 버전입니다.</p>
+        </div>
+        <div class="lesson" id="gridTeamsB">
+          <h2 id="question" data-i18n="teamwork.teams.question">정비사에게 어떤 정보가 필요할까요?</h2>
+          <figure class="channel-sample">
+            <figcaption data-i18n="teamwork.teams.origin">WhatsApp · 고객</figcaption>
+            <blockquote data-i18n="teamwork.teams.message">알렉스입니다. 오후 5시에 자전거를 찾으러 가도 될까요? 브레이크 수리 접수 번호는 B-42입니다.</blockquote>
+          </figure>
+          <details>
+            <summary><span data-i18n="teamwork.reveal">추천 메시지 보기</span></summary>
+            <figure class="channel-sample">
+            <figcaption data-i18n="teamwork.teams.destination">Teams · 정비팀</figcaption>
+            <blockquote data-i18n="teamwork.teams.suggested">B-42 — 오후 5시에 자전거를 찾아갈 수 있게 브레이크 수리가 끝날까요?</blockquote>
+          </figure>
+            <p data-i18n="teamwork.teams.answer">고객 이름과 전화번호는 제외하세요. Teams 어댑터는 대화 ID로 세션을 찾습니다. 상담원에게 세션을 배정해도 고객에게 답장이 전송되지는 않습니다.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="teamwork.series">팀 커뮤니케이션</h2>
+        <a class="st-link" href="/intl/ko/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsApp으로 주문 상품 수령 안내하기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Microsoft Teams 지원 요청</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/team-work/whatsapp-google-workspace/"><span data-i18n="teamwork.workspace.title">WhatsApp 알림을 Google Workspace에 공유하기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/team-work/whatsapp-facebook-workplace/"><span data-i18n="teamwork.workplace.title">Workplace 종료 후 교대 근무 공지하기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/resources/"><span data-i18n="guide.all">전체 자료</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">관련 독서</h2>
+        <a class="st-link" href="/intl/ko/blog/rcs-vs-whatsapp/"><span data-i18n="standard.article_rcs_vs_whatsapp_title">WhatsApp Business 및 RCS 고객 서비스 평가</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/blog/beyond-chatbots/"><span data-i18n="standard.article_beyond_chatbots_title">대화를 비즈니스 시스템에 연결하기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">오픈 소스 엔터프라이즈 스택 평가</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

@@ -32,6 +32,23 @@ def cover(stem, key):
     return img, f'/img/standard/thumbs/{stem}.webp 448w, {img} 944w', 944, 531, key
 
 
+def photo_directory(heading, guides):
+    """Use decorative thumbnails with localized headings and descriptions as link text."""
+    entries = []
+    for href, image, base in guides:
+        entries.append(f'''<a class="topic" href="{href}">
+            <img src="/img/standard/thumbs/{image}.webp" width="448" height="252"
+                 loading="lazy" decoding="async" alt="">
+            {label(base + 'title', 'h3')}
+            {label(base + 'intro', 'p')}
+            <span aria-hidden="true">→</span>
+          </a>''')
+    return f'''<section class="st-container feature-group" id="examples">
+        {label(heading, 'h2')}
+        <div class="topics">{''.join(entries)}</div>
+      </section>'''
+
+
 def diagram(base, symbols, sprite):
     # SVGs carry no embedded labels. Each step remains readable as localized HTML.
     steps = []

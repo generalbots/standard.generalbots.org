@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="system" data-page-language="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="teamwork.workspace.meta">WhatsApp の連絡を Google Workspace で共有 | General Bots Standard</title>
+  <meta name="description" content="運転手から WhatsApp で遅延の連絡が届きました。乗客の個人情報を伏せて、新しい出発時刻を配車担当の Google Chat スペースに投稿します。" data-i18n="teamwork.workspace.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ja/integrations/team-work/whatsapp-google-workspace/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="WhatsApp の連絡を Google Workspace で共有 | General Bots Standard" data-i18n="teamwork.workspace.meta">
+  <meta property="og:description" content="運転手から WhatsApp で遅延の連絡が届きました。乗客の個人情報を伏せて、新しい出発時刻を配車担当の Google Chat スペースに投稿します。" data-i18n="teamwork.workspace.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ja/integrations/team-work/whatsapp-google-workspace/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/team-shuttle.webp">
+  <meta property="og:image:alt" content="空港に並ぶ紫色のシャトルバスのそばで、配車担当者がスマートフォンを確認している。" data-i18n="teamwork.workspace.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/team-work/whatsapp-google-workspace/", "headline": "WhatsApp の連絡を Google Workspace で共有", "name": "WhatsApp の連絡を Google Workspace で共有 | General Bots Standard", "inLanguage": "ja", "description": "運転手から WhatsApp で遅延の連絡が届きました。乗客の個人情報を伏せて、新しい出発時刻を配車担当の Google Chat スペースに投稿します。", "image": "https://standard.generalbots.org/img/standard/team-shuttle.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/team-work/whatsapp-google-workspace/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/ja/">General Bots Standard</a>
+      <a href="/intl/ja/resources/" data-i18n="gb.nav.resources">資料・ガイド</a>
+      <a href="/intl/ja/apps/" data-i18n="nav.apps">アプリ</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/ja/integrations/team-work/" data-i18n="teamwork.series">チーム内の連絡</a>
+          <h1 id="guide-title" data-i18n="teamwork.workspace.title">WhatsApp の連絡を Google Workspace で共有</h1>
+          <p data-i18n="teamwork.workspace.intro">運転手から WhatsApp で遅延の連絡が届きました。乗客の個人情報を伏せて、新しい出発時刻を配車担当の Google Chat スペースに投稿します。</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">例を見る</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">技術資料</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/team-shuttle.webp" srcset="/img/standard/thumbs/team-shuttle.webp 448w, /img/standard/team-shuttle.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="空港に並ぶ紫色のシャトルバスのそばで、配車担当者がスマートフォンを確認している。" data-i18n-attr="alt:teamwork.workspace.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">仕組み</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/team-flow.svg#shuttle"></use>
+            </svg>
+            <span data-i18n="teamwork.workspace.step1">運転手に路線と出発時刻を確認します。</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/team-flow.svg#space"></use>
+            </svg>
+            <span data-i18n="teamwork.workspace.step2">スペース ID と、既存のスレッドを使う場合は Chat API でのスレッド名を確認します。</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/team-flow.svg#clock"></use>
+            </svg>
+            <span data-i18n="teamwork.workspace.step3">Google Chat に投稿し、対象の乗客には個別に連絡します。</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridGWS">
+          <h2 id="question" data-i18n="teamwork.workspace.question">配車担当のスペースには何を投稿しますか？</h2>
+          <figure class="channel-sample">
+            <figcaption data-i18n="teamwork.workspace.origin">WhatsApp · 運転手</figcaption>
+            <blockquote data-i18n="teamwork.workspace.message">14時発の空港シャトルは出発が20分遅れます。乗客名簿も送りますか？</blockquote>
+          </figure>
+          <details>
+            <summary><span data-i18n="teamwork.reveal">メッセージの例を見る</span></summary>
+            <figure class="channel-sample">
+            <figcaption data-i18n="teamwork.workspace.destination">Google Chat · 配車担当</figcaption>
+            <blockquote data-i18n="teamwork.workspace.suggested">空港シャトルの出発時刻が14時から14時20分に変わりました。</blockquote>
+          </figure>
+            <p data-i18n="teamwork.workspace.answer">必要なのは路線と新しい時刻です。乗客名簿は共有しません。ゲートウェイは指定のスペースに送信します。返信を読み取るには別途連携が必要です。</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/ja/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="teamwork.series">チーム内の連絡</h2>
+        <a class="st-link" href="/intl/ja/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsAppで注文品の受け取りを案内</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/channels/google-chat/"><span data-i18n="channels.google-chat.title">Google Chatのスペースに通知</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/team-work/whatsapp-microsoft-teams/"><span data-i18n="teamwork.teams.title">WhatsApp と Microsoft Teams で修理状況を確認</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/team-work/whatsapp-facebook-workplace/"><span data-i18n="teamwork.workplace.title">Workplace 終了後のシフト連絡</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/resources/"><span data-i18n="guide.all">資料一覧</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">関連書籍</h2>
+        <a class="st-link" href="/intl/ja/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">オープンソースのエンタープライズスタックの評価</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/blog/marginalized-e-mail-services/"><span data-i18n="standard.article_marginalized_e_mail_services_title">独立したメールサービスに接続する</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/blog/saas-hidden-costs/"><span data-i18n="standard.article_saas_hidden_costs_title">AI ワークスペースの総コストの計算</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

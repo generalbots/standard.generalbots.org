@@ -14,7 +14,7 @@ from lxml import etree, html
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = 'standard.generalbots.org'
-GUIDE_DIRECTORIES = ('/features/', '/integrations/channels/', '/integrations/enterprise/')
+GUIDE_DIRECTORIES = ('/features/', '/integrations/channels/', '/integrations/enterprise/', '/integrations/team-work/')
 
 
 def check_downloads(doc, route, errors):
@@ -81,8 +81,12 @@ def check_guide(doc, route, errors):
             sample = ('table[caption[@data-i18n and normalize-space()] and count(thead/tr/th[@scope="col" '
                       'and @data-i18n]) = 2 and count(tbody/tr[th[@scope="row" and normalize-space()] '
                       'and td[normalize-space()]]) = 2]')
-        elif directory == '/integrations/channels/':
-            sample = 'figure[figcaption[@data-i18n] and blockquote[@data-i18n and normalize-space()]]'
+        elif directory in ('/integrations/channels/', '/integrations/team-work/'):
+            sample = 'figure[figcaption[@data-i18n and normalize-space()] and blockquote[@data-i18n and normalize-space()]]'
+            if directory == '/integrations/team-work/':
+                lesson = '//*[@id="example"]//div[@class="lesson"]'
+                if (not doc.xpath(lesson + '/' + sample) or not doc.xpath(lesson + '/details/' + sample)):
+                    errors.append(f'{route} needs both the original message and the suggested team update')
         else:
             sample = 'table[caption[@data-i18n] and count(tbody/tr) = 2]'
             if doc.xpath('//*[@id="example"]//tbody/tr/td/text()') != ['1', '4', '2', '1']:

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="system" data-page-language="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="teamwork.workspace.meta">Avisos de WhatsApp en Google Workspace | General Bots Standard</title>
+  <meta name="description" content="El conductor avisa por WhatsApp de un retraso. Comunica la nueva hora de salida en el espacio de transporte de Google Chat sin compartir datos de los pasajeros." data-i18n="teamwork.workspace.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/es/integrations/team-work/whatsapp-google-workspace/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Avisos de WhatsApp en Google Workspace | General Bots Standard" data-i18n="teamwork.workspace.meta">
+  <meta property="og:description" content="El conductor avisa por WhatsApp de un retraso. Comunica la nueva hora de salida en el espacio de transporte de Google Chat sin compartir datos de los pasajeros." data-i18n="teamwork.workspace.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/es/integrations/team-work/whatsapp-google-workspace/">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/team-shuttle.webp">
+  <meta property="og:image:alt" content="Un coordinador de transporte consulta el móvil junto a varios autobuses morados en el aeropuerto." data-i18n="teamwork.workspace.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/es/integrations/team-work/whatsapp-google-workspace/", "headline": "Avisos de WhatsApp en Google Workspace", "name": "Avisos de WhatsApp en Google Workspace | General Bots Standard", "inLanguage": "es", "description": "El conductor avisa por WhatsApp de un retraso. Comunica la nueva hora de salida en el espacio de transporte de Google Chat sin compartir datos de los pasajeros.", "image": "https://standard.generalbots.org/img/standard/team-shuttle.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/team-work/whatsapp-google-workspace/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Saltar al contenido</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menú" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/es/">General Bots Standard</a>
+      <a href="/intl/es/resources/" data-i18n="gb.nav.resources">Recursos</a>
+      <a href="/intl/es/apps/" data-i18n="nav.apps">Aplicaciones</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/es/integrations/team-work/" data-i18n="teamwork.series">Comunicación en equipo</a>
+          <h1 id="guide-title" data-i18n="teamwork.workspace.title">Avisos de WhatsApp en Google Workspace</h1>
+          <p data-i18n="teamwork.workspace.intro">El conductor avisa por WhatsApp de un retraso. Comunica la nueva hora de salida en el espacio de transporte de Google Chat sin compartir datos de los pasajeros.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver ejemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">Referencia técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/team-shuttle.webp" srcset="/img/standard/thumbs/team-shuttle.webp 448w, /img/standard/team-shuttle.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Un coordinador de transporte consulta el móvil junto a varios autobuses morados en el aeropuerto." data-i18n-attr="alt:teamwork.workspace.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">Cómo funciona</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/team-flow.svg#shuttle"></use>
+            </svg>
+            <span data-i18n="teamwork.workspace.step1">Confirma la ruta y la hora de salida con el conductor.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/team-flow.svg#space"></use>
+            </svg>
+            <span data-i18n="teamwork.workspace.step2">Comprueba el ID del espacio y, si ya existe un hilo, su nombre en la API de Chat.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/team-flow.svg#clock"></use>
+            </svg>
+            <span data-i18n="teamwork.workspace.step3">Publica el aviso en Google Chat. Contacta en privado con los pasajeros afectados.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridGWS">
+          <h2 id="question" data-i18n="teamwork.workspace.question">¿Qué hay que publicar en el espacio del equipo?</h2>
+          <figure class="channel-sample">
+            <figcaption data-i18n="teamwork.workspace.origin">WhatsApp · Conductor</figcaption>
+            <blockquote data-i18n="teamwork.workspace.message">El autobús de las 14:00 al aeropuerto saldrá 20 minutos tarde. ¿Envío la lista de pasajeros?</blockquote>
+          </figure>
+          <details>
+            <summary><span data-i18n="teamwork.reveal">Ver mensaje sugerido</span></summary>
+            <figure class="channel-sample">
+            <figcaption data-i18n="teamwork.workspace.destination">Google Chat · Transporte</figcaption>
+            <blockquote data-i18n="teamwork.workspace.suggested">Autobús al aeropuerto — La salida pasa de las 14:00 a las 14:20.</blockquote>
+          </figure>
+            <p data-i18n="teamwork.workspace.answer">El equipo necesita la ruta y la nueva hora. Mantén la lista de pasajeros en privado. La pasarela envía el aviso a un espacio concreto. Leer las respuestas requiere otra integración.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/es/hosting/"><span data-i18n="standard.partner_cta">Explora las opciones de alojamiento</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="teamwork.series">Comunicación en equipo</h2>
+        <a class="st-link" href="/intl/es/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">Recogida de pedidos por WhatsApp</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/integrations/channels/google-chat/"><span data-i18n="channels.google-chat.title">Avisos en espacios de Google Chat</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/integrations/team-work/whatsapp-microsoft-teams/"><span data-i18n="teamwork.teams.title">Consultas por WhatsApp y Microsoft Teams</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/integrations/team-work/whatsapp-facebook-workplace/"><span data-i18n="teamwork.workplace.title">Avisos de turno tras el cierre de Workplace de Meta</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/resources/"><span data-i18n="guide.all">Todos los recursos</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Lectura relacionada</h2>
+        <a class="st-link" href="/intl/es/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">Evaluación de una pila empresarial de código abierto</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/blog/marginalized-e-mail-services/"><span data-i18n="standard.article_marginalized_e_mail_services_title">Conexión de un servicio de correo independiente</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/blog/saas-hidden-costs/"><span data-i18n="standard.article_saas_hidden_costs_title">Calcular el costo total de un espacio de trabajo de IA</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>
