@@ -535,17 +535,24 @@ for (const app of DATA.apps) {
   fs.writeFileSync(out, markup);
 }
 
-function timeComparison() {
-  const examples = ['clock', 'timer', 'timeclock'].map(id => {
+const comparisons = {
+  office: { topic: 'time', apps: ['clock', 'timer', 'timeclock'] },
+  business: { topic: 'retail', apps: ['products', 'pos', 'retail'] },
+};
+function comparisonFor(category) {
+  if (!comparisons[category]) return '';
+  const { topic, apps } = comparisons[category];
+  const heading = 'standard.' + topic + '_compare';
+  const examples = apps.map(id => {
     const entry = entriesById.get(id);
-    const key = 'standard.time_example_' + id;
+    const key = 'standard.' + topic + '_example_' + id;
     return `<a href="${esc(appLink(entry))}">
-        <svg width="160" height="84" viewBox="0 0 160 84" aria-hidden="true"><use href="/img/standard/time-tools.svg#${id}"></use></svg>
+        <svg width="160" height="84" viewBox="0 0 160 84" aria-hidden="true"><use href="/img/standard/${topic}-tools.svg#${id}"></use></svg>
         <strong>${esc(entry.title)}</strong><span data-i18n="${key}">${esc(EN[key])}</span>
       </a>`;
   });
-  return `<details class="st-time-comparison">
-      <summary data-i18n="standard.time_compare">${esc(EN['standard.time_compare'])}</summary>
+  return `\n    <details class="st-app-comparison" data-compare="${topic}">
+      <summary data-i18n="${heading}">${esc(EN[heading])}</summary>
       <div>${examples.join('\n      ')}</div>
     </details>`;
 }
@@ -553,6 +560,7 @@ function timeComparison() {
 function directoryPage() {
   const appPages = new Map(DATA.apps.map(app => [app.id, app]));
   const credits = [];
+  const items = [];
   const categories = [
     ['ai', 'app_page.category_ai', 'AI & Assistants'],
     ['office', 'app_page.category_office', 'Office & Productivity'],
@@ -567,6 +575,8 @@ function directoryPage() {
     const page = appPages.get(entry.id);
     const inGuide = guidePages.has(entry.id);
     const title = inGuide ? guideName(page) : page?.title || entry.title;
+    items.push({ '@type': 'ListItem', position: items.length + 1, name: title,
+      url: new URL(appLink(entry), 'https://standard.generalbots.org').href });
     const summaryKey = inGuide ? `apppages.${entry.id}.hero_lead` : `standard.catalog_extra_${entry.id.replaceAll('-', '_')}`;
     const summary = EN[summaryKey];
     if (!summary) throw new Error(`Missing directory text: ${summaryKey}`);
@@ -592,13 +602,19 @@ function directoryPage() {
     const entries = CATALOG.apps.filter(entry => entry.category === id)
       .sort((first, second) => Number(guidePages.has(second.id)) - Number(guidePages.has(first.id)));
     return `    <section class="st-directory-group" data-category="${id}" aria-labelledby="dir-${id}">
-      <h2 id="dir-${id}" data-i18n="${key}">${esc(title)}</h2>${id === 'office' ? '\n    ' + timeComparison() : ''}
+      <h2 id="dir-${id}" data-i18n="${key}">${esc(title)}</h2>${comparisonFor(id)}
       <div class="st-directory-grid">
 ${entries.map(card).join('\n')}
       </div>
     </section>`;
   }).join('\n');
   const title = 'App directory | General Bots Standard';
+  const schema = {
+    '@context': 'https://schema.org', '@type': 'CollectionPage',
+    name: title, url: 'https://standard.generalbots.org/apps/', inLanguage: 'en',
+    description: catalogDescription,
+    mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items },
+  };
   return `<!DOCTYPE html>
 <html lang="en" data-theme="system">
 <head>
@@ -612,6 +628,7 @@ ${entries.map(card).join('\n')}
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://standard.generalbots.org/apps/">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/workspace.webp">
+  <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=11">
   <link rel="stylesheet" href="/css/design-system.css?v=11">

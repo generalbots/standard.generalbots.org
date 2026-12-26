@@ -7,7 +7,7 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 from lxml import etree, html
 
@@ -60,6 +60,8 @@ def check():
         for element in ('//title', '//main', '//h1', '//meta[@name="description"]'):
             if len(doc.xpath(element)) != 1:
                 errors.append(f'{route} requires one {element}')
+        cards = doc.xpath('//a[@data-app]')
+        directory_schema = None
         for node in doc.xpath('//script[@type="application/ld+json"]'):
             try:
                 schema = json.loads(node.text)
@@ -69,11 +71,33 @@ def check():
             if isinstance(schema, dict) and schema.get('@type') == 'Blog':
                 if schema.get('name') != doc.findtext('.//title'):
                     errors.append(f'{route} blog name differs from the localized page title')
+            if isinstance(schema, dict) and schema.get('@type') == 'CollectionPage':
+                directory_schema = schema
             if isinstance(schema, dict) and schema.get('@type') == 'BlogPosting':
                 photo = doc.xpath('//main/article/header/img[normalize-space(@alt)]/@src')
                 share = doc.xpath('//meta[@property="og:image"]/@content')
                 if len(photo) != 1 or share != ['https://' + HOST + photo[0]] or share != [schema.get('image')]:
                     errors.append(f'{route} needs an accessible cover matching its sharing metadata')
+        if cards and len(canonical) == 1:
+            data = directory_schema or {}
+            listing = data.get('mainEntity', {})
+            expected = [
+                {'@type': 'ListItem', 'position': index, 'name': card.findtext('strong'),
+                 'url': urljoin(canonical[0], card.get('href'))}
+                for index, card in enumerate(cards, 1)
+            ]
+            if (data.get('name') != doc.findtext('.//title') or data.get('url') != canonical[0]
+                    or data.get('inLanguage') != doc.get('lang')
+                    or data.get('description') != doc.xpath('string(//meta[@name="description"]/@content)')
+                    or not isinstance(listing, dict) or listing.get('@type') != 'ItemList'
+                    or listing.get('numberOfItems') != len(cards)
+                    or listing.get('itemListElement') != expected):
+                errors.append(f'{route} structured data differs from the localized directory')
+            for panel in doc.xpath('//details[@data-compare]'):
+                for link in panel.xpath('.//a'):
+                    product = link.findtext('strong')
+                    if not any(c.findtext('strong') == product and c.get('href') == link.get('href') for c in cards):
+                        errors.append(f'{route} comparison has the wrong destination for {product}')
         if canonical == ['https://' + HOST + route] and not doc.xpath('//meta[contains(@content,"noindex")]'):
             indexed.add(canonical[0])
         pairs = doc.xpath('//link[@data-static-locale]')

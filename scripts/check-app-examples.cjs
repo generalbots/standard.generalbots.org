@@ -185,12 +185,17 @@ async function check() {
       await search.fill(term);
       assert.ok(await page.locator(`[data-app="${id}"]`).isVisible(), term);
     }
-    const comparison = page.locator('.st-time-comparison');
-    await comparison.locator('summary').press('Enter');
-    assert.equal(await comparison.locator('use').count(), 3);
-    await page.waitForFunction(() => [...document.querySelectorAll('.st-time-comparison use')].every(el => el.getBBox().width > 90));
+    for (const [topic, term] of [['time', 'clock-widget'], ['retail', 'PDV']]) {
+      await search.fill(term);
+      const comparison = page.locator(`[data-compare="${topic}"]`);
+      assert.equal(await page.locator('[data-compare]:visible').count(), 1);
+      await comparison.locator('summary').press('Enter');
+      assert.equal(await comparison.locator('use').count(), 3);
+      await page.waitForFunction(key => [...document.querySelectorAll(`[data-compare="${key}"] use`)]
+        .every(el => el.getBBox().width > 90), topic);
+    }
     await search.fill('evento');
-    assert.ok(await comparison.isHidden());
+    assert.equal(await page.locator('[data-compare]:visible').count(), 0);
     assert.ok(await page.locator('[data-category="system"] [data-app="events"]').isVisible());
     // Exercise the recovery path even if the broken thumbnail was cached before startup.
     await page.route('**/thumbs/jukebox.webp', route => route.abort());
@@ -203,7 +208,7 @@ async function check() {
   } finally {
     await browser.close();
   }
-  console.log('Verified copying, ten localized app examples, directory search, time diagrams and thumbnail recovery.');
+  console.log('Verified copying, ten localized app examples, directory search, time and retail diagrams, and thumbnail recovery.');
 }
 
 check().catch(error => { console.error(error); process.exitCode = 1; });
