@@ -130,10 +130,20 @@ def render(original, route, lang, strings, routes):
         if kind == 'BreadcrumbList':
             names = doc.xpath('//nav[contains(@class,"st-breadcrumb")]/*[not(@aria-hidden)]')
             for entry, label in zip(schema['itemListElement'], names):
-                entry['name'] = label.text_content()
+                entry['name'] = ' '.join(label.text_content().split())
                 target = urlsplit(entry['item']).path
                 if target in routes:
                     entry['item'] = SITE + localized(target, lang)
+        elif kind == 'FAQPage':
+            for entity, detail in zip(schema.get('mainEntity', []), doc.xpath('//*[@data-faq-list]//details'), strict=False):
+                question = detail.xpath('./summary')
+                answer = detail.xpath('./p')
+                if question:
+                    entity['name'] = ' '.join(question[0].text_content().split())
+                if answer:
+                    entity['acceptedAnswer']['text'] = ' '.join(answer[0].text_content().split())
+            if 'inLanguage' in schema:
+                schema['inLanguage'] = lang
         else:
             if 'url' in schema:
                 schema['url'] = url

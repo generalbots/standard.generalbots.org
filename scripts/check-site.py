@@ -108,6 +108,58 @@ def check_guide(doc, route, errors):
         errors.append(f'{route} has an inconsistent initial workshop example')
 
 
+def check_long_guide(doc, route, errors):
+    """Shared assertions for rebuilt long-form guides."""
+    if not doc.xpath('//body[contains(concat(" ", normalize-space(@class), " "), " long-guide ")]'):
+        return
+    nav_items = doc.xpath('//nav[contains(@class,"guide-breadcrumb")]/*[not(@aria-hidden)]')
+    if len(nav_items) < 2:
+        errors.append(f'{route} needs a visible breadcrumb')
+    schemas = []
+    for node in doc.xpath('//script[@type="application/ld+json"]'):
+        try:
+            schemas.append(json.loads(node.text))
+        except (TypeError, ValueError):
+            continue
+    breadcrumb = next((item for item in schemas if isinstance(item, dict) and item.get('@type') == 'BreadcrumbList'), None)
+    if breadcrumb:
+        entries = breadcrumb.get('itemListElement', [])
+        if len(entries) != len(nav_items):
+            errors.append(f'{route} breadcrumb schema differs from visible breadcrumb')
+        else:
+            for entry, item in zip(entries, nav_items):
+                if ' '.join(entry.get('name', '').split()) != ' '.join(item.text_content().split()):
+                    errors.append(f'{route} breadcrumb schema name differs from visible breadcrumb')
+    elif nav_items:
+        errors.append(f'{route} breadcrumb is missing BreadcrumbList schema')
+    details = doc.xpath('//*[@data-faq-list]//details')
+    faq = next((item for item in schemas if isinstance(item, dict) and item.get('@type') == 'FAQPage'), None)
+    if details:
+        if not faq:
+            errors.append(f'{route} FAQ is missing FAQPage schema')
+        else:
+            entities = faq.get('mainEntity', [])
+            if len(entities) != len(details):
+                errors.append(f'{route} FAQPage entity count differs from visible FAQ')
+            else:
+                for entity, detail in zip(entities, details):
+                    q = detail.xpath('./summary')
+                    a = detail.xpath('./p')
+                    if not q or ' '.join(entity.get('name', '').split()) != ' '.join(q[0].text_content().split()):
+                        errors.append(f'{route} FAQPage question differs from visible FAQ')
+                    if not a or ' '.join(entity.get('acceptedAnswer', {}).get('text', '').split()) != ' '.join(a[0].text_content().split()):
+                        errors.append(f'{route} FAQPage answer differs from visible FAQ')
+    elif faq:
+        errors.append(f'{route} FAQPage schema has no visible FAQ')
+    for section in doc.xpath('//main//section[contains(@class,"guide-section")]'):
+        if not section.get('id') or not section.xpath('./h2'):
+            errors.append(f'{route} guide section needs an id and h2')
+    for image in doc.xpath('//main//img[not(@alt)]'):
+        errors.append(f'{route} has an image without alt')
+    for image in doc.xpath('//main//img[not(@width) or not(@height)]'):
+        errors.append(f'{route} has an image without width/height')
+
+
 def check():
     known_ids = {}
     references = []
@@ -198,6 +250,7 @@ def check():
         guide = any(section in route for section in (*GUIDE_DIRECTORIES, '/resources/', '/general-bots/llm/'))
         if guide:
             check_guide(doc, route, errors)
+        check_long_guide(doc, route, errors)
         for element in ('//title', '//main', '//h1', '//meta[@name="description"]'):
             if len(doc.xpath(element)) != 1:
                 errors.append(f'{route} requires one {element}')
