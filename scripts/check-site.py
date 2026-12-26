@@ -21,6 +21,7 @@ def check():
     alternates = {}
     inline_links = {}
     localized_attributes = {}
+    guide_photos = {}
     indexed = set()
     errors = []
     for catalog in (ROOT / 'lang').rglob('*.json'):
@@ -108,6 +109,11 @@ def check():
                     if not node.get(attribute, '').strip():
                         errors.append(f'{route} has an empty {attribute} ({key})')
                     localized_attributes.setdefault(doc.get('lang'), []).append((route, key, attribute, node.get(attribute)))
+                    # Some blog covers share the app guide's translated photo description.
+                    if attribute == 'alt' and re.fullmatch(r'apppages\.\w+\.photo_alt', key):
+                        src = node.get('src')
+                        if guide_photos.setdefault(key, src) != src:
+                            errors.append(f'{route} uses {key} for a different photo ({src})')
             for node in doc.xpath('//*[@data-i18n-html]'):
                 key = node.get('data-i18n-html')
                 inline_links[route, key] = sorted(node.xpath('.//a/@href'))
@@ -118,7 +124,7 @@ def check():
                 errors.append(f'{route} title lacks a page name before the brand')
             targets = {a.get('hreflang'): a.get('href') for a in pairs}
             alternates[route] = targets
-            if len(targets) != 10 or targets.get(doc.get('lang')) != canonical[0]:
+            if len(targets) != 10 or [targets.get(doc.get('lang'))] != canonical:
                 errors.append(f'{route} has incomplete language alternatives')
         for fig in doc.xpath('//figure[contains(@class,"workflow-figure")]'):
             if not fig.xpath('figcaption[normalize-space()]') or len(fig.xpath('ol/li[span[normalize-space()]]')) != 3:

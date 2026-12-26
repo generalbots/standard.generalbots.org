@@ -35,13 +35,9 @@
   var groups = Array.prototype.slice.call(document.querySelectorAll("[data-cap-group]"));
   var total = items.length;
 
-  function text(key, fallback) {
-    if (typeof window.gbT === "function") return window.gbT(key, fallback);
-    if (window.i18n && typeof window.i18n.t === "function") {
-      var value = window.i18n.t(key);
-      return value === key ? fallback : value;
-    }
-    return fallback;
+  function searchable(value) {
+    // Fold Latin accents without discarding voicing marks in Japanese.
+    return value.toLowerCase().normalize("NFD").replace(/([a-z])\p{M}+/gu, "$1");
   }
 
   function updateCount(shown) {
@@ -55,16 +51,18 @@
   }
 
   function filter() {
-    var query = String(input.value || "").trim().toLowerCase();
+    var query = searchable(input.value.trim());
     var shown = 0;
-    items.forEach(function (item) {
-      var visible = !query || String(item.textContent || "").toLowerCase().indexOf(query) !== -1;
-      item.hidden = !visible;
-      if (visible) shown += 1;
-    });
     groups.forEach(function (group) {
-      var visible = group.querySelector("[data-capability]:not([hidden])");
-      group.hidden = !visible;
+      var matchGroup = searchable(group.querySelector("h3").textContent).includes(query);
+      var matching = 0;
+      group.querySelectorAll("[data-capability]").forEach(function (item) {
+        item.hidden = !matchGroup && !searchable(item.textContent).includes(query);
+        if (!item.hidden) matching += 1;
+      });
+      group.hidden = matching === 0;
+      group.querySelector(".app-count").textContent = matching;
+      shown += matching;
     });
     if (empty) empty.hidden = shown !== 0;
     updateCount(shown);
@@ -78,11 +76,8 @@
       input.focus();
     });
   }
-  updateCount(total);
-  document.addEventListener("gb-i18n-ready", function () {
-    var visible = items.filter(function (item) { return !item.hidden; }).length;
-    updateCount(visible);
-  });
+  filter();
+  document.addEventListener("gb-i18n-ready", filter);
   document.documentElement.classList.add("app-page-js");
 
   var links = Array.prototype.slice.call(document.querySelectorAll(".app-toc a[href^='#']"));

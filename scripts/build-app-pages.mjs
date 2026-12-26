@@ -12,6 +12,7 @@ function assetVersion(file) {
   return createHash('sha256').update(fs.readFileSync(path.join(ROOT, file))).digest('hex').slice(0, 12);
 }
 const appStyleVersion = assetVersion('css/app-page.css');
+const appScriptVersion = assetVersion('js/app-page.js');
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-pages.json'), 'utf8'));
 const CATALOG = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-catalog.json'), 'utf8'));
 const guideCopy = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-guide-copy.json'), 'utf8'));
@@ -508,7 +509,7 @@ ${groupOrder.map((g) => {
 <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
 <script defer src="/lite/vendor/htmx.min.js"></script>
 <script defer src="/js/site.min.js?v=11"></script>
-<script defer src="/js/app-page.js?v=3"></script>${scriptPath ? `\n<script defer src="/${scriptPath}?v=${assetVersion(scriptPath)}"></script>` : ''}
+<script defer src="/js/app-page.js?v=${appScriptVersion}"></script>${scriptPath ? `\n<script defer src="/${scriptPath}?v=${assetVersion(scriptPath)}"></script>` : ''}
 </body>
 </html>
 `;

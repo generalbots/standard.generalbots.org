@@ -88,13 +88,14 @@ export function appExample(id, labels, guideText) {
   </div>
 </section>`;
   }
-  if (['billing', 'approvals', 'mail'].includes(id)) {
+  if (['billing', 'approvals', 'mail', 'automations'].includes(id)) {
     const scenarios = {
+      automations: ['load', 'check', 'send'],
       billing: ['preview', 'new', 'linked'],
       approvals: ['same', 'changed', 'unavailable'],
       mail: ['reply', 'all', 'forward']
     }[id];
-    const graphic = id === 'mail' ? 'mail-routes' : 'review-cases';
+    const graphic = { mail: 'mail-routes', automations: 'delivery-run' }[id] || 'review-cases';
     return `
 <section class="app-sample app-review" aria-labelledby="sample-title">
   <h3 id="sample-title">${t('title')}</h3>

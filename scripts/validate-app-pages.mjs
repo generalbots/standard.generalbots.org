@@ -113,6 +113,14 @@ for (const lang of LANGS) {
     error('products', `${lang} price list labels differ between the heading and capability`);
   }
   if (!catalog['apppages.products.chat_prompt']?.includes('SKU')) error('products', `${lang} lost SKU in the catalog prompt`);
+  for (const step of ['load', 'check']) {
+    if (!catalog[`apppages.automations.sample_${step}_result`]?.includes('D-104')) {
+      error('automations', `${lang} missing shipment D-104 in ${step}`);
+    }
+  }
+  for (const [id, term] of [['database', 'SQL'], ['database', 'CSV'], ['plugins', 'JSON']]) {
+    if (!catalog['standard.catalog_extra_' + id]?.includes(term)) error(id, `${lang} missing ${term}`);
+  }
   if (!catalog['apppages.crm.hero_lead']?.includes('XRM')) error('crm', `${lang} missing XRM launcher name in the guide introduction`);
   for (const [sample, feature] of [['reply', 'reply'], ['all', 'reply-all'], ['forward', 'forward']]) {
     if (catalog['apppages.mail.sample_' + sample] !== catalog['apppages.mail.feature_' + feature]) {

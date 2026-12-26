@@ -147,6 +147,7 @@ async function check() {
 
       for (const [guide, cases] of [
         ['mail', ['reply', 'all', 'forward']],
+        ['automations', ['load', 'check', 'send']],
         ['billing', ['preview', 'new', 'linked']],
         ['approvals', ['same', 'changed', 'unavailable']]
       ]) {
@@ -179,6 +180,17 @@ async function check() {
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       }
     }
+    await page.goto(origin + '/intl/pt/integrations/');
+    const capability = page.locator('#capabilitySearch');
+    const jobs = page.locator('[aria-labelledby="cap-jobs"]');
+    await capability.fill('execucao');
+    assert.equal(await jobs.locator('[data-capability]:visible').count(), 1);
+    assert.equal(await jobs.locator('.app-count').textContent(), '1');
+    await capability.fill('status das tarefas');
+    assert.equal(await jobs.locator('[data-capability]:visible').count(), 6);
+    assert.equal(await page.locator('#capabilityCount').textContent(), '6 de 11 recursos');
+    await page.locator('#capabilityClear').click();
+    assert.equal(await page.locator('[data-capability]:visible').count(), 11);
     await page.goto(origin + '/intl/pt/apps/');
     const search = page.locator('[data-directory] input[type=search]');
     for (const [term, id] of [['atas', 'meet'], ['bancos', 'integrations'], ['relógio de ponto', 'timeclock'], ['clock-widget', 'clock']]) {

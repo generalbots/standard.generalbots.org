@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-i18n="apppages.automations.meta_title">Scheduled workflows with Automations | General Bots Standard</title>
-<meta name="description" content="Set a recurring goal for an agent and inspect the runs produced by its schedule." data-i18n="apppages.automations.meta_description">
+<meta name="description" content="Schedule an agent to prepare recurring reports. Check which steps ran and whether the report reached its destination." data-i18n="apppages.automations.meta_description">
 <link rel="canonical" href="https://standard.generalbots.org/automations/">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" data-i18n="apppages.automations.meta_title" content="Scheduled workflows with Automations | General Bots Standard">
-<meta property="og:description" data-i18n="apppages.automations.meta_description" content="Set a recurring goal for an agent and inspect the runs produced by its schedule.">
+<meta property="og:description" data-i18n="apppages.automations.meta_description" content="Schedule an agent to prepare recurring reports. Check which steps ran and whether the report reached its destination.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/automations.webp">
+<meta property="og:image" content="https://standard.generalbots.org/img/standard/delivery-review.webp">
 <meta property="og:url" content="https://standard.generalbots.org/automations/">
 <meta name="robots" content="index, follow">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.min.css?v=11">
 <link rel="stylesheet" href="/css/design-system.css?v=11">
-<link rel="stylesheet" href="/css/app-page.css?v=ee42954efab4">
+<link rel="stylesheet" href="/css/app-page.css?v=b21a3324ceec">
 <link rel="stylesheet" href="/css/workflow-figure.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
 
@@ -31,7 +31,7 @@
 
 
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Automations","description":"Set a recurring goal for an agent and inspect the runs produced by its schedule.","url":"https://standard.generalbots.org/automations/","isPartOf":{"@type":"WebSite","name":"General Bots","url":"https://standard.generalbots.org"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Automations","description":"Schedule an agent to prepare recurring reports. Check which steps ran and whether the report reached its destination.","url":"https://standard.generalbots.org/automations/","isPartOf":{"@type":"WebSite","name":"General Bots","url":"https://standard.generalbots.org"}}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/automations/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/automations/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/automations/">
@@ -62,15 +62,15 @@
 
 </div>
 <h1 data-i18n="apps.automations.hero_title">Scheduled workflows with Automations</h1>
-<p class="app-hero-lead" data-i18n="apppages.automations.hero_lead">Set a recurring goal for an agent and inspect the runs produced by its schedule.</p>
+<p class="app-hero-lead" data-i18n="apppages.automations.hero_lead">Schedule an agent to prepare recurring reports. Check which steps ran and whether the report reached its destination.</p>
 <div class="app-actions">
 <a class="app-btn app-btn--primary" href="/downloads/"><svg class="gb-download-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="/img/standard/download.svg#download"></use></svg><span data-i18n="standard.download_cta">Download Standard</span></a>
 <a class="app-btn" href="https://github.com/generalbots/generalbots/blob/e87d36f148997c3df27d23b67df9e92eeb73553c/botbook/src/07-user-interface/apps/automations.md" hreflang="en" target="_blank" rel="noopener noreferrer"><span data-i18n="app_page.cta_guide">Read the guide</span><svg class="app-external-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
 <a class="app-btn" href="https://features.generalbots.org/apps/automations.html" data-i18n="app_page.cta_compare">Compare capabilities</a>
 </div>
 </div>
-<img class="app-editorial-photo" src="/img/standard/apps/automations.webp" alt="Rail planners review scheduled operations at a control desk." data-i18n-attr="alt:apppages.automations.photo_alt" width="1400" height="933"
-     srcset="/img/standard/thumbs/automations.webp 448w, /img/standard/apps/automations.webp 1400w"
+<img class="app-editorial-photo" src="/img/standard/delivery-review.webp" alt="A logistics manager shows a colleague a flagged shipment on the screen." data-i18n-attr="alt:apppages.automations.photo_alt" width="1152" height="768"
+     srcset="/img/standard/thumbs/delivery-review.webp 448w, /img/standard/delivery-review.webp 1152w"
      sizes="(max-width: 900px) calc(100vw - 40px), (max-width: 1220px) 44vw, 530px" fetchpriority="high" decoding="async">
 </div>
 </header>
@@ -88,27 +88,54 @@
 </nav>
 <section class="app-section" id="overview">
 <div class="container">
-<div class="app-section-head"><div><h2 id="overview-title" data-i18n="apppages.automations.example_title">Review a recurring report</h2></div></div>
+<div class="app-section-head"><div><h2 id="overview-title" data-i18n="apppages.automations.example_title">Review the weekly delivery report</h2></div></div>
 <div class="app-overview">
-<div class="app-prose"><p data-i18n="apppages.automations.example">An operations team wants a weekly list of overdue deliveries. Give the agent access to the relevant records, run the goal once and compare its output with the source data before enabling the schedule.</p>
+<div class="app-prose"><p data-i18n="apppages.automations.example">Every Monday, the team checks for late deliveries. This week the report never arrived. Open the run history to see where the work stopped.</p>
 <figure class="workflow-figure"><figcaption data-i18n="standard.figure_automations_caption">Anatomy of a scheduled run</figcaption><ol role="list"><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#clock"></use></svg><span data-i18n="standard.figure_automations_0">Set the goal and schedule</span></li><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#play"></use></svg><span data-i18n="standard.figure_automations_1">Run the configured agent</span></li><li><svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><use href="/img/standard/workflows.svg#ledger"></use></svg><span data-i18n="standard.figure_automations_2">Inspect the run history</span></li></ol></figure></div>
 <aside class="app-audience"><h3 data-i18n="apppages.automations.audience_title">Who it is for</h3><ul><li data-i18n="apppages.automations.audience_0">Operations teams</li><li data-i18n="apppages.automations.audience_1">AI builders</li><li data-i18n="apppages.automations.audience_2">IT and security owners</li></ul></aside>
 </div>
+<section class="app-sample app-review" aria-labelledby="sample-title">
+  <h3 id="sample-title"><span data-i18n="apppages.automations.sample_title">Why didn’t the report arrive?</span></h3>
+  <p><span data-i18n="apppages.automations.sample_note">Open each step in this example. The preview runs locally and sends nothing.</span></p>
+  <div class="app-inventory">
+    <details open>
+      <summary>
+        <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" focusable="false"><use href="/img/standard/delivery-run.svg#load"></use></svg>
+        <span class="app-bin"><b><span data-i18n="apppages.automations.sample_load">Read shipments</span></b><strong><span data-i18n="apppages.automations.sample_load_value">Completed</span></strong></span>
+      </summary>
+      <p><span data-i18n="apppages.automations.sample_load_result">The agent read 12 shipment records, including D-104.</span></p>
+    </details>
+    <details>
+      <summary>
+        <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" focusable="false"><use href="/img/standard/delivery-run.svg#check"></use></svg>
+        <span class="app-bin"><b><span data-i18n="apppages.automations.sample_check">Check due dates</span></b><strong><span data-i18n="apppages.automations.sample_check_value">Failed</span></strong></span>
+      </summary>
+      <p><span data-i18n="apppages.automations.sample_check_result">D-104 has no due date. The agent cannot tell whether this shipment is late.</span></p>
+    </details>
+    <details>
+      <summary>
+        <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" focusable="false"><use href="/img/standard/delivery-run.svg#send"></use></svg>
+        <span class="app-bin"><b><span data-i18n="apppages.automations.sample_send">Send report</span></b><strong><span data-i18n="apppages.automations.sample_send_value">Skipped</span></strong></span>
+      </summary>
+      <p><span data-i18n="apppages.automations.sample_send_result">Correct the date in the source. Before running the workflow again, check which actions would repeat.</span></p>
+    </details>
+  </div>
+</section>
 </div>
 </section>
 <section class="app-section app-section--alt" id="interface" aria-labelledby="interface-title">
 <div class="container app-ui-grid">
 <div><h2 id="interface-title" data-i18n="app_page.interface">Interface guide</h2>
-<ol class="app-ui-hints"><li><b aria-hidden="true">1</b><div><strong><span data-i18n="apppages.automations.control_0">Goal</span></strong><p><span data-i18n="apppages.automations.control_hint_0">Describe the result the agent should produce each time.</span></p></div></li><li><b aria-hidden="true">2</b><div><strong><span data-i18n="apppages.automations.control_1">Timezone</span></strong><p><span data-i18n="apppages.automations.control_hint_1">Set the schedule against the working day of the team receiving the result.</span></p></div></li></ol></div>
+<ol class="app-ui-hints"><li><b aria-hidden="true">1</b><div><strong><span data-i18n="apppages.automations.control_0">Goal</span></strong><p><span data-i18n="apppages.automations.control_hint_0">Specify which shipments to check and what to do if a delivery date is missing.</span></p></div></li><li><b aria-hidden="true">2</b><div><strong><span data-i18n="apppages.automations.control_1">Timezone</span></strong><p><span data-i18n="apppages.automations.control_hint_1">For a team in São Paulo, choose its time zone and schedule the report for Monday at 9 am.</span></p></div></li></ol></div>
 <figure class="app-ui-plate"><svg viewBox="0 0 320 180" role="img" aria-labelledby="ui-caption"><use href="/img/standard/app-interfaces.svg#automations"></use></svg>
 <figcaption id="ui-caption"><span>Automations</span><span data-i18n="standard.ui_diagram">Interface diagram</span></figcaption></figure>
 </div></section>
 <section class="app-section" id="with-chat" aria-labelledby="chat-guide-title"><div class="container app-chat-grid">
-<div><h2 id="chat-guide-title" data-i18n="app_page.with_chat">Work with Chat</h2><p class="app-chat-result"><span data-i18n="apppages.automations.chat_result">With automation tools enabled, Chat can create a scheduled task. Check its goal, timezone and first run in Automations.</span></p>
+<div><h2 id="chat-guide-title" data-i18n="app_page.with_chat">Work with Chat</h2><p class="app-chat-result"><span data-i18n="apppages.automations.chat_result">Check the time zone and destination in Automations. Inspect a failed run to see which steps were skipped. You can ask Chat to explain the failure.</span></p>
 <div class="app-chat-links"><a href="/technical/#agent-workspace" data-i18n="standard.agent_explained">How the agent workspace works</a><a href="https://github.com/generalbots/generalbots/blob/e87d36f148997c3df27d23b67df9e92eeb73553c/botserver/src/core/bot/api_catalog/execute_command.rs" data-i18n="standard.source">Source code</a></div></div>
 <figure class="app-prompt">
   <figcaption data-i18n="standard.example_request">Example request</figcaption>
-  <blockquote><span data-i18n="apppages.automations.chat_prompt">Create a weekly task to summarize delivery exceptions from the records I provide.</span></blockquote>
+  <blockquote><span data-i18n="apppages.automations.chat_prompt">Every Monday at 9 am São Paulo time, check the delivery records for late shipments. If a due date is missing, stop before sending the report.</span></blockquote>
   <div class="app-copy-row" hidden>
     <button type="button" class="app-btn" data-copy-prompt>
       <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -131,14 +158,14 @@
 </div>
 <p class="app-empty-filter" id="capabilityEmpty" hidden data-i18n="app_page.no_matches">No capability matches this filter.</p>
 <div class="app-capability-groups">
-<section class="app-cap-group" data-cap-group aria-labelledby="cap-schedule"><header><h3 id="cap-schedule" data-i18n="apppages.automations.group_schedule">Create and schedule</h3><span class="app-count">2</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.automations.feature_scheduled-runs">Scheduled runs</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.automations.feature_natural-language-setup">Natural-language setup</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-runs"><header><h3 id="cap-runs" data-i18n="apppages.automations.group_runs">Inspect runs</h3><span class="app-count">1</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.automations.feature_run-dashboard">Run dashboard</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-delivery"><header><h3 id="cap-delivery" data-i18n="apppages.automations.group_delivery">Deliver results</h3><span class="app-count">1</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.automations.feature_delivery-channels">Delivery channels</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article></div></section>
+<section class="app-cap-group" data-cap-group aria-labelledby="cap-schedule"><header><h3 id="cap-schedule" data-i18n="apppages.automations.group_schedule">Create and schedule</h3><span class="app-count">2</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.automations.feature_scheduled-runs">Scheduled runs</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.automations.feature_natural-language-setup">Scheduling in plain language</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-runs"><header><h3 id="cap-runs" data-i18n="apppages.automations.group_runs">Review runs</h3><span class="app-count">1</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.automations.feature_run-dashboard">Run history and results</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article></div></section><section class="app-cap-group" data-cap-group aria-labelledby="cap-delivery"><header><h3 id="cap-delivery" data-i18n="apppages.automations.group_delivery">Report delivery</h3><span class="app-count">1</span></header><div class="app-cap-list" role="list"><article class="app-cap" role="listitem" data-capability><h4><span data-i18n="apppages.automations.feature_delivery-channels">Delivery channels</span><span class="app-state" data-i18n="app_page.state_shipped">Available</span></h4></article></div></section>
 </div>
 </div>
 </section>
 <section class="app-section" id="settings">
 <div class="container">
 <div class="app-section-head"><div><h2 id="settings-title" data-i18n="apppages.automations.settings_title">Before you start</h2></div></div>
-<div class="app-prose"><p data-i18n="apppages.automations.setup">Enable Preview mode and configure the model, data tools and schedule for the agent.</p></div>
+<div class="app-prose"><p data-i18n="apppages.automations.setup">Enable Preview. Configure the agent’s model and give it access to the shipment records and the delivery channel.</p></div>
 </div>
 </section>
 <section class="app-section app-section--alt" id="compare">
@@ -173,6 +200,6 @@
 <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
 <script defer src="/lite/vendor/htmx.min.js"></script>
 <script defer src="/js/site.min.js?v=11"></script>
-<script defer src="/js/app-page.js?v=3"></script>
+<script defer src="/js/app-page.js?v=a5d52a48acd9"></script>
 </body>
 </html>
