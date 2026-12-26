@@ -6,6 +6,7 @@
 import json
 import re
 from collections import Counter
+from hashlib import sha256
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 
@@ -48,6 +49,26 @@ def check_demo(doc, route, errors):
     if (draft.scheme != 'mailto' or draft.path != 'info@pragmatismo.com.br'
             or parse_qs(draft.query, keep_blank_values=True) != expected):
         errors.append(f'{route} demo draft differs from the localized brief')
+
+
+def check_resource(doc, route, errors):
+    if len(doc.xpath('//link[@data-static-locale]')) != 10:
+        errors.append(f'{route} needs static language editions')
+    for photo in doc.xpath('//main//img[@class="st-case-photo"]'):
+        if (doc.xpath('//meta[@property="og:image"]/@content') != ['https://' + HOST + photo.get('src', '')]
+                or doc.xpath('//meta[@property="og:image:alt"]/@content') != [photo.get('alt')]):
+            errors.append(f'{route} cover differs from its social image or alt text')
+    if not doc.xpath('//*[@data-guide]'):
+        return
+    version = sha256((ROOT / 'js/workshop.js').read_bytes()).hexdigest()[:12]
+    if doc.xpath('//script[starts-with(@src,"/js/workshop.js")]/@src') != ['/js/workshop.js?v=' + version]:
+        errors.append(f'{route} has a stale workshop script, rebuild the learning guides')
+    if (doc.xpath('//*[@data-guide]//*[@data-count]')
+            or len(doc.xpath('//svg[@class="seat-map"]/use')) != 12
+            or len(doc.xpath('//svg[@class="seat-map"]/use[contains(@href,"#booked")]')) != 8
+            or doc.xpath('//input[@name="seats" and @checked]/@value') != ['8']
+            or not doc.xpath('//*[@role="status"]//strong[normalize-space()]')):
+        errors.append(f'{route} has an inconsistent initial workshop example')
 
 
 def check():
@@ -116,6 +137,8 @@ def check():
             continue
         if route.endswith('/downloads/'):
             check_downloads(doc, route, errors)
+        if '/resources/' in route:
+            check_resource(doc, route, errors)
         for element in ('//title', '//main', '//h1', '//meta[@name="description"]'):
             if len(doc.xpath(element)) != 1:
                 errors.append(f'{route} requires one {element}')
@@ -127,9 +150,9 @@ def check():
             except (ValueError, TypeError):
                 errors.append(f'{route} has invalid JSON-LD')
                 continue
-            editorial = route.endswith(('/downloads/', '/hosting/', '/technical/', '/resources/', '/contact/'))
+            editorial = route.endswith(('/downloads/', '/hosting/', '/technical/', '/contact/')) or '/resources/' in route
             if isinstance(schema, dict) and (schema.get('@type') == 'Blog' or
-                    (editorial and schema.get('@type') in ('WebPage', 'ContactPage', 'CollectionPage'))):
+                    (editorial and schema.get('@type') in ('WebPage', 'ContactPage', 'CollectionPage', 'TechArticle'))):
                 if schema.get('name') != doc.findtext('.//title'):
                     errors.append(f'{route} structured name differs from the localized page title')
                 if editorial and (schema.get('inLanguage') != doc.get('lang')
@@ -170,7 +193,7 @@ def check():
             if route.endswith('/contact/'):
                 check_demo(doc, route, errors)
             if route.endswith('/resources/'):
-                if 'BASIC' not in doc.xpath('string(//*[@data-i18n="resources.basic_programming"])'):
+                if 'BASIC' not in doc.xpath('string(//*[@data-i18n="guide.basic.label"])'):
                     errors.append(f'{route} must preserve the BASIC language name')
                 if len(doc.xpath('//*[@id="example"]//li[.//use and .//strong[normalize-space()]]')) != 3:
                     errors.append(f'{route} has an incomplete order review example')

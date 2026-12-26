@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-cn" data-theme="system" data-page-language="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="guide.science.meta">Sheets 数据分析：计算座位预订率 | General Bots Standard</title>
+  <meta name="description" content="计算两个容量不同的小组中已预订座位占总座位的比例。将结果写入报告前，先核对合计数。" data-i18n="guide.science.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/resources/already-using/data-science/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Sheets 数据分析：计算座位预订率 | General Bots Standard" data-i18n="guide.science.meta">
+  <meta property="og:description" content="计算两个容量不同的小组中已预订座位占总座位的比例。将结果写入报告前，先核对合计数。" data-i18n="guide.science.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/resources/already-using/data-science/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/guide-analysis.webp">
+  <meta property="og:image:alt" content="一名身穿紫色衬衫的分析师正在大屏幕上指出图表的变化趋势。" data-i18n="guide.science.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/resources/already-using/data-science/", "headline": "用 Sheets 计算预订率", "name": "Sheets 数据分析：计算座位预订率 | General Bots Standard", "inLanguage": "zh-cn", "description": "计算两个容量不同的小组中已预订座位占总座位的比例。将结果写入报告前，先核对合计数。", "image": "https://standard.generalbots.org/img/standard/guide-analysis.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/resources/already-using/data-science/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/resources/already-using/data-science/">
+</head>
+<body class="standard-page workshop">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/zh-cn/">General Bots Standard</a>
+      <a href="/intl/zh-cn/resources/" data-i18n="gb.nav.resources">资源</a>
+      <a href="/intl/zh-cn/apps/" data-i18n="nav.apps">应用程序</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/zh-cn/resources/" data-i18n="guide.series">实践指南</a>
+          <h1 id="guide-title" data-i18n="guide.science.title">用 Sheets 计算预订率</h1>
+          <p data-i18n="guide.science.intro">计算两个容量不同的小组中已预订座位占总座位的比例。将结果写入报告前，先核对合计数。</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">试用示例</span> <span aria-hidden="true">↓</span></a>
+            <a class="st-button st-button-outline" href="https://features.generalbots.org/apps/sheet.html"><span data-i18n="guide.science.source">Sheets 功能</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/guide-analysis.webp" srcset="/img/standard/thumbs/guide-analysis.webp 448w, /img/standard/guide-analysis.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="一名身穿紫色衬衫的分析师正在大屏幕上指出图表的变化趋势。" data-i18n-attr="alt:guide.science.alt">
+      </div>
+    </section>
+        <section id="exercise" class="st-container" aria-labelledby="question" data-guide="science">
+      <div class="st-section-head">
+        <h2 id="question" data-i18n="guide.science.question">总共有多少比例的座位已被预订？</h2>
+        <p data-i18n="guide.science.action">A 组有 12 个座位，B 组的 4 个座位已全部预订。更改 A 组的预约人数，观察总预订率的变化。</p>
+      </div>
+      <div class="workbench">
+        <div class="seat-panel">
+          <fieldset hidden>
+            <legend data-i18n="guide.booked">A 组预约人数</legend>
+            <div class="counts"><label><input type="radio" name="seats" value="8" checked><span>8</span></label><label><input type="radio" name="seats" value="11"><span>11</span></label><label><input type="radio" name="seats" value="12"><span>12</span></label></div>
+          </fieldset>
+          <svg class="seat-map" viewbox="0 0 296 96" aria-hidden="true"><use x="0" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="50" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="100" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="150" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="200" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="250" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="0" y="50" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="50" y="50" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="100" y="50" width="46" height="46" href="/img/standard/workshop.svg#free"></use><use x="150" y="50" width="46" height="46" href="/img/standard/workshop.svg#free"></use><use x="200" y="50" width="46" height="46" href="/img/standard/workshop.svg#free"></use><use x="250" y="50" width="46" height="46" href="/img/standard/workshop.svg#free"></use></svg>
+          <div role="status" aria-atomic="true">
+            <div><span data-i18n="guide.booked">A 组预约人数</span> <b data-workshop-booked>8</b></div>
+            <div><span data-i18n="guide.free">剩余座位</span> <b data-left>4</b></div>
+            <div class="result"><span data-i18n="guide.science.rate">总预订率</span> <strong><span data-rate>75%</span></strong></div>
+          </div>
+          <small data-i18n="guide.lab">此示例使用模拟数据，在浏览器中运行。</small>
+        </div>
+        <div class="lesson">
+          <section aria-labelledby="step-1">
+          <h3 id="step-1" data-i18n="guide.science.step1">创建表格</h3>
+          <p data-i18n="guide.science.explain1">在 Sheets（预览版）的第 1 行输入表头，在第 2 行和第 3 行输入两组数据。在空白单元格中输入此公式，将结果格式设为百分比。</p>
+          <table aria-labelledby="step-1">
+              <thead><tr><th data-i18n="guide.science.group">组别</th><th data-i18n="guide.science.bookings">预约人数</th><th data-i18n="guide.science.capacity">座位数</th></tr></thead>
+              <tbody><tr><th scope="row">A</th><td data-workshop-booked>8</td><td>12</td></tr>
+                <tr><th scope="row">B</th><td>4</td><td>4</td></tr></tbody>
+            </table>
+            <pre><code>=SUM(B2:B3)/SUM(C2:C3)</code></pre>
+        </section>
+          <section aria-labelledby="step-2">
+          <h3 id="step-2" data-i18n="guide.science.step2">核对分母</h3>
+          <p data-i18n="guide.science.explain2">如果 A 组有 8 人预约，总共 16 个座位中就有 12 个已被预订，预订率为 75%。直接计算两组预订率的平均值会让人数较少的小组占比过高。</p>
+        </section>
+          <div class="st-source-links">
+            <a class="st-link" href="https://features.generalbots.org/apps/sheet.html"><span data-i18n="guide.science.source">Sheets 功能</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/zh-cn/contact/"><span data-i18n="nav.contact">联系我们</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="guide.series">实践指南</h2>
+        <a class="st-link" href="/intl/zh-cn/resources/considering/onboard-support/"><span data-i18n="guide.first.label">入门</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/resources/community/basic-course/"><span data-i18n="guide.basic.label">BASIC 课程</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/resources/"><span data-i18n="guide.all">全部资源</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">相关阅读</h2>
+        <a class="st-link" href="/intl/zh-cn/blog/digital-twins/"><span data-i18n="standard.article_digital_twins_title">根据实际操作测试流程模型</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/blog/illusion-of-intelligence/"><span data-i18n="standard.article_illusion_of_intelligence_title">验证 AI 生成的答案</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/blog/what-is-llm/"><span data-i18n="standard.article_what_is_llm_title">语言模型如何使用上下文</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+  <script defer src="/js/workshop.js?v=097f279f1ab3"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="system" data-page-language="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="guide.science.meta">Sheets で学ぶデータ分析と予約率 | General Bots Standard</title>
+  <meta name="description" content="定員の異なる 2 つのグループについて、全席に占める予約済みの席の割合を求めます。レポートに載せる前に合計を確認しましょう。" data-i18n="guide.science.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ja/resources/already-using/data-science/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Sheets で学ぶデータ分析と予約率 | General Bots Standard" data-i18n="guide.science.meta">
+  <meta property="og:description" content="定員の異なる 2 つのグループについて、全席に占める予約済みの席の割合を求めます。レポートに載せる前に合計を確認しましょう。" data-i18n="guide.science.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ja/resources/already-using/data-science/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/guide-analysis.webp">
+  <meta property="og:image:alt" content="紫のシャツを着た分析担当者が大きな画面でグラフの傾向を指し示している様子。" data-i18n="guide.science.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/resources/already-using/data-science/", "headline": "Sheets で予約率を計算する", "name": "Sheets で学ぶデータ分析と予約率 | General Bots Standard", "inLanguage": "ja", "description": "定員の異なる 2 つのグループについて、全席に占める予約済みの席の割合を求めます。レポートに載せる前に合計を確認しましょう。", "image": "https://standard.generalbots.org/img/standard/guide-analysis.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/resources/already-using/data-science/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/resources/already-using/data-science/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/resources/already-using/data-science/">
+</head>
+<body class="standard-page workshop">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/ja/">General Bots Standard</a>
+      <a href="/intl/ja/resources/" data-i18n="gb.nav.resources">資料・ガイド</a>
+      <a href="/intl/ja/apps/" data-i18n="nav.apps">アプリ</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/ja/resources/" data-i18n="guide.series">実践ガイド</a>
+          <h1 id="guide-title" data-i18n="guide.science.title">Sheets で予約率を計算する</h1>
+          <p data-i18n="guide.science.intro">定員の異なる 2 つのグループについて、全席に占める予約済みの席の割合を求めます。レポートに載せる前に合計を確認しましょう。</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">例を試す</span> <span aria-hidden="true">↓</span></a>
+            <a class="st-button st-button-outline" href="https://features.generalbots.org/apps/sheet.html"><span data-i18n="guide.science.source">Sheets の機能</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/guide-analysis.webp" srcset="/img/standard/thumbs/guide-analysis.webp 448w, /img/standard/guide-analysis.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="紫のシャツを着た分析担当者が大きな画面でグラフの傾向を指し示している様子。" data-i18n-attr="alt:guide.science.alt">
+      </div>
+    </section>
+        <section id="exercise" class="st-container" aria-labelledby="question" data-guide="science">
+      <div class="st-section-head">
+        <h2 id="question" data-i18n="guide.science.question">全体の何パーセントが予約済みですか？</h2>
+        <p data-i18n="guide.science.action">グループ A の定員は 12 人です。グループ B は 4 席すべてが予約済みです。A の予約数を変えて、全体の予約率を確認しましょう。</p>
+      </div>
+      <div class="workbench">
+        <div class="seat-panel">
+          <fieldset hidden>
+            <legend data-i18n="guide.booked">グループ A の予約数</legend>
+            <div class="counts"><label><input type="radio" name="seats" value="8" checked><span>8</span></label><label><input type="radio" name="seats" value="11"><span>11</span></label><label><input type="radio" name="seats" value="12"><span>12</span></label></div>
+          </fieldset>
+          <svg class="seat-map" viewbox="0 0 296 96" aria-hidden="true"><use x="0" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="50" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="100" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="150" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="200" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="250" y="0" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="0" y="50" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="50" y="50" width="46" height="46" href="/img/standard/workshop.svg#booked"></use><use x="100" y="50" width="46" height="46" href="/img/standard/workshop.svg#free"></use><use x="150" y="50" width="46" height="46" href="/img/standard/workshop.svg#free"></use><use x="200" y="50" width="46" height="46" href="/img/standard/workshop.svg#free"></use><use x="250" y="50" width="46" height="46" href="/img/standard/workshop.svg#free"></use></svg>
+          <div role="status" aria-atomic="true">
+            <div><span data-i18n="guide.booked">グループ A の予約数</span> <b data-workshop-booked>8</b></div>
+            <div><span data-i18n="guide.free">残りの席数</span> <b data-left>4</b></div>
+            <div class="result"><span data-i18n="guide.science.rate">全体の予約率</span> <strong><span data-rate>75%</span></strong></div>
+          </div>
+          <small data-i18n="guide.lab">この例はサンプルデータを使い、ブラウザー内で動作します。</small>
+        </div>
+        <div class="lesson">
+          <section aria-labelledby="step-1">
+          <h3 id="step-1" data-i18n="guide.science.step1">表を作成する</h3>
+          <p data-i18n="guide.science.explain1">Sheets（プレビュー）の 1 行目に見出し、2 行目と 3 行目に各グループの値を入力します。空いているセルにこの数式を入力し、表示形式をパーセントにします。</p>
+          <table aria-labelledby="step-1">
+              <thead><tr><th data-i18n="guide.science.group">グループ</th><th data-i18n="guide.science.bookings">予約数</th><th data-i18n="guide.science.capacity">定員</th></tr></thead>
+              <tbody><tr><th scope="row">A</th><td data-workshop-booked>8</td><td>12</td></tr>
+                <tr><th scope="row">B</th><td>4</td><td>4</td></tr></tbody>
+            </table>
+            <pre><code>=SUM(B2:B3)/SUM(C2:C3)</code></pre>
+        </section>
+          <section aria-labelledby="step-2">
+          <h3 id="step-2" data-i18n="guide.science.step2">分母を確認する</h3>
+          <p data-i18n="guide.science.explain2">A の予約が 8 席なら、全 16 席のうち 12 席が予約済みで、予約率は 75% です。2 つの予約率を単純に平均すると、小さいグループの影響が大きくなりすぎます。</p>
+        </section>
+          <div class="st-source-links">
+            <a class="st-link" href="https://features.generalbots.org/apps/sheet.html"><span data-i18n="guide.science.source">Sheets の機能</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/ja/contact/"><span data-i18n="nav.contact">お問い合わせ</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="guide.series">実践ガイド</h2>
+        <a class="st-link" href="/intl/ja/resources/considering/onboard-support/"><span data-i18n="guide.first.label">はじめに</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/resources/community/basic-course/"><span data-i18n="guide.basic.label">BASIC 講座</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/resources/"><span data-i18n="guide.all">資料一覧</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">関連書籍</h2>
+        <a class="st-link" href="/intl/ja/blog/digital-twins/"><span data-i18n="standard.article_digital_twins_title">実際の操作に対してプロセス モデルをテストする</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/blog/illusion-of-intelligence/"><span data-i18n="standard.article_illusion_of_intelligence_title">AIが生成した回答を検証する</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/blog/what-is-llm/"><span data-i18n="standard.article_what_is_llm_title">言語モデルがコンテキストを使用する方法</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+  <script defer src="/js/workshop.js?v=097f279f1ab3"></script>
+</body>
+</html>

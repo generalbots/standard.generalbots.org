@@ -112,9 +112,6 @@ def render(original, route, lang, strings, routes):
         parts = urlsplit(node.get('href'))
         if parts.path in routes and not parts.netloc:
             node.set('href', urlunsplit(('', '', localized(parts.path, lang), parts.query, parts.fragment)))
-        elif parts.path.startswith('/resources/') and not parts.netloc and not parts.query:
-            # Older resource guides still switch language in the browser.
-            node.set('href', urlunsplit(('', '', parts.path, 'lang=' + lang, parts.fragment)))
     for node in doc.xpath('//a[@data-demo-draft]'):
         node.set('href', demo_link(strings))
     for node in doc.xpath('//script[@type="application/ld+json"]'):
@@ -133,12 +130,12 @@ def render(original, route, lang, strings, routes):
             if route == '/downloads/' and kind == 'SoftwareApplication':
                 schema['softwareRequirements'] = ' '.join(strings['downloads.' + k] for k in (
                     'req_os_d', 'req_win_d', 'ios_tile_desc', 'android_tile_desc'))
-            if kind in ('BlogPosting', 'WebPage', 'Blog', 'CollectionPage', 'ContactPage'):
+            if kind in ('BlogPosting', 'WebPage', 'Blog', 'CollectionPage', 'ContactPage', 'TechArticle'):
                 schema['inLanguage'] = lang
                 if 'headline' in schema:
                     schema['headline'] = title
                 # App guides use the product name. Editorial pages use the localized title.
-                if kind in ('Blog', 'CollectionPage', 'ContactPage') or (kind == 'WebPage' and route in (
+                if kind in ('Blog', 'CollectionPage', 'ContactPage', 'TechArticle') or (kind == 'WebPage' and route in (
                         '/downloads/', '/hosting/', '/technical/')):
                     schema['name'] = doc.findtext('.//title')
                 if kind == 'CollectionPage' and route == '/apps/':
