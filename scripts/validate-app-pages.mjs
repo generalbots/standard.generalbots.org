@@ -99,6 +99,8 @@ const channelNames = [
 ];
 const crateNames = keys.filter(key => /^integrations\.bot[a-z0-9]+$/.test(key) && key === 'integrations.' + en[key]);
 const technicalNames = [...channelNames, ...crateNames];
+const assistantKeys = keys.filter(key => key.startsWith('assistants.'));
+const assistantTerms = /Alexa Skills Kit|Alexa|ChatGPT|OpenAI|OAuth|Vault|IntentRequest|Copilot Studio|SharePoint|TX-8[12]|120|240/g;
 const pageKeys = Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-page-keys.json'), 'utf8')).keys);
 for (const [id, { caption, stages }] of Object.entries(figures)) {
   const prefix = 'standard.figure_' + id.replaceAll('-', '_');
@@ -117,6 +119,14 @@ for (const lang of LANGS) {
   if (blank.length) error('catalog', `${lang} has ${blank.length} blank translations (${blank.slice(0, 3).join(', ')})`);
   for (const key of technicalNames) {
     if (catalog[key] !== en[key]) error('catalog', `${lang} changed the technical name in ${key}`);
+  }
+  for (const key of assistantKeys) {
+    for (const term of en[key].match(assistantTerms) || []) {
+      if (!catalog[key]?.includes(term)) error('catalog', `${lang} lost ${term} in ${key}`);
+    }
+    if (lang !== 'en' && en[key].length > 40 && catalog[key] === en[key]) {
+      error('catalog', `${lang} still English in ${key}`);
+    }
   }
   if (extra.length) error('catalog', `${lang} has ${extra.length} extra keys`);
   if (catalog['apppages.products.feature_price-lists']?.toLowerCase() !== catalog['apppages.products.group_pricing']?.toLowerCase()) {

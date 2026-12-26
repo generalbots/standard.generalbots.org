@@ -1,137 +1,127 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="system">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-i18n="integrations.finance.meta_title">Financial services | General Bots</title>
-<meta name="description" content="Plan how to handle account questions and route sensitive requests to a human reviewer." data-i18n="integrations.finance.meta_description">
-    <meta property="og:locale" content="en_US" data-i18n="common.og_locale">
-<meta property="og:title" content="Financial services | General Bots" data-i18n="integrations.finance.meta_title">
-    <meta property="og:description" content="Plan how to handle account questions and route sensitive requests to a human reviewer." data-i18n="integrations.finance.meta_description">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://generalbots.org/integrations/finance/">
-    <meta property="og:image" content="https://generalbots.org/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="General Bots — Multi-Agent AI Platform &amp; Agentic Orchestration | Open Source">
-    <meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://generalbots.org/integrations/finance/">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/svg+xml" href="/logo.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/site.min.css?v=11">
-<link rel="stylesheet" href="/css/design-system.css?v=12">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
-
-    <link rel="alternate" hreflang="x-default" href="https://generalbots.org/integrations/finance/" />
-    <link rel="alternate" hreflang="pt" href="https://generalbots.org/pt/integrations/finance/" />
-    <link rel="alternate" hreflang="es" href="https://generalbots.org/es/integrations/finance/" />
-    <link rel="alternate" hreflang="fr" href="https://generalbots.org/fr/integrations/finance/" />
-    <link rel="alternate" hreflang="de" href="https://generalbots.org/de/integrations/finance/" />
-    <link rel="alternate" hreflang="ja" href="https://generalbots.org/ja/integrations/finance/" />
-    <link rel="alternate" hreflang="zh-cn" href="https://generalbots.org/zh-cn/integrations/finance/" />
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Financial services",
-  "description": "Plan how to handle account questions and route sensitive requests to a human reviewer.",
-  "url": "https://generalbots.org/integrations/finance/",
-  "isPartOf": {"@type": "WebSite", "name": "General Bots", "url": "https://generalbots.org"}
-}
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="assistants.finance.meta">Reconciling bank transactions | General Bots Standard</title>
+  <meta name="description" content="See how General Bots handles an unchanged transaction that appears in two bank imports. Compare the identifiers before adding up the deposits." data-i18n="assistants.finance.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/integrations/finance/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Reconciling bank transactions | General Bots Standard" data-i18n="assistants.finance.meta">
+  <meta property="og:description" content="See how General Bots handles an unchanged transaction that appears in two bank imports. Compare the identifiers before adding up the deposits." data-i18n="assistants.finance.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/integrations/finance/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/guide-bank.webp">
+  <meta property="og:image:alt" content="A textile workshop manager points out a transaction to a colleague on a laptop." data-i18n="assistants.finance.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/integrations/finance/", "headline": "Reconciling bank transactions", "name": "Reconciling bank transactions | General Bots Standard", "inLanguage": "en", "description": "See how General Bots handles an unchanged transaction that appears in two bank imports. Compare the identifiers before adding up the deposits.", "image": "https://standard.generalbots.org/img/standard/guide-bank.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/finance/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/finance/">
 </head>
-<body>
-<a href="#main-content" class="sr-only skip-link" data-i18n="common.skip_to_content">Skip to content</a>
-
-<div hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<main id="main-content" role="main" style="padding-top:4rem">
-<section class="page-section bg-gray-50 vitral-bg">
-<div class="container text-center">
-<div class="reveal">
-<div class="badge mb-4" style="margin-left:auto;margin-right:auto;width:fit-content" data-i18n="integrations.finance.finance_vertical">Finance Vertical</div>
-<h1 class="text-4xl font-bold tracking-tighter mb-4" style="font-size:clamp(2rem,5vw,3rem)" data-i18n="integrations.finance.ai_in_financial_services">AI in Financial Services.</h1>
-<p class="text-lg text-muted max-w-2xl mx-auto leading-relaxed mb-8" data-i18n="integrations.finance.authoritative_ai_orchestration_for_secure_transaction_querie">Authoritative AI orchestration for secure transaction queries, account management, and automated regulatory compliance.</p>
-</div>
-</div>
-</section>
-
-<section class="page-section-lg reveal">
-<div class="container">
-<div class="grid-3">
-<div class="glass-card p-8">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:.5rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewBox="0 0 400 225" fill="none">
-    <defs><pattern id="gridFin1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,0,0,0.03)" stroke-width="1"/></pattern></defs>
-    <rect width="400" height="225" fill="url(#gridFin1)"/>
-    <rect x="150" y="80" width="100" height="65" rx="4" stroke="#111" stroke-width="2" />
-    <path d="M170 100 H230 M170 115 H210" stroke="#059669" stroke-width="2" />
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-2" data-i18n="integrations.finance.transaction_queries">Transaction Queries</h3>
-<p class="text-sm text-muted" data-i18n="integrations.finance.didactic_natural_language_interfaces_for_real_time_balance_i">Didactic natural language interfaces for real-time balance inquiries and payment history analysis.</p>
-</div>
-<div class="glass-card p-8">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:.5rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewBox="0 0 400 225" fill="none">
-    <defs><pattern id="gridFin2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,0,0,0.03)" stroke-width="1"/></pattern></defs>
-    <rect width="400" height="225" fill="url(#gridFin2)"/>
-    <circle cx="200" cy="112" r="40" stroke="#111" stroke-width="2" />
-    <path d="M180 112 H220 M200 92 V132" stroke="#059669" stroke-width="2" />
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-2" data-i18n="integrations.finance.account_management">Account Management</h3>
-<p class="text-sm text-muted" data-i18n="integrations.finance.secure_profile_updates_and_service_request_handling_via_auth">Secure profile updates and service request handling via authenticated AI agent channels.</p>
-</div>
-<div class="glass-card p-8">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:.5rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewBox="0 0 400 225" fill="none">
-    <defs><pattern id="gridFin3" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,0,0,0.03)" stroke-width="1"/></pattern></defs>
-    <rect width="400" height="225" fill="url(#gridFin3)"/>
-    <path d="M150 112 L200 62 L250 112 L200 162 Z" stroke="#111" stroke-width="2" />
-    <circle cx="200" cy="112" r="10" fill="#059669" />
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-2" data-i18n="integrations.finance.compliance_monitoring">Compliance Monitoring</h3>
-<p class="text-sm text-muted" data-i18n="integrations.finance.automated_audit_trails_and_regulatory_reporting_logic_integr">Automated audit trails and regulatory reporting logic integrated directly into the orchestration core.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="related-posts">
-<div class="container">
-  <h2 class="section-title" data-i18n="common.related_reading">Related Reading</h2>
-  <p class="section-desc" data-i18n="common.from_the_blog">From the General Bots blog</p>
-  <div class="related-posts-grid">
-<a href="/blog/beyond-chatbots/" data-edition-link="/blog/beyond-chatbots/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.beyond_chatbots">Apr 15, 2025</time>
-  <h3 data-i18n="standard.article_beyond_chatbots_title">Connecting a conversation to a business system</h3>
-  <p data-i18n="standard.article_beyond_chatbots_subtitle">An enterprise assistant becomes operational when it can hand a request to an authorized tool and report the outcome accurately.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/cost-effective-bot-orchestration/" data-edition-link="/blog/cost-effective-bot-orchestration/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.cost_effective_bot_orchestration">Apr 20, 2025</time>
-  <h3 data-i18n="standard.article_cost_effective_bot_orchestration_title">Estimating the cost of AI orchestration</h3>
-  <p data-i18n="standard.article_cost_effective_bot_orchestration_subtitle">Model choice is one part of the bill. Request volume, routing decisions, retries and document retrieval also affect cost per completed task.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/digital-twins/" data-edition-link="/blog/digital-twins/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.digital_twins">May 13, 2025</time>
-  <h3 data-i18n="standard.article_digital_twins_title">Testing a process model against real operations</h3>
-  <p data-i18n="standard.article_digital_twins_subtitle">A digital twin links a model to observations from the system it represents. The update interval and the decision it supports determine how accurate it needs to be.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/">General Bots Standard</a>
+      <a href="/resources/" data-i18n="gb.nav.resources">Resources</a>
+      <a href="/apps/" data-i18n="nav.apps">Apps</a>
+    </nav>
   </div>
-</div>
-</section>
-
-<!-- related-posts -->
-</main>
-<div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<script defer src="/lite/vendor/htmx.min.js"></script>
-<script defer src="/js/site.min.js?v=12"></script>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/resources/" data-i18n="guide.series">Practical guides</a>
+          <h1 id="guide-title" data-i18n="assistants.finance.title">Reconciling bank transactions</h1>
+          <p data-i18n="assistants.finance.intro">See how General Bots handles an unchanged transaction that appears in two bank imports. Compare the identifiers before adding up the deposits.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Explore the example</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botbanking/src/feed_core.rs"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/guide-bank.webp"
+             srcset="/img/standard/thumbs/guide-bank.webp 448w, /img/standard/guide-bank.webp 944w"
+             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+             width="944" height="531" fetchpriority="high" decoding="async"
+             alt="A textile workshop manager points out a transaction to a colleague on a laptop." data-i18n-attr="alt:assistants.finance.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">How it works</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewBox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#bank"></use>
+            </svg>
+            <span data-i18n="assistants.finance.step1">Use one authorized account, provider and currency for all three imports.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#match"></use>
+            </svg>
+            <span data-i18n="assistants.finance.step2">Compare the bank’s transaction IDs. The second import repeats the first unchanged.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#ledger"></use>
+            </svg>
+            <span data-i18n="assistants.finance.step3">Reconcile the two distinct deposits with the statement.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridFin1">
+          <h2 id="question" data-i18n="assistants.finance.question">How much was deposited in total?</h2>
+          <table id="gridFin2">
+            <caption data-i18n="assistants.finance.caption">Three sample imports for the same account</caption>
+            <thead><tr><th scope="col" data-i18n="assistants.finance.run">Import</th><th scope="col" data-i18n="assistants.finance.transaction">Bank ID</th><th scope="col" data-i18n="assistants.finance.amount">Amount</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>TX-81</td><td>120</td></tr>
+              <tr><th scope="row">2</th><td>TX-81</td><td>120</td></tr>
+              <tr><th scope="row">3</th><td>TX-82</td><td>120</td></tr>
+            </tbody>
+          </table>
+          <details id="gridFin3">
+            <summary><span data-i18n="features.check">Check your answer</span></summary>
+            <p data-i18n="assistants.finance.answer">The total is 240. General Bots skips the identical repeat of TX-81. TX-82 adds another 120 because it has a different ID. Check any discrepancy against the bank statement.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="guide.series">Practical guides</h2>
+        <a class="st-link" href="/features/talk-to-data/"><span data-i18n="features.talk-to-data.title">Count orders with a question</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/enterprise/"><span data-i18n="enterprise.series">Enterprise integrations</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/virtual-assistants/"><span data-i18n="assistants.series">Virtual assistants</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/resources/"><span data-i18n="guide.all">All resources</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Related Reading</h2>
+        <a class="st-link" href="/blog/beyond-chatbots/"><span data-i18n="standard.article_beyond_chatbots_title">Connecting a conversation to a business system</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/blog/cost-effective-bot-orchestration/"><span data-i18n="standard.article_cost_effective_bot_orchestration_title">Estimating the cost of AI orchestration</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/blog/digital-twins/"><span data-i18n="standard.article_digital_twins_title">Testing a process model against real operations</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
 </body>
 </html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="system" data-page-language="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="assistants.chat-gpt.meta">Подписка ChatGPT и оплата API | General Bots Standard</title>
+  <meta name="description" content="В настольной версии General Bots можно подключить подписку ChatGPT через OAuth. Прежде чем оценивать расходы, проверьте, как приложение отправляет запросы." data-i18n="assistants.chat-gpt.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ru/integrations/virtual-assistants/chat-gpt/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Подписка ChatGPT и оплата API | General Bots Standard" data-i18n="assistants.chat-gpt.meta">
+  <meta property="og:description" content="В настольной версии General Bots можно подключить подписку ChatGPT через OAuth. Прежде чем оценивать расходы, проверьте, как приложение отправляет запросы." data-i18n="assistants.chat-gpt.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ru/integrations/virtual-assistants/chat-gpt/">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/guide-api.webp">
+  <meta property="og:image:alt" content="Разработчик в очках с фиолетовой оправой изучает код и ответ на мониторе." data-i18n="assistants.chat-gpt.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/integrations/virtual-assistants/chat-gpt/", "headline": "Подписка ChatGPT и оплата API", "name": "Подписка ChatGPT и оплата API | General Bots Standard", "inLanguage": "ru", "description": "В настольной версии General Bots можно подключить подписку ChatGPT через OAuth. Прежде чем оценивать расходы, проверьте, как приложение отправляет запросы.", "image": "https://standard.generalbots.org/img/standard/guide-api.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/virtual-assistants/chat-gpt/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Меню" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/ru/">General Bots Standard</a>
+      <a href="/intl/ru/resources/" data-i18n="gb.nav.resources">Материалы</a>
+      <a href="/intl/ru/apps/" data-i18n="nav.apps">Приложения</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/ru/integrations/virtual-assistants/" data-i18n="assistants.series">Виртуальные ассистенты</a>
+          <h1 id="guide-title" data-i18n="assistants.chat-gpt.title">Подписка ChatGPT и оплата API</h1>
+          <p data-i18n="assistants.chat-gpt.intro">В настольной версии General Bots можно подключить подписку ChatGPT через OAuth. Прежде чем оценивать расходы, проверьте, как приложение отправляет запросы.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Посмотреть пример</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/ai_accounts_chatgpt/mod.rs"><span data-i18n="features.reference">Техническая справка</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/guide-api.webp" srcset="/img/standard/thumbs/guide-api.webp 448w, /img/standard/guide-api.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Разработчик в очках с фиолетовой оправой изучает код и ответ на мониторе." data-i18n-attr="alt:assistants.chat-gpt.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">Принцип работы</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#account"></use>
+            </svg>
+            <span data-i18n="assistants.chat-gpt.step1">Определите, какая учётная запись и какая модель используются.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#authorize"></use>
+            </svg>
+            <span data-i18n="assistants.chat-gpt.step2">Разрешите доступ в браузере. General Bots хранит токены в Vault.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#usage"></use>
+            </svg>
+            <span data-i18n="assistants.chat-gpt.step3">Проверьте расход по API в проекте, которому принадлежит ключ.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridGPT">
+          <h2 id="question" data-i18n="assistants.chat-gpt.question">Кто оплачивает запрос?</h2>
+          <figure class="channel-sample">
+            <figcaption data-i18n="assistants.chat-gpt.caption">Вопрос разработчика</figcaption>
+            <blockquote data-i18n="assistants.chat-gpt.message">Я подключил подписку ChatGPT. Входят ли в неё запросы, которые я отправляю с ключом API OpenAI?</blockquote>
+          </figure>
+          <details>
+            <summary><span data-i18n="features.check">Проверить ответ</span></summary>
+            <p data-i18n="assistants.chat-gpt.answer">Нет. Запросы с ключом API оплачиваются отдельно от подписки ChatGPT. Проверьте расходы и лимиты проекта. Никогда не вставляйте ключ в чат.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/ru/hosting/"><span data-i18n="standard.partner_cta">Изучите варианты хостинга</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="assistants.series">Виртуальные ассистенты</h2>
+        <a class="st-link" href="/intl/ru/integrations/virtual-assistants/alexa/"><span data-i18n="assistants.alexa.title">Голосовые запросы к Alexa</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/integrations/virtual-assistants/microsoft-copilot/"><span data-i18n="assistants.microsoft-copilot.title">Доступ к SharePoint в Copilot Studio</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/chat/"><span data-i18n="nav.apps.chat">Чат</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/general-bots/llm/"><span data-i18n="general-bots.llm.title">Как выбрать языковую модель</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/resources/"><span data-i18n="guide.all">Все материалы</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Связанное чтение</h2>
+        <a class="st-link" href="/intl/ru/blog/carl-vs-wilson/"><span data-i18n="standard.article_carl_vs_wilson_title">Выбор того, кто управляет вашим рабочим пространством ИИ</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/blog/llm-myths-2025/"><span data-i18n="standard.article_llm_myths_2025_title">Вопросы о модели корпоративного языка</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/blog/the-economic-impact-of-us-tariffs-on-ai/"><span data-i18n="standard.article_the_economic_impact_of_us_tariffs_on_ai_title">Моделирование тарифных рисков в бюджете инфраструктуры ИИ</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

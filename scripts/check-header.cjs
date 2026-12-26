@@ -119,6 +119,13 @@ async function check() {
       await page.locator('.gb-language-menu button[data-lang="ja"]').click();
       await page.waitForURL('**/intl/ja/integrations/team-work/whatsapp-facebook-workplace/?ref=old#gridWP');
       assert.equal(await page.locator('#gridWP figure').count(), 2);
+      await page.goto(new URL('/integrations/finance/?ref=bank#gridFin2', origin).href);
+      await page.locator('.gb-language-control summary').click();
+      await page.locator('.gb-language-menu button[data-lang="pt"]').click();
+      await page.waitForURL('**/intl/pt/integrations/finance/?ref=bank#gridFin2');
+      assert.equal(await page.locator('#gridFin2 tbody tr').count(), 3);
+      await page.locator('#gridFin3 summary').press('Enter');
+      assert.match(await page.locator('#gridFin3 p:visible').innerText(), /240/);
       // Runtime translations must not expose English links while the translated cards are visible.
       await page.addInitScript(() => {
         localStorage.setItem('gb_translations_es_v5', JSON.stringify({ 'gb.nav.menu': 'Menú' }));
@@ -127,10 +134,10 @@ async function check() {
           window.firstRelatedTitle = document.title;
         }, { once: true });
       });
-      await page.goto(new URL('/integrations/finance/?lang=es', origin).href, { waitUntil: 'domcontentloaded' });
+      await page.goto(new URL('/general-bots/open-source/?lang=es', origin).href, { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => window.gbT && document.documentElement.lang === 'es');
       assert.match(await page.evaluate(() => window.firstRelatedLink), /^\/intl\/es\/blog\//);
-      assert.equal(await page.title(), 'Servicios financieros | General Bots');
+      assert.equal(await page.title(), 'Código abierto y licencias | General Bots');
       assert.equal(await page.evaluate(() => window.firstRelatedTitle), await page.title());
       assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'), await page.title());
       assert.equal(await page.locator('meta[property="og:locale"]').getAttribute('content'), 'es_ES');

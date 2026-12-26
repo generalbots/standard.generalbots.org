@@ -7,7 +7,7 @@ from guide_layout import ROOT, TEXT, app_cover, cover, label, layout, link, writ
 
 EXAMPLE = '/js/workshop.js'
 VERSION = sha256((ROOT / EXAMPLE[1:]).read_bytes()).hexdigest()[:12]
-BOOK = 'https://github.com/generalbots/generalbots/blob/main/botbook/src/'
+BOOK = 'https://github.com/generalbots/botbook/blob/main/src/'
 GUIDES = {
     'first': ('considering/onboard-support', 'launch', BOOK + '01-getting-started/installation.md',
               ['basic-for-everyone', 'basic-llm-tools', 'general-bots-ai-templates']),
@@ -45,7 +45,7 @@ REFERENCES = {
     'knowledge': ('/use-cases/knowledge-assistant/', 'standard.case_knowledge_assistant_title'),
     'technical': ('/technical/', 'standard.docs'),
     'hosting': ('/hosting/', 'standard.partner_cta'),
-    'manual': ('https://github.com/generalbots/generalbots/tree/main/botbook/src', 'resources.core_documentation'),
+    'manual': ('https://github.com/generalbots/botbook/tree/main/src', 'resources.core_documentation'),
     'issues': ('https://github.com/generalbots/generalbots/issues', 'standard.issue_tracker'),
     'cases': ('/use-cases/', 'standard.nav_workflows'),
 }

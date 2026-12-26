@@ -14,7 +14,9 @@ from lxml import etree, html
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = 'standard.generalbots.org'
-GUIDE_DIRECTORIES = ('/features/', '/integrations/channels/', '/integrations/enterprise/', '/integrations/team-work/')
+GUIDE_DIRECTORIES = ('/features/', '/integrations/channels/', '/integrations/enterprise/',
+                     '/integrations/team-work/', '/integrations/virtual-assistants/')
+STANDALONE_GUIDES = ('/general-bots/llm/', '/integrations/finance/')
 
 
 def check_downloads(doc, route, errors):
@@ -74,14 +76,20 @@ def check_guide(doc, route, errors):
         expected = sorted(route + path.parent.name + '/' for path in (ROOT / directory.strip('/')).glob('*/index.html'))
         if sorted(doc.xpath('//main//a[@class="topic"]/@href')) != expected:
             errors.append(f'{route} directory is incomplete or links to another edition')
-    elif directory or route.endswith('/general-bots/llm/'):
+    elif directory or route.endswith(STANDALONE_GUIDES):
         if directory == '/features/':
             sample = 'code[normalize-space()]'
+        elif route.endswith('/integrations/finance/'):
+            sample = ('table[caption[@data-i18n and normalize-space()] and count(thead/tr/th[@scope="col" '
+                      'and @data-i18n]) = 3 and count(tbody/tr/th[@scope="row"]) = 3]')
+            rows = doc.xpath('//*[@id="example"]//tbody/tr')
+            if [row.xpath('td/text()') for row in rows] != [['TX-81', '120'], ['TX-81', '120'], ['TX-82', '120']]:
+                errors.append(f'{route} transactions differ from the reconciliation example')
         elif directory == '/integrations/enterprise/':
             sample = ('table[caption[@data-i18n and normalize-space()] and count(thead/tr/th[@scope="col" '
                       'and @data-i18n]) = 2 and count(tbody/tr[th[@scope="row" and normalize-space()] '
                       'and td[normalize-space()]]) = 2]')
-        elif directory in ('/integrations/channels/', '/integrations/team-work/'):
+        elif directory in ('/integrations/channels/', '/integrations/team-work/', '/integrations/virtual-assistants/'):
             sample = 'figure[figcaption[@data-i18n and normalize-space()] and blockquote[@data-i18n and normalize-space()]]'
             if directory == '/integrations/team-work/':
                 lesson = '//*[@id="example"]//div[@class="lesson"]'
@@ -153,6 +161,8 @@ def check():
             for attr in ('href', 'src', 'hx-get'):
                 if not tag.get(attr) or (tag.tag == 'link' and tag.get('rel') in ('canonical','alternate')):
                     continue
+                if re.match(r'https://github\.com/generalbots/generalbots/(?:blob|tree)/main/botbook/', tag.get(attr)):
+                    errors.append(f'{route} refers to BotBook in the old repository')
                 references.append((file, tag.get(attr)))
             if tag.get('srcset', '').startswith('/'):
                 for candidate in tag.get('srcset').split(','):
@@ -185,7 +195,7 @@ def check():
                     errors.append(f'{route} requires matching translation keys for {field} and og:{field}')
         if route.endswith('/downloads/'):
             check_downloads(doc, route, errors)
-        guide = any(section in route for section in (*GUIDE_DIRECTORIES, '/resources/', '/general-bots/llm/'))
+        guide = any(section in route for section in (*GUIDE_DIRECTORIES, *STANDALONE_GUIDES, '/resources/'))
         if guide:
             check_guide(doc, route, errors)
         for element in ('//title', '//main', '//h1', '//meta[@name="description"]'):

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="system" data-page-language="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="assistants.chat-gpt.meta">ChatGPT 요금제와 API 요금 청구 | General Bots Standard</title>
+  <meta name="description" content="데스크톱용 General Bots에서는 OAuth로 ChatGPT 요금제를 연결할 수 있습니다. 비용을 추산하기 전에 앱이 요청을 보내는 방식을 확인하세요." data-i18n="assistants.chat-gpt.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ko/integrations/virtual-assistants/chat-gpt/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ChatGPT 요금제와 API 요금 청구 | General Bots Standard" data-i18n="assistants.chat-gpt.meta">
+  <meta property="og:description" content="데스크톱용 General Bots에서는 OAuth로 ChatGPT 요금제를 연결할 수 있습니다. 비용을 추산하기 전에 앱이 요청을 보내는 방식을 확인하세요." data-i18n="assistants.chat-gpt.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ko/integrations/virtual-assistants/chat-gpt/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/guide-api.webp">
+  <meta property="og:image:alt" content="보라색 안경을 쓴 개발자가 모니터에서 코드와 응답을 검토합니다." data-i18n="assistants.chat-gpt.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/integrations/virtual-assistants/chat-gpt/", "headline": "ChatGPT 요금제와 API 요금 청구", "name": "ChatGPT 요금제와 API 요금 청구 | General Bots Standard", "inLanguage": "ko", "description": "데스크톱용 General Bots에서는 OAuth로 ChatGPT 요금제를 연결할 수 있습니다. 비용을 추산하기 전에 앱이 요청을 보내는 방식을 확인하세요.", "image": "https://standard.generalbots.org/img/standard/guide-api.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/virtual-assistants/chat-gpt/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/ko/">General Bots Standard</a>
+      <a href="/intl/ko/resources/" data-i18n="gb.nav.resources">자료실</a>
+      <a href="/intl/ko/apps/" data-i18n="nav.apps">앱</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/ko/integrations/virtual-assistants/" data-i18n="assistants.series">가상 비서</a>
+          <h1 id="guide-title" data-i18n="assistants.chat-gpt.title">ChatGPT 요금제와 API 요금 청구</h1>
+          <p data-i18n="assistants.chat-gpt.intro">데스크톱용 General Bots에서는 OAuth로 ChatGPT 요금제를 연결할 수 있습니다. 비용을 추산하기 전에 앱이 요청을 보내는 방식을 확인하세요.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">예시 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/ai_accounts_chatgpt/mod.rs"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/guide-api.webp" srcset="/img/standard/thumbs/guide-api.webp 448w, /img/standard/guide-api.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="보라색 안경을 쓴 개발자가 모니터에서 코드와 응답을 검토합니다." data-i18n-attr="alt:assistants.chat-gpt.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">작동 방식</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#account"></use>
+            </svg>
+            <span data-i18n="assistants.chat-gpt.step1">사용 중인 계정과 모델을 확인합니다.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#authorize"></use>
+            </svg>
+            <span data-i18n="assistants.chat-gpt.step2">브라우저에서 액세스를 승인합니다. General Bots는 토큰을 Vault에 저장합니다.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#usage"></use>
+            </svg>
+            <span data-i18n="assistants.chat-gpt.step3">키가 속한 프로젝트에서 API 사용량을 확인합니다.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridGPT">
+          <h2 id="question" data-i18n="assistants.chat-gpt.question">어느 계정에 요금이 청구되나요?</h2>
+          <figure class="channel-sample">
+            <figcaption data-i18n="assistants.chat-gpt.caption">개발자의 질문</figcaption>
+            <blockquote data-i18n="assistants.chat-gpt.message">ChatGPT 요금제를 연결했어요. 제 OpenAI API 키로 보내는 요청도 요금제에 포함되나요?</blockquote>
+          </figure>
+          <details>
+            <summary><span data-i18n="features.check">정답 확인</span></summary>
+            <p data-i18n="assistants.chat-gpt.answer">아니요. API 키로 보낸 요청은 ChatGPT 요금제와 별도로 청구됩니다. 프로젝트 사용량과 지출 한도를 확인하세요. 채팅에 키를 붙여 넣지 마세요.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="assistants.series">가상 비서</h2>
+        <a class="st-link" href="/intl/ko/integrations/virtual-assistants/alexa/"><span data-i18n="assistants.alexa.title">Alexa로 영업시간 묻기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/virtual-assistants/microsoft-copilot/"><span data-i18n="assistants.microsoft-copilot.title">Copilot Studio의 SharePoint 접근 권한</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/chat/"><span data-i18n="nav.apps.chat">채팅</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/general-bots/llm/"><span data-i18n="general-bots.llm.title">언어 모델 선택하기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/resources/"><span data-i18n="guide.all">전체 자료</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">관련 독서</h2>
+        <a class="st-link" href="/intl/ko/blog/carl-vs-wilson/"><span data-i18n="standard.article_carl_vs_wilson_title">AI 작업공간을 운영하는 사람 선택</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/blog/llm-myths-2025/"><span data-i18n="standard.article_llm_myths_2025_title">엔터프라이즈 언어 모델에 대해 묻는 질문</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/blog/the-economic-impact-of-us-tariffs-on-ai/"><span data-i18n="standard.article_the_economic_impact_of_us_tariffs_on_ai_title">AI 인프라 예산의 관세 노출 모델링</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

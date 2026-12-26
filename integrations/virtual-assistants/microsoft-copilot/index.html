@@ -1,180 +1,123 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="system">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-i18n="integrations.virtual-assistants.microsoft-copilot.meta_title">Microsoft Copilot and knowledge sources | General Bots</title>
-<meta name="description" content="Review which sources a Copilot extension needs and who can access them." data-i18n="integrations.virtual-assistants.microsoft-copilot.meta_description">
-    <meta property="og:locale" content="en_US" data-i18n="common.og_locale">
-<meta property="og:title" content="Microsoft Copilot and knowledge sources | General Bots" data-i18n="integrations.virtual-assistants.microsoft-copilot.meta_title">
-    <meta property="og:description" content="Review which sources a Copilot extension needs and who can access them." data-i18n="integrations.virtual-assistants.microsoft-copilot.meta_description">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://generalbots.org/integrations/virtual-assistants/microsoft-copilot/">
-    <meta property="og:image" content="https://generalbots.org/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="General Bots — Multi-Agent AI Platform &amp; Agentic Orchestration | Open Source">
-    <meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://generalbots.org/integrations/virtual-assistants/microsoft-copilot/">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/svg+xml" href="/logo.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/site.min.css?v=11">
-<link rel="stylesheet" href="/css/design-system.css?v=12">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
-
-    <link rel="alternate" hreflang="x-default" href="https://generalbots.org/integrations/virtual-assistants/microsoft-copilot/" />
-    <link rel="alternate" hreflang="pt" href="https://generalbots.org/pt/integrations/virtual-assistants/microsoft-copilot/" />
-    <link rel="alternate" hreflang="es" href="https://generalbots.org/es/integrations/virtual-assistants/microsoft-copilot/" />
-    <link rel="alternate" hreflang="fr" href="https://generalbots.org/fr/integrations/virtual-assistants/microsoft-copilot/" />
-    <link rel="alternate" hreflang="de" href="https://generalbots.org/de/integrations/virtual-assistants/microsoft-copilot/" />
-    <link rel="alternate" hreflang="ja" href="https://generalbots.org/ja/integrations/virtual-assistants/microsoft-copilot/" />
-    <link rel="alternate" hreflang="zh-cn" href="https://generalbots.org/zh-cn/integrations/virtual-assistants/microsoft-copilot/" />
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Microsoft Copilot and knowledge sources",
-  "description": "Review which sources a Copilot extension needs and who can access them.",
-  "url": "https://generalbots.org/integrations/virtual-assistants/microsoft-copilot/",
-  "isPartOf": {"@type": "WebSite", "name": "General Bots", "url": "https://generalbots.org"}
-}
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="assistants.microsoft-copilot.meta">SharePoint access in Copilot Studio | General Bots Standard</title>
+  <meta name="description" content="Plan a permission test for a Microsoft Copilot Studio agent. This example requires a separate agent with SharePoint as a knowledge source." data-i18n="assistants.microsoft-copilot.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/integrations/virtual-assistants/microsoft-copilot/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SharePoint access in Copilot Studio | General Bots Standard" data-i18n="assistants.microsoft-copilot.meta">
+  <meta property="og:description" content="Plan a permission test for a Microsoft Copilot Studio agent. This example requires a separate agent with SharePoint as a knowledge source." data-i18n="assistants.microsoft-copilot.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/integrations/virtual-assistants/microsoft-copilot/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/guide-access.webp">
+  <meta property="og:image:alt" content="Two colleagues discuss access settings while looking over a tablet." data-i18n="assistants.microsoft-copilot.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/integrations/virtual-assistants/microsoft-copilot/", "headline": "SharePoint access in Copilot Studio", "name": "SharePoint access in Copilot Studio | General Bots Standard", "inLanguage": "en", "description": "Plan a permission test for a Microsoft Copilot Studio agent. This example requires a separate agent with SharePoint as a knowledge source.", "image": "https://standard.generalbots.org/img/standard/guide-access.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/virtual-assistants/microsoft-copilot/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/virtual-assistants/microsoft-copilot/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/virtual-assistants/microsoft-copilot/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/virtual-assistants/microsoft-copilot/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/virtual-assistants/microsoft-copilot/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/virtual-assistants/microsoft-copilot/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/virtual-assistants/microsoft-copilot/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/virtual-assistants/microsoft-copilot/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/virtual-assistants/microsoft-copilot/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/virtual-assistants/microsoft-copilot/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/virtual-assistants/microsoft-copilot/">
 </head>
-<body>
-<a href="#main-content" class="sr-only skip-link" data-i18n="common.skip_to_content">Skip to content</a>
-
-<div hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<main id="main-content" role="main" style="padding-top:4rem">
-<section class="page-section-lg vitral-bg">
-<div class="container">
-<div class="grid-2 items-center">
-<div class="reveal">
-<div class="badge mb-4" data-i18n="integrations.virtual-assistants.microsoft-copilot.plugin_infrastructure">Plugin Infrastructure</div>
-<h1 class="text-5xl font-bold tracking-tighter mb-6" style="line-height:1.1" data-i18n="integrations.virtual-assistants.microsoft-copilot.hero">Microsoft Copilot and knowledge sources</h1>
-<p class="text-xl text-muted leading-relaxed mb-8" data-i18n="integrations.virtual-assistants.microsoft-copilot.hero_sub">Review which sources a Copilot extension needs and who can access them.</p>
-<div class="flex flex-wrap items-center gap-4">
-<a href="/contact/" class="btn btn-primary btn-lg" data-i18n="integrations.virtual-assistants.microsoft-copilot.install_extension">Install Extension</a>
-<a href="/contact/" class="btn btn-outline btn-lg" data-i18n="integrations.virtual-assistants.microsoft-copilot.app_manifest">App manifest</a>
-</div>
-</div>
-<div class="reveal">
-<div style="aspect-ratio:1/1;background:var(--bg-tertiary);border:1px solid var(--border-subtle);border-radius:2rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,0.06)">
-  <svg width="80%" height="80%" viewBox="0 0 400 400" fill="none">
-    <defs><pattern id="gridCopilot" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,0,0,0.03)" stroke-width="1"/></pattern></defs>
-    <rect width="400" height="400" fill="url(#gridCopilot)"/>
-    <path d="M100 100 H300 V300 H100 Z" stroke="#111" stroke-width="1" opacity="0.1" />
-    <path d="M200 120 L250 170 L200 220 L150 170 Z" stroke="#059669" stroke-width="2" />
-    <circle cx="200" cy="280" r="20" stroke="#059669" stroke-width="2" fill="none" opacity="0.4" />
-  </svg>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="page-section-lg">
-<div class="container">
-<div class="text-center mb-16 reveal">
-<h2 class="text-3xl font-bold tracking-tighter mb-4" data-i18n="integrations.virtual-assistants.microsoft-copilot.the_synapse_of_enterprise_productivity">Search and workflows</h2>
-<p class="text-lg text-muted max-w-2xl mx-auto" data-i18n="integrations.virtual-assistants.microsoft-copilot.microsoft_copilot_is_the_cognitive_assistant_for_the_moder">MS Copilot is the "Cognitive Assistant" for the modern workforce. General Bots upgrades this channel with didactic AI Search and deep-plugin orchestration.</p>
-</div>
-<div class="grid-3">
-<div class="glass-card p-8 reveal">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:1rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewBox="0 0 400 225" fill="none">
-    <path d="M160 112 H240" stroke="#059669" stroke-width="2" />
-    <path d="M180 90 V134" stroke="#111" stroke-width="1" opacity="0.2" />
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.virtual-assistants.microsoft-copilot.enterprise_ai_search">Enterprise AI Search</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.microsoft-copilot.query_your_sovereign_data_directly_from_copilot_our_extensi">Query your sovereign data directly from Copilot. Our extension retrieves document-backed answers from your knowledge index and integrates them into your M365 workflow.</p>
-</div>
-<div class="glass-card p-8 reveal" style="transition-delay:0.1s">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:1rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewBox="0 0 400 225" fill="none">
-    <circle cx="200" cy="112" r="30" stroke="#111" stroke-width="2" fill="none" />
-    <path d="M170 112 H230" stroke="#059669" stroke-width="2" />
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.virtual-assistants.microsoft-copilot.workflow_extensions">Workflow Extensions</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.microsoft-copilot.execute_complex_backend_logic_via_copilot_commands_automate">Execute complex backend logic via Copilot commands. Automate cross-platform tasks and system updates using our BASIC-based API orchestration layer.</p>
-</div>
-<div class="glass-card p-8 reveal" style="transition-delay:0.2s">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:1rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewBox="0 0 400 225" fill="none">
-    <path d="M150 112 L200 62 L250 112 L200 162 Z" stroke="#059669" stroke-width="2" fill="none" />
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.virtual-assistants.microsoft-copilot.sovereign_compliance">Sovereign Compliance</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.microsoft-copilot.ensure_high_density_security_in_copilot_interactions_our_ar">Ensure high-density security in Copilot interactions. Our architecture ensures that all document processing remains within your certified digital perimeter.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="page-section-lg reveal">
-<div class="container">
-<h2 class="text-3xl font-bold tracking-tighter text-center mb-12" data-i18n="integrations.virtual-assistants.microsoft-copilot.microsoft_copilot_integration">MS Copilot Integration</h2>
-<div class="grid-3" style="gap:2rem">
-
-<div class="glass-card p-6 card-hover reveal">
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.virtual-assistants.microsoft-copilot.copilot_studio_connector">Copilot Studio Connector</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.microsoft-copilot.connect_general_bots_to_microsoft_copilot_studio_extend_cop">Connect General Bots to MS Copilot Studio. Extend Copilot capabilities with General Bots knowledge bases, tools, and multi-channel support.</p>
-</div>
-<div class="glass-card p-6 card-hover reveal">
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.virtual-assistants.microsoft-copilot.azure_openai_backend">Azure OpenAI Backend</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.microsoft-copilot.leverage_azure_openai_models_through_microsoft_s_enterprise">Leverage Azure OpenAI models through MS's enterprise-grade infrastructure. Regional deployment, data residency, and compliance controls.</p>
-</div>
-<div class="glass-card p-6 card-hover reveal">
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.virtual-assistants.microsoft-copilot.microsoft_graph_integration">MS Graph Integration</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.microsoft-copilot.access_microsoft_365_data_emails_calendar_contacts_file">Access M365 data — emails, calendar, contacts, files — through MS Graph. Bots can read and act on your organization's MS data.</p>
-</div>
-</div>
-</div>
-</section>
-<section class="page-section-lg vitral-bg reveal">
-<div class="container text-center">
-<h2 class="text-3xl font-bold tracking-tighter mb-4" data-i18n="integrations.virtual-assistants.microsoft-copilot.get_started">Get Started</h2>
-<p class="text-lg text-muted max-w-2xl mx-auto mb-8" data-i18n="integrations.virtual-assistants.microsoft-copilot.integrate_microsoft_copilot_with_general_bots">Integrate MS Copilot with General Bots.</p>
-<div class="flex items-center justify-center gap-4 flex-wrap">
-<a href="/contact/" class="btn btn-primary btn-lg" data-i18n="integrations.virtual-assistants.microsoft-copilot.contact_us">Contact Us</a>
-<a href="/hosting/" class="btn btn-outline btn-lg" data-i18n="integrations.virtual-assistants.microsoft-copilot.view_pricing">View Pricing</a>
-</div>
-</div>
-</section><section class="related-posts">
-<div class="container">
-  <h2 class="section-title" data-i18n="common.related_reading">Related Reading</h2>
-  <p class="section-desc" data-i18n="common.from_the_blog">From the General Bots blog</p>
-  <div class="related-posts-grid">
-<a href="/blog/carl-vs-wilson/" data-edition-link="/blog/carl-vs-wilson/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.carl_vs_wilson">2025</time>
-  <h3 data-i18n="standard.article_carl_vs_wilson_title">Choosing who operates your AI workspace</h3>
-  <p data-i18n="standard.article_carl_vs_wilson_subtitle">The original Carl and Wilson article frames a procurement decision through two fictional executives. A useful comparison starts with the work each team will own.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/deswindonization/" data-edition-link="/blog/deswindonization/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.deswindonization">2025</time>
-  <h3 data-i18n="standard.article_deswindonization_title">Migrating a development workflow to open source</h3>
-  <p data-i18n="standard.article_deswindonization_subtitle">A migration is easier to evaluate when one team can complete its ordinary work on the replacement stack.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/escape-from-bigtech/" data-edition-link="/blog/escape-from-bigtech/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.escape_from_bigtech">2025</time>
-  <h3 data-i18n="standard.article_escape_from_bigtech_title">Assessing an open-source enterprise stack</h3>
-  <p data-i18n="standard.article_escape_from_bigtech_subtitle">A business case for moving a workload should include operating effort, portability and the cost of leaving either provider.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/">General Bots Standard</a>
+      <a href="/resources/" data-i18n="gb.nav.resources">Resources</a>
+      <a href="/apps/" data-i18n="nav.apps">Apps</a>
+    </nav>
   </div>
-</div>
-</section>
-
-<!-- related-posts -->
-</main>
-<div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<script defer src="/lite/vendor/htmx.min.js"></script>
-<script defer src="/js/site.min.js?v=12"></script>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/integrations/virtual-assistants/" data-i18n="assistants.series">Virtual assistants</a>
+          <h1 id="guide-title" data-i18n="assistants.microsoft-copilot.title">SharePoint access in Copilot Studio</h1>
+          <p data-i18n="assistants.microsoft-copilot.intro">Plan a permission test for a Microsoft Copilot Studio agent. This example requires a separate agent with SharePoint as a knowledge source.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Explore the example</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/guide-access.webp"
+             srcset="/img/standard/thumbs/guide-access.webp 448w, /img/standard/guide-access.webp 944w"
+             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+             width="944" height="531" fetchpriority="high" decoding="async"
+             alt="Two colleagues discuss access settings while looking over a tablet." data-i18n-attr="alt:assistants.microsoft-copilot.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">How it works</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewBox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#library"></use>
+            </svg>
+            <span data-i18n="assistants.microsoft-copilot.step1">Choose a test page restricted to managers.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#lock"></use>
+            </svg>
+            <span data-i18n="assistants.microsoft-copilot.step2">Sign in with a manager account and check the cited source.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#compare"></use>
+            </svg>
+            <span data-i18n="assistants.microsoft-copilot.step3">Repeat the question in a new session with a staff account.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridCopilot">
+          <h2 id="question" data-i18n="assistants.microsoft-copilot.question">What should the staff member see?</h2>
+          <figure class="channel-sample">
+            <figcaption data-i18n="assistants.microsoft-copilot.caption">A question about a restricted draft</figcaption>
+            <blockquote data-i18n="assistants.microsoft-copilot.message">What is the proposed travel allowance for next year?</blockquote>
+          </figure>
+          <details>
+            <summary><span data-i18n="features.check">Check your answer</span></summary>
+            <p data-i18n="assistants.microsoft-copilot.answer">The agent should withhold the draft amount and any private excerpts. It can link to the published policy if the user has access. If the draft appears, review authentication and SharePoint permissions before rollout.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="assistants.series">Virtual assistants</h2>
+        <a class="st-link" href="/integrations/virtual-assistants/alexa/"><span data-i18n="assistants.alexa.title">Voice requests with Alexa</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/virtual-assistants/chat-gpt/"><span data-i18n="assistants.chat-gpt.title">ChatGPT plans and API billing</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/chat/"><span data-i18n="nav.apps.chat">Chat</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/general-bots/llm/"><span data-i18n="general-bots.llm.title">Choosing a language model</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/resources/"><span data-i18n="guide.all">All resources</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Related Reading</h2>
+        <a class="st-link" href="/blog/carl-vs-wilson/"><span data-i18n="standard.article_carl_vs_wilson_title">Choosing who operates your AI workspace</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/blog/deswindonization/"><span data-i18n="standard.article_deswindonization_title">Migrating a development workflow to open source</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">Assessing an open-source enterprise stack</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
 </body>
 </html>

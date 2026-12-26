@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="system" data-page-language="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="assistants.alexa.meta">Sprachanfragen mit Alexa | General Bots Standard</title>
+  <meta name="description" content="Entwerfen Sie einen eigenen Alexa-Skill für die Öffnungszeiten Ihrer Filialen. Das Beispiel nutzt das Alexa Skills Kit und erfordert einen eigenen Dienst." data-i18n="assistants.alexa.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/de/integrations/virtual-assistants/alexa/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Sprachanfragen mit Alexa | General Bots Standard" data-i18n="assistants.alexa.meta">
+  <meta property="og:description" content="Entwerfen Sie einen eigenen Alexa-Skill für die Öffnungszeiten Ihrer Filialen. Das Beispiel nutzt das Alexa Skills Kit und erfordert einen eigenen Dienst." data-i18n="assistants.alexa.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/de/integrations/virtual-assistants/alexa/">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/guide-voice.webp">
+  <meta property="og:image:alt" content="Ein Mann im blauen Hemd spricht in seiner Küche mit einem intelligenten Lautsprecher." data-i18n="assistants.alexa.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/de/integrations/virtual-assistants/alexa/", "headline": "Sprachanfragen mit Alexa", "name": "Sprachanfragen mit Alexa | General Bots Standard", "inLanguage": "de", "description": "Entwerfen Sie einen eigenen Alexa-Skill für die Öffnungszeiten Ihrer Filialen. Das Beispiel nutzt das Alexa Skills Kit und erfordert einen eigenen Dienst.", "image": "https://standard.generalbots.org/img/standard/guide-voice.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/virtual-assistants/alexa/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/virtual-assistants/alexa/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/virtual-assistants/alexa/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/virtual-assistants/alexa/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/virtual-assistants/alexa/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/virtual-assistants/alexa/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/virtual-assistants/alexa/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/virtual-assistants/alexa/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/virtual-assistants/alexa/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/virtual-assistants/alexa/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/virtual-assistants/alexa/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Zum Inhalt springen</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menü" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/de/">General Bots Standard</a>
+      <a href="/intl/de/resources/" data-i18n="gb.nav.resources">Ressourcen</a>
+      <a href="/intl/de/apps/" data-i18n="nav.apps">Apps</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/de/integrations/virtual-assistants/" data-i18n="assistants.series">Virtuelle Assistenten</a>
+          <h1 id="guide-title" data-i18n="assistants.alexa.title">Sprachanfragen mit Alexa</h1>
+          <p data-i18n="assistants.alexa.intro">Entwerfen Sie einen eigenen Alexa-Skill für die Öffnungszeiten Ihrer Filialen. Das Beispiel nutzt das Alexa Skills Kit und erfordert einen eigenen Dienst.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Beispiel ansehen</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://developer.amazon.com/en-US/docs/alexa/custom-skills/request-and-response-json-reference.html"><span data-i18n="features.reference">Technische Referenz</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/guide-voice.webp" srcset="/img/standard/thumbs/guide-voice.webp 448w, /img/standard/guide-voice.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Ein Mann im blauen Hemd spricht in seiner Küche mit einem intelligenten Lautsprecher." data-i18n-attr="alt:assistants.alexa.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">So funktioniert es</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#voice"></use>
+            </svg>
+            <span data-i18n="assistants.alexa.step1">Lesen Sie den Wochentag aus dem IntentRequest aus.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#branch"></use>
+            </svg>
+            <span data-i18n="assistants.alexa.step2">Fragen Sie nach der gewünschten Filiale.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#hours"></use>
+            </svg>
+            <span data-i18n="assistants.alexa.step3">Prüfen Sie die Öffnungszeiten der Filiale und antworten Sie kurz per Sprache.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridAlexa">
+          <h2 id="question" data-i18n="assistants.alexa.question">Was sollte Alexa zuerst fragen?</h2>
+          <figure class="channel-sample">
+            <figcaption data-i18n="assistants.alexa.caption">Frage eines Kunden</figcaption>
+            <blockquote data-i18n="assistants.alexa.message">Wann schließen Sie am Samstag?</blockquote>
+          </figure>
+          <details>
+            <summary><span data-i18n="features.check">Antwort prüfen</span></summary>
+            <p data-i18n="assistants.alexa.answer">Fragen Sie „Welche Filiale meinen Sie?“ Prüfen Sie nach der Ortsangabe die Öffnungszeiten für diesen Samstag und berücksichtigen Sie Feiertage. Nennen Sie Filiale und Ladenschluss in einem Satz.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/de/hosting/"><span data-i18n="standard.partner_cta">Entdecken Sie Hosting-Optionen</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/de/contact/#demo"><span data-i18n="standard.book">Demo anfragen</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="assistants.series">Virtuelle Assistenten</h2>
+        <a class="st-link" href="/intl/de/integrations/virtual-assistants/chat-gpt/"><span data-i18n="assistants.chat-gpt.title">ChatGPT-Abo und API-Abrechnung</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/de/integrations/virtual-assistants/microsoft-copilot/"><span data-i18n="assistants.microsoft-copilot.title">SharePoint-Zugriff in Copilot Studio</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/de/chat/"><span data-i18n="nav.apps.chat">Chat</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/de/general-bots/llm/"><span data-i18n="general-bots.llm.title">Ein Sprachmodell auswählen</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/de/resources/"><span data-i18n="guide.all">Alle Ressourcen</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Verwandte Lektüre</h2>
+        <a class="st-link" href="/intl/de/blog/beyond-chatbots/"><span data-i18n="standard.article_beyond_chatbots_title">Eine Konversation mit einem Geschäftssystem verbinden</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/de/blog/no-forms/"><span data-i18n="standard.article_no_forms_title">Entwerfen eines Konversationsaufnahme-Workflows</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/de/blog/rcs-vs-whatsapp/"><span data-i18n="standard.article_rcs_vs_whatsapp_title">Bewertung von WhatsApp Business und RCS für den Kundenservice</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

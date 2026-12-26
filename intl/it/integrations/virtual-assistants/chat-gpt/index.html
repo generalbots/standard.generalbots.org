@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="system" data-page-language="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="assistants.chat-gpt.meta">Piani ChatGPT e costi delle API | General Bots Standard</title>
+  <meta name="description" content="La versione desktop di General Bots consente di collegare un piano ChatGPT tramite OAuth. Prima di stimare i costi, verifica come l’applicazione invia le richieste." data-i18n="assistants.chat-gpt.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/it/integrations/virtual-assistants/chat-gpt/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Piani ChatGPT e costi delle API | General Bots Standard" data-i18n="assistants.chat-gpt.meta">
+  <meta property="og:description" content="La versione desktop di General Bots consente di collegare un piano ChatGPT tramite OAuth. Prima di stimare i costi, verifica come l’applicazione invia le richieste." data-i18n="assistants.chat-gpt.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/it/integrations/virtual-assistants/chat-gpt/">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/guide-api.webp">
+  <meta property="og:image:alt" content="Uno sviluppatore con occhiali viola esamina il codice e una risposta sul monitor." data-i18n="assistants.chat-gpt.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/it/integrations/virtual-assistants/chat-gpt/", "headline": "Piani ChatGPT e costi delle API", "name": "Piani ChatGPT e costi delle API | General Bots Standard", "inLanguage": "it", "description": "La versione desktop di General Bots consente di collegare un piano ChatGPT tramite OAuth. Prima di stimare i costi, verifica come l’applicazione invia le richieste.", "image": "https://standard.generalbots.org/img/standard/guide-api.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/virtual-assistants/chat-gpt/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/virtual-assistants/chat-gpt/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Vai al contenuto</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/it/">General Bots Standard</a>
+      <a href="/intl/it/resources/" data-i18n="gb.nav.resources">Risorse</a>
+      <a href="/intl/it/apps/" data-i18n="nav.apps">App</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/it/integrations/virtual-assistants/" data-i18n="assistants.series">Assistenti virtuali</a>
+          <h1 id="guide-title" data-i18n="assistants.chat-gpt.title">Piani ChatGPT e costi delle API</h1>
+          <p data-i18n="assistants.chat-gpt.intro">La versione desktop di General Bots consente di collegare un piano ChatGPT tramite OAuth. Prima di stimare i costi, verifica come l’applicazione invia le richieste.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Vedi l’esempio</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/ai_accounts_chatgpt/mod.rs"><span data-i18n="features.reference">Riferimento tecnico</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/guide-api.webp" srcset="/img/standard/thumbs/guide-api.webp 448w, /img/standard/guide-api.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Uno sviluppatore con occhiali viola esamina il codice e una risposta sul monitor." data-i18n-attr="alt:assistants.chat-gpt.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">Come funziona</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#account"></use>
+            </svg>
+            <span data-i18n="assistants.chat-gpt.step1">Identifica l’account e il modello in uso.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#authorize"></use>
+            </svg>
+            <span data-i18n="assistants.chat-gpt.step2">Autorizza l’accesso nel browser. General Bots conserva i token in Vault.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#usage"></use>
+            </svg>
+            <span data-i18n="assistants.chat-gpt.step3">Controlla l’utilizzo delle API nel progetto a cui appartiene la chiave.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridGPT">
+          <h2 id="question" data-i18n="assistants.chat-gpt.question">A quale account viene addebitata la richiesta?</h2>
+          <figure class="channel-sample">
+            <figcaption data-i18n="assistants.chat-gpt.caption">Domanda di uno sviluppatore</figcaption>
+            <blockquote data-i18n="assistants.chat-gpt.message">Ho collegato il mio piano ChatGPT. Copre le richieste inviate con la mia chiave API di OpenAI?</blockquote>
+          </figure>
+          <details>
+            <summary><span data-i18n="features.check">Verifica la risposta</span></summary>
+            <p data-i18n="assistants.chat-gpt.answer">No. Le richieste inviate con la chiave API vengono fatturate separatamente dal piano ChatGPT. Verifica i consumi e i limiti di spesa del progetto. Non incollare mai la chiave nella chat.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/it/hosting/"><span data-i18n="standard.partner_cta">Esplora le opzioni di hosting</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/it/contact/#demo"><span data-i18n="standard.book">Richiedi una demo</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="assistants.series">Assistenti virtuali</h2>
+        <a class="st-link" href="/intl/it/integrations/virtual-assistants/alexa/"><span data-i18n="assistants.alexa.title">Richieste vocali con Alexa</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/integrations/virtual-assistants/microsoft-copilot/"><span data-i18n="assistants.microsoft-copilot.title">Accesso a SharePoint in Copilot Studio</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/chat/"><span data-i18n="nav.apps.chat">Chat</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/general-bots/llm/"><span data-i18n="general-bots.llm.title">Scegliere un modello linguistico</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/resources/"><span data-i18n="guide.all">Tutte le risorse</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Lettura correlata</h2>
+        <a class="st-link" href="/intl/it/blog/carl-vs-wilson/"><span data-i18n="standard.article_carl_vs_wilson_title">Scegliere chi gestisce il tuo spazio di lavoro AI</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/blog/llm-myths-2025/"><span data-i18n="standard.article_llm_myths_2025_title">Domande da porre su un modello linguistico aziendale</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/blog/the-economic-impact-of-us-tariffs-on-ai/"><span data-i18n="standard.article_the_economic_impact_of_us_tariffs_on_ai_title">Modellazione dell’esposizione tariffaria in un budget per l’infrastruttura AI</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

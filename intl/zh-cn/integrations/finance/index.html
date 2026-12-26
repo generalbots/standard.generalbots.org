@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-cn" data-theme="system" data-page-language="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="assistants.finance.meta">核对银行交易 | General Bots Standard</title>
+  <meta name="description" content="了解 General Bots 如何处理再次导入且内容未变的银行交易。汇总入账金额前，请先核对交易编号。" data-i18n="assistants.finance.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/integrations/finance/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="核对银行交易 | General Bots Standard" data-i18n="assistants.finance.meta">
+  <meta property="og:description" content="了解 General Bots 如何处理再次导入且内容未变的银行交易。汇总入账金额前，请先核对交易编号。" data-i18n="assistants.finance.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/integrations/finance/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/guide-bank.webp">
+  <meta property="og:image:alt" content="纺织工坊的负责人用笔记本电脑向同事展示一笔交易。" data-i18n="assistants.finance.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/finance/", "headline": "核对银行交易", "name": "核对银行交易 | General Bots Standard", "inLanguage": "zh-cn", "description": "了解 General Bots 如何处理再次导入且内容未变的银行交易。汇总入账金额前，请先核对交易编号。", "image": "https://standard.generalbots.org/img/standard/guide-bank.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/finance/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/finance/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/zh-cn/">General Bots Standard</a>
+      <a href="/intl/zh-cn/resources/" data-i18n="gb.nav.resources">资源</a>
+      <a href="/intl/zh-cn/apps/" data-i18n="nav.apps">应用程序</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/zh-cn/resources/" data-i18n="guide.series">实践指南</a>
+          <h1 id="guide-title" data-i18n="assistants.finance.title">核对银行交易</h1>
+          <p data-i18n="assistants.finance.intro">了解 General Bots 如何处理再次导入且内容未变的银行交易。汇总入账金额前，请先核对交易编号。</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botbanking/src/feed_core.rs"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/guide-bank.webp" srcset="/img/standard/thumbs/guide-bank.webp 448w, /img/standard/guide-bank.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="纺织工坊的负责人用笔记本电脑向同事展示一笔交易。" data-i18n-attr="alt:assistants.finance.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#bank"></use>
+            </svg>
+            <span data-i18n="assistants.finance.step1">三次导入均使用同一授权账户、同一服务商和同一币种。</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#match"></use>
+            </svg>
+            <span data-i18n="assistants.finance.step2">比较银行交易编号。第二次导入的数据与第一次完全相同。</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#ledger"></use>
+            </svg>
+            <span data-i18n="assistants.finance.step3">对照银行对账单核实两笔不同的入账记录。</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridFin1">
+          <h2 id="question" data-i18n="assistants.finance.question">总共入账多少？</h2>
+          <table id="gridFin2">
+            <caption data-i18n="assistants.finance.caption">同一账户的三次导入示例</caption>
+            <thead><tr><th scope="col" data-i18n="assistants.finance.run">导入批次</th><th scope="col" data-i18n="assistants.finance.transaction">交易编号</th><th scope="col" data-i18n="assistants.finance.amount">金额</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>TX-81</td><td>120</td></tr>
+              <tr><th scope="row">2</th><td>TX-81</td><td>120</td></tr>
+              <tr><th scope="row">3</th><td>TX-82</td><td>120</td></tr>
+            </tbody>
+          </table>
+          <details id="gridFin3">
+            <summary><span data-i18n="features.check">核对答案</span></summary>
+            <p data-i18n="assistants.finance.answer">合计 240。General Bots 会跳过完全重复的 TX-81。TX-82 的编号不同，因此再计入 120。如有差异，请核对银行对账单。</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="guide.series">实践指南</h2>
+        <a class="st-link" href="/intl/zh-cn/features/talk-to-data/"><span data-i18n="features.talk-to-data.title">提问统计订单数量</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/enterprise/"><span data-i18n="enterprise.series">企业集成</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/virtual-assistants/"><span data-i18n="assistants.series">虚拟助手</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/resources/"><span data-i18n="guide.all">全部资源</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">相关阅读</h2>
+        <a class="st-link" href="/intl/zh-cn/blog/beyond-chatbots/"><span data-i18n="standard.article_beyond_chatbots_title">将对话连接到业务系统</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/blog/cost-effective-bot-orchestration/"><span data-i18n="standard.article_cost_effective_bot_orchestration_title">估算人工智能编排的成本</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/blog/digital-twins/"><span data-i18n="standard.article_digital_twins_title">根据实际操作测试流程模型</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

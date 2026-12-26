@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="system" data-page-language="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="assistants.finance.meta">Rapprochement des opérations bancaires | General Bots Standard</title>
+  <meta name="description" content="Découvrez comment General Bots traite une opération identique lors d’un nouvel import bancaire. Comparez les identifiants avant d’additionner les versements." data-i18n="assistants.finance.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/fr/integrations/finance/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Rapprochement des opérations bancaires | General Bots Standard" data-i18n="assistants.finance.meta">
+  <meta property="og:description" content="Découvrez comment General Bots traite une opération identique lors d’un nouvel import bancaire. Comparez les identifiants avant d’additionner les versements." data-i18n="assistants.finance.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/fr/integrations/finance/">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/guide-bank.webp">
+  <meta property="og:image:alt" content="La responsable d’un atelier textile montre une opération à un collègue sur un ordinateur portable." data-i18n="assistants.finance.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/fr/integrations/finance/", "headline": "Rapprochement des opérations bancaires", "name": "Rapprochement des opérations bancaires | General Bots Standard", "inLanguage": "fr", "description": "Découvrez comment General Bots traite une opération identique lors d’un nouvel import bancaire. Comparez les identifiants avant d’additionner les versements.", "image": "https://standard.generalbots.org/img/standard/guide-bank.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/finance/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/finance/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Passer au contenu</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/fr/">General Bots Standard</a>
+      <a href="/intl/fr/resources/" data-i18n="gb.nav.resources">Ressources</a>
+      <a href="/intl/fr/apps/" data-i18n="nav.apps">Applications</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/fr/resources/" data-i18n="guide.series">Guides pratiques</a>
+          <h1 id="guide-title" data-i18n="assistants.finance.title">Rapprochement des opérations bancaires</h1>
+          <p data-i18n="assistants.finance.intro">Découvrez comment General Bots traite une opération identique lors d’un nouvel import bancaire. Comparez les identifiants avant d’additionner les versements.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Voir l’exemple</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botbanking/src/feed_core.rs"><span data-i18n="features.reference">Référence technique</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/guide-bank.webp" srcset="/img/standard/thumbs/guide-bank.webp 448w, /img/standard/guide-bank.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="La responsable d’un atelier textile montre une opération à un collègue sur un ordinateur portable." data-i18n-attr="alt:assistants.finance.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">Fonctionnement</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#bank"></use>
+            </svg>
+            <span data-i18n="assistants.finance.step1">Utilisez le même compte autorisé, le même prestataire et la même devise pour les trois imports.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#match"></use>
+            </svg>
+            <span data-i18n="assistants.finance.step2">Comparez les identifiants de la banque. Le deuxième import reprend le premier à l’identique.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#ledger"></use>
+            </svg>
+            <span data-i18n="assistants.finance.step3">Rapprochez les deux versements distincts du relevé bancaire.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridFin1">
+          <h2 id="question" data-i18n="assistants.finance.question">Quel est le total des versements ?</h2>
+          <table id="gridFin2">
+            <caption data-i18n="assistants.finance.caption">Trois exemples d’import pour un même compte</caption>
+            <thead><tr><th scope="col" data-i18n="assistants.finance.run">Import</th><th scope="col" data-i18n="assistants.finance.transaction">ID bancaire</th><th scope="col" data-i18n="assistants.finance.amount">Montant</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>TX-81</td><td>120</td></tr>
+              <tr><th scope="row">2</th><td>TX-81</td><td>120</td></tr>
+              <tr><th scope="row">3</th><td>TX-82</td><td>120</td></tr>
+            </tbody>
+          </table>
+          <details id="gridFin3">
+            <summary><span data-i18n="features.check">Vérifier la réponse</span></summary>
+            <p data-i18n="assistants.finance.answer">Le total est de 240. General Bots ignore la copie exacte de TX-81. TX-82 ajoute 120 car son identifiant est différent. En cas d’écart, consultez le relevé bancaire.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/fr/hosting/"><span data-i18n="standard.partner_cta">Explorez les options d'hébergement</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/fr/contact/#demo"><span data-i18n="standard.book">Demander une démo</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="guide.series">Guides pratiques</h2>
+        <a class="st-link" href="/intl/fr/features/talk-to-data/"><span data-i18n="features.talk-to-data.title">Compter les commandes en posant une question</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/integrations/enterprise/"><span data-i18n="enterprise.series">Intégrations d’entreprise</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/integrations/virtual-assistants/"><span data-i18n="assistants.series">Assistants virtuels</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/resources/"><span data-i18n="guide.all">Toutes les ressources</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Lecture connexe</h2>
+        <a class="st-link" href="/intl/fr/blog/beyond-chatbots/"><span data-i18n="standard.article_beyond_chatbots_title">Connecter une conversation à un système d'entreprise</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/blog/cost-effective-bot-orchestration/"><span data-i18n="standard.article_cost_effective_bot_orchestration_title">Estimer le coût de l’orchestration de l’IA</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/blog/digital-twins/"><span data-i18n="standard.article_digital_twins_title">Tester un modèle de processus par rapport à des opérations réelles</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

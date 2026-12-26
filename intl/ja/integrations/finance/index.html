@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="system" data-page-language="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="assistants.finance.meta">銀行取引の照合 | General Bots Standard</title>
+  <meta name="description" content="同じ銀行取引を変更なしで再度取り込んだときの General Bots の処理を確認します。入金額を合計する前に取引 ID を比較します。" data-i18n="assistants.finance.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ja/integrations/finance/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="銀行取引の照合 | General Bots Standard" data-i18n="assistants.finance.meta">
+  <meta property="og:description" content="同じ銀行取引を変更なしで再度取り込んだときの General Bots の処理を確認します。入金額を合計する前に取引 ID を比較します。" data-i18n="assistants.finance.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ja/integrations/finance/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/guide-bank.webp">
+  <meta property="og:image:alt" content="織物工房の責任者がノートパソコンで取引内容を同僚に示しています。" data-i18n="assistants.finance.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/finance/", "headline": "銀行取引の照合", "name": "銀行取引の照合 | General Bots Standard", "inLanguage": "ja", "description": "同じ銀行取引を変更なしで再度取り込んだときの General Bots の処理を確認します。入金額を合計する前に取引 ID を比較します。", "image": "https://standard.generalbots.org/img/standard/guide-bank.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/finance/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/finance/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/finance/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/ja/">General Bots Standard</a>
+      <a href="/intl/ja/resources/" data-i18n="gb.nav.resources">資料・ガイド</a>
+      <a href="/intl/ja/apps/" data-i18n="nav.apps">アプリ</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/ja/resources/" data-i18n="guide.series">実践ガイド</a>
+          <h1 id="guide-title" data-i18n="assistants.finance.title">銀行取引の照合</h1>
+          <p data-i18n="assistants.finance.intro">同じ銀行取引を変更なしで再度取り込んだときの General Bots の処理を確認します。入金額を合計する前に取引 ID を比較します。</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">例を見る</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botbanking/src/feed_core.rs"><span data-i18n="features.reference">技術資料</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/guide-bank.webp" srcset="/img/standard/thumbs/guide-bank.webp 448w, /img/standard/guide-bank.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="織物工房の責任者がノートパソコンで取引内容を同僚に示しています。" data-i18n-attr="alt:assistants.finance.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">仕組み</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#bank"></use>
+            </svg>
+            <span data-i18n="assistants.finance.step1">3 回とも同じ承認済み口座、同じサービス提供元、同じ通貨を使います。</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#match"></use>
+            </svg>
+            <span data-i18n="assistants.finance.step2">銀行の取引 ID を比較します。2 回目は初回とまったく同じデータです。</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/assistant-flow.svg#ledger"></use>
+            </svg>
+            <span data-i18n="assistants.finance.step3">異なる 2 件の入金を銀行明細と照合します。</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridFin1">
+          <h2 id="question" data-i18n="assistants.finance.question">入金額の合計はいくらですか？</h2>
+          <table id="gridFin2">
+            <caption data-i18n="assistants.finance.caption">同じ口座から 3 回取り込んだ例</caption>
+            <thead><tr><th scope="col" data-i18n="assistants.finance.run">取込回</th><th scope="col" data-i18n="assistants.finance.transaction">取引 ID</th><th scope="col" data-i18n="assistants.finance.amount">金額</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>TX-81</td><td>120</td></tr>
+              <tr><th scope="row">2</th><td>TX-81</td><td>120</td></tr>
+              <tr><th scope="row">3</th><td>TX-82</td><td>120</td></tr>
+            </tbody>
+          </table>
+          <details id="gridFin3">
+            <summary><span data-i18n="features.check">答えを確認する</span></summary>
+            <p data-i18n="assistants.finance.answer">合計は 240 です。General Bots は内容が同じ TX-81 の重複を無視します。TX-82 は別の ID なので、さらに 120 を加えます。差額があれば銀行明細を確認してください。</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/ja/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="guide.series">実践ガイド</h2>
+        <a class="st-link" href="/intl/ja/features/talk-to-data/"><span data-i18n="features.talk-to-data.title">質問で注文件数を集計する</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/enterprise/"><span data-i18n="enterprise.series">企業向け連携</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/virtual-assistants/"><span data-i18n="assistants.series">バーチャルアシスタント</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/resources/"><span data-i18n="guide.all">資料一覧</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">関連書籍</h2>
+        <a class="st-link" href="/intl/ja/blog/beyond-chatbots/"><span data-i18n="standard.article_beyond_chatbots_title">会話をビジネス システムに接続する</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/blog/cost-effective-bot-orchestration/"><span data-i18n="standard.article_cost_effective_bot_orchestration_title">AI オーケストレーションのコストの見積もり</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/blog/digital-twins/"><span data-i18n="standard.article_digital_twins_title">実際の操作に対してプロセス モデルをテストする</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>
