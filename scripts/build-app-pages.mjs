@@ -349,7 +349,7 @@ function page(app) {
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/svg+xml" href="/logo.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/site.min.css?v=11">
+<link rel="stylesheet" href="/css/site.min.css?v=12">
 <link rel="stylesheet" href="/css/design-system.css?v=11">
 <link rel="stylesheet" href="/css/app-page.css?v=${appStyleVersion}">
 <link rel="stylesheet" href="/css/workflow-figure.css">
@@ -512,7 +512,7 @@ ${groupOrder.map((g) => {
 </main>
 <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
 <script defer src="/lite/vendor/htmx.min.js"></script>
-<script defer src="/js/site.min.js?v=11"></script>
+<script defer src="/js/site.min.js?v=14"></script>
 <script defer src="/js/app-page.js?v=${appScriptVersion}"></script>${scriptPath ? `\n<script defer src="/${scriptPath}?v=${assetVersion(scriptPath)}"></script>` : ''}
 </body>
 </html>
@@ -630,6 +630,7 @@ ${entries.map(card).join('\n')}
   <title data-i18n="standard.catalog_meta_title">${title}</title>
   <meta name="description" data-i18n="standard.catalog_meta_description" content="${catalogDescription}">
   <link rel="canonical" href="https://standard.generalbots.org/apps/">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${catalogDescription}">
   <meta property="og:type" content="website">
@@ -637,7 +638,7 @@ ${entries.map(card).join('\n')}
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/workspace.webp">
   <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css?v=${assetVersion('css/standard.css')}">
   <script src="/js/standard-theme.js"></script>
@@ -686,7 +687,7 @@ ${categorySections}
   </main>
   <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
   <script defer src="/lite/vendor/htmx.min.js"></script>
-  <script defer src="/js/site.min.js?v=11"></script>
+  <script defer src="/js/site.min.js?v=14"></script>
   <script defer src="/js/standard.js?v=${assetVersion('js/standard.js')}"></script>
 </body>
 </html>

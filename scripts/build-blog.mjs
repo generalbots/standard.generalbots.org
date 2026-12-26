@@ -31,6 +31,7 @@ function layout(url, title, description, metaKey, descriptionKey, schema, main, 
   <meta name="description" data-i18n="standard.${descriptionKey}" content="${esc(description)}">
   <link rel="canonical" href="${base + url}">
   <meta property="og:type" content="${article ? 'article' : 'website'}">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" data-i18n="standard.${metaKey}" content="${esc(title)}">
   <meta property="og:description" data-i18n="standard.${descriptionKey}" content="${esc(description)}">
   <meta property="og:url" content="${base + url}">
@@ -38,7 +39,7 @@ function layout(url, title, description, metaKey, descriptionKey, schema, main, 
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="${journalName}">
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/journal.css">
@@ -52,7 +53,7 @@ function layout(url, title, description, metaKey, descriptionKey, schema, main, 
   <main id="main-content">${main}</main>
   <div hx-get="/partials/footer.html" hx-trigger="load" hx-swap="innerHTML"></div>
   <script defer src="/lite/vendor/htmx.min.js"></script>
-  <script defer src="/js/site.min.js?v=11"></script>
+  <script defer src="/js/site.min.js?v=14"></script>
 </body>
 </html>
 `;

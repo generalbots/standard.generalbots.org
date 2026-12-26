@@ -163,12 +163,13 @@ function page({ title, description, url, content, breadcrumbs, key, sharePhoto =
   <meta name="description" data-i18n="${key}_description" content="${escape(description)}">
   <link rel="canonical" href="${site + url}">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" data-i18n="${key}_meta" content="${escape(title)} | ${brand}">
   <meta property="og:description" data-i18n="${key}_description" content="${escape(description)}">
   <meta property="og:url" content="${site + url}">
   <meta property="og:image" content="${site}/img/standard/${sharePhoto}.webp">
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
@@ -189,7 +190,7 @@ ${content}
   </main>
   <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
   <script defer src="/lite/vendor/htmx.min.js"></script>
-  <script defer src="/js/site.min.js?v=11"></script>
+  <script defer src="/js/site.min.js?v=14"></script>
 </body>
 </html>
 `;

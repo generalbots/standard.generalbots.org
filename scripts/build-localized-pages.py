@@ -56,6 +56,14 @@ def replace_content(node, value, markup=False):
         node.remove(child)
     if markup:
         fragment = html.fragment_fromstring(value, create_parent='div')
+        # Rich text comes from translation catalogs. Keep it out of executable contexts.
+        for element in fragment.iterdescendants():
+            if element.tag == 'a' and set(element.attrib) == {'href'}:
+                href = element.get('href')
+                if re.fullmatch(r'/(?!/)[^\s\\\x00-\x1f]*', href):
+                    continue
+            if element.tag not in ('h2', 'p', 'strong', 'br') or element.attrib:
+                raise ValueError(f'Unsupported markup in translation for {node.get("data-i18n-html", "article")}')
         node.text = fragment.text
         node.extend(fragment)
     else:
@@ -80,6 +88,8 @@ def translate(document, strings):
             replace_content(node, strings[node.get('data-i18n-html')], markup=True)
         for pair in filter(None, node.get('data-i18n-attr', '').split(',')):
             attribute, key = pair.split(':', 1)
+            if attribute not in ('alt', 'aria-label', 'title', 'placeholder', 'data-fallback', 'data-success', 'data-aliases'):
+                raise ValueError(f'Unsupported translation attribute {attribute}')
             node.set(attribute, strings[key])
     # The product name and app names in these fallback navigation links are shared.
     for a in document.xpath('//nav[contains(@class,"st-header-fallback")]//a[not(@data-i18n)]'):
@@ -135,8 +145,7 @@ def render(original, route, lang, strings, routes):
                 if 'headline' in schema:
                     schema['headline'] = title
                 # App guides use the product name. Editorial pages use the localized title.
-                if kind in ('Blog', 'CollectionPage', 'ContactPage', 'TechArticle') or (kind == 'WebPage' and route in (
-                        '/downloads/', '/hosting/', '/technical/')):
+                if kind != 'BlogPosting' and (kind != 'WebPage' or schema.get('name') == original.findtext('.//title')):
                     schema['name'] = doc.findtext('.//title')
                 if kind == 'CollectionPage' and route == '/apps/':
                     cards = doc.xpath('//a[@data-app]')

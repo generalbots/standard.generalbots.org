@@ -93,7 +93,7 @@ def layout(*, base, route, photo, content, buttons, posts, related, collection=F
   <meta property="og:image:alt" content="{escape(alt)}" data-i18n="{alt_key}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">{styles}
@@ -142,7 +142,7 @@ def layout(*, base, route, photo, content, buttons, posts, related, collection=F
   </main>
   <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
   <script defer src="/lite/vendor/htmx.min.js"></script>
-  <script defer src="/js/site.min.js?v=11"></script>
+  <script defer src="/js/site.min.js?v=14"></script>
   {script}
 </body>
 </html>'''

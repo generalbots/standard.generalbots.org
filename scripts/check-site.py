@@ -120,6 +120,7 @@ def check():
     guide_photos = {}
     indexed = set()
     errors = []
+    locales = {p.stem: json.loads(p.read_text())['common.og_locale'] for p in (ROOT / 'lang').glob('*.json')}
     for catalog in (ROOT / 'lang').rglob('*.json'):
         # Duplicated zero-width spaces in imported translations break phrase searches.
         for key, value in json.loads(catalog.read_text()).items():
@@ -153,6 +154,8 @@ def check():
             for attr in ('href', 'src', 'hx-get'):
                 if not tag.get(attr) or (tag.tag == 'link' and tag.get('rel') in ('canonical','alternate')):
                     continue
+                if re.match(r'https://github\.com/generalbots/generalbots/(?:blob|tree)/main/botbook/', tag.get(attr)):
+                    errors.append(f'{route} refers to BotBook in the old repository')
                 references.append((file, tag.get(attr)))
             if tag.get('srcset', '').startswith('/'):
                 for candidate in tag.get('srcset').split(','):
@@ -165,10 +168,14 @@ def check():
             for a in doc.xpath('//a[starts-with(@href, "/")]'):
                 edition_links.append((route, None, a.get('href'), a.get('data-edition-link')))
             continue
+        for link in doc.xpath('//a[@target="_blank"]'):
+            if not {'noopener', 'noreferrer'}.intersection(link.get('rel', '').split()):
+                errors.append(f'{route} needs opener isolation on {link.get("href")}')
         for card in doc.xpath('//a[@class="related-post-card"]'):
             href = card.get('href', '')
             key = 'standard.article_' + href.rstrip('/').split('/')[-1].replace('-', '_')
-            if (card.get('data-edition-link') != href
+            base_href = re.sub(r'^/intl/[^/]+/', '/', href)
+            if (card.get('data-edition-link') != base_href
                     or card.xpath('./h3/@data-i18n') != [key + '_title']
                     or card.xpath('./p/@data-i18n') != [key + '_subtitle']):
                 errors.append(f'{route} related reading does not match {href}')
@@ -177,6 +184,9 @@ def check():
             errors.append(f'{route} requires one canonical URL')
         if doc.xpath('//meta[@http-equiv="refresh"]'):
             continue
+        if file.name == 'index.html' and not doc.xpath('//meta[contains(@content,"noindex")]'):
+            if canonical != ['https://' + HOST + route] or doc.xpath('//meta[@property="og:url"]/@content') != canonical:
+                errors.append(f'{route} must use the Standard URL for indexing and link previews')
         if not doc.xpath('//link[@data-static-locale]'):
             # Pages translated in the browser must update their previews with the tab title.
             for field, selector in [('title', '//title'), ('description', '//meta[@name="description"]')]:
@@ -199,7 +209,9 @@ def check():
             except (ValueError, TypeError):
                 errors.append(f'{route} has invalid JSON-LD')
                 continue
-            editorial = route.endswith(('/downloads/', '/hosting/', '/technical/', '/contact/')) or guide
+            editorial = route.endswith(('/downloads/', '/hosting/', '/technical/', '/contact/', '/terms/', '/privacy/',
+                                        '/security/', '/lite/', '/investors/', '/general-bots/', '/general-bots/open-source/',
+                                        '/integrations/finance/')) or '/integrations/virtual-assistants/' in route or guide
             if isinstance(schema, dict) and (schema.get('@type') == 'Blog' or
                     (editorial and schema.get('@type') in ('WebPage', 'ContactPage', 'CollectionPage', 'TechArticle'))):
                 if schema.get('name') != doc.findtext('.//title'):
@@ -239,6 +251,8 @@ def check():
             indexed.add(canonical[0])
         pairs = doc.xpath('//link[@data-static-locale]')
         if pairs:
+            if doc.xpath('//meta[@property="og:locale"]/@content') != [locales.get(doc.get('lang'))]:
+                errors.append(f'{route} social preview language does not match the page')
             if route.endswith('/contact/'):
                 check_demo(doc, route, errors)
             if route.endswith('/resources/'):

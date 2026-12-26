@@ -56,7 +56,8 @@ jobs:
       - name: Package and publish to the SRV1 proxy
         run: |
           set -euo pipefail
-          git ls-files -z -- . ':!.github' ':!scripts' ':!test-results' ':!Caddyfile*' |
+          git ls-files -z -- . ':!.github' ':!scripts' ':!test-results' ':!Caddyfile*' \
+            ':!.gitignore' ':!*.sh' ':!*.log' ':!.env*' ':!**/.env*' |
             tar --null --no-recursion -czf "$RUNNER_TEMP/standard.tar.gz" -T -
           ssh_options=(-o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$RUNNER_TEMP/srv1-known-hosts")
           target="$SRV1_USER@$SRV1_HOST"

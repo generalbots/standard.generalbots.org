@@ -5,7 +5,8 @@ from html import escape
 from guide_layout import app_cover, cover, diagram, label, layout, link, write_page
 
 SOURCE = 'https://github.com/generalbots/generalbots/blob/main/'
-BASIC = 'botbook/src/04-basic-scripting/'
+BOOK = 'https://github.com/generalbots/botbook/blob/main/src/'
+BASIC = BOOK + '04-basic-scripting/'
 INDEX = '/features/'
 GROUPS = {
     'core': ('ai-search', 'talk-to-data', 'advanced-rag'),
@@ -20,19 +21,19 @@ EXAMPLES = {
     'talk-to-data': (None, BASIC + 'templates/talk-to-data.md', 'chat table bars',
                      'SELECT COUNT(DISTINCT order_id)\nFROM order_lines\nWHERE store_id = 7',
                      ('ai-search', 'llm-tools', 'broadcast'), 'gridData'),
-    'advanced-rag': (None, 'botserver/src/core/bot/kb_context/rag_modes/reciprocal_rank_fusion.rs',
+    'advanced-rag': (None, SOURCE + 'botserver/src/core/bot/kb_context/rag_modes/reciprocal_rank_fusion.rs',
                      'search rank merge', 'B = 1/61 + 1/61',
                      ('ai-search', 'training', 'llm-tools'), 'gridAdvRag'),
     'content-generation': ('paper', BASIC + 'keyword-write.md', 'chat edit verify',
                            'WRITE "drafts/update.txt", draft',
                            ('broadcast', 'web-automation', 'talk-to-data'), 'gridCont'),
-    'broadcast': ('mail', 'bottemplates/bots/communications/broadcast.gbai/broadcast.gbdialog/broadcast.bas',
+    'broadcast': ('mail', SOURCE + 'bottemplates/bots/communications/broadcast.gbai/broadcast.gbdialog/broadcast.bas',
                   'table filter send', 'name,mobile,status\nLee,+12025550101,active\nSam,+12025550102,paused',
                   ('content-generation', 'talk-to-data', 'bot-factory'), 'gridBroad'),
-    'llm-tools': ('products', 'bottemplates/bots/ai/llm-tools.gbai/llm-tools.gbdialog/get-price.bas',
+    'llm-tools': ('products', SOURCE + 'bottemplates/bots/ai/llm-tools.gbai/llm-tools.gbdialog/get-price.bas',
                   'chat tool table', 'USE TOOL "get-price"',
                   ('ai-search', 'talk-to-data', 'create-apis-in-word'), 'gridL'),
-    'bot-factory': ('chat', 'botbook/src/02-architecture-packages/templates.md',
+    'bot-factory': ('chat', BOOK + '02-architecture-packages/templates.md',
                     'files tool verify', 'ai-search.gbai/\n  ai-search.gbdialog/\n  ai-search.gbkb/',
                     ('llm-tools', 'broadcast', 'create-apis-in-word'), 'gridFact'),
     'training': ('drive', BASIC + 'keyword-use-kb.md', 'files edit search',
@@ -92,7 +93,7 @@ def example(slug):
     base = key(slug)
     photo = app_cover(app) if app else cover('feature-' + slug, base + 'alt')
     buttons = (link('#example', 'features.example', 'st-button st-button-primary') +
-               link(SOURCE + source, 'features.reference', 'st-button st-button-outline'))
+               link(source, 'features.reference', 'st-button st-button-outline'))
     content = f'''<section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           {label('features.flow', 'h2', ' class="st-kicker"')}

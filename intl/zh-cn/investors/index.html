@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-cn" data-page-language="zh-cn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="investors.title">投资者关系 | General Bots</title>
+<meta name="description" content="了解 General Bots 如何将 CRM、电子邮件、聊天和文档整合到同一工作空间，让组织能够在自己的基础设施上部署和运行。" data-i18n="investors.meta_desc">
+<link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/investors/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="投资者关系 | General Bots" data-i18n="investors.title">
+<meta property="og:description" content="了解 General Bots 如何将 CRM、电子邮件、聊天和文档整合到同一工作空间，让组织能够在自己的基础设施上部署和运行。" data-i18n="investors.meta_desc">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/investors/">
+<meta property="og:image" content="https://standard.generalbots.org/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="General Bots 开源 AI 平台" data-i18n="common.platform_alt">
+
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site.min.css?v=12">
+<link rel="stylesheet" href="/css/design-system.css?v=11">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
+<style>
+.inv-hero{position:relative;padding:8rem 0 5rem;overflow:hidden;background:linear-gradient(135deg,#fafafa,#fff,#fafafa);text-align:center}
+[data-theme="dark"] .inv-hero{background:linear-gradient(135deg,#1a1a1e,#141416,#1a1a1e)}
+.inv-hero .hero-gear{position:absolute;width:500px;height:500px;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.04;pointer-events:none}
+[data-theme="dark"] .inv-hero .hero-gear{opacity:.06}
+.inv-hero .hero-gear svg{width:100%;height:100%;animation:gear-spin 60s linear infinite}
+.inv-hero h1{font-size:clamp(2.5rem,5vw,4rem);font-weight:900;letter-spacing:-.05em;line-height:.92;margin-bottom:1.25rem;position:relative;z-index:1}
+.inv-hero .sub{font-size:1.05rem;color:var(--fg-secondary);max-width:36rem;margin:0 auto 2rem;line-height:1.7;position:relative;z-index:1}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden;max-width:40rem;margin:2rem auto;position:relative;z-index:1}
+.stat-box{padding:1.75rem;background:var(--bg-card);text-align:center}
+.stat-num{font-size:2.25rem;font-weight:900;color:var(--foreground);line-height:1}
+.stat-label{font-size:.75rem;color:var(--fg-secondary);margin-top:.5rem;text-transform:uppercase;letter-spacing:.06em}
+.section{padding:5rem 0}
+.section-dark{padding:5rem 0;background:var(--bg-secondary)}
+.section-title{font-size:1.75rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.75rem;text-align:center}
+.section-sub{color:var(--fg-secondary);text-align:center;max-width:36rem;margin:0 auto 3rem;font-size:.95rem;line-height:1.7}
+.peace-card{display:flex;gap:1.5rem;padding:2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);transition:var(--transition)}
+.peace-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.06)}
+.peace-card .icon-box{flex-shrink:0;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff}
+.peace-card .icon-box svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2}
+.peace-card .icon-box.pink{background:linear-gradient(135deg,#888888,#e00070)}
+.peace-card .icon-box.blue{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+.peace-card .icon-box.green{background:linear-gradient(135deg,#10b981,#059669)}
+.peace-card .icon-box.amber{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.peace-card .icon-box.purple{background:linear-gradient(135deg,#8b5cf6,#5a5a5a)}
+.peace-card .card-body h3{font-size:1rem;font-weight:700;margin-bottom:.5rem}
+.peace-card .card-body p{color:var(--fg-secondary);font-size:.875rem;line-height:1.65;margin:0}
+.contrast-table{width:100%;border-collapse:separate;border-spacing:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);font-size:.8rem}
+.contrast-table th{background:var(--bg-secondary);padding:.65rem 1rem;text-align:left;font-weight:700}
+.contrast-table td{padding:.55rem 1rem;border-top:1px solid var(--border)}
+.contrast-table .good{color:var(--success,#00c853);font-weight:700}
+.contrast-table .bad{color:var(--danger,#ff1744);font-weight:700}
+.contrast-table tr:hover td{background:var(--accent-soft)}
+.value-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;max-width:56rem;margin:0 auto}
+.val-card{display:flex;gap:1.25rem;padding:1.5rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);transition:var(--transition)}
+.val-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.06)}
+.val-card .icon-box{flex-shrink:0;width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff}
+.val-card .icon-box svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+.val-card .icon-box.cyan{background:linear-gradient(135deg,#06b6d4,#0891b2)}
+.val-card .icon-box.emerald{background:linear-gradient(135deg,#10b981,#059669)}
+.val-card .icon-box.violet{background:linear-gradient(135deg,#8b5cf6,#5a5a5a)}
+.val-card .icon-box.rose{background:linear-gradient(135deg,#f43f5e,#e11d48)}
+.val-card .card-body h3{font-size:.95rem;font-weight:700;margin-bottom:.35rem}
+.val-card .card-body p{color:var(--fg-secondary);font-size:.825rem;line-height:1.6;margin:0}
+.cta-box{padding:3rem 2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);text-align:center;max-width:40rem;margin:0 auto}
+.cta-box h2{font-size:1.5rem;font-weight:800;margin-bottom:.75rem}
+.cta-box p{color:var(--fg-secondary);font-size:.9rem;margin-bottom:1.5rem;line-height:1.6}
+.quote-card{text-align:center;max-width:34rem;margin:2rem auto 0;padding:1.5rem 2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius)}
+.quote-card p{font-size:.875rem;color:var(--fg-secondary);line-height:1.6;font-style:italic}
+.check-list{max-width:40rem;margin:0 auto;display:grid;gap:.65rem}
+.check-list .item{display:flex;align-items:flex-start;gap:.75rem;padding:.35rem 0}
+.check-list .item svg{flex-shrink:0;margin-top:.15rem;width:18px;height:18px}
+.check-list .item span{font-size:.9rem;line-height:1.5}
+@media(max-width:767px){.inv-hero{padding:5rem 0 3rem}.inv-hero h1{font-size:2rem}.stats-row{grid-template-columns:1fr 1fr}.stat-box{padding:1.25rem}.stat-num{font-size:1.75rem}.peace-card{flex-direction:column;gap:1rem}.peace-card .icon-box{width:40px;height:40px}}
+.gb-infra-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:1.5rem;align-items:start;max-width:64rem;margin:0 auto}
+.gb-infra-side{padding:1.5rem;border-radius:var(--radius);background:var(--bg-card);border:1px solid var(--border)}
+.gb-infra-era{display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:.12em;padding:.25rem .65rem;border:1px solid var(--border);border-radius:2rem;color:var(--fg-secondary);margin-bottom:.75rem}
+.gb-infra-heading{font-size:1.15rem;font-weight:800;color:var(--foreground);margin-bottom:.4rem;letter-spacing:-.02em}
+.gb-infra-sub{font-size:.78rem;color:var(--fg-secondary);margin-bottom:1.25rem;line-height:1.5}
+.gb-infra-arrow{display:flex;align-items:center;justify-content:center;padding-top:2rem}
+@media(max-width:767px){
+.gb-infra-grid{grid-template-columns:1fr;gap:2rem}
+.gb-infra-arrow{transform:rotate(90deg);padding:0}
+.gb-infra-arrow svg{height:auto;width:40px}
+}
+</style>
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "投资者关系 | General Bots", "description": "了解 General Bots 如何将 CRM、电子邮件、聊天和文档整合到同一工作空间，让组织能够在自己的基础设施上部署和运行。", "url": "https://standard.generalbots.org/intl/zh-cn/investors/", "isPartOf": {"@type": "WebSite", "name": "General Bots Standard", "url": "https://standard.generalbots.org/"}, "inLanguage": "zh-cn"}</script>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/investors/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/investors/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/investors/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/investors/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/investors/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/investors/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/investors/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/investors/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/investors/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/investors/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/investors/">
+</head>
+<body>
+<a href="#main-content" class="sr-only skip-link" data-i18n="common.skip_to_content">跳至内容</a>
+
+<div hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load"></div>
+<main id="main-content" role="main">
+
+<section class="inv-hero">
+<div class="hero-gear">
+<svg viewbox="0 0 100 100" fill="none">
+<path d="M50 10 L53 20 L60 15 L58 25 L67 23 L62 32 L70 33 L63 40 L70 45 L62 48 L67 55 L58 53 L60 62 L53 57 L50 65 L47 57 L40 62 L42 53 L33 55 L38 48 L30 45 L37 40 L30 33 L38 32 L33 23 L42 25 L40 15 L47 20Z" stroke="currentColor" stroke-width=".4" fill="none"></path>
+<circle cx="50" cy="37.5" r="8" stroke="currentColor" stroke-width=".4" fill="none"></circle>
+</svg>
+</div>
+<div class="container reveal">
+  <div class="hero-badge" style="margin:0 auto 2rem;display:inline-flex">
+    <svg width="14" height="14" viewbox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M50 10 L53 20 L60 15 L58 25 L67 23 L62 32 L70 33 L63 40 L70 45 L62 48 L67 55 L58 53 L60 62 L53 57 L50 65 L47 57 L40 62 L42 53 L33 55 L38 48 L30 45 L37 40 L30 33 L38 32 L33 23 L42 25 L40 15 L47 20Z"></path><circle cx="50" cy="37.5" r="8"></circle></svg>
+    <span data-i18n="investors.badge">投资者关系</span>
+  </div>
+  <h1 data-i18n-html="investors.hero.title"><strong>一台 VPS</strong>，运行全部应用。</h1>
+  <p class="sub" data-i18n="investors.hero.sub">CRM 与电子邮件对话。电子邮件创建票证。聊天生成文档。文档为 ERP 提供数据。每个应用程序都使其他应用程序变得更加智能。 Vibe 代码活动网站、机器人、人工智能代理位于顶部。 LLM 几乎使一切自动化。一台机器，你的机器，无限。</p>
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-num">10+</div><div class="stat-label" data-i18n="investors.stat1">年份代码</div></div>
+    <div class="stat-box"><div class="stat-num">100%</div><div class="stat-label" data-i18n="investors.stat2">自托管</div></div>
+    <div class="stat-box"><div class="stat-num" data-i18n="investors.free">免费</div><div class="stat-label" data-i18n="investors.stat3">牌照费</div></div>
+    <div class="stat-box"><div class="stat-num">40+</div><div class="stat-label" data-i18n="investors.stat4">模块</div></div>
+  </div>
+  <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap" data-i18n-inline>
+    <a href="/intl/zh-cn/hosting/" class="btn btn-primary" data-i18n="investors.cta1">开始使用</a>
+    <a href="https://github.com/generalbots/botbook/tree/main/src" class="btn btn-outline" data-i18n="investors.cta2">文档</a>
+    <a href="https://github.com/generalbots/generalbots" class="btn btn-outline" data-i18n="investors.cta3">GitHub</a>
+  </div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <h2 class="section-title" data-i18n="investors.apps.title">每个应用程序都会增强其他应用程序的功能</h2>
+  <p class="section-sub" data-i18n="investors.apps.sub">CRM、电子邮件、聊天、文档、会议、ERP、帮助台 — 所有这些都是原生集成的。然后在上面对任何东西进行振动编码。法学硕士为所有发电和自动化提供动力。一台 VPS，您的公司，一切。</p>
+  <div style="max-width:44rem;margin:0 auto;display:grid;gap:1rem">
+    <div class="peace-card">
+      <div class="icon-box pink"><svg viewbox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></div>
+      <div class="card-body">
+        <h3 data-i18n="investors.apps.card1.title">CRM → 电子邮件 → 聊天：一个连续流</h3>
+        <p data-i18n="investors.apps.card1.desc">潜在客户进入 CRM。电子邮件使用 CRM 数据自动发送个性化后续信息。聊天会根据客户身份以及他们购买的商品的完整背景来处理回复。每次交互都会自动记录回 CRM。没有进口，没有出口，没有中间件——只有一台机器，每个应用程序都为其他应用程序提供数据。</p>
+      </div>
+    </div>
+    <div class="peace-card">
+      <div class="icon-box green"><svg viewbox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg></div>
+      <div class="card-body">
+        <h3 data-i18n="investors.apps.card2.title">聊天 → 文档 → 见面：自我构建的知识</h3>
+        <p data-i18n="investors.apps.card2.desc">每个聊天对话都会生成一个文档。每个 Meet 录音都会在文档中进行转录和索引。文档成为 Chat 搜索的知识库。没有人编写文档——它会自动积累。您公司的集体智慧存在于您的 VPS 上，可以通过任何应用程序进行搜索。</p>
+      </div>
+    </div>
+    <div class="peace-card">
+      <div class="icon-box blue"><svg viewbox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div>
+      <div class="card-body">
+        <h3 data-i18n="investors.apps.card3.title">Vibe 代码活动网站和顶部的机器人</h3>
+        <p data-i18n="investors.apps.card3.desc">需要产品发布页面吗？ Vibe 对其进行编码——它从 CRM 中提取数据，将线索发送至电子邮件，触发聊天。需要 WhatsApp 支持机器人吗？ Vibe 对其进行编码 — 它读取帮助台、写回 CRM、登录文档。每个自定义扩展都继承每个基础应用程序的全部功能。你在一切之上构建一次。</p>
+      </div>
+    </div>
+    <div class="peace-card">
+      <div class="icon-box amber"><svg viewbox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg></div>
+      <div class="card-body">
+        <h3 data-i18n="investors.apps.card4.title">LLM 生成并自动化一切</h3>
+        <p data-i18n="investors.apps.card4.desc">法学硕士负责撰写来自 CRM 细分市场的电子邮件营销活动。自动回复文档知识中的聊天。将 Meet 摘要生成到 CRM 笔记中。根据销售数据创建 ERP 报告。翻译社交帖子。根据提示编写振动代码。每个输出都是生成的，每个工作流程都是自动化的，每个操作都由您的公司在您的硬件上控制。</p>
+      </div>
+    </div>
+    <div class="peace-card">
+      <div class="icon-box purple"><svg viewbox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></div>
+      <div class="card-body">
+        <h3 data-i18n="investors.apps.card5.title">一台 VPS。你的 VPS。无限创新。</h3>
+        <p data-i18n="investors.apps.card5.desc">没有 SaaS 蔓延。没有每个座位的发票。没有 API 速率限制。没有数据离开您的网络。 CRM、电子邮件、聊天、文档、会议、ERP、社交、帮助台、KYC、银行业务 - 以及您在上面进行编码的所有内容。一台机器，您的机器，运行整个业务。 Foundation × Vivi × LLM 的创新速度是任何碎片化堆栈都无法比拟的。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="section" style="background:var(--bg-secondary)">
+<div class="container">
+  <div style="text-align:center;margin-bottom:3rem">
+    <span class="badge" style="margin-bottom:1rem;display:inline-flex" data-i18n="investors.bigpicture.badge">大局观</span>
+    <h2 class="section-title" data-i18n-html="investors.bigpicture.title">从<strong>6个围墙花园</strong><br>到<strong>数百万家人工智能公司</strong></h2>
+  </div>
+  <div class="gb-infra-grid">
+    <div class="gb-infra-side">
+      <div class="gb-infra-era" data-i18n="investors.bigpicture.today">今天</div>
+      <div class="gb-infra-heading" data-i18n="investors.bigpicture.today.heading">大型科技围墙花园</div>
+      <div class="gb-infra-sub" data-i18n="investors.bigpicture.today.sub">6 家公司控制着企业人工智能，并且他们将其按席位授权给您。</div>
+      <svg viewbox="0 0 340 260" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <defs>
+          <pattern id="gb-cage" x="0" y="0" width="20" height="20" patternunits="userSpaceOnUse">
+            <rect width="20" height="20" fill="none" stroke="var(--border)" stroke-width=".5"></rect>
+            <line x1="0" y1="20" x2="20" y2="0" stroke="var(--border)" stroke-width=".3"></line>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="340" height="260" fill="url(#gb-cage)" opacity=".4"></rect>
+        <rect x="0" y="0" width="340" height="260" stroke="var(--border)" stroke-width="1" rx="8"></rect>
+        <line x1="0" y1="0" x2="340" y2="260" stroke="var(--border)" stroke-width="1"></line>
+        <line x1="340" y1="0" x2="0" y2="260" stroke="var(--border)" stroke-width="1"></line>
+        <g font-family="monospace" font-weight="800" text-anchor="middle">
+          <rect x="18" y="30" width="60" height="36" rx="4" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"></rect><text x="48" y="54" fill="var(--foreground)" font-size="16">MS</text>
+          <rect x="94" y="30" width="60" height="36" rx="4" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"></rect><text x="124" y="54" fill="var(--foreground)" font-size="16">G</text>
+          <rect x="170" y="30" width="60" height="36" rx="4" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"></rect><text x="200" y="54" fill="var(--foreground)" font-size="16">AMZ</text>
+          <rect x="246" y="30" width="60" height="36" rx="4" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"></rect><text x="276" y="54" fill="var(--foreground)" font-size="16">M</text>
+          <rect x="56" y="90" width="60" height="36" rx="4" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"></rect><text x="86" y="114" fill="var(--foreground)" font-size="16">OA</text>
+          <rect x="175" y="90" width="60" height="36" rx="4" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"></rect><text x="205" y="114" fill="var(--foreground)" font-size="16">APL</text>
+        </g>
+        <rect x="18" y="160" width="300" height="70" rx="6" fill="var(--bg-card)" stroke="var(--border)" stroke-width=".5"></rect>
+        <text x="170" y="184" fill="var(--fg-secondary)" font-family="monospace" font-size="9" text-anchor="middle" font-weight="700" data-i18n="investors.bigpicture.today.svg_label">围墙花园</text>
+        <g fill="var(--fg-secondary)" font-family="monospace" font-size="8" text-anchor="middle" opacity=".6">
+          <text x="170" y="198" data-i18n="investors.bigpicture.today.svg_line1">每席位许可费</text>
+          <text x="170" y="210" data-i18n="investors.bigpicture.today.svg_line2">数据锁定/不可移植</text>
+          <text x="170" y="222" data-i18n="investors.bigpicture.today.svg_line3">零主权选项</text>
+        </g>
+      </svg>
+    </div>
+    <div class="gb-infra-arrow">
+      <svg viewbox="0 0 60 340" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:260px">
+        <line x1="30" y1="0" x2="30" y2="290" stroke="var(--fg-secondary)" stroke-width="1.5" stroke-dasharray="6 6" opacity=".4"></line>
+        <polygon points="30,320 22,300 38,300" fill="var(--foreground)" opacity=".5"></polygon>
+        <line x1="30" y1="0" x2="30" y2="290" stroke="var(--foreground)" stroke-width=".3" stroke-dasharray="6 6" opacity=".15"></line>
+      </svg>
+    </div>
+    <div class="gb-infra-side">
+      <div class="gb-infra-era" style="background:var(--bg-card);color:var(--foreground);border-color:var(--border)" data-i18n="investors.bigpicture.tomorrow">明天</div>
+      <div class="gb-infra-heading" data-i18n="investors.bigpicture.tomorrow.heading">数百万销售人工智能</div>
+      <div class="gb-infra-sub" data-i18n="investors.bigpicture.tomorrow.sub">任何公司都可以转售企业人工智能——100%保留，无需许可费，没有看门人。</div>
+      <svg viewbox="0 0 340 260" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <defs>
+          <radialgradient id="gb-bg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="var(--foreground)" stop-opacity=".04"></stop><stop offset="100%" stop-color="var(--foreground)" stop-opacity="0"></stop></radialgradient>
+        </defs>
+        <circle cx="170" cy="130" r="120" fill="url(#gb-bg)"></circle>
+        <g stroke="var(--fg-secondary)" stroke-width=".5" opacity=".12">
+          <line x1="170" y1="130" x2="80" y2="40"></line><line x1="170" y1="130" x2="260" y2="40"></line>
+          <line x1="170" y1="130" x2="290" y2="130"></line><line x1="170" y1="130" x2="260" y2="220"></line>
+          <line x1="170" y1="130" x2="80" y2="220"></line><line x1="170" y1="130" x2="50" y2="130"></line>
+          <line x1="170" y1="130" x2="170" y2="20"></line><line x1="170" y1="130" x2="170" y2="240"></line>
+        </g>
+        <g stroke="var(--fg-secondary)" stroke-width=".4" opacity=".08">
+          <line x1="80" y1="40" x2="260" y2="40"></line><line x1="260" y1="40" x2="290" y2="130"></line>
+          <line x1="290" y1="130" x2="260" y2="220"></line><line x1="260" y1="220" x2="80" y2="220"></line>
+          <line x1="80" y1="220" x2="50" y2="130"></line><line x1="50" y1="130" x2="80" y2="40"></line>
+        </g>
+        <g stroke="var(--border)" stroke-width=".4" opacity=".15">
+          <line x1="120" y1="70" x2="220" y2="70"></line><line x1="220" y1="70" x2="240" y2="130"></line>
+          <line x1="240" y1="130" x2="220" y2="190"></line><line x1="220" y1="190" x2="120" y2="190"></line>
+          <line x1="120" y1="190" x2="100" y2="130"></line><line x1="100" y1="130" x2="120" y2="70"></line>
+        </g>
+        <circle cx="170" cy="130" r="4" fill="var(--foreground)" opacity=".6"></circle>
+        <circle cx="170" cy="130" r="2" fill="var(--foreground)"></circle>
+        <g fill="var(--fg-secondary)" opacity=".4">
+          <circle cx="80" cy="40" r="2.5"></circle><circle cx="260" cy="40" r="2.5"></circle>
+          <circle cx="290" cy="130" r="2.5"></circle><circle cx="260" cy="220" r="2.5"></circle>
+          <circle cx="80" cy="220" r="2.5"></circle><circle cx="50" cy="130" r="2.5"></circle>
+          <circle cx="170" cy="20" r="2.5"></circle><circle cx="170" cy="240" r="2.5"></circle>
+        </g>
+        <g fill="var(--border)" opacity=".5">
+          <circle cx="120" cy="70" r="2"></circle><circle cx="220" cy="70" r="2"></circle>
+          <circle cx="240" cy="130" r="2"></circle><circle cx="220" cy="190" r="2"></circle>
+          <circle cx="120" cy="190" r="2"></circle><circle cx="100" cy="130" r="2"></circle>
+        </g>
+        <g fill="var(--border)" opacity=".2">
+          <circle cx="170" cy="55" r="1.5"></circle><circle cx="215" cy="85" r="1.5"></circle>
+          <circle cx="235" cy="165" r="1.5"></circle><circle cx="125" cy="85" r="1.5"></circle>
+          <circle cx="105" cy="165" r="1.5"></circle><circle cx="170" cy="200" r="1.5"></circle>
+          <circle cx="60" cy="80" r="1.2"></circle><circle cx="280" cy="80" r="1.2"></circle>
+          <circle cx="280" cy="180" r="1.2"></circle><circle cx="60" cy="180" r="1.2"></circle>
+          <circle cx="110" cy="25" r="1.2"></circle><circle cx="230" cy="25" r="1.2"></circle>
+          <circle cx="230" cy="235" r="1.2"></circle><circle cx="110" cy="235" r="1.2"></circle>
+        </g>
+        <rect x="18" y="160" width="300" height="70" rx="6" fill="var(--bg-card)" stroke="var(--border)" stroke-width=".5"></rect>
+        <text x="170" y="184" fill="var(--fg-secondary)" font-family="monospace" font-size="9" text-anchor="middle" font-weight="700" data-i18n="investors.bigpicture.tomorrow.svg_label">开放的生态系统</text>
+        <g fill="var(--fg-secondary)" font-family="monospace" font-size="8" text-anchor="middle" opacity=".6">
+          <text x="170" y="198" data-i18n="investors.bigpicture.tomorrow.svg_line1">零许可成本 (MIT)</text>
+          <text x="170" y="210" data-i18n="investors.bigpicture.tomorrow.svg_line2">保留100%的收入</text>
+          <text x="170" y="222" data-i18n="investors.bigpicture.tomorrow.svg_line3">主权数据，无锁定</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="section-dark">
+<div class="container">
+  <h2 class="section-title" data-i18n="investors.compare.title">集成堆栈与碎片化 SaaS</h2>
+  <p class="section-sub" data-i18n="investors.compare.sub">每个大型科技工具均按席位收费，并保持您的数据孤立。 General Bots 在一台机器上为您提供所有应用程序，其跨应用程序智能是任何独立工具都无法比拟的。</p>
+  <div style="overflow-x:auto;max-width:44rem;margin:0 auto">
+    <table class="contrast-table">
+      <thead><tr><th data-i18n="investors.compare.col1">能力</th><th data-i18n="investors.compare.col2">General Bots</th><th data-i18n="investors.compare.col3">大型科技公司</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n="investors.compare.row1a">与 PDF 聊天</td><td class="good" data-i18n="investors.compare.row1b">✅ 自 2019 年起本地化</td><td class="good" data-i18n="investors.compare.row1c">✅ 添加了 2023–2024 年</td></tr>
+        <tr><td data-i18n="investors.compare.row2a">人工智能驱动的电子邮件</td><td class="good" data-i18n="investors.compare.row2b">✅ 包含在内</td><td class="bad">❌ <span data-i18n="investors.lock_in">供应商锁定</span></td></tr>
+        <tr><td data-i18n="investors.compare.row3a">视频会议</td><td class="good" data-i18n="investors.compare.row3b">✅ 包含在内</td><td class="bad" data-i18n="investors.compare.row3c">❌ 单独的许可证</td></tr>
+        <tr><td data-i18n="investors.compare.row4a">客户关系管理</td><td class="good" data-i18n="investors.compare.row4b">✅ 包含在内</td><td class="bad">❌ <span data-i18n="investors.lock_in">供应商锁定</span></td></tr>
+        <tr><td data-i18n="investors.compare.row5a">自托管</td><td class="good" data-i18n="investors.compare.row5b">✅ 是的</td><td class="bad" data-i18n="investors.compare.row5c">❌ 仅云</td></tr>
+        <tr><td data-i18n="investors.compare.row6a">数据主权</td><td class="good" data-i18n="investors.compare.row6b">✅ 有保证</td><td class="bad" data-i18n="investors.compare.row6c">❌ 美国/欧盟服务器</td></tr>
+        <tr><td data-i18n="investors.compare.row7a">LGPD/GDPR 合规性</td><td class="good" data-i18n="investors.compare.row7b">✅ 预先配置</td><td class="bad" data-i18n="investors.compare.row7c">❌ 自配置</td></tr>
+        <tr><td data-i18n="investors.compare.row8a">开源/可审计</td><td class="good" data-i18n="investors.compare.row8b">✅ MIT</td><td class="bad" data-i18n="investors.compare.row8c">❌专有</td></tr>
+        <tr><td data-i18n="investors.compare.row9a">每席位许可</td><td class="good">✅ <span data-i18n="investors.free">免费</span></td><td class="bad">❌ <span data-i18n="investors.lock_in">供应商锁定</span></td></tr>
+        <tr><td data-i18n="investors.compare.row10a">离线/气隙</td><td class="good" data-i18n="investors.compare.row10b">✅ 支持</td><td class="bad" data-i18n="investors.compare.row10c">❌不可能</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="quote-card">
+    <p data-i18n="investors.compare.quote">“CRM 提供电子邮件。电子邮件创建聊天。聊天生成文档。文档培训您的法学硕士。法学硕士编写您的营销活动。每个应用程序都使其他应用程序的价值呈指数级增长 - 并且这一切都在您拥有的一台 VPS 上运行。”</p>
+  </div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <h2 class="section-title" data-i18n="investors.opportunity.title">市场机遇 · Foundation × Vibe × LLM</h2>
+  <p class="section-sub" data-i18n="investors.opportunity.sub">每个公司都需要 CRM、电子邮件、聊天、文档、Meet、ERP。但没有人将它们作为内置有氛围编码和法学硕士的集成堆栈提供。地球上的每个企业都需要一个完整的、可拥有的平台。</p>
+  <div class="value-grid">
+    <div class="val-card">
+      <div class="icon-box cyan"><svg viewbox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></div>
+      <div class="card-body">
+        <h3 data-i18n="investors.opportunity.card1.title">CRM ↔ 电子邮件 ↔ 服务台：一个流程</h3>
+        <p data-i18n="investors.opportunity.card1.desc">某市政府部署一台VPS。公民电子邮件 → CRM 创建记录 → 帮助台跟踪请求 → 聊天回答常见问题解答 → 文档发布知识。每一次公民互动都通过一个集成系统进行。城市拥有数据、基础设施和情报。</p>
+      </div>
+    </div>
+    <div class="val-card">
+      <div class="icon-box emerald"><svg viewbox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div>
+      <div class="card-body">
+        <h3 data-i18n="investors.opportunity.card2.title">Vibe Code 健康门户和机器人</h3>
+        <p data-i18n="investors.opportunity.card2.desc">医院建立了一个患者门户，该门户从 CRM 中提取数据，通过电子邮件进行安排，通过聊天进行答复，将记录存储在文档中，并记录到 ERP。没有第三方 SaaS。没有每个席位的许可。一台 VPS，完全符合 LGPD 标准，患者数据永远不会离开医院的基础设施。</p>
+      </div>
+    </div>
+    <div class="val-card">
+      <div class="icon-box violet"><svg viewbox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg></div>
+      <div class="card-body">
+        <h3 data-i18n="investors.opportunity.card3.title">LLM 为教育创造一切</h3>
+        <p data-i18n="investors.opportunity.card3.desc">一所拥有 5 万名学生的大学运行一个 VPS。 LLM 在 Docs 中生成课程材料，在 Chat 中自动回答学生问题，在 Meet 中转录讲座，在 CRM 中跟踪注册情况，在 ERP 中管理财务。无限用户、零每座成本、完整的数据主权。</p>
+      </div>
+    </div>
+    <div class="val-card">
+      <div class="icon-box rose"><svg viewbox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></div>
+      <div class="card-body">
+        <h3 data-i18n="investors.opportunity.card4.title">绝对控制和自动化一切</h3>
+        <p data-i18n="investors.opportunity.card4.desc">每个应用程序都会生成数据。 LLM 读取该数据并采取行动。 CRM 更新 → 法学硕士撰写电子邮件营销活动。新聊天消息 → LLM 起草来自文档的回复。达到目的 → LLM 将摘要生成到 CRM 中。 ERP 报告到期 → LLM 从所有来源编译。您的公司制定规则；机器执行所有这些。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="section-dark">
+<div class="container">
+  <h2 class="section-title" data-i18n="investors.engineering.title">构建集成堆栈的 10 年</h2>
+  <p class="section-sub" data-i18n="investors.engineering.sub">自 2016 年以来，我们一直在构建唯一一个平台，其中 CRM、电子邮件、聊天、文档、Meet、ERP、帮助台等功能都位于一个具有本机跨应用智能的代码库上。每个应用程序都与其他应用程序共享数据——没有 API、没有中间件、没有集成项目。</p>
+  <div class="check-list">
+    <div class="item"><svg viewbox="0 0 24 24" fill="none" stroke="var(--success,#00c853)" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="investors.engineering.f1">CRM 本身提供电子邮件、聊天、服务台和文档 - 自动链接的每个联系人、每个对话、每个文档</span></div>
+    <div class="item"><svg viewbox="0 0 24 24" fill="none" stroke="var(--success,#00c853)" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="investors.engineering.f2">聊天对话自动生成文档；文档成为知识库聊天搜索——自建智能</span></div>
+    <div class="item"><svg viewbox="0 0 24 24" fill="none" stroke="var(--success,#00c853)" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="investors.engineering.f3">会议录音自动转录为 CRM 笔记和文档 — 每个通话均被捕获、可搜索、可操作</span></div>
+    <div class="item"><svg viewbox="0 0 24 24" fill="none" stroke="var(--success,#00c853)" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="investors.engineering.f4">ERP 从每个模块中提取实时仪表板 — 销售、支持、项目、财务在一个视图中</span></div>
+    <div class="item"><svg viewbox="0 0 24 24" fill="none" stroke="var(--success,#00c853)" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="investors.engineering.f5">Vibe 编码 API 将每个应用程序的数据提供给您的自定义扩展 — 活动网站、机器人、代理、门户</span></div>
+    <div class="item"><svg viewbox="0 0 24 24" fill="none" stroke="var(--success,#00c853)" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="investors.engineering.f6">跨所有应用程序的 LLM 集成 — 从您自己的硬件上的任何应用程序生成、总结、翻译、自动化</span></div>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================
+     BY THE NUMBERS
+     ============================================================ -->
+<section class="section">
+<div class="container">
+  <h2 class="section-title" data-i18n="investors.metrics.title">迄今为止已建成的项目——从数字来看</h2>
+  <p class="section-sub" data-i18n="investors.metrics.sub" style="max-width:44rem">General Bots Suite 不是宣传材料。它是一个已发布的、自托管的开源平台——这就是今天存在的平台。</p>
+  <div class="stats-row" style="max-width:56rem;margin:0 auto"><div class="stat-box"><div class="stat-num">≈1M</div><div class="stat-label" data-i18n="investors.metrics.loc">代码行数（Rust + JS + 文档 + UI）</div></div><div class="stat-box"><div class="stat-num">5,127</div><div class="stat-label" data-i18n="investors.metrics.commits">在主存储库上提交</div></div><div class="stat-box"><div class="stat-num">50</div><div class="stat-label" data-i18n="investors.metrics.apps">单个集成套件中的应用程序</div></div><div class="stat-box"><div class="stat-num">89</div><div class="stat-label" data-i18n="investors.metrics.migrations">数据库迁移（架构演变）</div></div><div class="stat-box"><div class="stat-num">1,641</div><div class="stat-label" data-i18n="investors.metrics.tests">跨代码库的自动化测试</div></div><div class="stat-box"><div class="stat-num">64</div><div class="stat-label" data-i18n="investors.metrics.manuals">botbook 中的产品手册</div></div><div class="stat-box"><div class="stat-num">3,572</div><div class="stat-label" data-i18n="investors.metrics.files">存储库中的源文件</div></div><div class="stat-box"><div class="stat-num">63.8K</div><div class="stat-label" data-i18n="investors.metrics.i18n">7 种语言的翻译</div></div></div>
+</div>
+</section>
+
+<!-- ============================================================
+     COST TO REBUILD
+     ============================================================ -->
+<section class="section" style="background:var(--secondary)">
+<div class="container">
+  <h2 class="section-title" data-i18n="investors.cost.title">重建工程成本</h2>
+  <p class="section-sub" data-i18n="investors.cost.sub" style="max-width:52rem">竞争对手从头开始重新创建 General Bots Suite 需要花费多少钱？我们以保守的全球市场工程费率对实际存储库进行定价——您可以雇用的最便宜的有能力的 Rust 团队。</p>
+  <div style="overflow-x:auto;border:1px solid rgba(255,255,255,.06);border-radius:12px;background:var(--card)">
+    <table style="width:100%;border-collapse:separate;border-spacing:0;font-size:.85rem">
+      <thead>
+        <tr style="background:rgba(255,255,255,.03);border-bottom:2px solid rgba(255,255,255,.06)">
+          <th data-i18n="investors.cost.h.role" style="padding:12px 14px;text-align:left;color:var(--fg);font-weight:700">角色</th>
+          <th data-i18n="investors.cost.h.loc" style="padding:12px 14px;text-align:left;color:var(--fg-secondary)">代码行数</th>
+          <th data-i18n="investors.cost.h.hours" style="padding:12px 14px;text-align:left;color:var(--fg-secondary)">时间</th>
+          <th data-i18n="investors.cost.h.rate" style="padding:12px 14px;text-align:left;color:var(--fg-secondary)">速率/小时</th>
+          <th data-i18n="investors.cost.h.cost" style="padding:12px 14px;text-align:left;color:var(--fg-secondary)">成本（美元）</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;color:var(--fg);font-weight:600" data-i18n="investors.cost.rust">Rust 系统工程师</td><td style="padding:10px 14px;color:var(--fg-secondary)">402,578</td><td style="padding:10px 14px;color:var(--fg-secondary)">16,103</td><td style="padding:10px 14px;color:var(--fg-secondary)">$35</td><td style="padding:10px 14px;color:var(--fg-secondary)">$563,605</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;color:var(--fg);font-weight:600" data-i18n="investors.cost.js">前端工程师（JS）</td><td style="padding:10px 14px;color:var(--fg-secondary)">168,096</td><td style="padding:10px 14px;color:var(--fg-secondary)">4,202</td><td style="padding:10px 14px;color:var(--fg-secondary)">$28</td><td style="padding:10px 14px;color:var(--fg-secondary)">$117,656</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;color:var(--fg);font-weight:600" data-i18n="investors.cost.docs">技术作家/文档</td><td style="padding:10px 14px;color:var(--fg-secondary)">164,144</td><td style="padding:10px 14px;color:var(--fg-secondary)">1,094</td><td style="padding:10px 14px;color:var(--fg-secondary)">$18</td><td style="padding:10px 14px;color:var(--fg-secondary)">$19,692</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;color:var(--fg);font-weight:600" data-i18n="investors.cost.css">UI工程师（CSS）</td><td style="padding:10px 14px;color:var(--fg-secondary)">84,037</td><td style="padding:10px 14px;color:var(--fg-secondary)">1,401</td><td style="padding:10px 14px;color:var(--fg-secondary)">$25</td><td style="padding:10px 14px;color:var(--fg-secondary)">$35,025</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;color:var(--fg);font-weight:600" data-i18n="investors.cost.html">前端工程师（HTML）</td><td style="padding:10px 14px;color:var(--fg-secondary)">81,942</td><td style="padding:10px 14px;color:var(--fg-secondary)">1,366</td><td style="padding:10px 14px;color:var(--fg-secondary)">$25</td><td style="padding:10px 14px;color:var(--fg-secondary)">$34,150</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;color:var(--fg);font-weight:600" data-i18n="investors.cost.svg">设计师/图标 (SVG)</td><td style="padding:10px 14px;color:var(--fg-secondary)">30,791</td><td style="padding:10px 14px;color:var(--fg-secondary)">308</td><td style="padding:10px 14px;color:var(--fg-secondary)">$20</td><td style="padding:10px 14px;color:var(--fg-secondary)">$6,160</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;color:var(--fg);font-weight:600" data-i18n="investors.cost.json">数据和配置 (JSON)</td><td style="padding:10px 14px;color:var(--fg-secondary)">26,626</td><td style="padding:10px 14px;color:var(--fg-secondary)">133</td><td style="padding:10px 14px;color:var(--fg-secondary)">$20</td><td style="padding:10px 14px;color:var(--fg-secondary)">$2,660</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;color:var(--fg);font-weight:600" data-i18n="investors.cost.sql">数据库工程师（SQL）</td><td style="padding:10px 14px;color:var(--fg-secondary)">17,153</td><td style="padding:10px 14px;color:var(--fg-secondary)">343</td><td style="padding:10px 14px;color:var(--fg-secondary)">$30</td><td style="padding:10px 14px;color:var(--fg-secondary)">$10,290</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;color:var(--fg);font-weight:600" data-i18n="investors.cost.devops">开发运营/自动化</td><td style="padding:10px 14px;color:var(--fg-secondary)">13,712</td><td style="padding:10px 14px;color:var(--fg-secondary)">171</td><td style="padding:10px 14px;color:var(--fg-secondary)">$25</td><td style="padding:10px 14px;color:var(--fg-secondary)">$4,275</td></tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.03)">
+          <td data-i18n="investors.cost.total" style="padding:12px 14px;color:var(--fg);font-weight:800">直接工程总人工</td>
+          <td style="padding:12px 14px;color:var(--fg);font-weight:700">989,079</td>
+          <td style="padding:12px 14px;color:var(--fg-secondary)">25,121</td>
+          <td style="padding:12px 14px;color:var(--fg-secondary)">—</td>
+          <td style="padding:12px 14px;color:var(--fg);font-weight:700">$793,513</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,.06)">
+          <td data-i18n="investors.cost.overhead" style="padding:12px 14px;color:var(--fg-secondary)">设计、质量保证、管理和管理费用 (+40%)</td>
+          <td style="padding:12px 14px;color:var(--fg-secondary)">—</td>
+          <td style="padding:12px 14px;color:var(--fg-secondary)">—</td>
+          <td style="padding:12px 14px;color:var(--fg-secondary)">—</td>
+          <td style="padding:12px 14px;color:var(--fg-secondary)">$317,405</td>
+        </tr>
+        <tr style="background:rgba(255,255,255,.05)">
+          <td data-i18n="investors.cost.tco" style="padding:16px 14px;color:var(--fg);font-weight:900;font-size:.95rem">预计重建总成本 (TCO)</td>
+          <td style="padding:16px 14px;color:var(--fg-secondary)">—</td>
+          <td style="padding:16px 14px;color:var(--fg-secondary)">—</td>
+          <td style="padding:16px 14px;color:var(--fg-secondary)">—</td>
+          <td style="padding:16px 14px;color:var(--fg);font-weight:900;font-size:1.05rem">≈$1.11M</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="max-width:52rem;margin:2.5rem auto 0;display:grid;gap:.75rem">
+<div class="glass-card" style="padding:1rem 1.25rem;font-size:.85rem;color:var(--fg-secondary)"><span style="color:var(--accent);margin-right:.4rem">→</span><span data-i18n="investors.cost.note1">按全球市场价格计算，大约需要 12 个工程师年的努力——大约 40 美元/小时。</span></div>
+<div class="glass-card" style="padding:1rem 1.25rem;font-size:.85rem;color:var(--fg-secondary)"><span style="color:var(--accent);margin-right:.4rem">→</span><span data-i18n="investors.cost.note2">按照美国/硅谷的费率（120-200 美元/小时），同一平台的成本高出 3-5 倍：330 万美元-560 万美元。</span></div>
+<div class="glass-card" style="padding:1rem 1.25rem;font-size:.85rem;color:var(--fg-secondary)"><span style="color:var(--accent);margin-right:.4rem">→</span><span data-i18n="investors.cost.note3">这是一个下限：它不包括 5,127 次设计迭代提交、89 次生产强化迁移以及无法现成购买的 LLM 集成专业知识。</span></div>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================
+     FULL SUITE TABLE
+     ============================================================ -->
+<section class="section">
+<div class="container">
+  <h2 class="section-title" data-i18n="investors.apps.full.title">全套 — 50 个人工智能应用程序</h2>
+  <p class="section-sub" data-i18n="investors.apps.full.sub" style="max-width:56rem">General Bots Suite 中的每个应用程序、它的用途以及它代表的人工智能驱动的产品。一个代码库，一台服务器，五十个产品。</p>
+  <div style="overflow-x:auto;border:1px solid rgba(255,255,255,.06);border-radius:12px;background:var(--card)">
+    <table style="width:100%;border-collapse:separate;border-spacing:0;font-size:.85rem">
+      <thead>
+        <tr style="background:rgba(255,255,255,.03);border-bottom:2px solid rgba(255,255,255,.06)">
+          <th data-i18n="investors.apps.h.app" style="padding:12px 14px;text-align:left;color:var(--fg);font-weight:700;white-space:nowrap">应用程序</th>
+          <th data-i18n="investors.apps.h.desc" style="padding:12px 14px;text-align:left;color:var(--fg-secondary);width:38%">它的作用</th>
+          <th data-i18n="investors.apps.h.ai" style="padding:12px 14px;text-align:left;color:var(--fg-secondary)">为什么这是人工智能驱动的新产品</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr style="background:rgba(255,255,255,.03)"><td colspan="3" style="padding:8px 14px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)" data-i18n="investors.cat.ai">人工智能与助手</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/intl/zh-cn/chat/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.chat.name">聊天</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.chat.desc">适用于整个业务的人工智能助手 — 记忆对话、知识库答案、语音输入和格式切换器。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.chat.ai">RAG 根据您自己的文档进行回答，起草电子邮件/任务/日程安排，并将每次对话变成自动化。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.research.name">研究</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.research.desc">AI 通过一种自然语言查询在网络、文档和数据库中进行搜索。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.research.ai">引用的答案及其来源、后续研究以及一键导出到 PDF、Markdown 或 Word。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.learn.name">学习</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.learn.desc">包含课程、测验、认证、学习路径和进度跟踪的电子学习平台。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.learn.ai">法学硕士生成课程材料和认证——自行编写的培训，无需向学习者收取费用。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.video.name">视频人工智能</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.video.desc">使用 RTSP/ONVIF 摄像头、人/车辆/运动检测和警报规则进行 AI 摄像头监控。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.video.ai">您自己的硬件上的实时计算机视觉 - 无云监控、电子邮件/短信/网络钩子警报。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.vision.name">想象</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.vision.desc">图像智能：OCR、物体检测、损坏评估和车牌识别。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.vision.ai">来自任何图像（发票、车牌、损坏报告）的结构化答案生成并存储在您的 VPS 上。</td></tr>
+<tr style="background:rgba(255,255,255,.03)"><td colspan="3" style="padding:8px 14px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)" data-i18n="investors.cat.customer">顾客</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/intl/zh-cn/crm/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.crm.name">客户关系管理</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.crm.desc">单个屏幕中的交易、联系人和管道，以及活动、细分和交互历史记录。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.crm.ai">人工智能线索评分、收入预测和自动起草的后续行动——一个内部有分析师的销售团队。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/intl/zh-cn/crm/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.people.name">人们</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.people.desc">为所有其他模块提供支持的联系人、身份和会员资格。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.people.ai">人工智能可以丰富个人资料，找到相似的细分，并自动保持每条联系记录的干净。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/intl/zh-cn/tickets/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.tickets.name">门票</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.tickets.desc">通过电子邮件、聊天和 WhatsApp 支持票证，并提供路由和 SLA 跟踪。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.tickets.ai">人工智能分类、路线和草稿回复——第一响应时间以秒为单位，而不是天。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/social/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.social.name">社会的</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.social.desc">在 Instagram、Facebook、LinkedIn 等平台上起草、安排和衡量帖子。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.social.ai">LLM 编写频道原生内容并了解您的受众参与的内容。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.campaigns.name">活动</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.campaigns.desc">包含模板和分析的电子邮件、WhatsApp、短信和社交活动。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.campaigns.ai">AI 生成营销活动文案并预测发送时间性能——无需按联系人支付 SaaS 费用。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.lists.name">列表</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.lists.desc">具有 CSV 导入和实时分段功能的静态和动态联系人列表。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.lists.ai">人工智能根据行为模式提出细分建议，并自动删除受众的重复数据。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.handoff.name">不可触摸</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.handoff.desc">具有实时队列、代理、CSAT 和 SLA 监控的人工切换控制台。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.handoff.ai">AI 对队列进行优先级排序、分析 CSAT 并总结客服人员的每个记录。</td></tr>
+<tr style="background:rgba(255,255,255,.03)"><td colspan="3" style="padding:8px 14px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)" data-i18n="investors.cat.workspace">工作空间和办公室</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/intl/zh-cn/drive/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.drive.name">驾驶</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.drive.desc">与 S3 兼容的主权云存储，具有共享链接、版本和同步功能。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.drive.ai">跨文件、自动标记和文档摘要的语义 AI 搜索 - 您的文件、您的索引。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/intl/zh-cn/mail/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.mail.name">电子邮件</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.mail.desc">具有 IMAP/SMTP、DKIM/SPF/DMARC 和统一收件箱的商务电子邮件。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.mail.ai">AI 线程智能：自动对邮件进行分类并根据您的知识库起草回复。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/intl/zh-cn/docs/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.docs.name">文档</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.docs.desc">具有实时协作和版本历史记录的人工智能文字处理器。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.docs.ai">法学硕士在您的私人办公套件中撰写、编辑、翻译和总结文档。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/intl/zh-cn/sheet/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.sheet.name">床单</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.sheet.desc">包含公式、图表和数据见解的 AI 电子表格。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.sheet.ai">输入一个问题，得到一个公式——人工智能将原始数据转化为决策，无需数据透视表专业知识。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/intl/zh-cn/meet/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.meet.name">见面</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.meet.desc">自托管 WebRTC 视频会议，具有录制和屏幕共享功能。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.meet.ai">每次会议生成的人工智能记录、摘要和行动项目。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.calendar.name">日历</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.calendar.desc">具有日/周/月/议程视图和事件类型的日程安排中心。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.calendar.ai">基于聊天的调度和智能可用性 - 告诉人工智能何时预订时段。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.tasks.name">任务</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.tasks.desc">自主应用程序构建器——描述一个应用程序，它会自行构建。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.tasks.ai">旗舰产品：表格、UI 和通过简单语言提示生成的自动化。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.plan.name">计划</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.plan.desc">看板、甘特图，并列出具有优先级和依赖性的项目规划者。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.plan.ai">AI Assist 直接在面板内起草、完善和安排任务。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.templates.name">模板</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.templates.desc">用于电子邮件、WhatsApp、社交、短信和机器人的可重复使用的品牌消息。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.templates.ai">LLM 使用变量和实时预览起草、本地化和个性化模板。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.minutes.name">分钟</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.minutes.desc">AI 会议纪要：转录、发言者、决策和行动项目。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.minutes.ai">录音变成带有数字签名批准的结构化会议记录——自动驾驶会议。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.designer.name">设计师</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.designer.desc">用于 AI 机器人对话流的拖放视觉生成器。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.designer.ai">流程使用 LLM 节点编译为 BASIC——从浏览器部署的无代码机器人。</td></tr>
+<tr style="background:rgba(255,255,255,.03)"><td colspan="3" style="padding:8px 14px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)" data-i18n="investors.cat.erp">企业资源计划与财务</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/tax/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.tax.name">税</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.tax.desc">巴西财政文件管理 (NF-e/NFSe) 与 SEFAZ 集成。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.tax.ai">人工智能会验证财政数据并在合规风险变成罚款之前标记它们。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/banking/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.banking.name">银行业</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.banking.desc">银行对账，自动将销售与银行信息进行匹配。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.banking.ai">人工智能可以学习您的交易模式并在几分钟内进行协调，而不是月底冲刺。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/pos/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.pos.name">销售点</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.pos.desc">快速、离线就绪的销售点，具有库存和分析功能。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.pos.ai">柜台人工智能需求预测和追加销售建议。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/retail/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.retail.name">零售</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.retail.desc">通过全渠道订单进行库存和零售管理。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.retail.ai">人工智能营销和库存优化——永不缺货，永不库存过剩。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.billing.name">计费</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.billing.desc">使用 PIX、boleto 和卡进行报价、发票和付款。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.billing.ai">人工智能可以在现金流中断之前协调付款并标记逾期风险。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.products.name">产品</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.products.desc">包含多币种价格表的产品和服务目录。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.products.ai">人工智能根据目录数据生成产品描述和价格建议。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.fraud.name">反欺诈</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.fraud.desc">具有速度、地理和设备规则的实时交易风险引擎。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.fraud.ai">人工智能误报调整会从每一次评论中学习——欺诈检测变得更加智能。</td></tr>
+<tr style="background:rgba(255,255,255,.03)"><td colspan="3" style="padding:8px 14px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)" data-i18n="investors.cat.ops">运营与安全</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/compliance/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.compliance.name">遵守</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.compliance.desc">符合 ISO 27001 政策管理和审计跟踪。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.compliance.ai">人工智能不断审核政策、日志和风险——自行编译的认证证据。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/kyc/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.kyc.name">了解您的客户</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.kyc.desc">身份验证、数字签名和证书。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.kyc.ai">人工智能文档检查和活性评分以及完整的审计跟踪。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.hr.name">人力资源</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.hr.desc">员工生命周期：招聘、考勤、工资、评审和休假。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.hr.ai">AI 筛选、考勤异常检测和审查起草 — 无需 HRIS 锁定的 HR。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.office365.name">办公室365</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.office365.desc">具有 API 映射和转换支持的 Office 365 迁移路径。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.office365.ai">AI 将每个 M365 API 映射到其自托管替代品——一条记录在案的逃生路线。</td></tr>
+<tr style="background:rgba(255,255,255,.03)"><td colspan="3" style="padding:8px 14px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)" data-i18n="investors.cat.dev">开发与系统</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.vibe.name">氛围代码</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.vibe.desc">提示成为生产应用程序的人工智能开发环境。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.vibe.ai">核心投资者论点：法学硕士编写、重构和运行代码——每个客户都成为开发人员。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.editor.name">编辑</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.editor.desc">套件内带有 AI Magic 面板的 Monaco 代码编辑器。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.editor.ai">一键点击：AI 可以改进、格式化和重构云端硬盘中的任何文件。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.database.name">数据库</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.database.desc">可视化架构浏览器、SQL 控制台和 CSV 导入/导出。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.database.ai">聊天驱动的查询呈现为网格——以简单的语言请求数据。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.terminal.name">终端</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.terminal.desc">带有选项卡、分割窗格和搜索的 WebSocket 控制台。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.terminal.ai">AI 根据意图建议并解释 shell 命令——自动驾驶仪上的操作。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.integrations.name">集成</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.integrations.desc">包含 ETL 作业和同步监控的连接器目录。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.integrations.ai">人工智能映射字段并编写转换——无需粘合代码的集成。</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.browser.name">浏览器</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.browser.desc">套件内的代理浏览器，带有选项卡和屏幕截图。</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.browser.ai">人工智能会总结页面并从您打开的任何内容中提取结构化数据。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<section class="section" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+<div class="container">
+  <div style="text-align:center;margin-bottom:2.5rem">
+    <span class="badge" style="background:rgba(0,0,0,.04);color:var(--foreground);border:none;margin-bottom:.75rem" data-i18n="investors.esg.badge">ESG·社会赋权</span>
+    <h2 style="font-size:clamp(1.5rem,3.5vw,2.25rem);font-weight:800;letter-spacing:-.03em;margin-bottom:.75rem" data-i18n="investors.esg.title">无与伦比的效率。</h2>
+    <p style="color:var(--muted-foreground);max-width:36rem;margin:0 auto;font-size:.9rem;line-height:1.7" data-i18n="investors.esg.sub">我们消除了强制提取的成本结构。</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;max-width:56rem;margin:0 auto">
+    <div class="glass-card" style="text-align:center;padding:2rem 1.5rem">
+      <div style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:12px;background:rgba(0,0,0,.04);margin:0 auto 1rem">
+        <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="var(--foreground)" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+      </div>
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:.4rem" data-i18n="investors.esg.friction.label">零摩擦采用</h3>
+      <p style="font-size:.8rem;color:var(--muted-foreground);line-height:1.6;margin:0" data-i18n="investors.esg.friction.desc">我们的产品之所以能够传播，是因为它占主导地位，而不是因为我们强迫它。</p>
+    </div>
+
+    <div class="glass-card" style="text-align:center;padding:2rem 1.5rem">
+      <div style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:12px;background:rgba(0,0,0,.04);margin:0 auto 1rem">
+        <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="var(--foreground)" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+      </div>
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:.4rem" data-i18n="investors.esg.cost.label">企业最低销售成本</h3>
+      <p style="font-size:.8rem;color:var(--muted-foreground);line-height:1.6;margin:0" data-i18n="investors.esg.cost.desc">零销售费用。</p>
+    </div>
+
+    <div class="glass-card" style="text-align:center;padding:2rem 1.5rem">
+      <div style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:12px;background:rgba(0,0,0,.04);margin:0 auto 1rem">
+        <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="var(--foreground)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 11 11 13 15 9"></polyline></svg>
+      </div>
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:.4rem" data-i18n="investors.esg.sovereignty.label">主权是最终的权力举动</h3>
+      <p style="font-size:.8rem;color:var(--muted-foreground);line-height:1.6;margin:0" data-i18n="investors.esg.sovereignty.desc">我们出售拥有您的堆栈——这是对抗大型科技公司的终极杠杆。</p>
+    </div>
+  </div>
+
+  <div style="max-width:42rem;margin:1.5rem auto 0;padding:1.25rem 1.75rem;background:var(--secondary);border:1px solid var(--border);border-radius:var(--radius);text-align:center">
+    <p style="font-size:.85rem;color:var(--muted-foreground);line-height:1.7;margin:0" data-i18n="investors.esg.footer">ESG——社会赋权：我们不需要提取，因为我们消除了强制提取的成本结构。</p>
+  </div>
+</div>
+</section>
+
+<section class="section" style="background:var(--bg-secondary)">
+<div class="container">
+  <h2 class="section-title" data-i18n-html="investors.orgs.title">应该<strong>看看</strong>的组织</h2>
+  <p class="section-sub" data-i18n="investors.orgs.sub">这些组织是主权人工智能生态系统的天然合作伙伴——已经与数字包容、信任和机会创造保持一致。</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;max-width:48rem;margin:0 auto">
+    <div class="val-card">
+      <div class="card-body" style="text-align:center;padding:.5rem 0">
+        <div style="font-size:.85rem;font-weight:700;margin-bottom:.25rem">Compudopt</div>
+        <div style="font-size:.7rem;color:var(--fg-secondary)">Compudopt 2</div>
+      </div>
+    </div>
+    <div class="val-card">
+      <div class="card-body" style="text-align:center;padding:.5rem 0">
+        <div style="font-size:.85rem;font-weight:700;margin-bottom:.25rem">ITSA Digital Trust</div>
+        <div style="font-size:.7rem;color:var(--fg-secondary)">ITSA 2</div>
+      </div>
+    </div>
+    <div class="val-card">
+      <div class="card-body" style="text-align:center;padding:.5rem 0">
+        <div style="font-size:.85rem;font-weight:700;margin-bottom:.25rem">Digital Opportunities Foundation</div>
+        <div style="font-size:.7rem;color:var(--fg-secondary)">Digitale Chancen 2</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <div class="cta-box">
+    <h2 data-i18n="investors.cta.title">一台 VPS。您的公司。一切。</h2>
+    <p data-i18n="investors.cta.desc">相互放大的基础应用程序。 Vibe 编码可构建任何东西。 LLM 使一切自动化。一切都在您拥有的一台机器上。我们正在寻找的合作伙伴了解，未来属于拥有堆栈的公司，而不是从大型科技公司租用堆栈。</p>
+    <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+      <a href="/intl/zh-cn/contact/" class="btn btn-primary" data-i18n="investors.cta.btn1">让我们谈谈</a>
+      <a href="https://github.com/generalbots/botbook/tree/main/src" class="btn btn-outline" data-i18n="investors.cta.btn2">阅读文档</a>
+      <a href="https://github.com/generalbots/generalbots" class="btn btn-outline" data-i18n="investors.cta.btn3">在 GitHub 上加星标</a>
+    </div>
+  </div>
+</div>
+</section>
+
+</main>
+<div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+<script defer src="/lite/vendor/htmx.min.js"></script>
+<script defer src="/js/site.min.js?v=14"></script>
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="it" data-page-language="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="investors.title">Relazioni con gli investitori | General Bots</title>
+<meta name="description" content="Scopri come General Bots integra CRM, posta elettronica, chat e documenti in un ambiente che le organizzazioni possono ospitare sulla propria infrastruttura." data-i18n="investors.meta_desc">
+<link rel="canonical" href="https://standard.generalbots.org/intl/it/investors/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Relazioni con gli investitori | General Bots" data-i18n="investors.title">
+<meta property="og:description" content="Scopri come General Bots integra CRM, posta elettronica, chat e documenti in un ambiente che le organizzazioni possono ospitare sulla propria infrastruttura." data-i18n="investors.meta_desc">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://standard.generalbots.org/intl/it/investors/">
+<meta property="og:image" content="https://standard.generalbots.org/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Piattaforma di IA open source General Bots" data-i18n="common.platform_alt">
+
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site.min.css?v=12">
+<link rel="stylesheet" href="/css/design-system.css?v=11">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
+<style>
+.inv-hero{position:relative;padding:8rem 0 5rem;overflow:hidden;background:linear-gradient(135deg,#fafafa,#fff,#fafafa);text-align:center}
+[data-theme="dark"] .inv-hero{background:linear-gradient(135deg,#1a1a1e,#141416,#1a1a1e)}
+.inv-hero .hero-gear{position:absolute;width:500px;height:500px;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.04;pointer-events:none}
+[data-theme="dark"] .inv-hero .hero-gear{opacity:.06}
+.inv-hero .hero-gear svg{width:100%;height:100%;animation:gear-spin 60s linear infinite}
+.inv-hero h1{font-size:clamp(2.5rem,5vw,4rem);font-weight:900;letter-spacing:-.05em;line-height:.92;margin-bottom:1.25rem;position:relative;z-index:1}
+.inv-hero .sub{font-size:1.05rem;color:var(--fg-secondary);max-width:36rem;margin:0 auto 2rem;line-height:1.7;position:relative;z-index:1}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden;max-width:40rem;margin:2rem auto;position:relative;z-index:1}
+.stat-box{padding:1.75rem;background:var(--bg-card);text-align:center}
+.stat-num{font-size:2.25rem;font-weight:900;color:var(--foreground);line-height:1}
+.stat-label{font-size:.75rem;color:var(--fg-secondary);margin-top:.5rem;text-transform:uppercase;letter-spacing:.06em}
+.section{padding:5rem 0}
+.section-dark{padding:5rem 0;background:var(--bg-secondary)}
+.section-title{font-size:1.75rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.75rem;text-align:center}
+.section-sub{color:var(--fg-secondary);text-align:center;max-width:36rem;margin:0 auto 3rem;font-size:.95rem;line-height:1.7}
+.peace-card{display:flex;gap:1.5rem;padding:2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);transition:var(--transition)}
+.peace-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.06)}
+.peace-card .icon-box{flex-shrink:0;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff}
+.peace-card .icon-box svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2}
+.peace-card .icon-box.pink{background:linear-gradient(135deg,#888888,#e00070)}
+.peace-card .icon-box.blue{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+.peace-card .icon-box.green{background:linear-gradient(135deg,#10b981,#059669)}
+.peace-card .icon-box.amber{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.peace-card .icon-box.purple{background:linear-gradient(135deg,#8b5cf6,#5a5a5a)}
+.peace-card .card-body h3{font-size:1rem;font-weight:700;margin-bottom:.5rem}
+.peace-card .card-body p{color:var(--fg-secondary);font-size:.875rem;line-height:1.65;margin:0}
+.contrast-table{width:100%;border-collapse:separate;border-spacing:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);font-size:.8rem}
+.contrast-table th{background:var(--bg-secondary);padding:.65rem 1rem;text-align:left;font-weight:700}
+.contrast-table td{padding:.55rem 1rem;border-top:1px solid var(--border)}
+.contrast-table .good{color:var(--success,#00c853);font-weight:700}
+.contrast-table .bad{color:var(--danger,#ff1744);font-weight:700}
+.contrast-table tr:hover td{background:var(--accent-soft)}
+.value-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;max-width:56rem;margin:0 auto}
+.val-card{display:flex;gap:1.25rem;padding:1.5rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);transition:var(--transition)}
+.val-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.06)}
+.val-card .icon-box{flex-shrink:0;width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff}
+.val-card .icon-box svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+.val-card .icon-box.cyan{background:linear-gradient(135deg,#06b6d4,#0891b2)}
+.val-card .icon-box.emerald{background:linear-gradient(135deg,#10b981,#059669)}
+.val-card .icon-box.violet{background:linear-gradient(135deg,#8b5cf6,#5a5a5a)}
+.val-card .icon-box.rose{background:linear-gradient(135deg,#f43f5e,#e11d48)}
+.val-card .card-body h3{font-size:.95rem;font-weight:700;margin-bottom:.35rem}
+.val-card .card-body p{color:var(--fg-secondary);font-size:.825rem;line-height:1.6;margin:0}
+.cta-box{padding:3rem 2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);text-align:center;max-width:40rem;margin:0 auto}
+.cta-box h2{font-size:1.5rem;font-weight:800;margin-bottom:.75rem}
+.cta-box p{color:var(--fg-secondary);font-size:.9rem;margin-bottom:1.5rem;line-height:1.6}
+.quote-card{text-align:center;max-width:34rem;margin:2rem auto 0;padding:1.5rem 2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius)}
+.quote-card p{font-size:.875rem;color:var(--fg-secondary);line-height:1.6;font-style:italic}
+.check-list{max-width:40rem;margin:0 auto;display:grid;gap:.65rem}
+.check-list .item{display:flex;align-items:flex-start;gap:.75rem;padding:.35rem 0}
+.check-list .item svg{flex-shrink:0;margin-top:.15rem;width:18px;height:18px}
+.check-list .item span{font-size:.9rem;line-height:1.5}
+@media(max-width:767px){.inv-hero{padding:5rem 0 3rem}.inv-hero h1{font-size:2rem}.stats-row{grid-template-columns:1fr 1fr}.stat-box{padding:1.25rem}.stat-num{font-size:1.75rem}.peace-card{flex-direction:column;gap:1rem}.peace-card .icon-box{width:40px;height:40px}}
+.gb-infra-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:1.5rem;align-items:start;max-width:64rem;margin:0 auto}
+.gb-infra-side{padding:1.5rem;border-radius:var(--radius);background:var(--bg-card);border:1px solid var(--border)}
+.gb-infra-era{display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:.12em;padding:.25rem .65rem;border:1px solid var(--border);border-radius:2rem;color:var(--fg-secondary);margin-bottom:.75rem}
+.gb-infra-heading{font-size:1.15rem;font-weight:800;color:var(--foreground);margin-bottom:.4rem;letter-spacing:-.02em}
+.gb-infra-sub{font-size:.78rem;color:var(--fg-secondary);margin-bottom:1.25rem;line-height:1.5}
+.gb-infra-arrow{display:flex;align-items:center;justify-content:center;padding-top:2rem}
+@media(max-width:767px){
+.gb-infra-grid{grid-template-columns:1fr;gap:2rem}
+.gb-infra-arrow{transform:rotate(90deg);padding:0}
+.gb-infra-arrow svg{height:auto;width:40px}
+}
+</style>
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Relazioni con gli investitori | General Bots", "description": "Scopri come General Bots integra CRM, posta elettronica, chat e documenti in un ambiente che le organizzazioni possono ospitare sulla propria infrastruttura.", "url": "https://standard.generalbots.org/intl/it/investors/", "isPartOf": {"@type": "WebSite", "name": "General Bots Standard", "url": "https://standard.generalbots.org/"}, "inLanguage": "it"}</script>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/investors/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/investors/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/investors/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/investors/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/investors/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/investors/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/investors/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/investors/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/investors/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/investors/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/investors/">
+</head>
+<body>
+<a href="#main-content" class="sr-only skip-link" data-i18n="common.skip_to_content">Vai al contenuto</a>
+
+<div hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load"></div>
+<main id="main-content" role="main">
+
+<section class="inv-hero">
+<div class="hero-gear">
+<svg viewbox="0 0 100 100" fill="none">
+<path d="M50 10 L53 20 L60 15 L58 25 L67 23 L62 32 L70 33 L63 40 L70 45 L62 48 L67 55 L58 53 L60 62 L53 57 L50 65 L47 57 L40 62 L42 53 L33 55 L38 48 L30 45 L37 40 L30 33 L38 32 L33 23 L42 25 L40 15 L47 20Z" stroke="currentColor" stroke-width=".4" fill="none"></path>
+<circle cx="50" cy="37.5" r="8" stroke="currentColor" stroke-width=".4" fill="none"></circle>
+</svg>
+</div>
+<div class="container reveal">
+  <div class="hero-badge" style="margin:0 auto 2rem;display:inline-flex">
+    <svg width="14" height="14" viewbox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M50 10 L53 20 L60 15 L58 25 L67 23 L62 32 L70 33 L63 40 L70 45 L62 48 L67 55 L58 53 L60 62 L53 57 L50 65 L47 57 L40 62 L42 53 L33 55 L38 48 L30 45 L37 40 L30 33 L38 32 L33 23 L42 25 L40 15 L47 20Z"></path><circle cx="50" cy="37.5" r="8"></circle></svg>
+    <span data-i18n="investors.badge">Relazioni con gli investitori</span>
+  </div>
+  <h1 data-i18n-html="investors.hero.title">Tutto il tuo ambiente su <strong>un solo VPS.</strong></h1>
+  <p class="sub" data-i18n="investors.hero.sub">Il CRM comunica con l'e-mail. L'e-mail crea biglietti. La chat genera documenti. Feed di documenti ERP. Ogni app rende ogni altra app più intelligente. Siti di campagne di codice Vibe, bot, agenti AI in cima. LLM automatizza letteralmente tutto. Una macchina, la tua macchina, infinita.</p>
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-num">10+</div><div class="stat-label" data-i18n="investors.stat1">Codice Anni</div></div>
+    <div class="stat-box"><div class="stat-num">100%</div><div class="stat-label" data-i18n="investors.stat2">Auto-ospitato</div></div>
+    <div class="stat-box"><div class="stat-num" data-i18n="investors.free">Gratis</div><div class="stat-label" data-i18n="investors.stat3">Tassa di licenza</div></div>
+    <div class="stat-box"><div class="stat-num">40+</div><div class="stat-label" data-i18n="investors.stat4">Moduli</div></div>
+  </div>
+  <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap" data-i18n-inline>
+    <a href="/intl/it/hosting/" class="btn btn-primary" data-i18n="investors.cta1">Inizia</a>
+    <a href="https://github.com/generalbots/botbook/tree/main/src" class="btn btn-outline" data-i18n="investors.cta2">Documentazione</a>
+    <a href="https://github.com/generalbots/generalbots" class="btn btn-outline" data-i18n="investors.cta3">GitHub</a>
+  </div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <h2 class="section-title" data-i18n="investors.apps.title">Ogni app amplifica ogni altra app</h2>
+  <p class="section-sub" data-i18n="investors.apps.sub">CRM, e-mail, chat, documenti, Meet, ERP, Helpdesk: tutto integrato in modo nativo. Quindi codifica qualsiasi cosa sopra. LLM alimenta tutta la generazione e l'automazione. Un VPS, la tua azienda, tutto.</p>
+  <div style="max-width:44rem;margin:0 auto;display:grid;gap:1rem">
+    <div class="peace-card">
+      <div class="icon-box pink"><svg viewbox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></div>
+      <div class="card-body">
+        <h3 data-i18n="investors.apps.card1.title">CRM → Email → Chat: un flusso continuo</h3>
+        <p data-i18n="investors.apps.card1.desc">Un lead entra nel CRM. L'e-mail invia automaticamente un follow-up personalizzato utilizzando i dati CRM. La chat gestisce la risposta fornendo il contesto completo su chi è il cliente e cosa ha acquistato. Ogni interazione viene registrata automaticamente nel CRM. Nessuna importazione, nessuna esportazione, nessun middleware: solo una macchina in cui ogni app alimenta tutte le altre app.</p>
+      </div>
+    </div>
+    <div class="peace-card">
+      <div class="icon-box green"><svg viewbox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg></div>
+      <div class="card-body">
+        <h3 data-i18n="investors.apps.card2.title">Chat → Documenti → Meet: la conoscenza che si costruisce</h3>
+        <p data-i18n="investors.apps.card2.desc">Ogni conversazione in chat genera un documento. Ogni registrazione di Meet viene trascritta e indicizzata in Documenti. I documenti diventano la base di conoscenza in cui Chat effettua le ricerche. Nessuno scrive la documentazione: si accumula automaticamente. L'intelligenza collettiva della tua azienda risiede nel tuo VPS, consultabile da qualsiasi app.</p>
+      </div>
+    </div>
+    <div class="peace-card">
+      <div class="icon-box blue"><svg viewbox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div>
+      <div class="card-body">
+        <h3 data-i18n="investors.apps.card3.title">Siti e bot della campagna Vibe Code in alto</h3>
+        <p data-i18n="investors.apps.card3.desc">Hai bisogno di una pagina di lancio del prodotto? Codificalo con Vibe: estrae dal CRM, alimenta i lead verso l'e-mail, attiva la chat. Hai bisogno di un bot di supporto WhatsApp? Codificalo con Vibe: legge l'Helpdesk, riscrive nel CRM, accede a Documenti. Ogni estensione personalizzata eredita tutta la potenza di ogni app di base. Costruisci una volta sopra tutto.</p>
+      </div>
+    </div>
+    <div class="peace-card">
+      <div class="icon-box amber"><svg viewbox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg></div>
+      <div class="card-body">
+        <h3 data-i18n="investors.apps.card4.title">LLM genera e automatizza tutto</h3>
+        <p data-i18n="investors.apps.card4.desc">LLM scrive campagne e-mail da segmenti CRM. Risposte automatiche alla chat dalla conoscenza di Documenti. Genera riepiloghi di Meet in note CRM. Crea report ERP dai dati di vendita. Traduce i post sui social. Scrive il codice dell'atmosfera dai prompt. Ogni output viene generato, ogni flusso di lavoro è automatizzato, ogni azione è controllata dalla tua azienda sul tuo hardware.</p>
+      </div>
+    </div>
+    <div class="peace-card">
+      <div class="icon-box purple"><svg viewbox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></div>
+      <div class="card-body">
+        <h3 data-i18n="investors.apps.card5.title">Un VPS. Il tuo VPS. Innovazione infinita.</h3>
+        <p data-i18n="investors.apps.card5.desc">Nessuna espansione SaaS. Nessuna fattura per posto. Nessun limite di velocità API. Nessun dato lascia la tua rete. CRM, e-mail, chat, documenti, Meet, ERP, social, helpdesk, KYC, servizi bancari, oltre a tutto il codice Vibe in primo piano. Una macchina, la tua macchina, che gestisce l'intera attività. La velocità di innovazione di Foundation × Vibe × LLM non ha eguali in nessuno stack frammentato.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="section" style="background:var(--bg-secondary)">
+<div class="container">
+  <div style="text-align:center;margin-bottom:3rem">
+    <span class="badge" style="margin-bottom:1rem;display:inline-flex" data-i18n="investors.bigpicture.badge">IL QUADRO IN GRANDE</span>
+    <h2 class="section-title" data-i18n-html="investors.bigpicture.title">Da <strong>6 Walled Gardens</strong><br>a <strong>Milioni di aziende basate sull'intelligenza artificiale</strong></h2>
+  </div>
+  <div class="gb-infra-grid">
+    <div class="gb-infra-side">
+      <div class="gb-infra-era" data-i18n="investors.bigpicture.today">OGGI</div>
+      <div class="gb-infra-heading" data-i18n="investors.bigpicture.today.heading">Giardini recintati di grande tecnologia</div>
+      <div class="gb-infra-sub" data-i18n="investors.bigpicture.today.sub">6 aziende controllano l'AI aziendale e te la restituiscono in licenza per postazione.</div>
+      <svg viewbox="0 0 340 260" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <defs>
+          <pattern id="gb-cage" x="0" y="0" width="20" height="20" patternunits="userSpaceOnUse">
+            <rect width="20" height="20" fill="none" stroke="var(--border)" stroke-width=".5"></rect>
+            <line x1="0" y1="20" x2="20" y2="0" stroke="var(--border)" stroke-width=".3"></line>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="340" height="260" fill="url(#gb-cage)" opacity=".4"></rect>
+        <rect x="0" y="0" width="340" height="260" stroke="var(--border)" stroke-width="1" rx="8"></rect>
+        <line x1="0" y1="0" x2="340" y2="260" stroke="var(--border)" stroke-width="1"></line>
+        <line x1="340" y1="0" x2="0" y2="260" stroke="var(--border)" stroke-width="1"></line>
+        <g font-family="monospace" font-weight="800" text-anchor="middle">
+          <rect x="18" y="30" width="60" height="36" rx="4" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"></rect><text x="48" y="54" fill="var(--foreground)" font-size="16">MS</text>
+          <rect x="94" y="30" width="60" height="36" rx="4" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"></rect><text x="124" y="54" fill="var(--foreground)" font-size="16">G</text>
+          <rect x="170" y="30" width="60" height="36" rx="4" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"></rect><text x="200" y="54" fill="var(--foreground)" font-size="16">AMZ</text>
+          <rect x="246" y="30" width="60" height="36" rx="4" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"></rect><text x="276" y="54" fill="var(--foreground)" font-size="16">M</text>
+          <rect x="56" y="90" width="60" height="36" rx="4" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"></rect><text x="86" y="114" fill="var(--foreground)" font-size="16">OA</text>
+          <rect x="175" y="90" width="60" height="36" rx="4" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"></rect><text x="205" y="114" fill="var(--foreground)" font-size="16">APL</text>
+        </g>
+        <rect x="18" y="160" width="300" height="70" rx="6" fill="var(--bg-card)" stroke="var(--border)" stroke-width=".5"></rect>
+        <text x="170" y="184" fill="var(--fg-secondary)" font-family="monospace" font-size="9" text-anchor="middle" font-weight="700" data-i18n="investors.bigpicture.today.svg_label">GIARDINI MURATI</text>
+        <g fill="var(--fg-secondary)" font-family="monospace" font-size="8" text-anchor="middle" opacity=".6">
+          <text x="170" y="198" data-i18n="investors.bigpicture.today.svg_line1">Commissioni di licenza per postazione</text>
+          <text x="170" y="210" data-i18n="investors.bigpicture.today.svg_line2">Blocco dei dati/nessuna portabilità</text>
+          <text x="170" y="222" data-i18n="investors.bigpicture.today.svg_line3">Opzioni di sovranità zero</text>
+        </g>
+      </svg>
+    </div>
+    <div class="gb-infra-arrow">
+      <svg viewbox="0 0 60 340" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:260px">
+        <line x1="30" y1="0" x2="30" y2="290" stroke="var(--fg-secondary)" stroke-width="1.5" stroke-dasharray="6 6" opacity=".4"></line>
+        <polygon points="30,320 22,300 38,300" fill="var(--foreground)" opacity=".5"></polygon>
+        <line x1="30" y1="0" x2="30" y2="290" stroke="var(--foreground)" stroke-width=".3" stroke-dasharray="6 6" opacity=".15"></line>
+      </svg>
+    </div>
+    <div class="gb-infra-side">
+      <div class="gb-infra-era" style="background:var(--bg-card);color:var(--foreground);border-color:var(--border)" data-i18n="investors.bigpicture.tomorrow">DOMANI</div>
+      <div class="gb-infra-heading" data-i18n="investors.bigpicture.tomorrow.heading">Milioni di persone vendono l'intelligenza artificiale</div>
+      <div class="gb-infra-sub" data-i18n="investors.bigpicture.tomorrow.sub">Qualsiasi azienda può rivendere l'intelligenza artificiale aziendale: mantieni il 100%, senza costi di licenza o guardiani.</div>
+      <svg viewbox="0 0 340 260" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <defs>
+          <radialgradient id="gb-bg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="var(--foreground)" stop-opacity=".04"></stop><stop offset="100%" stop-color="var(--foreground)" stop-opacity="0"></stop></radialgradient>
+        </defs>
+        <circle cx="170" cy="130" r="120" fill="url(#gb-bg)"></circle>
+        <g stroke="var(--fg-secondary)" stroke-width=".5" opacity=".12">
+          <line x1="170" y1="130" x2="80" y2="40"></line><line x1="170" y1="130" x2="260" y2="40"></line>
+          <line x1="170" y1="130" x2="290" y2="130"></line><line x1="170" y1="130" x2="260" y2="220"></line>
+          <line x1="170" y1="130" x2="80" y2="220"></line><line x1="170" y1="130" x2="50" y2="130"></line>
+          <line x1="170" y1="130" x2="170" y2="20"></line><line x1="170" y1="130" x2="170" y2="240"></line>
+        </g>
+        <g stroke="var(--fg-secondary)" stroke-width=".4" opacity=".08">
+          <line x1="80" y1="40" x2="260" y2="40"></line><line x1="260" y1="40" x2="290" y2="130"></line>
+          <line x1="290" y1="130" x2="260" y2="220"></line><line x1="260" y1="220" x2="80" y2="220"></line>
+          <line x1="80" y1="220" x2="50" y2="130"></line><line x1="50" y1="130" x2="80" y2="40"></line>
+        </g>
+        <g stroke="var(--border)" stroke-width=".4" opacity=".15">
+          <line x1="120" y1="70" x2="220" y2="70"></line><line x1="220" y1="70" x2="240" y2="130"></line>
+          <line x1="240" y1="130" x2="220" y2="190"></line><line x1="220" y1="190" x2="120" y2="190"></line>
+          <line x1="120" y1="190" x2="100" y2="130"></line><line x1="100" y1="130" x2="120" y2="70"></line>
+        </g>
+        <circle cx="170" cy="130" r="4" fill="var(--foreground)" opacity=".6"></circle>
+        <circle cx="170" cy="130" r="2" fill="var(--foreground)"></circle>
+        <g fill="var(--fg-secondary)" opacity=".4">
+          <circle cx="80" cy="40" r="2.5"></circle><circle cx="260" cy="40" r="2.5"></circle>
+          <circle cx="290" cy="130" r="2.5"></circle><circle cx="260" cy="220" r="2.5"></circle>
+          <circle cx="80" cy="220" r="2.5"></circle><circle cx="50" cy="130" r="2.5"></circle>
+          <circle cx="170" cy="20" r="2.5"></circle><circle cx="170" cy="240" r="2.5"></circle>
+        </g>
+        <g fill="var(--border)" opacity=".5">
+          <circle cx="120" cy="70" r="2"></circle><circle cx="220" cy="70" r="2"></circle>
+          <circle cx="240" cy="130" r="2"></circle><circle cx="220" cy="190" r="2"></circle>
+          <circle cx="120" cy="190" r="2"></circle><circle cx="100" cy="130" r="2"></circle>
+        </g>
+        <g fill="var(--border)" opacity=".2">
+          <circle cx="170" cy="55" r="1.5"></circle><circle cx="215" cy="85" r="1.5"></circle>
+          <circle cx="235" cy="165" r="1.5"></circle><circle cx="125" cy="85" r="1.5"></circle>
+          <circle cx="105" cy="165" r="1.5"></circle><circle cx="170" cy="200" r="1.5"></circle>
+          <circle cx="60" cy="80" r="1.2"></circle><circle cx="280" cy="80" r="1.2"></circle>
+          <circle cx="280" cy="180" r="1.2"></circle><circle cx="60" cy="180" r="1.2"></circle>
+          <circle cx="110" cy="25" r="1.2"></circle><circle cx="230" cy="25" r="1.2"></circle>
+          <circle cx="230" cy="235" r="1.2"></circle><circle cx="110" cy="235" r="1.2"></circle>
+        </g>
+        <rect x="18" y="160" width="300" height="70" rx="6" fill="var(--bg-card)" stroke="var(--border)" stroke-width=".5"></rect>
+        <text x="170" y="184" fill="var(--fg-secondary)" font-family="monospace" font-size="9" text-anchor="middle" font-weight="700" data-i18n="investors.bigpicture.tomorrow.svg_label">ECOSISTEMA APERTO</text>
+        <g fill="var(--fg-secondary)" font-family="monospace" font-size="8" text-anchor="middle" opacity=".6">
+          <text x="170" y="198" data-i18n="investors.bigpicture.tomorrow.svg_line1">Costo di licenza zero (MIT)</text>
+          <text x="170" y="210" data-i18n="investors.bigpicture.tomorrow.svg_line2">Mantieni il 100% delle entrate</text>
+          <text x="170" y="222" data-i18n="investors.bigpicture.tomorrow.svg_line3">Dati sovrani, nessun lock-in</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="section-dark">
+<div class="container">
+  <h2 class="section-title" data-i18n="investors.compare.title">Stack integrato e SaaS frammentato</h2>
+  <p class="section-sub" data-i18n="investors.compare.sub">Ogni strumento Big Tech addebita un costo per postazione e mantiene i tuoi dati in silos. General Bots ti offre tutte le app in un unico computer, con un'intelligenza tra app che nessuno strumento autonomo può eguagliare.</p>
+  <div style="overflow-x:auto;max-width:44rem;margin:0 auto">
+    <table class="contrast-table">
+      <thead><tr><th data-i18n="investors.compare.col1">Capacità</th><th data-i18n="investors.compare.col2">General Bots</th><th data-i18n="investors.compare.col3">Grande tecnologia</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n="investors.compare.row1a">Chatta con i PDF</td><td class="good" data-i18n="investors.compare.row1b">✅ Nativo dal 2019</td><td class="good" data-i18n="investors.compare.row1c">✅ Aggiunto 2023–2024</td></tr>
+        <tr><td data-i18n="investors.compare.row2a">E-mail basata sull'intelligenza artificiale</td><td class="good" data-i18n="investors.compare.row2b">✅ Incluso</td><td class="bad">❌ <span data-i18n="investors.lock_in">Dipendenza dal fornitore</span></td></tr>
+        <tr><td data-i18n="investors.compare.row3a">Videoconferenza</td><td class="good" data-i18n="investors.compare.row3b">✅ Incluso</td><td class="bad" data-i18n="investors.compare.row3c">❌ Licenza separata</td></tr>
+        <tr><td data-i18n="investors.compare.row4a">CRM</td><td class="good" data-i18n="investors.compare.row4b">✅ Incluso</td><td class="bad">❌ <span data-i18n="investors.lock_in">Dipendenza dal fornitore</span></td></tr>
+        <tr><td data-i18n="investors.compare.row5a">Ospitato autonomamente</td><td class="good" data-i18n="investors.compare.row5b">✅ Sì</td><td class="bad" data-i18n="investors.compare.row5c">❌ Solo cloud</td></tr>
+        <tr><td data-i18n="investors.compare.row6a">Sovranità dei dati</td><td class="good" data-i18n="investors.compare.row6b">✅Garantito</td><td class="bad" data-i18n="investors.compare.row6c">❌ Server USA/UE</td></tr>
+        <tr><td data-i18n="investors.compare.row7a">Conformità LGPD/GDPR</td><td class="good" data-i18n="investors.compare.row7b">✅Preconfigurato</td><td class="bad" data-i18n="investors.compare.row7c">❌ Autoconfigurazione</td></tr>
+        <tr><td data-i18n="investors.compare.row8a">Open source/verificabile</td><td class="good" data-i18n="investors.compare.row8b">✅MIT</td><td class="bad" data-i18n="investors.compare.row8c">❌ Proprietario</td></tr>
+        <tr><td data-i18n="investors.compare.row9a">Licenza per postazione</td><td class="good">✅ <span data-i18n="investors.free">Gratis</span></td><td class="bad">❌ <span data-i18n="investors.lock_in">Dipendenza dal fornitore</span></td></tr>
+        <tr><td data-i18n="investors.compare.row10a">Offline/air gap</td><td class="good" data-i18n="investors.compare.row10b">✅Supportato</td><td class="bad" data-i18n="investors.compare.row10c">❌ Impossibile</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="quote-card">
+    <p data-i18n="investors.compare.quote">"Il CRM alimenta l'e-mail. L'e-mail crea la chat. La chat genera documenti. Documenti addestra il tuo LLM. LLM scrive le tue campagne. Ogni app rende ogni altra app esponenzialmente più preziosa e tutto funziona su un VPS di tua proprietà."</p>
+  </div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <h2 class="section-title" data-i18n="investors.opportunity.title">L’opportunità · Foundation × Vibe × LLM</h2>
+  <p class="section-sub" data-i18n="investors.opportunity.sub">Ogni azienda ha bisogno di CRM, email, chat, documenti, Meet, ERP. Ma nessuno li offre come uno stack integrato con codifica Vibe e LLM integrati. Il mercato per una piattaforma completa e di proprietà è ogni azienda sulla terra.</p>
+  <div class="value-grid">
+    <div class="val-card">
+      <div class="icon-box cyan"><svg viewbox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></div>
+      <div class="card-body">
+        <h3 data-i18n="investors.opportunity.card1.title">CRM ↔ E-mail ↔ Helpdesk: un unico flusso</h3>
+        <p data-i18n="investors.opportunity.card1.desc">Un governo municipale distribuisce un VPS. E-mail dei cittadini → Il CRM crea record → L'helpdesk tiene traccia delle richieste → La chat risponde alle domande frequenti → I documenti pubblicano la conoscenza. Ogni interazione con i cittadini scorre attraverso un sistema integrato. La città possiede i dati, le infrastrutture e l’intelligence.</p>
+      </div>
+    </div>
+    <div class="val-card">
+      <div class="icon-box emerald"><svg viewbox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div>
+      <div class="card-body">
+        <h3 data-i18n="investors.opportunity.card2.title">Portali e bot sanitari di Vibe Code</h3>
+        <p data-i18n="investors.opportunity.card2.desc">Un ospedale utilizza un portale per i pazienti che estrae dal CRM, pianifica tramite e-mail, risponde tramite chat, archivia i record in Documenti e registra nell'ERP. Nessun SaaS di terze parti. Nessuna licenza per postazione. Un VPS, piena conformità LGPD, i dati dei pazienti non lasciano mai l'infrastruttura dell'ospedale.</p>
+      </div>
+    </div>
+    <div class="val-card">
+      <div class="icon-box violet"><svg viewbox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg></div>
+      <div class="card-body">
+        <h3 data-i18n="investors.opportunity.card3.title">LLM genera tutto per l'istruzione</h3>
+        <p data-i18n="investors.opportunity.card3.desc">Un'università con 50.000 studenti gestisce un VPS. LLM genera materiali del corso in Documenti, risponde automaticamente alle domande degli studenti in Chat, trascrive le lezioni in Meet, tiene traccia delle iscrizioni in CRM e gestisce le finanze in ERP. Utenti illimitati, costo zero per postazione, piena sovranità dei dati.</p>
+      </div>
+    </div>
+    <div class="val-card">
+      <div class="icon-box rose"><svg viewbox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></div>
+      <div class="card-body">
+        <h3 data-i18n="investors.opportunity.card4.title">Controlla e automatizza assolutamente tutto</h3>
+        <p data-i18n="investors.opportunity.card4.desc">Ogni app genera dati. LLM legge quei dati e agisce. Aggiornamenti CRM → LLM scrive una campagna e-mail. Nuovo messaggio di chat → LLM bozza di risposta da Docs. L'incontro finisce → LLM genera un riepilogo in CRM. Report ERP in scadenza → LLM viene compilato da tutte le fonti. La tua azienda definisce le regole; la macchina li esegue tutti.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="section-dark">
+<div class="container">
+  <h2 class="section-title" data-i18n="investors.engineering.title">10 anni di costruzione dello stack integrato</h2>
+  <p class="section-sub" data-i18n="investors.engineering.sub">Dal 2016 costruiamo l'unica piattaforma in cui CRM, e-mail, chat, documenti, Meet, ERP, Helpdesk e altro risiedono su un'unica codebase con intelligenza multi-app nativa. Ogni app condivide i dati con tutte le altre app: nessuna API, nessun middleware, nessun progetto di integrazione.</p>
+  <div class="check-list">
+    <div class="item"><svg viewbox="0 0 24 24" fill="none" stroke="var(--success,#00c853)" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="investors.engineering.f1">Il CRM alimenta in modo nativo e-mail, chat, helpdesk e documenti: ogni contatto, ogni conversazione, ogni documento collegato automaticamente</span></div>
+    <div class="item"><svg viewbox="0 0 24 24" fill="none" stroke="var(--success,#00c853)" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="investors.engineering.f2">Le conversazioni in chat generano automaticamente documenti; I documenti diventano la base di conoscenza Ricerche chat: intelligenza auto-costruzione</span></div>
+    <div class="item"><svg viewbox="0 0 24 24" fill="none" stroke="var(--success,#00c853)" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="investors.engineering.f3">Le registrazioni di Meet si trascrivono automaticamente in note e documenti CRM: ogni chiamata viene catturata, ricercabile e utilizzabile</span></div>
+    <div class="item"><svg viewbox="0 0 24 24" fill="none" stroke="var(--success,#00c853)" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="investors.engineering.f4">L'ERP estrae da ogni modulo dashboard in tempo reale: vendite, supporto, progetti, finanze in un'unica visualizzazione</span></div>
+    <div class="item"><svg viewbox="0 0 24 24" fill="none" stroke="var(--success,#00c853)" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="investors.engineering.f5">L'API di codifica Vibe fornisce i dati di ogni app alle tue estensioni personalizzate: siti di campagne, bot, agenti, portali</span></div>
+    <div class="item"><svg viewbox="0 0 24 24" fill="none" stroke="var(--success,#00c853)" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span data-i18n="investors.engineering.f6">Integrazione LLM su tutte le app: genera, riepiloga, traduci e automatizza da qualsiasi app sul tuo hardware</span></div>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================
+     BY THE NUMBERS
+     ============================================================ -->
+<section class="section">
+<div class="container">
+  <h2 class="section-title" data-i18n="investors.metrics.title">Costruito finora: in base ai numeri</h2>
+  <p class="section-sub" data-i18n="investors.metrics.sub" style="max-width:44rem">La General Bots Suite non è un pitch deck. È una piattaforma spedita, self-hosted e open source: questo è ciò che esiste oggi.</p>
+  <div class="stats-row" style="max-width:56rem;margin:0 auto"><div class="stat-box"><div class="stat-num">≈1M</div><div class="stat-label" data-i18n="investors.metrics.loc">Righe di codice (Rust + JS + Docs + UI)</div></div><div class="stat-box"><div class="stat-num">5,127</div><div class="stat-label" data-i18n="investors.metrics.commits">Si impegna sul repository principale</div></div><div class="stat-box"><div class="stat-num">50</div><div class="stat-label" data-i18n="investors.metrics.apps">App in un'unica suite integrata</div></div><div class="stat-box"><div class="stat-num">89</div><div class="stat-label" data-i18n="investors.metrics.migrations">Migrazioni del database (evoluzione dello schema)</div></div><div class="stat-box"><div class="stat-num">1,641</div><div class="stat-label" data-i18n="investors.metrics.tests">Test automatizzati sulla base di codice</div></div><div class="stat-box"><div class="stat-num">64</div><div class="stat-label" data-i18n="investors.metrics.manuals">Manuali del prodotto nel botbook</div></div><div class="stat-box"><div class="stat-num">3,572</div><div class="stat-label" data-i18n="investors.metrics.files">File di origine nel repository</div></div><div class="stat-box"><div class="stat-num">63.8K</div><div class="stat-label" data-i18n="investors.metrics.i18n">Traduzioni in 7 lingue</div></div></div>
+</div>
+</section>
+
+<!-- ============================================================
+     COST TO REBUILD
+     ============================================================ -->
+<section class="section" style="background:var(--secondary)">
+<div class="container">
+  <h2 class="section-title" data-i18n="investors.cost.title">Costo di ingegneria per ricostruire</h2>
+  <p class="section-sub" data-i18n="investors.cost.sub" style="max-width:52rem">Quanto costerebbe a un concorrente ricreare da zero la General Bots Suite? Abbiamo valutato il repository effettivo a tariffe ingegneristiche prudenti, da mercato globale: il team Rust competente più economico che puoi assumere.</p>
+  <div style="overflow-x:auto;border:1px solid rgba(255,255,255,.06);border-radius:12px;background:var(--card)">
+    <table style="width:100%;border-collapse:separate;border-spacing:0;font-size:.85rem">
+      <thead>
+        <tr style="background:rgba(255,255,255,.03);border-bottom:2px solid rgba(255,255,255,.06)">
+          <th data-i18n="investors.cost.h.role" style="padding:12px 14px;text-align:left;color:var(--fg);font-weight:700">Ruolo</th>
+          <th data-i18n="investors.cost.h.loc" style="padding:12px 14px;text-align:left;color:var(--fg-secondary)">Righe di codice</th>
+          <th data-i18n="investors.cost.h.hours" style="padding:12px 14px;text-align:left;color:var(--fg-secondary)">Ore</th>
+          <th data-i18n="investors.cost.h.rate" style="padding:12px 14px;text-align:left;color:var(--fg-secondary)">Tariffa/ora</th>
+          <th data-i18n="investors.cost.h.cost" style="padding:12px 14px;text-align:left;color:var(--fg-secondary)">Costo (USD)</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;color:var(--fg);font-weight:600" data-i18n="investors.cost.rust">Ingegnere di sistemi Rust</td><td style="padding:10px 14px;color:var(--fg-secondary)">402,578</td><td style="padding:10px 14px;color:var(--fg-secondary)">16,103</td><td style="padding:10px 14px;color:var(--fg-secondary)">$35</td><td style="padding:10px 14px;color:var(--fg-secondary)">$563,605</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;color:var(--fg);font-weight:600" data-i18n="investors.cost.js">Ingegnere frontend (JS)</td><td style="padding:10px 14px;color:var(--fg-secondary)">168,096</td><td style="padding:10px 14px;color:var(--fg-secondary)">4,202</td><td style="padding:10px 14px;color:var(--fg-secondary)">$28</td><td style="padding:10px 14px;color:var(--fg-secondary)">$117,656</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;color:var(--fg);font-weight:600" data-i18n="investors.cost.docs">Scrittore tecnico / Docs</td><td style="padding:10px 14px;color:var(--fg-secondary)">164,144</td><td style="padding:10px 14px;color:var(--fg-secondary)">1,094</td><td style="padding:10px 14px;color:var(--fg-secondary)">$18</td><td style="padding:10px 14px;color:var(--fg-secondary)">$19,692</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;color:var(--fg);font-weight:600" data-i18n="investors.cost.css">Ingegnere dell'interfaccia utente (CSS)</td><td style="padding:10px 14px;color:var(--fg-secondary)">84,037</td><td style="padding:10px 14px;color:var(--fg-secondary)">1,401</td><td style="padding:10px 14px;color:var(--fg-secondary)">$25</td><td style="padding:10px 14px;color:var(--fg-secondary)">$35,025</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;color:var(--fg);font-weight:600" data-i18n="investors.cost.html">Ingegnere frontend (HTML)</td><td style="padding:10px 14px;color:var(--fg-secondary)">81,942</td><td style="padding:10px 14px;color:var(--fg-secondary)">1,366</td><td style="padding:10px 14px;color:var(--fg-secondary)">$25</td><td style="padding:10px 14px;color:var(--fg-secondary)">$34,150</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;color:var(--fg);font-weight:600" data-i18n="investors.cost.svg">Designer/Icone (SVG)</td><td style="padding:10px 14px;color:var(--fg-secondary)">30,791</td><td style="padding:10px 14px;color:var(--fg-secondary)">308</td><td style="padding:10px 14px;color:var(--fg-secondary)">$20</td><td style="padding:10px 14px;color:var(--fg-secondary)">$6,160</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;color:var(--fg);font-weight:600" data-i18n="investors.cost.json">Dati e configurazione (JSON)</td><td style="padding:10px 14px;color:var(--fg-secondary)">26,626</td><td style="padding:10px 14px;color:var(--fg-secondary)">133</td><td style="padding:10px 14px;color:var(--fg-secondary)">$20</td><td style="padding:10px 14px;color:var(--fg-secondary)">$2,660</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;color:var(--fg);font-weight:600" data-i18n="investors.cost.sql">Ingegnere di database (SQL)</td><td style="padding:10px 14px;color:var(--fg-secondary)">17,153</td><td style="padding:10px 14px;color:var(--fg-secondary)">343</td><td style="padding:10px 14px;color:var(--fg-secondary)">$30</td><td style="padding:10px 14px;color:var(--fg-secondary)">$10,290</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;color:var(--fg);font-weight:600" data-i18n="investors.cost.devops">DevOps/Automazione</td><td style="padding:10px 14px;color:var(--fg-secondary)">13,712</td><td style="padding:10px 14px;color:var(--fg-secondary)">171</td><td style="padding:10px 14px;color:var(--fg-secondary)">$25</td><td style="padding:10px 14px;color:var(--fg-secondary)">$4,275</td></tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.03)">
+          <td data-i18n="investors.cost.total" style="padding:12px 14px;color:var(--fg);font-weight:800">Lavoro di ingegneria diretto totale</td>
+          <td style="padding:12px 14px;color:var(--fg);font-weight:700">989,079</td>
+          <td style="padding:12px 14px;color:var(--fg-secondary)">25,121</td>
+          <td style="padding:12px 14px;color:var(--fg-secondary)">—</td>
+          <td style="padding:12px 14px;color:var(--fg);font-weight:700">$793,513</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,.06)">
+          <td data-i18n="investors.cost.overhead" style="padding:12px 14px;color:var(--fg-secondary)">Progettazione, QA, gestione e spese generali (+40%)</td>
+          <td style="padding:12px 14px;color:var(--fg-secondary)">—</td>
+          <td style="padding:12px 14px;color:var(--fg-secondary)">—</td>
+          <td style="padding:12px 14px;color:var(--fg-secondary)">—</td>
+          <td style="padding:12px 14px;color:var(--fg-secondary)">$317,405</td>
+        </tr>
+        <tr style="background:rgba(255,255,255,.05)">
+          <td data-i18n="investors.cost.tco" style="padding:16px 14px;color:var(--fg);font-weight:900;font-size:.95rem">Costo totale stimato per la ricostruzione (TCO)</td>
+          <td style="padding:16px 14px;color:var(--fg-secondary)">—</td>
+          <td style="padding:16px 14px;color:var(--fg-secondary)">—</td>
+          <td style="padding:16px 14px;color:var(--fg-secondary)">—</td>
+          <td style="padding:16px 14px;color:var(--fg);font-weight:900;font-size:1.05rem">≈$1.11M</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="max-width:52rem;margin:2.5rem auto 0;display:grid;gap:.75rem">
+<div class="glass-card" style="padding:1rem 1.25rem;font-size:.85rem;color:var(--fg-secondary)"><span style="color:var(--accent);margin-right:.4rem">→</span><span data-i18n="investors.cost.note1">≈12 anni-ingegnere di impegno al ritmo del mercato globale – circa 40 dollari/ora combinati.</span></div>
+<div class="glass-card" style="padding:1rem 1.25rem;font-size:.85rem;color:var(--fg-secondary)"><span style="color:var(--accent);margin-right:.4rem">→</span><span data-i18n="investors.cost.note2">Alle tariffe USA/Silicon Valley ($ 120–$ 200/ora), la stessa piattaforma costa 3–5 volte di più: $ 3,3 milioni–$ 5,6 milioni.</span></div>
+<div class="glass-card" style="padding:1rem 1.25rem;font-size:.85rem;color:var(--fg-secondary)"><span style="color:var(--accent);margin-right:.4rem">→</span><span data-i18n="investors.cost.note3">Si tratta di un limite inferiore: esclude i 5.127 commit di iterazioni di progettazione, 89 migrazioni di rafforzamento della produzione e le competenze di integrazione LLM che non possono essere acquistate immediatamente.</span></div>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================
+     FULL SUITE TABLE
+     ============================================================ -->
+<section class="section">
+<div class="container">
+  <h2 class="section-title" data-i18n="investors.apps.full.title">La suite completa: 50 app basate sull'intelligenza artificiale</h2>
+  <p class="section-sub" data-i18n="investors.apps.full.sub" style="max-width:56rem">Ogni app della General Bots Suite, cosa fa e l'offerta basata sull'intelligenza artificiale che rappresenta. Una codebase, un server, cinquanta prodotti.</p>
+  <div style="overflow-x:auto;border:1px solid rgba(255,255,255,.06);border-radius:12px;background:var(--card)">
+    <table style="width:100%;border-collapse:separate;border-spacing:0;font-size:.85rem">
+      <thead>
+        <tr style="background:rgba(255,255,255,.03);border-bottom:2px solid rgba(255,255,255,.06)">
+          <th data-i18n="investors.apps.h.app" style="padding:12px 14px;text-align:left;color:var(--fg);font-weight:700;white-space:nowrap">App</th>
+          <th data-i18n="investors.apps.h.desc" style="padding:12px 14px;text-align:left;color:var(--fg-secondary);width:38%">Cosa fa</th>
+          <th data-i18n="investors.apps.h.ai" style="padding:12px 14px;text-align:left;color:var(--fg-secondary)">Perché è una nuova offerta basata sull'intelligenza artificiale</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr style="background:rgba(255,255,255,.03)"><td colspan="3" style="padding:8px 14px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)" data-i18n="investors.cat.ai">IA e assistenti</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/intl/it/chat/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.chat.name">Chat</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.chat.desc">L'assistente AI per tutta la tua azienda: conversazioni con memoria, risposte della knowledge base, input vocale e cambio di formato.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.chat.ai">RAG risponde dai tuoi documenti, redige e-mail/attività/pianificazioni e trasforma ogni conversazione in automazione.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.research.name">Ricerca</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.research.desc">Ricerca AI nel Web, nei tuoi documenti e nei tuoi database in un'unica query in linguaggio naturale.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.research.ai">Risposte citate con fonti, ricerca di follow-up ed esportazione con un clic in PDF, Markdown o Word.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.learn.name">Imparare</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.learn.desc">Piattaforma e-learning con corsi, quiz, certificazioni, percorsi di apprendimento e monitoraggio dei progressi.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.learn.ai">LLM genera materiali e certificazioni per i corsi: una formazione che si scrive da sola, senza costi per studente.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.video.name">IA video</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.video.desc">Monitoraggio delle telecamere AI con telecamere RTSP/ONVIF, rilevamento di persone/veicoli/movimento e regole di avviso.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.video.ai">Visione artificiale in tempo reale sul tuo hardware: nessuna sorveglianza cloud, avvisi tramite e-mail/SMS/webhook.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.vision.name">Visione</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.vision.desc">Intelligenza dell'immagine: OCR, rilevamento di oggetti, valutazione dei danni e riconoscimento delle targhe.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.vision.ai">Risposte strutturate da qualsiasi immagine (fatture, targhe, segnalazioni di danni) generata e archiviata sul tuo VPS.</td></tr>
+<tr style="background:rgba(255,255,255,.03)"><td colspan="3" style="padding:8px 14px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)" data-i18n="investors.cat.customer">Cliente</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/intl/it/crm/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.crm.name">CRM</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.crm.desc">Offerte, contatti e pipeline in un'unica schermata, con attività, segmenti e cronologia delle interazioni.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.crm.ai">Lead scoring tramite intelligenza artificiale, previsione dei ricavi e follow-up elaborati automaticamente: un team di vendita con un analista interno.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/intl/it/crm/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.people.name">Persone</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.people.desc">Contatti, identità e appartenenze che alimentano ogni altro modulo.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.people.ai">L'intelligenza artificiale arricchisce i profili, trova segmenti simili e mantiene automaticamente puliti tutti i record dei contatti.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/intl/it/tickets/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.tickets.name">Biglietti</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.tickets.desc">Supporta i ticket tramite e-mail, chat e WhatsApp con routing e monitoraggio degli SLA.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.tickets.ai">Triage, percorsi e bozze di risposta dell'intelligenza artificiale: tempo di prima risposta misurato in secondi, non in giorni.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/social/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.social.name">Sociale</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.social.desc">Crea, pianifica e misura i post su Instagram, Facebook, LinkedIn e altro ancora.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.social.ai">LLM scrive contenuti nativi del canale e apprende con cosa interagisce il tuo pubblico.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.campaigns.name">Campagne</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.campaigns.desc">E-mail, WhatsApp, SMS e campagne social con modelli e analisi.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.campaigns.ai">L'intelligenza artificiale genera testi della campagna e prevede le prestazioni in termini di tempo di invio, senza costi SaaS per contatto.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.lists.name">Elenchi</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.lists.desc">Elenchi contatti statici e dinamici con importazione CSV e segmenti in tempo reale.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.lists.ai">L'intelligenza artificiale suggerisce segmenti in base a modelli comportamentali e deduplica automaticamente il tuo pubblico.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.handoff.name">Giù le mani</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.handoff.desc">Console di trasferimento umano con monitoraggio di coda live, agenti, CSAT e SLA.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.handoff.ai">L'intelligenza artificiale dà priorità alla coda, analizza CSAT e riepiloga ogni trascrizione per l'agente.</td></tr>
+<tr style="background:rgba(255,255,255,.03)"><td colspan="3" style="padding:8px 14px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)" data-i18n="investors.cat.workspace">Area di lavoro e ufficio</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/intl/it/drive/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.drive.name">Drive</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.drive.desc">Archiviazione cloud sovrana compatibile con S3 con collegamenti di condivisione, versioni e sincronizzazione.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.drive.ai">Ricerca semantica basata sull'intelligenza artificiale tra file, codifica automatica e riepiloghi dei documenti: i tuoi file, il tuo indice.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/intl/it/mail/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.mail.name">E-mail</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.mail.desc">E-mail aziendale con IMAP/SMTP, DKIM/SPF/DMARC e casella di posta unificata.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.mail.ai">Thread intelligence AI: categorizza automaticamente la posta e crea bozze di risposte dalla tua knowledge base.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/intl/it/docs/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.docs.name">Documenti</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.docs.desc">Elaboratore di testi AI con collaborazione in tempo reale e cronologia delle versioni.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.docs.ai">LLM scrive, modifica, traduce e riassume i documenti all'interno della tua suite per ufficio privato.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/intl/it/sheet/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.sheet.name">Foglio</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.sheet.desc">Foglio di calcolo AI con formule, grafici e approfondimenti sui dati.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.sheet.ai">Digita una domanda, ottieni una formula: l'intelligenza artificiale trasforma i dati grezzi in decisioni senza competenze in materia di tabelle pivot.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/intl/it/meet/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.meet.name">Incontrare</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.meet.desc">Videoconferenze WebRTC self-hosted con registrazione e condivisione dello schermo.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.meet.ai">Trascrizioni AI, riepiloghi ed elementi di azione generati da ogni riunione.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.calendar.name">Calendario</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.calendar.desc">Hub di pianificazione con visualizzazioni giorno/settimana/mese/agenda e tipi di eventi.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.calendar.ai">Pianificazione basata su chat e disponibilità intelligente: comunica all'intelligenza artificiale quando prenota lo slot.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.tasks.name">Compiti</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.tasks.desc">Generatore di app autonomo: descrivi un'app e questa si costruirà da sola.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.tasks.ai">L'offerta di punta: tabelle, interfaccia utente e automazione generate da un prompt in linguaggio semplice.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.plan.name">Piano</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.plan.desc">Kanban, Gantt ed elenco del pianificatore di progetto con priorità e dipendenze.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.plan.ai">AI Assist elabora, perfeziona e pianifica le attività direttamente all'interno della scheda.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.templates.name">Modelli</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.templates.desc">Messaggi brandizzati riutilizzabili per e-mail, WhatsApp, social, SMS e bot.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.templates.ai">LLM crea bozze, localizza e personalizza modelli con variabili e anteprima dal vivo.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.minutes.name">Minuti</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.minutes.desc">Verbali delle riunioni AI: trascrizione, relatori, decisioni e azioni.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.minutes.ai">Le registrazioni diventano verbali strutturati con approvazione della firma digitale: riunioni con il pilota automatico.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.designer.name">Designer</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.designer.desc">Generatore visivo drag-and-drop per i flussi di conversazione dei bot AI.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.designer.ai">I flussi vengono compilati in BASIC con nodi LLM: bot senza codice distribuiti dal browser.</td></tr>
+<tr style="background:rgba(255,255,255,.03)"><td colspan="3" style="padding:8px 14px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)" data-i18n="investors.cat.erp">ERP e finanza</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/tax/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.tax.name">Tassare</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.tax.desc">Gestione dei documenti fiscali brasiliani (NF-e/NFSe) integrata con SEFAZ.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.tax.ai">L’intelligenza artificiale convalida i dati fiscali e segnala i rischi di conformità prima che diventino sanzioni.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/banking/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.banking.name">Bancario</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.banking.desc">Riconciliazione bancaria che abbina automaticamente le vendite ai feed bancari.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.banking.ai">L'intelligenza artificiale apprende i tuoi schemi di transazione e li riconcilia in pochi minuti, non in sprint di fine mese.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/pos/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.pos.name">POS</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.pos.desc">Punto vendita veloce e pronto offline con inventario e analisi.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.pos.ai">Previsione della domanda tramite intelligenza artificiale e suggerimenti di upselling allo sportello.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/retail/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.retail.name">Vedere al dettaglio</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.retail.desc">Gestione stock e retail con ordini omnicanale.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.retail.ai">Merchandising basato sull'intelligenza artificiale e ottimizzazione delle scorte: mai esaurito, mai in eccesso.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.billing.name">Fatturazione</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.billing.desc">Preventivi, fatture e pagamenti con PIX, boleto e carte.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.billing.ai">L’intelligenza artificiale riconcilia i pagamenti e segnala i rischi scaduti prima che il flusso di cassa si interrompa.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.products.name">Prodotti</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.products.desc">Catalogo prodotti e servizi con listini multivaluta.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.products.ai">L'intelligenza artificiale genera descrizioni di prodotti e suggerimenti di prezzo dai dati del catalogo.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.fraud.name">Antifrode</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.fraud.desc">Motore del rischio di transazione in tempo reale con regole relative a velocità, posizione geografica e dispositivo.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.fraud.ai">L'ottimizzazione dei falsi positivi dell'intelligenza artificiale apprende da ogni revisione: il rilevamento delle frodi diventa più intelligente.</td></tr>
+<tr style="background:rgba(255,255,255,.03)"><td colspan="3" style="padding:8px 14px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)" data-i18n="investors.cat.ops">Operazioni e sicurezza</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/compliance/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.compliance.name">Conformità</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.compliance.desc">Conformità ISO 27001 con gestione delle politiche e audit trail.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.compliance.ai">L'intelligenza artificiale controlla continuamente politiche, registri e rischi: prove di certificazione che si compilano da sole.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><a href="/kyc/" style="color:var(--fg);font-weight:700;text-decoration:none" data-i18n="investors.apps.kyc.name">KYC</a></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.kyc.desc">Verifica dell'identità, firme digitali e certificati.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.kyc.ai">Controlli dei documenti tramite intelligenza artificiale e punteggio di attività con una traccia di controllo completa.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.hr.name">risorse umane</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.hr.desc">Ciclo di vita dei dipendenti: assunzione, presenze, buste paga, revisioni e ferie.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.hr.ai">Screening tramite intelligenza artificiale, rilevamento di anomalie di presenza e redazione di revisioni: risorse umane senza vincolo HRIS.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.office365.name">Ufficio 365</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.office365.desc">Percorso di migrazione a Office 365 con mappatura API e supporto cutover.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.office365.ai">L'intelligenza artificiale mappa ogni API M365 sulla sua sostituzione self-hosted: una via di fuga documentata.</td></tr>
+<tr style="background:rgba(255,255,255,.03)"><td colspan="3" style="padding:8px 14px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)" data-i18n="investors.cat.dev">Sviluppo e sistema</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.vibe.name">Codice delle vibrazioni</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.vibe.desc">L'ambiente di sviluppo AI in cui i prompt diventano app di produzione.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.vibe.ai">La tesi principale dell'investitore: LLM scrive, effettua il refactoring ed esegue il codice: ogni cliente diventa uno sviluppatore.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.editor.name">Editore</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.editor.desc">Editor di codice Monaco con pannello AI Magic all'interno della suite.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.editor.ai">Un clic: l'intelligenza artificiale migliora, formatta ed effettua il refactoring di qualsiasi file nel tuo Drive.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.database.name">Banca dati</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.database.desc">Browser dello schema visivo, console SQL e importazione/esportazione CSV.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.database.ai">Le query guidate dalla chat vengono visualizzate come griglie: chiedi dati in un linguaggio semplice.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.terminal.name">terminale</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.terminal.desc">Console WebSocket con schede, riquadri divisi e ricerca.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.terminal.ai">L'intelligenza artificiale suggerisce e spiega i comandi della shell dall'intento: operazioni con il pilota automatico.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.integrations.name">Integrazioni</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.integrations.desc">Catalogo connettori con lavori ETL e monitoraggio della sincronizzazione.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.integrations.ai">L'intelligenza artificiale mappa i campi e scrive le trasformazioni: integrazioni senza codice collante.</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,.06)"><td style="padding:10px 14px;white-space:nowrap"><span data-i18n="investors.apps.browser.name">Navigatore</span></td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.browser.desc">Browser proxy all'interno della suite con schede e screenshot.</td><td style="padding:10px 14px;color:var(--fg-secondary);font-size:.8rem" data-i18n="investors.apps.browser.ai">L'intelligenza artificiale riassume le pagine ed estrae i dati strutturati da tutto ciò che apri.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<section class="section" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+<div class="container">
+  <div style="text-align:center;margin-bottom:2.5rem">
+    <span class="badge" style="background:rgba(0,0,0,.04);color:var(--foreground);border:none;margin-bottom:.75rem" data-i18n="investors.esg.badge">ESG · Empowerment sociale</span>
+    <h2 style="font-size:clamp(1.5rem,3.5vw,2.25rem);font-weight:800;letter-spacing:-.03em;margin-bottom:.75rem" data-i18n="investors.esg.title">Efficienza senza pari.</h2>
+    <p style="color:var(--muted-foreground);max-width:36rem;margin:0 auto;font-size:.9rem;line-height:1.7" data-i18n="investors.esg.sub">Abbiamo eliminato la struttura dei costi che obbliga all’estrazione. Nessun sovraccarico di vendita, nessun costo di raccolta, nessuna spesa per la prevenzione dell'abbandono. La nostra infrastruttura domina grazie all'affidabilità: i partner restano perché andarsene significa ricostruire ciò che solo noi offriamo.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;max-width:56rem;margin:0 auto">
+    <div class="glass-card" style="text-align:center;padding:2rem 1.5rem">
+      <div style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:12px;background:rgba(0,0,0,.04);margin:0 auto 1rem">
+        <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="var(--foreground)" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+      </div>
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:.4rem" data-i18n="investors.esg.friction.label">Adozione senza attrito</h3>
+      <p style="font-size:.8rem;color:var(--muted-foreground);line-height:1.6;margin:0" data-i18n="investors.esg.friction.desc">Il nostro prodotto si diffonde perché domina, non perché lo costringiamo. Nessun livello obbligatorio, nessuna quota, nessuna pressione sulle vendite. Non abbiamo bisogno di inseguire. L'infrastruttura si vende grazie all'affidabilità. Questo è il blocco più forte che ci sia.</p>
+    </div>
+
+    <div class="glass-card" style="text-align:center;padding:2rem 1.5rem">
+      <div style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:12px;background:rgba(0,0,0,.04);margin:0 auto 1rem">
+        <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="var(--foreground)" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+      </div>
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:.4rem" data-i18n="investors.esg.cost.label">Costo di vendita più basso tra le imprese</h3>
+      <p style="font-size:.8rem;color:var(--muted-foreground);line-height:1.6;margin:0" data-i18n="investors.esg.cost.desc">Zero spese generali di vendita. Costo di ritiro zero. Spesa zero per la prevenzione dell'abbandono. I nostri utenti vogliono pagare perché il valore è innegabile. I contributi volontari sostituiscono le fatture: nessun sollecito, nessuna escalation, nessun team AR. Nomina un'azienda SaaS che può dirlo.</p>
+    </div>
+
+    <div class="glass-card" style="text-align:center;padding:2rem 1.5rem">
+      <div style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:12px;background:rgba(0,0,0,.04);margin:0 auto 1rem">
+        <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="var(--foreground)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 11 11 13 15 9"></polyline></svg>
+      </div>
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:.4rem" data-i18n="investors.esg.sovereignty.label">La sovranità è la mossa definitiva del potere</h3>
+      <p style="font-size:.8rem;color:var(--muted-foreground);line-height:1.6;margin:0" data-i18n="investors.esg.sovereignty.desc">Vendiamo il possesso del tuo stack: la leva definitiva contro le Big Tech. I tuoi dati non lasciano mai i tuoi server. La tua tabella di marcia è tua. Nessun fornitore può disattivare la tua infrastruttura. Questa non è debolezza. Questa è la posizione negoziale più forte che un'azienda possa avere.</p>
+    </div>
+  </div>
+
+  <div style="max-width:42rem;margin:1.5rem auto 0;padding:1.25rem 1.75rem;background:var(--secondary);border:1px solid var(--border);border-radius:var(--radius);text-align:center">
+    <p style="font-size:.85rem;color:var(--muted-foreground);line-height:1.7;margin:0" data-i18n="investors.esg.footer">ESG: Empowerment sociale: non abbiamo bisogno di estrarre perché abbiamo eliminato la struttura dei costi che obbliga all’estrazione. Vinciamo essendo così bravi che le persone scelgono di restare. I nostri partner dominano i loro mercati con l'intelligenza artificiale aziendale a una frazione del costo di Big Tech e rimangono perché andarsene significa ricostruire ciò che solo noi offriamo. Questa non è beneficenza. Questa è la leva finanziaria.</p>
+  </div>
+</div>
+</section>
+
+<section class="section" style="background:var(--bg-secondary)">
+<div class="container">
+  <h2 class="section-title" data-i18n-html="investors.orgs.title">Organizzazioni che dovrebbero <strong>dare un'occhiata</strong></h2>
+  <p class="section-sub" data-i18n="investors.orgs.sub">Queste organizzazioni sono partner naturali per l’ecosistema sovrano dell’intelligenza artificiale, già allineato con l’inclusione digitale, la fiducia e la creazione di opportunità.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;max-width:48rem;margin:0 auto">
+    <div class="val-card">
+      <div class="card-body" style="text-align:center;padding:.5rem 0">
+        <div style="font-size:.85rem;font-weight:700;margin-bottom:.25rem">Compudopt</div>
+        <div style="font-size:.7rem;color:var(--fg-secondary)">Compudopt 2</div>
+      </div>
+    </div>
+    <div class="val-card">
+      <div class="card-body" style="text-align:center;padding:.5rem 0">
+        <div style="font-size:.85rem;font-weight:700;margin-bottom:.25rem">ITSA Digital Trust</div>
+        <div style="font-size:.7rem;color:var(--fg-secondary)">ITSA 2</div>
+      </div>
+    </div>
+    <div class="val-card">
+      <div class="card-body" style="text-align:center;padding:.5rem 0">
+        <div style="font-size:.85rem;font-weight:700;margin-bottom:.25rem">Digital Opportunities Foundation</div>
+        <div style="font-size:.7rem;color:var(--fg-secondary)">Digitale Chancen 2</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <div class="cta-box">
+    <h2 data-i18n="investors.cta.title">Un VPS. La tua azienda. Qualunque cosa.</h2>
+    <p data-i18n="investors.cta.desc">App fondamentali che si amplificano a vicenda. Codifica vibrazionale per costruire qualsiasi cosa. LLM per automatizzare tutto. Tutto su una macchina di tua proprietà. Cerchiamo partner che capiscano che il futuro appartiene alle aziende che possiedono il proprio patrimonio, non lo affittano da Big Tech.</p>
+    <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+      <a href="/intl/it/contact/" class="btn btn-primary" data-i18n="investors.cta.btn1">Parliamo</a>
+      <a href="https://github.com/generalbots/botbook/tree/main/src" class="btn btn-outline" data-i18n="investors.cta.btn2">Leggi i documenti</a>
+      <a href="https://github.com/generalbots/generalbots" class="btn btn-outline" data-i18n="investors.cta.btn3">Stella su GitHub</a>
+    </div>
+  </div>
+</div>
+</section>
+
+</main>
+<div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+<script defer src="/lite/vendor/htmx.min.js"></script>
+<script defer src="/js/site.min.js?v=14"></script>
+</body>
+</html>

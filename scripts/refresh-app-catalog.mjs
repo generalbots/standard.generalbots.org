@@ -5,10 +5,10 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const [product, features] = process.argv.slice(2);
+const [product, features, book] = process.argv.slice(2);
 
 if (!product || !features) {
-    throw new Error('Usage: node scripts/refresh-app-catalog.mjs <generalbots checkout> <features-website checkout>');
+    throw new Error('Usage: node scripts/refresh-app-catalog.mjs <generalbots checkout> <features-website checkout> [botbook checkout]');
 }
 
 const readProduct = file => fs.readFileSync(path.join(product, file), 'utf8');
@@ -37,13 +37,29 @@ const profile = readProduct('botserver/.product');
 const profileApps = key => new Set((profile.match(new RegExp(`^${key}=(.*)$`, 'm'))?.[1] || '').split(','));
 const hidden = profileApps('hidden_apps');
 const source = `https://github.com/generalbots/generalbots/blob/${commit}/`;
-const docs = 'botbook/src/07-user-interface/apps';
+// Older product revisions bundled BotBook. New releases pin the manual independently.
+const docsRoot = book || path.join(product, 'botbook');
+const docs = 'src/07-user-interface/apps';
+const vaultGuide = 'src/08-rest-api-tools/generated/api-vault.md';
+let bookSource = source + 'botbook/';
+if (book) {
+    const changes = execFileSync('git', ['status', '--porcelain', '--', docs, vaultGuide],
+        { cwd: book, encoding: 'utf8' });
+    if (changes.trim()) throw new Error('BotBook must match the cited commit.');
+    const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: book, encoding: 'utf8' }).trim();
+    bookSource = `https://github.com/generalbots/botbook/blob/${revision}/`;
+}
+for (const file of [vaultGuide, ...['integrations', 'minutes', 'templates'].map(id => `${docs}/${id}.md`)]) {
+    if (!fs.existsSync(path.join(docsRoot, file))) {
+        throw new Error(`Missing ${file}. Pass a complete BotBook checkout as the third argument.`);
+    }
+}
 // The Features pages for these IDs still describe the former launcher entries.
 const useProductGuide = new Set(['events', 'clock', 'vision', 'plan']);
 const redirects = {
-    banking: source + docs + '/integrations.md',
-    minutes: source + docs + '/minutes.md',
-    templates: source + docs + '/templates.md',
+    banking: bookSource + docs + '/integrations.md',
+    minutes: bookSource + docs + '/minutes.md',
+    templates: bookSource + docs + '/templates.md',
     // Existing bookmarks to the retired tools keep their historical reference.
     compliance: 'https://features.generalbots.org/apps/compliance.html',
     concierge: 'https://features.generalbots.org/apps/concierge.html',
@@ -84,15 +100,16 @@ for (const file of files) {
         const description = field('description');
         const keywords = field('keywords');
         const suite = `botui/ui${field('url')}`;
-        const guide = id === 'vault' ? 'botbook/src/08-rest-api-tools/generated/api-vault.md' : `${docs}/${id}.md`;
+        const guide = id === 'vault' ? vaultGuide : `${docs}/${id}.md`;
         const line = rust.slice(0, match.index).split('\n').length;
-        const reference = [guide, suite].find(candidate => fs.existsSync(path.join(product, candidate)));
+        const fallback = fs.existsSync(path.join(product, suite)) ? suite : `${relativePath}#L${line}`;
+        const reference = fs.existsSync(path.join(docsRoot, guide)) ? bookSource + guide : source + fallback;
         apps.push({
             id, title, category, description, keywords,
             ...(id !== launcherId && { launcherId }),
             preview: visibility !== 'app_always',
             comparison: featurePages.has(id) && !useProductGuide.has(id) ? `https://features.generalbots.org/apps/${id}.html` : null,
-            reference: source + (reference || `${relativePath}#L${line}`),
+            reference,
         });
     }
 }

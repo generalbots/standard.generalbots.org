@@ -119,7 +119,7 @@ async function check() {
       await page.locator('.gb-language-menu button[data-lang="ja"]').click();
       await page.waitForURL('**/intl/ja/integrations/team-work/whatsapp-facebook-workplace/?ref=old#gridWP');
       assert.equal(await page.locator('#gridWP figure').count(), 2);
-      // Runtime translations must not expose English links while the translated cards are visible.
+      // Old language links and cached dictionaries must still open a complete localized page.
       await page.addInitScript(() => {
         localStorage.setItem('gb_translations_es_v5', JSON.stringify({ 'gb.nav.menu': 'Menú' }));
         document.addEventListener('gb-i18n-ready', () => {
@@ -128,12 +128,23 @@ async function check() {
         }, { once: true });
       });
       await page.goto(new URL('/integrations/finance/?lang=es', origin).href, { waitUntil: 'domcontentloaded' });
+      await page.waitForURL('**/intl/es/integrations/finance/');
       await page.waitForFunction(() => window.gbT && document.documentElement.lang === 'es');
       assert.match(await page.evaluate(() => window.firstRelatedLink), /^\/intl\/es\/blog\//);
       assert.equal(await page.title(), 'Servicios financieros | General Bots');
       assert.equal(await page.evaluate(() => window.firstRelatedTitle), await page.title());
       assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'), await page.title());
       assert.equal(await page.locator('meta[property="og:locale"]').getAttribute('content'), 'es_ES');
+      await page.locator('footer a[data-edition-link="/terms/"]').click();
+      await page.waitForURL('**/intl/es/terms/');
+      assert.equal(await page.locator('#packages').textContent(), 'Paquetes de Rust (Cargo)');
+      assert.equal(await page.locator('main tbody tr').count(), 75);
+      await page.locator('.gb-language-control summary').click();
+      await page.locator('.gb-language-menu button[data-lang="pt"]').click();
+      await page.waitForURL('**/intl/pt/terms/');
+      assert.equal(await page.locator('[data-i18n="terms.package.botbanking"]').innerText(), 'Integração bancária');
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),
+        'https://standard.generalbots.org/intl/pt/terms/');
       await page.close();
     }
   } finally {
