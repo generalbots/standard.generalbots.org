@@ -2,7 +2,7 @@
 """Build the Features index and examples. Follow with build-localized-pages.py."""
 from html import escape
 
-from guide_layout import app_cover, cover, label, layout, link, write_page
+from guide_layout import app_cover, cover, diagram, label, layout, link, write_page
 
 SOURCE = 'https://github.com/generalbots/generalbots/blob/main/'
 BASIC = 'botbook/src/04-basic-scripting/'
@@ -73,19 +73,6 @@ def key(slug):
     return 'features.' + slug + '.'
 
 
-def diagram(slug, symbols):
-    # SVGs carry no embedded labels. Each step remains readable as localized HTML.
-    steps = []
-    for i, symbol in enumerate(symbols.split(), 1):
-        steps.append(f'''<li>
-            <svg aria-hidden="true" viewBox="0 0 72 56" width="72" height="56">
-              <use href="/img/standard/feature-flow.svg#{symbol}"></use>
-            </svg>
-            {label(key(slug) + f'step{i}')}
-          </li>''')
-    return '<ol class="feature-flow">' + '\n          '.join(steps) + '</ol>'
-
-
 def scores():
     headings = ''.join(label('features.' + k, 'th', ' scope="col"')
                        for k in ('passage', 'vector', 'keyword'))
@@ -109,7 +96,7 @@ def example(slug):
     content = f'''<section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           {label('features.flow', 'h2', ' class="st-kicker"')}
-          {diagram(slug, symbols)}
+          {diagram(base, symbols, 'feature-flow')}
         </div>
         <div class="lesson" id="{fragment}">
           {label(base + 'question', 'h2', ' id="question"')}
@@ -166,7 +153,48 @@ def page(slug, url, photo, buttons, content, related):
                   extra_class=' feature-guide', og_type='website' if url == INDEX else 'article')
 
 
+def model_guide():
+    base = 'general-bots.llm.'
+    headers = ''.join(label(base + k, 'th', ' scope="col"') for k in ('profile', 'input', 'output'))
+    content = f'''<section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          {label('features.flow', 'h2', ' class="st-kicker"')}
+          {diagram(base, 'reply review route', 'channel-flow')}
+        </div>
+        <div class="lesson">
+          {label(base + 'question', 'h2', ' id="question"')}
+          {label(base + 'context', 'p')}
+          <table>
+            {label(base + 'caption', 'caption')}
+            <thead><tr>{headers}</tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td>1</td><td>4</td></tr>
+              <tr><th scope="row">B</th><td>2</td><td>1</td></tr>
+            </tbody>
+          </table>
+          <details>
+            <summary>{label('features.check')}</summary>
+            {label(base + 'answer', 'p')}
+          </details>
+          <div class="st-source-links">
+            {link('/hosting/', 'standard.partner_cta')}
+            {link('/contact/#demo', 'standard.book')}
+          </div>
+        </div>
+      </section>'''
+    rust = SOURCE + 'botserver/crates/botllm/src/'
+    buttons = (link('#example', 'features.example', 'st-button st-button-primary') +
+               link(rust + 'router.rs', 'features.reference', 'st-button st-button-outline'))
+    related = [link('/integrations/channels/whatsapp/', 'channels.whatsapp.title'),
+               link('/features/llm-tools/', 'features.llm-tools.title'),
+               link(rust + 'observability/from_config.rs', 'standard.source')]
+    return layout(base=base, route='/general-bots/llm/', photo=app_cover('sheet'), content=content,
+                  buttons=buttons, posts=('what-is-llm', 'llm-myths-2025', 'llm-boom-is-over'), related=related,
+                  styles='\n  <link rel="stylesheet" href="/css/feature-guides.css">', extra_class=' feature-guide')
+
+
 if __name__ == '__main__':
+    write_page('/general-bots/llm/', model_guide())
     write_page(INDEX, directory())
     for name in EXAMPLES:
         write_page(route(name), example(name))

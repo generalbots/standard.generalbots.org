@@ -58,15 +58,24 @@ def check_guide(doc, route, errors):
         if (doc.xpath('//meta[@property="og:image"]/@content') != ['https://' + HOST + photo.get('src', '')]
                 or doc.xpath('//meta[@property="og:image:alt"]/@content') != [photo.get('alt')]):
             errors.append(f'{route} cover differs from its social image or alt text')
-    if route.endswith('/features/'):
-        # Every feature guide should be reachable exactly once from each edition.
-        expected = sorted(route + path.parent.name + '/' for path in (ROOT / 'features').glob('*/index.html'))
+    directory = next((path for path in ('/features/', '/integrations/channels/') if path in route), None)
+    if directory and route.endswith(directory):
+        # Every guide should be reachable exactly once from its local edition.
+        expected = sorted(route + path.parent.name + '/' for path in (ROOT / directory.strip('/')).glob('*/index.html'))
         if sorted(doc.xpath('//main//a[@class="topic"]/@href')) != expected:
-            errors.append(f'{route} feature directory is incomplete or links to another edition')
-    elif '/features/' in route:
+            errors.append(f'{route} directory is incomplete or links to another edition')
+    elif directory or route.endswith('/general-bots/llm/'):
+        if directory == '/features/':
+            sample = 'code[normalize-space()]'
+        elif directory:
+            sample = 'figure[figcaption[@data-i18n] and blockquote[@data-i18n and normalize-space()]]'
+        else:
+            sample = 'table[caption[@data-i18n] and count(tbody/tr) = 2]'
+            if doc.xpath('//*[@id="example"]//tbody/tr/td/text()') != ['1', '4', '2', '1']:
+                errors.append(f'{route} example rates differ from the translated cost comparison')
         if (len(doc.xpath('//ol[@class="feature-flow"]/li[svg/use and span[@data-i18n and normalize-space()]]')) != 3
                 or not doc.xpath('//*[@id="example"]//details[summary/span[@data-i18n] and p[@data-i18n and normalize-space()]]')
-                or not doc.xpath('//*[@id="example"]//code[normalize-space()]')):
+                or not doc.xpath('//*[@id="example"]//' + sample)):
             errors.append(f'{route} needs three illustrated steps and a localized example with an answer')
     if not doc.xpath('//*[@data-guide]'):
         return
@@ -149,9 +158,16 @@ def check():
             errors.append(f'{route} requires one canonical URL')
         if doc.xpath('//meta[@http-equiv="refresh"]'):
             continue
+        if not doc.xpath('//link[@data-static-locale]'):
+            # Pages translated in the browser must update their previews with the tab title.
+            for field, selector in [('title', '//title'), ('description', '//meta[@name="description"]')]:
+                keys = doc.xpath(selector + '/@data-i18n')
+                if not keys or keys != doc.xpath(f'//meta[@property="og:{field}"]/@data-i18n'):
+                    errors.append(f'{route} requires matching translation keys for {field} and og:{field}')
         if route.endswith('/downloads/'):
             check_downloads(doc, route, errors)
-        guide = '/resources/' in route or '/features/' in route
+        guide = any(section in route for section in (
+            '/resources/', '/features/', '/integrations/channels/', '/general-bots/llm/'))
         if guide:
             check_guide(doc, route, errors)
         for element in ('//title', '//main', '//h1', '//meta[@name="description"]'):
@@ -302,6 +318,8 @@ def check():
             errors.append(f'{lang} shared translations are stale, run build-localized-pages.py')
         if 'Standard' not in shared.get('standard.download_cta', ''):
             errors.append(f'{lang} download link must keep the Standard product name')
+        if 'General Bots Standard' not in strings.get('error.404_title', ''):
+            errors.append(f'{lang} error page must keep the Standard product name')
     sitemap = etree.parse(str(ROOT / 'sitemap.xml')).xpath('//*[local-name()="loc"]/text()')
     if indexed != set(sitemap) or len(sitemap) != len(set(sitemap)):
         errors.append('Sitemap entries must equal the set of unique indexable Standard canonical URLs')

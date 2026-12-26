@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="system" data-page-language="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="channels.whatsapp.meta">Retirada de pedidos pelo WhatsApp | General Bots Standard</title>
+  <meta name="description" content="Tire dúvidas sobre retiradas pela WhatsApp Cloud API. Valide o webhook e confira o pedido antes de combinar um horário." data-i18n="channels.whatsapp.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/pt/integrations/channels/whatsapp/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Retirada de pedidos pelo WhatsApp | General Bots Standard" data-i18n="channels.whatsapp.meta">
+  <meta property="og:description" content="Tire dúvidas sobre retiradas pela WhatsApp Cloud API. Valide o webhook e confira o pedido antes de combinar um horário." data-i18n="channels.whatsapp.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/pt/integrations/channels/whatsapp/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-whatsapp.webp">
+  <meta property="og:image:alt" content="Uma supervisora de logística lê uma mensagem no celular ao lado de caixas de transporte empilhadas." data-i18n="channels.whatsapp.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/pt/integrations/channels/whatsapp/", "headline": "Retirada de pedidos pelo WhatsApp", "name": "Retirada de pedidos pelo WhatsApp | General Bots Standard", "inLanguage": "pt", "description": "Tire dúvidas sobre retiradas pela WhatsApp Cloud API. Valide o webhook e confira o pedido antes de combinar um horário.", "image": "https://standard.generalbots.org/img/standard/channel-whatsapp.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/whatsapp/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/whatsapp/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/whatsapp/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/channels/whatsapp/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/channels/whatsapp/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/channels/whatsapp/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/channels/whatsapp/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/channels/whatsapp/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/channels/whatsapp/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/whatsapp/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/whatsapp/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Pular para o conteúdo</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/pt/">General Bots Standard</a>
+      <a href="/intl/pt/resources/" data-i18n="gb.nav.resources">Recursos</a>
+      <a href="/intl/pt/apps/" data-i18n="nav.apps">Aplicativos</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/pt/integrations/channels/" data-i18n="channels.series">Canais de comunicação</a>
+          <h1 id="guide-title" data-i18n="channels.whatsapp.title">Retirada de pedidos pelo WhatsApp</h1>
+          <p data-i18n="channels.whatsapp.intro">Tire dúvidas sobre retiradas pela WhatsApp Cloud API. Valide o webhook e confira o pedido antes de combinar um horário.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver exemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botwhatsapp/src/webhooks.rs"><span data-i18n="features.reference">Referência técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/channel-whatsapp.webp" srcset="/img/standard/thumbs/channel-whatsapp.webp 448w, /img/standard/channel-whatsapp.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Uma supervisora de logística lê uma mensagem no celular ao lado de caixas de transporte empilhadas." data-i18n-attr="alt:channels.whatsapp.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">Como funciona</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#phone"></use>
+            </svg>
+            <span data-i18n="channels.whatsapp.step1">O cliente pergunta sobre a retirada.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#signature"></use>
+            </svg>
+            <span data-i18n="channels.whatsapp.step2">O webhook verifica a assinatura.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#parcel"></use>
+            </svg>
+            <span data-i18n="channels.whatsapp.step3">A equipe confirma o horário de retirada.</span>
+          </li></ol>
+          <p class="channel-beta" data-i18n="channels.beta">Este canal está em fase beta. Faça um teste com uma conta separada antes de envolver clientes ou colegas.</p>
+        </div>
+        <div class="lesson" id="gridWA">
+          <h2 id="question" data-i18n="channels.whatsapp.question">O pedido já está pronto?</h2>
+          <figure class="channel-sample">
+            <figcaption data-i18n="channels.sample">Exemplo de mensagem</figcaption>
+            <blockquote data-i18n="channels.whatsapp.message">Posso retirar o pedido 48 hoje?</blockquote>
+          </figure>
+          <details>
+            <summary><span data-i18n="channels.verify">O que verificar</span></summary>
+            <p data-i18n="channels.whatsapp.answer">Confirme a identidade do cliente e consulte o pedido. Se o sistema só indicar o pagamento, peça a confirmação da loja antes de informar o horário.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/pt/hosting/"><span data-i18n="standard.partner_cta">Ver opções de hospedagem</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/pt/contact/#demo"><span data-i18n="standard.book">Solicitar demonstração</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="channels.series">Canais de comunicação</h2>
+        <a class="st-link" href="/intl/pt/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">Ajuda na escolha de produtos pelo chat do site</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/integrations/channels/email/"><span data-i18n="channels.email.title">Respostas de e-mail na mesma conversa</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/use-cases/whatsapp-business-assistant/"><span data-i18n="standard.case_whatsapp_business_assistant_label">Assistente para WhatsApp Business</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/integrations/channels/"><span data-i18n="channels.home.title">Escolha um canal para sua equipe</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/resources/"><span data-i18n="guide.all">Todos os recursos</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Leitura Relacionada</h2>
+        <a class="st-link" href="/intl/pt/blog/rcs-vs-whatsapp/"><span data-i18n="standard.article_rcs_vs_whatsapp_title">WhatsApp Business ou RCS para atender clientes?</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/blog/no-forms/"><span data-i18n="standard.article_no_forms_title">Como transformar uma conversa em um chamado</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/blog/own-your-authenticator/"><span data-i18n="standard.article_own_your_authenticator_title">Como escolher um segundo fator de autenticação</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

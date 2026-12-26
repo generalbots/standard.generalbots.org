@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="system" data-page-language="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="channels.slack.meta">Aggiornamenti in un thread di Slack | General Bots Standard</title>
+  <meta name="description" content="Pubblica novità sulla spedizione in un thread di Slack con chat.postMessage. Il gateway invia l’avviso. Le risposte richiedono una gestione separata." data-i18n="channels.slack.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/it/integrations/channels/slack/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Aggiornamenti in un thread di Slack | General Bots Standard" data-i18n="channels.slack.meta">
+  <meta property="og:description" content="Pubblica novità sulla spedizione in un thread di Slack con chat.postMessage. Il gateway invia l’avviso. Le risposte richiedono una gestione separata." data-i18n="channels.slack.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/it/integrations/channels/slack/">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/delivery-review.webp">
+  <meta property="og:image:alt" content="Una responsabile della logistica mostra a un collega una spedizione segnalata sullo schermo." data-i18n="apppages.automations.photo_alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/it/integrations/channels/slack/", "headline": "Aggiornamenti in un thread di Slack", "name": "Aggiornamenti in un thread di Slack | General Bots Standard", "inLanguage": "it", "description": "Pubblica novità sulla spedizione in un thread di Slack con chat.postMessage. Il gateway invia l’avviso. Le risposte richiedono una gestione separata.", "image": "https://standard.generalbots.org/img/standard/delivery-review.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/slack/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/slack/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/slack/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/channels/slack/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/channels/slack/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/channels/slack/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/channels/slack/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/channels/slack/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/channels/slack/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/slack/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/slack/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Vai al contenuto</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/it/">General Bots Standard</a>
+      <a href="/intl/it/resources/" data-i18n="gb.nav.resources">Risorse</a>
+      <a href="/intl/it/apps/" data-i18n="nav.apps">App</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/it/integrations/channels/" data-i18n="channels.series">Canali di comunicazione</a>
+          <h1 id="guide-title" data-i18n="channels.slack.title">Aggiornamenti in un thread di Slack</h1>
+          <p data-i18n="channels.slack.intro">Pubblica novità sulla spedizione in un thread di Slack con chat.postMessage. Il gateway invia l’avviso. Le risposte richiedono una gestione separata.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Vedi l’esempio</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">Riferimento tecnico</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/delivery-review.webp" srcset="/img/standard/thumbs/delivery-review.webp 448w, /img/standard/delivery-review.webp 1152w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1152" height="768" fetchpriority="high" decoding="async" alt="Una responsabile della logistica mostra a un collega una spedizione segnalata sullo schermo." data-i18n-attr="alt:apppages.automations.photo_alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">Come funziona</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#route"></use>
+            </svg>
+            <span data-i18n="channels.slack.step1">Scegli il canale Slack.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#thread"></use>
+            </svg>
+            <span data-i18n="channels.slack.step2">Imposta thread_ts sul timestamp del messaggio iniziale.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#parcel"></use>
+            </svg>
+            <span data-i18n="channels.slack.step3">Pubblica l’aggiornamento.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridSlack">
+          <h2 id="question" data-i18n="channels.slack.question">Dove deve apparire l’avviso?</h2>
+          <figure class="channel-sample">
+            <figcaption data-i18n="channels.sample">Messaggio di esempio</figcaption>
+            <blockquote data-i18n="channels.slack.message">La spedizione 42 ha superato la dogana.</blockquote>
+          </figure>
+          <details>
+            <summary><span data-i18n="channels.verify">Cosa verificare</span></summary>
+            <p data-i18n="channels.slack.answer">Apri il messaggio originale sulla spedizione e controlla le risposte. Senza thread_ts, l’avviso appare come un nuovo messaggio nel canale.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/it/hosting/"><span data-i18n="standard.partner_cta">Esplora le opzioni di hosting</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/it/contact/#demo"><span data-i18n="standard.book">Richiedi una demo</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="channels.series">Canali di comunicazione</h2>
+        <a class="st-link" href="/intl/it/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Richieste di assistenza in Microsoft Teams</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/integrations/channels/google-chat/"><span data-i18n="channels.google-chat.title">Avvisi negli spazi di Google Chat</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/integrations/channels/"><span data-i18n="channels.home.title">Scegli un canale per il tuo team</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/resources/"><span data-i18n="guide.all">Tutte le risorse</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Lettura correlata</h2>
+        <a class="st-link" href="/intl/it/blog/beyond-chatbots/"><span data-i18n="standard.article_beyond_chatbots_title">Collegamento di una conversazione a un sistema aziendale</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/blog/mcp-is-the-new-api/"><span data-i18n="standard.article_mcp_is_the_new_api_title">Come MCP collega gli strumenti di intelligenza artificiale alle API esistenti</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/blog/no-forms/"><span data-i18n="standard.article_no_forms_title">Progettare un flusso di lavoro di assunzione conversazionale</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

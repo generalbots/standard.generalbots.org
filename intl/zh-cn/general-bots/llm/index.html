@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-cn" data-theme="system" data-page-language="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="general-bots.llm.meta">如何选择语言模型 | General Bots Standard</title>
+  <meta name="description" content="用两种模型配置测试同一个客服问题。对比回答，估算词元成本，并检查首选配置不可用时请求会发往哪里。" data-i18n="general-bots.llm.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/general-bots/llm/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="如何选择语言模型 | General Bots Standard" data-i18n="general-bots.llm.meta">
+  <meta property="og:description" content="用两种模型配置测试同一个客服问题。对比回答，估算词元成本，并检查首选配置不可用时请求会发往哪里。" data-i18n="general-bots.llm.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/general-bots/llm/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/sheet.webp">
+  <meta property="og:image:alt" content="两名同事在大屏幕上对比电子表格的数据列和柱状图" data-i18n="apppages.sheet.photo_alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/general-bots/llm/", "headline": "如何选择语言模型", "name": "如何选择语言模型 | General Bots Standard", "inLanguage": "zh-cn", "description": "用两种模型配置测试同一个客服问题。对比回答，估算词元成本，并检查首选配置不可用时请求会发往哪里。", "image": "https://standard.generalbots.org/img/standard/apps/sheet.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/general-bots/llm/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/general-bots/llm/">
+</head>
+<body class="standard-page workshop feature-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/zh-cn/">General Bots Standard</a>
+      <a href="/intl/zh-cn/resources/" data-i18n="gb.nav.resources">资源</a>
+      <a href="/intl/zh-cn/apps/" data-i18n="nav.apps">应用程序</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/zh-cn/resources/" data-i18n="guide.series">实践指南</a>
+          <h1 id="guide-title" data-i18n="general-bots.llm.title">如何选择语言模型</h1>
+          <p data-i18n="general-bots.llm.intro">用两种模型配置测试同一个客服问题。对比回答，估算词元成本，并检查首选配置不可用时请求会发往哪里。</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botllm/src/router.rs"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/apps/sheet.webp" srcset="/img/standard/thumbs/sheet.webp 448w, /img/standard/apps/sheet.webp 1152w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1152" height="768" fetchpriority="high" decoding="async" alt="两名同事在大屏幕上对比电子表格的数据列和柱状图" data-i18n-attr="alt:apppages.sheet.photo_alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#reply"></use>
+            </svg>
+            <span data-i18n="general-bots.llm.step1">提供相同的订单信息，让两个模型起草自提问题的回复。</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#review"></use>
+            </svg>
+            <span data-i18n="general-bots.llm.step2">检查回答是否区分了已付款和已备好货。</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#route"></use>
+            </svg>
+            <span data-i18n="general-bots.llm.step3">在测试环境中停用首选配置，确认只有经过批准的备用配置收到请求。</span>
+          </li></ol>
+        </div>
+        <div class="lesson">
+          <h2 id="question" data-i18n="general-bots.llm.question">哪种配置的成本更低？</h2>
+          <p data-i18n="general-bots.llm.context">每次回答使用 2,000 个输入词元和 1,000 个输出词元。假设没有其他费用。</p>
+          <table>
+            <caption data-i18n="general-bots.llm.caption">每 1,000 个词元的假设费用</caption>
+            <thead><tr><th scope="col" data-i18n="general-bots.llm.profile">配置</th><th scope="col" data-i18n="general-bots.llm.input">输入</th><th scope="col" data-i18n="general-bots.llm.output">输出</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td>1</td><td>4</td></tr>
+              <tr><th scope="row">B</th><td>2</td><td>1</td></tr>
+            </tbody>
+          </table>
+          <details>
+            <summary><span data-i18n="features.check">核对答案</span></summary>
+            <p data-i18n="general-bots.llm.answer">B 的费用为 5 个单位，A 为 6 个单位。换成较短的回复再比较一次。如果只输出 500 个词元，A 的费用为 4 个单位，B 为 4.5 个单位。</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="guide.series">实践指南</h2>
+        <a class="st-link" href="/intl/zh-cn/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">通过 WhatsApp 解答自提问题</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/features/llm-tools/"><span data-i18n="features.llm-tools.title">在 Chat 中查询商品价格</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botllm/src/observability/from_config.rs"><span data-i18n="standard.source">源代码</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/resources/"><span data-i18n="guide.all">全部资源</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">相关阅读</h2>
+        <a class="st-link" href="/intl/zh-cn/blog/what-is-llm/"><span data-i18n="standard.article_what_is_llm_title">语言模型如何使用上下文</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/blog/llm-myths-2025/"><span data-i18n="standard.article_llm_myths_2025_title">有关企业语言模型的问题</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/blog/llm-boom-is-over/"><span data-i18n="standard.article_llm_boom_is_over_title">试点后评估模型</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

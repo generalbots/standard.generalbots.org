@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="system" data-page-language="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="channels.facebook-pages.meta">Messenger per le Pagine Facebook | General Bots Standard</title>
+  <meta name="description" content="Rispondi in privato da una Pagina Facebook. Il gateway di Messenger gestisce l’invio dei messaggi. Per ricevere domande occorre un’integrazione separata." data-i18n="channels.facebook-pages.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/it/integrations/channels/facebook-pages/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Messenger per le Pagine Facebook | General Bots Standard" data-i18n="channels.facebook-pages.meta">
+  <meta property="og:description" content="Rispondi in privato da una Pagina Facebook. Il gateway di Messenger gestisce l’invio dei messaggi. Per ricevere domande occorre un’integrazione separata." data-i18n="channels.facebook-pages.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/it/integrations/channels/facebook-pages/">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/crm.webp">
+  <meta property="og:image:alt" content="Una responsabile clienti e la titolare del laboratorio esaminano un’opportunità sul quadro digitale delle vendite." data-i18n="apppages.crm.photo_alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/it/integrations/channels/facebook-pages/", "headline": "Messenger per le Pagine Facebook", "name": "Messenger per le Pagine Facebook | General Bots Standard", "inLanguage": "it", "description": "Rispondi in privato da una Pagina Facebook. Il gateway di Messenger gestisce l’invio dei messaggi. Per ricevere domande occorre un’integrazione separata.", "image": "https://standard.generalbots.org/img/standard/apps/crm.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/facebook-pages/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/facebook-pages/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/facebook-pages/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/channels/facebook-pages/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/channels/facebook-pages/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/channels/facebook-pages/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/channels/facebook-pages/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/channels/facebook-pages/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/channels/facebook-pages/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/facebook-pages/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/facebook-pages/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Vai al contenuto</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/it/">General Bots Standard</a>
+      <a href="/intl/it/resources/" data-i18n="gb.nav.resources">Risorse</a>
+      <a href="/intl/it/apps/" data-i18n="nav.apps">App</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/it/integrations/channels/" data-i18n="channels.series">Canali di comunicazione</a>
+          <h1 id="guide-title" data-i18n="channels.facebook-pages.title">Messenger per le Pagine Facebook</h1>
+          <p data-i18n="channels.facebook-pages.intro">Rispondi in privato da una Pagina Facebook. Il gateway di Messenger gestisce l’invio dei messaggi. Per ricevere domande occorre un’integrazione separata.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Vedi l’esempio</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">Riferimento tecnico</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/apps/crm.webp" srcset="/img/standard/thumbs/crm.webp 448w, /img/standard/apps/crm.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="933" fetchpriority="high" decoding="async" alt="Una responsabile clienti e la titolare del laboratorio esaminano un’opportunità sul quadro digitale delle vendite." data-i18n-attr="alt:apppages.crm.photo_alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">Come funziona</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#browser"></use>
+            </svg>
+            <span data-i18n="channels.facebook-pages.step1">Scegli la Pagina.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#review"></use>
+            </svg>
+            <span data-i18n="channels.facebook-pages.step2">Verifica l’ID del destinatario per quella Pagina.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#private"></use>
+            </svg>
+            <span data-i18n="channels.facebook-pages.step3">Rispondi in privato su Messenger.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridFB">
+          <h2 id="question" data-i18n="channels.facebook-pages.question">Chi può vedere la risposta?</h2>
+          <figure class="channel-sample">
+            <figcaption data-i18n="channels.sample">Messaggio di esempio</figcaption>
+            <blockquote data-i18n="channels.facebook-pages.message">Il nostro studio è aperto il sabato dalle 10 alle 13.</blockquote>
+          </figure>
+          <details>
+            <summary><span data-i18n="channels.verify">Cosa verificare</span></summary>
+            <p data-i18n="channels.facebook-pages.answer">Fai una prova. Assicurati che la risposta raggiunga l’account Messenger corretto e che non appaia nulla sulla Pagina pubblica.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/it/hosting/"><span data-i18n="standard.partner_cta">Esplora le opzioni di hosting</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/it/contact/#demo"><span data-i18n="standard.book">Richiedi una demo</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="channels.series">Canali di comunicazione</h2>
+        <a class="st-link" href="/intl/it/integrations/channels/instagram/"><span data-i18n="channels.instagram.title">Messaggi privati su Instagram</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/integrations/channels/sms/"><span data-i18n="channels.sms.title">Promemoria via SMS con Twilio</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/integrations/channels/"><span data-i18n="channels.home.title">Scegli un canale per il tuo team</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/resources/"><span data-i18n="guide.all">Tutte le risorse</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Lettura correlata</h2>
+        <a class="st-link" href="/intl/it/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">Valutazione di uno stack aziendale open source</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/blog/rcs-vs-whatsapp/"><span data-i18n="standard.article_rcs_vs_whatsapp_title">Valutazione WhatsApp Business e RCS per il servizio clienti</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/blog/beyond-chatbots/"><span data-i18n="standard.article_beyond_chatbots_title">Collegamento di una conversazione a un sistema aziendale</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="system" data-page-language="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="channels.email.meta">Respuestas de correo en el mismo hilo | General Bots Standard</title>
+  <meta name="description" content="Responde desde Mail y revisa los destinatarios antes de enviar. IMAP recibe los mensajes en el buzón y SMTP envía la respuesta." data-i18n="channels.email.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/es/integrations/channels/email/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Respuestas de correo en el mismo hilo | General Bots Standard" data-i18n="channels.email.meta">
+  <meta property="og:description" content="Responde desde Mail y revisa los destinatarios antes de enviar. IMAP recibe los mensajes en el buzón y SMTP envía la respuesta." data-i18n="channels.email.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/es/integrations/channels/email/">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-email.webp">
+  <meta property="og:image:alt" content="Una especialista textil revisa una respuesta con un compañero en un portátil frente a rollos de tela de colores." data-i18n="channels.email.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/es/integrations/channels/email/", "headline": "Respuestas de correo en el mismo hilo", "name": "Respuestas de correo en el mismo hilo | General Bots Standard", "inLanguage": "es", "description": "Responde desde Mail y revisa los destinatarios antes de enviar. IMAP recibe los mensajes en el buzón y SMTP envía la respuesta.", "image": "https://standard.generalbots.org/img/standard/channel-email.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/email/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/email/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/email/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/channels/email/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/channels/email/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/channels/email/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/channels/email/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/channels/email/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/channels/email/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/email/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/email/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Saltar al contenido</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menú" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/es/">General Bots Standard</a>
+      <a href="/intl/es/resources/" data-i18n="gb.nav.resources">Recursos</a>
+      <a href="/intl/es/apps/" data-i18n="nav.apps">Aplicaciones</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/es/integrations/channels/" data-i18n="channels.series">Canales de comunicación</a>
+          <h1 id="guide-title" data-i18n="channels.email.title">Respuestas de correo en el mismo hilo</h1>
+          <p data-i18n="channels.email.intro">Responde desde Mail y revisa los destinatarios antes de enviar. IMAP recibe los mensajes en el buzón y SMTP envía la respuesta.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver ejemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botemail/src/handlers/messages/reply_headers.rs"><span data-i18n="features.reference">Referencia técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/channel-email.webp" srcset="/img/standard/thumbs/channel-email.webp 448w, /img/standard/channel-email.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Una especialista textil revisa una respuesta con un compañero en un portátil frente a rollos de tela de colores." data-i18n-attr="alt:channels.email.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">Cómo funciona</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#mail"></use>
+            </svg>
+            <span data-i18n="channels.email.step1">Abre el correo original.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#review"></use>
+            </svg>
+            <span data-i18n="channels.email.step2">Revisa el borrador y los destinatarios.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#send"></use>
+            </svg>
+            <span data-i18n="channels.email.step3">Envía la respuesta por SMTP.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridEM">
+          <h2 id="question" data-i18n="channels.email.question">¿Seguirá la respuesta en el mismo hilo?</h2>
+          <figure class="channel-sample">
+            <figcaption data-i18n="channels.sample">Mensaje de ejemplo</figcaption>
+            <blockquote data-i18n="channels.email.message">¿Podrían enviarme una muestra del lino azul?</blockquote>
+          </figure>
+          <details>
+            <summary><span data-i18n="channels.verify">Qué comprobar</span></summary>
+            <p data-i18n="channels.email.answer">Usa la opción Responder. Comprueba en el buzón de prueba que In-Reply-To coincida con el Message-ID original. Repetir el asunto no basta para vincular los mensajes.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/es/hosting/"><span data-i18n="standard.partner_cta">Explora las opciones de alojamiento</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="channels.series">Canales de comunicación</h2>
+        <a class="st-link" href="/intl/es/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">Recogida de pedidos por WhatsApp</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">Ayuda para elegir productos en el chat web</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/integrations/channels/"><span data-i18n="channels.home.title">Elige un canal para tu equipo</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/resources/"><span data-i18n="guide.all">Todos los recursos</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Lectura relacionada</h2>
+        <a class="st-link" href="/intl/es/blog/marginalized-e-mail-services/"><span data-i18n="standard.article_marginalized_e_mail_services_title">Conexión de un servicio de correo independiente</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">Evaluación de una pila empresarial de código abierto</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/blog/saas-hidden-costs/"><span data-i18n="standard.article_saas_hidden_costs_title">Calcular el costo total de un espacio de trabajo de IA</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>
