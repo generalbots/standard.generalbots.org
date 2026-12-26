@@ -119,6 +119,12 @@ def render(original, route, lang, strings, routes):
         else:
             if 'url' in schema:
                 schema['url'] = url
+            if route == '/downloads/':
+                if kind == 'WebPage':
+                    schema['name'] = doc.findtext('.//title')
+                if kind == 'SoftwareApplication':
+                    schema['softwareRequirements'] = ' '.join(strings['downloads.' + k] for k in (
+                        'req_os_d', 'req_win_d', 'ios_tile_desc', 'android_tile_desc'))
             if kind in ('BlogPosting', 'WebPage', 'Blog', 'CollectionPage'):
                 schema['inLanguage'] = lang
                 if 'headline' in schema:

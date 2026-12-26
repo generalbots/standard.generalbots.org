@@ -15,6 +15,27 @@ ROOT = Path(__file__).resolve().parents[1]
 HOST = 'standard.generalbots.org'
 
 
+def check_downloads(doc, route, errors):
+    assets = {}
+    for row in doc.xpath('//*[@id="dl-static-fallback"]//tr[@data-bytes]'):
+        url = row.xpath('string(.//a/@href)')
+        digest = row.xpath('string(.//code[@class="dl-sha"])').strip()
+        if not url or url in assets or not re.fullmatch(r'[0-9a-f]{64}', digest):
+            errors.append(f'{route} invalid release entry for {url}')
+        assets[url] = digest
+    for suffix in ('.apk', '.aab', '.ipa', '/SHA256SUMS-mobile'):
+        if not any(url.endswith(suffix) for url in assets):
+            errors.append(f'{route} missing mobile release file ending in {suffix}')
+    for platform in ('linux', 'windows'):
+        url = doc.xpath(f'string(//*[@id="dl-{platform}-url"])')
+        digest = doc.xpath(f'string(//*[@id="dl-{platform}-sha"])')
+        if assets.get(url) != digest:
+            errors.append(f'{route} {platform} installer differs from the release catalog')
+    for command in ('linux', 'windows', 'verify', 'pinned'):
+        if not doc.xpath(f'//button[@data-copy-target="cmd-{command}"][normalize-space(@aria-label)][@data-i18n-attr]'):
+            errors.append(f'{route} missing localized copy button for {command}')
+
+
 def check():
     known_ids = {}
     references = []
@@ -62,6 +83,8 @@ def check():
             errors.append(f'{route} requires one canonical URL')
         if doc.xpath('//meta[@http-equiv="refresh"]'):
             continue
+        if route.endswith('/downloads/'):
+            check_downloads(doc, route, errors)
         for element in ('//title', '//main', '//h1', '//meta[@name="description"]'):
             if len(doc.xpath(element)) != 1:
                 errors.append(f'{route} requires one {element}')
@@ -73,9 +96,10 @@ def check():
             except (ValueError, TypeError):
                 errors.append(f'{route} has invalid JSON-LD')
                 continue
-            if isinstance(schema, dict) and schema.get('@type') == 'Blog':
+            if isinstance(schema, dict) and (schema.get('@type') == 'Blog' or
+                                             (schema.get('@type') == 'WebPage' and route.endswith('/downloads/'))):
                 if schema.get('name') != doc.findtext('.//title'):
-                    errors.append(f'{route} blog name differs from the localized page title')
+                    errors.append(f'{route} structured name differs from the localized page title')
             if isinstance(schema, dict) and schema.get('@type') == 'CollectionPage':
                 directory_schema = schema
             if isinstance(schema, dict) and schema.get('@type') == 'BlogPosting':
