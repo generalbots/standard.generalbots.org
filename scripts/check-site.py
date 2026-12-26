@@ -40,6 +40,7 @@ def check():
     known_ids = {}
     references = []
     alternates = {}
+    edition_links = []
     inline_links = {}
     localized_attributes = {}
     guide_photos = {}
@@ -77,6 +78,8 @@ def check():
             for css_url in re.findall(r'url\(["\']?(/[^)"\']+)', tag.get('style','')):
                 references.append((file, css_url))
         if '/partials/' in route:
+            for a in doc.xpath('//a[starts-with(@href, "/")]'):
+                edition_links.append((route, None, a.get('href'), a.get('data-edition-link')))
             continue
         canonical = doc.xpath('//link[@rel="canonical"]/@href')
         if len(canonical) != 1:
@@ -96,10 +99,15 @@ def check():
             except (ValueError, TypeError):
                 errors.append(f'{route} has invalid JSON-LD')
                 continue
+            editorial = route.endswith(('/downloads/', '/hosting/', '/technical/'))
             if isinstance(schema, dict) and (schema.get('@type') == 'Blog' or
-                                             (schema.get('@type') == 'WebPage' and route.endswith('/downloads/'))):
+                                             (schema.get('@type') == 'WebPage' and editorial)):
                 if schema.get('name') != doc.findtext('.//title'):
                     errors.append(f'{route} structured name differs from the localized page title')
+                if schema.get('@type') == 'WebPage' and (schema.get('inLanguage') != doc.get('lang')
+                        or [schema.get('url')] != canonical
+                        or [schema.get('description')] != doc.xpath('//meta[@name="description"]/@content')):
+                    errors.append(f'{route} structured metadata does not match the page')
             if isinstance(schema, dict) and schema.get('@type') == 'CollectionPage':
                 directory_schema = schema
             if isinstance(schema, dict) and schema.get('@type') == 'BlogPosting':
@@ -131,6 +139,8 @@ def check():
             indexed.add(canonical[0])
         pairs = doc.xpath('//link[@data-static-locale]')
         if pairs:
+            for href in doc.xpath('//main//a[starts-with(@href, "/")]/@href'):
+                edition_links.append((route, doc.get('lang'), href, None))
             for node in doc.xpath('//*[@data-i18n-attr]'):
                 for pair in node.get('data-i18n-attr').split(','):
                     attribute, key = pair.split(':', 1)
@@ -179,6 +189,16 @@ def check():
         for url in targets.values():
             if alternates.get(urlsplit(url).path) != targets:
                 errors.append(f'{route} has a non-reciprocal language link to {url}')
+    # A link can resolve successfully while silently switching languages.
+    for route, lang, href, template in edition_links:
+        path = urlsplit(href).path
+        if path not in alternates:
+            continue
+        if lang is None:
+            if template != href:
+                errors.append(f'{route} needs data-edition-link="{href}" for localized navigation')
+        elif alternates[path].get(lang) != 'https://' + HOST + path:
+            errors.append(f'{route} links to another language at {href}')
     # A dropped link in a translated paragraph cannot be caught by a broken-link check.
     for (route, key), links in inline_links.items():
         if route.startswith('/intl/'):

@@ -28,6 +28,9 @@ async function check() {
       await page.waitForURL('**/intl/pt/#features');
       await page.waitForSelector('.gb-download[aria-label="Baixar Standard"]');
       assert.equal(await page.locator('.gb-download').getAttribute('href'), '/intl/pt/downloads/');
+      const hosting = page.locator('a[data-i18n="nav.hosting"]');
+      assert.deepEqual(await hosting.evaluateAll(links => links.map(a => a.pathname)),
+        ['/intl/pt/hosting/', '/intl/pt/hosting/'], 'Desktop and mobile menus should preserve the language');
       for (const mode of ['light', 'dark', 'system']) {
         const contrast = await page.evaluate(theme => {
           window.__setTheme(theme);
@@ -42,6 +45,17 @@ async function check() {
         }, mode);
         assert.ok(contrast >= 4.5, `Low contrast for hero heading with reduced motion in ${mode} mode`);
       }
+      if (!await hosting.first().isVisible()) await page.locator('[data-mobile-menu]').click();
+      await page.locator('a[data-i18n="nav.hosting"]:visible').click();
+      await page.waitForURL('**/intl/pt/hosting/');
+      await page.locator('a[href="#compare"]').click();
+      await page.locator('.gb-language-control summary').click();
+      await page.locator('.gb-language-menu button[data-lang="de"]').click();
+      await page.waitForURL('**/intl/de/hosting/#compare');
+      assert.equal(await page.locator('.hosting-options h3').count(), 4);
+      await page.locator('.hosting-questions a').click();
+      await page.waitForURL('**/intl/de/technical/#recovery');
+      assert.equal(await page.locator('#recovery a').last().getAttribute('href'), '/intl/de/hosting/#compare');
       await page.close();
     }
   } finally {
