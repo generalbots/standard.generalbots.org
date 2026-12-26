@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Alexa Integration: Sovereign Voice Intelligence | General Bots</title>
-<meta name="description" content="Technical guide to Alexa integration with General Bots. Deploy sovereign AI Search and automated voice orchestration for high-fidelity conversational environments.">
-    <meta property="og:locale" content="en_US"/>
-<meta property="og:title" content="Alexa Integration: Sovereign Voice Intelligence | General Bots">
-    <meta property="og:description" content="Technical guide to Alexa integration with General Bots. Deploy sovereign AI Search and automated voice orchestration for high-fidelity conversational environments.">
+<title data-i18n="integrations.virtual-assistants.alexa.meta_title">Voice requests with Amazon Alexa | General Bots</title>
+<meta name="description" content="Review how an Alexa skill receives a spoken request and returns a response." data-i18n="integrations.virtual-assistants.alexa.meta_description">
+    <meta property="og:locale" content="en_US" data-i18n="common.og_locale">
+<meta property="og:title" content="Voice requests with Amazon Alexa | General Bots" data-i18n="integrations.virtual-assistants.alexa.meta_title">
+    <meta property="og:description" content="Review how an Alexa skill receives a spoken request and returns a response." data-i18n="integrations.virtual-assistants.alexa.meta_description">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://generalbots.org/integrations/virtual-assistants/alexa/">
     <meta property="og:image" content="https://generalbots.org/og-image.png">
@@ -22,7 +22,7 @@
 <link rel="icon" type="image/svg+xml" href="/logo.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.min.css?v=11">
-<link rel="stylesheet" href="/css/design-system.css?v=11">
+<link rel="stylesheet" href="/css/design-system.css?v=12">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
 
     <link rel="alternate" hreflang="x-default" href="https://generalbots.org/integrations/virtual-assistants/alexa/" />
@@ -36,8 +36,8 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Alexa Integration: Sovereign Voice Intelligence",
-  "description": "Technical guide to Alexa integration with General Bots. Deploy sovereign AI Search and automated voice orchestration for high-fidelity conversational environments.",
+  "name": "Voice requests with Amazon Alexa",
+  "description": "Review how an Alexa skill receives a spoken request and returns a response.",
   "url": "https://generalbots.org/integrations/virtual-assistants/alexa/",
   "isPartOf": {"@type": "WebSite", "name": "General Bots", "url": "https://generalbots.org"}
 }
@@ -53,15 +53,15 @@
 <div class="grid-2 items-center">
 <div class="reveal">
 <div class="badge mb-4" data-i18n="integrations.virtual-assistants.alexa.voice_infrastructure">Voice Infrastructure</div>
-<h1 class="text-5xl font-bold tracking-tighter mb-6" style="line-height:1.1" data-i18n="integrations.virtual-assistants.alexa.hero">Alexa AI Voice.</h1>
-<p class="text-xl text-muted leading-relaxed mb-8" data-i18n="integrations.virtual-assistants.alexa.hero_sub">Deploy sovereign AI Search and automated voice orchestration over your Alexa skill network. Query complex technical data with GLM 5.1 didactic audio fidelity.</p>
-<div class="flex items-center gap-4">
+<h1 class="text-5xl font-bold tracking-tighter mb-6" style="line-height:1.1" data-i18n="integrations.virtual-assistants.alexa.hero">Voice requests with Amazon Alexa</h1>
+<p class="text-xl text-muted leading-relaxed mb-8" data-i18n="integrations.virtual-assistants.alexa.hero_sub">Review how an Alexa skill receives a spoken request and returns a response.</p>
+<div class="flex flex-wrap items-center gap-4">
 <a href="/contact/" class="btn btn-primary btn-lg" data-i18n="integrations.virtual-assistants.alexa.add_to_alexa">Add to Alexa</a>
 <a href="/contact/" class="btn btn-outline btn-lg" data-i18n="integrations.virtual-assistants.alexa.skill_manifest">Skill manifest</a>
 </div>
 </div>
 <div class="reveal">
-<div style="aspect-ratio:1/1;background:var(--bg-tertiary);border:1px solid var(--border-subtle);border-radius:2rem;overflow:hidden;position:relativedisplay:flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,0.06)">
+<div style="aspect-ratio:1/1;background:var(--bg-tertiary);border:1px solid var(--border-subtle);border-radius:2rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,0.06)">
   <svg width="80%" height="80%" viewBox="0 0 400 400" fill="none">
     <defs><pattern id="gridAlexa" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,0,0,0.03)" stroke-width="1"/></pattern></defs>
     <rect width="400" height="400" fill="url(#gridAlexa)"/>
@@ -78,7 +78,7 @@
 <section class="page-section-lg">
 <div class="container">
 <div class="text-center mb-16 reveal">
-<h2 class="text-3xl font-bold tracking-tighter mb-4" data-i18n="integrations.virtual-assistants.alexa.the_synapse_of_ambient_intelligence">The Synapse of Ambient Intelligence.</h2>
+<h2 class="text-3xl font-bold tracking-tighter mb-4" data-i18n="integrations.virtual-assistants.alexa.the_synapse_of_ambient_intelligence">Voice commands and replies</h2>
 <p class="text-lg text-muted max-w-2xl mx-auto" data-i18n="integrations.virtual-assistants.alexa.alexa_is_the_voice_gateway_for_the_modern_home_and_office">Alexa is the "Voice Gateway" for the modern home and office. General Bots upgrades this channel with didactic AI Search and voice-to-logic orchestration.</p>
 </div>
 <div class="grid-3">
@@ -175,6 +175,6 @@
 </main>
 <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
 <script defer src="/lite/vendor/htmx.min.js"></script>
-<script defer src="/js/site.min.js?v=11"></script>
+<script defer src="/js/site.min.js?v=12"></script>
 </body>
 </html>

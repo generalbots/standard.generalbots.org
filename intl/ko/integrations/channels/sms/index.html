@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="system" data-page-language="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="channels.sms.meta">Twilio로 SMS 알림 보내기 | General Bots Standard</title>
+  <meta name="description" content="수신에 동의한 고객에게 짧은 알림을 보내세요. Twilio의 SMS 서비스는 채팅 게이트웨이와 별도로 문자를 전송합니다." data-i18n="channels.sms.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ko/integrations/channels/sms/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Twilio로 SMS 알림 보내기 | General Bots Standard" data-i18n="channels.sms.meta">
+  <meta property="og:description" content="수신에 동의한 고객에게 짧은 알림을 보내세요. Twilio의 SMS 서비스는 채팅 게이트웨이와 별도로 문자를 전송합니다." data-i18n="channels.sms.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ko/integrations/channels/sms/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/tickets.webp">
+  <meta property="og:image:alt" content="선임 카메라 기술자와 동료가 카메라 옆에서 열린 수리 티켓을 검토합니다." data-i18n="apppages.tickets.photo_alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/integrations/channels/sms/", "headline": "Twilio로 SMS 알림 보내기", "name": "Twilio로 SMS 알림 보내기 | General Bots Standard", "inLanguage": "ko", "description": "수신에 동의한 고객에게 짧은 알림을 보내세요. Twilio의 SMS 서비스는 채팅 게이트웨이와 별도로 문자를 전송합니다.", "image": "https://standard.generalbots.org/img/standard/apps/tickets.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/sms/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/sms/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/sms/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/channels/sms/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/channels/sms/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/channels/sms/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/channels/sms/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/channels/sms/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/channels/sms/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/sms/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/sms/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/ko/">General Bots Standard</a>
+      <a href="/intl/ko/resources/" data-i18n="gb.nav.resources">자료실</a>
+      <a href="/intl/ko/apps/" data-i18n="nav.apps">앱</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/ko/integrations/channels/" data-i18n="channels.series">메시지 채널</a>
+          <h1 id="guide-title" data-i18n="channels.sms.title">Twilio로 SMS 알림 보내기</h1>
+          <p data-i18n="channels.sms.intro">수신에 동의한 고객에게 짧은 알림을 보내세요. Twilio의 SMS 서비스는 채팅 게이트웨이와 별도로 문자를 전송합니다.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">예시 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botchannels/src/twilio_sms/send_sms.rs"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/apps/tickets.webp" srcset="/img/standard/thumbs/tickets.webp 448w, /img/standard/apps/tickets.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="700" fetchpriority="high" decoding="async" alt="선임 카메라 기술자와 동료가 카메라 옆에서 열린 수리 티켓을 검토합니다." data-i18n-attr="alt:apppages.tickets.photo_alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">작동 방식</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#phone"></use>
+            </svg>
+            <span data-i18n="channels.sms.step1">전화번호와 수신 동의를 확인합니다.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#route"></use>
+            </svg>
+            <span data-i18n="channels.sms.step2">Twilio에서 발신자를 선택합니다.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#receipt"></use>
+            </svg>
+            <span data-i18n="channels.sms.step3">전송 상태를 확인합니다.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridSMS">
+          <h2 id="question" data-i18n="channels.sms.question">알림이 도착했나요?</h2>
+          <figure class="channel-sample">
+            <figcaption data-i18n="channels.sample">메시지 예시</figcaption>
+            <blockquote data-i18n="channels.sms.message">카메라 수리가 끝났습니다. 오후 6시까지 찾아가세요.</blockquote>
+          </figure>
+          <details>
+            <summary><span data-i18n="channels.verify">확인할 사항</span></summary>
+            <p data-i18n="channels.sms.answer">메시지 ID로 상태를 확인하세요. 대기열에 있으면 아직 전송 전입니다. 전송이 완료되어도 고객이 읽었는지는 알 수 없습니다.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="channels.series">메시지 채널</h2>
+        <a class="st-link" href="/intl/ko/integrations/channels/instagram/"><span data-i18n="channels.instagram.title">Instagram 다이렉트 메시지</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/channels/facebook-pages/"><span data-i18n="channels.facebook-pages.title">Facebook 페이지용 Messenger</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/channels/"><span data-i18n="channels.home.title">팀에 맞는 채널 선택하기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/resources/"><span data-i18n="guide.all">전체 자료</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">관련 독서</h2>
+        <a class="st-link" href="/intl/ko/blog/rcs-vs-whatsapp/"><span data-i18n="standard.article_rcs_vs_whatsapp_title">WhatsApp Business 및 RCS 고객 서비스 평가</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/blog/no-forms/"><span data-i18n="standard.article_no_forms_title">대화형 접수 워크플로우 설계</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/blog/own-your-authenticator/"><span data-i18n="standard.article_own_your_authenticator_title">두 번째 요소 선택 및 복구</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

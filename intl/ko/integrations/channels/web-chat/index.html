@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="system" data-page-language="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="channels.web-chat.meta">웹 채팅으로 상품 선택 돕기 | General Bots Standard</title>
+  <meta name="description" content="고객이 사이트에서 상품을 비교하도록 도와주세요. 내장 채팅은 브라우저가 열어 둔 WebSocket 연결로 답변을 보냅니다." data-i18n="channels.web-chat.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ko/integrations/channels/web-chat/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="웹 채팅으로 상품 선택 돕기 | General Bots Standard" data-i18n="channels.web-chat.meta">
+  <meta property="og:description" content="고객이 사이트에서 상품을 비교하도록 도와주세요. 내장 채팅은 브라우저가 열어 둔 WebSocket 연결로 답변을 보냅니다." data-i18n="channels.web-chat.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ko/integrations/channels/web-chat/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-web-chat.webp">
+  <meta property="og:image:alt" content="한 남성이 온라인 매장에서 주황색 전기 자전거 사진 옆에 있는 채팅창을 이용하고 있습니다." data-i18n="channels.web-chat.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/integrations/channels/web-chat/", "headline": "웹 채팅으로 상품 선택 돕기", "name": "웹 채팅으로 상품 선택 돕기 | General Bots Standard", "inLanguage": "ko", "description": "고객이 사이트에서 상품을 비교하도록 도와주세요. 내장 채팅은 브라우저가 열어 둔 WebSocket 연결로 답변을 보냅니다.", "image": "https://standard.generalbots.org/img/standard/channel-web-chat.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/web-chat/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/web-chat/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/web-chat/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/channels/web-chat/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/channels/web-chat/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/channels/web-chat/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/channels/web-chat/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/channels/web-chat/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/channels/web-chat/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/web-chat/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/web-chat/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/ko/">General Bots Standard</a>
+      <a href="/intl/ko/resources/" data-i18n="gb.nav.resources">자료실</a>
+      <a href="/intl/ko/apps/" data-i18n="nav.apps">앱</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/ko/integrations/channels/" data-i18n="channels.series">메시지 채널</a>
+          <h1 id="guide-title" data-i18n="channels.web-chat.title">웹 채팅으로 상품 선택 돕기</h1>
+          <p data-i18n="channels.web-chat.intro">고객이 사이트에서 상품을 비교하도록 도와주세요. 내장 채팅은 브라우저가 열어 둔 WebSocket 연결로 답변을 보냅니다.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">예시 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/roster.rs"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/channel-web-chat.webp" srcset="/img/standard/thumbs/channel-web-chat.webp 448w, /img/standard/channel-web-chat.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="한 남성이 온라인 매장에서 주황색 전기 자전거 사진 옆에 있는 채팅창을 이용하고 있습니다." data-i18n-attr="alt:channels.web-chat.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">작동 방식</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#browser"></use>
+            </svg>
+            <span data-i18n="channels.web-chat.step1">고객이 채팅을 엽니다.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#socket"></use>
+            </svg>
+            <span data-i18n="channels.web-chat.step2">브라우저가 봇에 연결됩니다.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#reply"></use>
+            </svg>
+            <span data-i18n="channels.web-chat.step3">같은 채팅창에 답변이 표시됩니다.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridWC">
+          <h2 id="question" data-i18n="channels.web-chat.question">어떤 모델인가요?</h2>
+          <figure class="channel-sample">
+            <figcaption data-i18n="channels.sample">메시지 예시</figcaption>
+            <blockquote data-i18n="channels.web-chat.message">주황색 자전거에 짐받이도 포함되나요?</blockquote>
+          </figure>
+          <details>
+            <summary><span data-i18n="channels.verify">확인할 사항</span></summary>
+            <p data-i18n="channels.web-chat.answer">메시지에 모델명이 없으면 고객에게 물어보세요. 사진에는 별도 구매 품목이 보일 수 있으므로 답변 전에 구성품 목록을 확인하세요.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="channels.series">메시지 채널</h2>
+        <a class="st-link" href="/intl/ko/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsApp으로 주문 상품 수령 안내하기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/channels/email/"><span data-i18n="channels.email.title">같은 대화목록에 이메일 답장하기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/channels/"><span data-i18n="channels.home.title">팀에 맞는 채널 선택하기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/resources/"><span data-i18n="guide.all">전체 자료</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">관련 독서</h2>
+        <a class="st-link" href="/intl/ko/blog/no-forms/"><span data-i18n="standard.article_no_forms_title">대화형 접수 워크플로우 설계</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/blog/beyond-chatbots/"><span data-i18n="standard.article_beyond_chatbots_title">대화를 비즈니스 시스템에 연결하기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/blog/rcs-vs-whatsapp/"><span data-i18n="standard.article_rcs_vs_whatsapp_title">WhatsApp Business 및 RCS 고객 서비스 평가</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

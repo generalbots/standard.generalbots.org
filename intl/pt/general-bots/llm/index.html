@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="system" data-page-language="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="general-bots.llm.meta">Como escolher um modelo de linguagem | General Bots Standard</title>
+  <meta name="description" content="Teste a mesma pergunta de atendimento com dois perfis de modelo. Compare as respostas, estime o custo dos tokens e veja para onde vai o pedido se o primeiro perfil falhar." data-i18n="general-bots.llm.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/pt/general-bots/llm/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Como escolher um modelo de linguagem | General Bots Standard" data-i18n="general-bots.llm.meta">
+  <meta property="og:description" content="Teste a mesma pergunta de atendimento com dois perfis de modelo. Compare as respostas, estime o custo dos tokens e veja para onde vai o pedido se o primeiro perfil falhar." data-i18n="general-bots.llm.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/pt/general-bots/llm/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/sheet.webp">
+  <meta property="og:image:alt" content="Dois colegas comparam colunas de uma planilha e um gráfico de barras em um monitor grande." data-i18n="apppages.sheet.photo_alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/pt/general-bots/llm/", "headline": "Como escolher um modelo de linguagem", "name": "Como escolher um modelo de linguagem | General Bots Standard", "inLanguage": "pt", "description": "Teste a mesma pergunta de atendimento com dois perfis de modelo. Compare as respostas, estime o custo dos tokens e veja para onde vai o pedido se o primeiro perfil falhar.", "image": "https://standard.generalbots.org/img/standard/apps/sheet.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/general-bots/llm/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/general-bots/llm/">
+</head>
+<body class="standard-page workshop feature-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Pular para o conteúdo</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/pt/">General Bots Standard</a>
+      <a href="/intl/pt/resources/" data-i18n="gb.nav.resources">Recursos</a>
+      <a href="/intl/pt/apps/" data-i18n="nav.apps">Aplicativos</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/pt/resources/" data-i18n="guide.series">Guias práticos</a>
+          <h1 id="guide-title" data-i18n="general-bots.llm.title">Como escolher um modelo de linguagem</h1>
+          <p data-i18n="general-bots.llm.intro">Teste a mesma pergunta de atendimento com dois perfis de modelo. Compare as respostas, estime o custo dos tokens e veja para onde vai o pedido se o primeiro perfil falhar.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver exemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botllm/src/router.rs"><span data-i18n="features.reference">Referência técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/apps/sheet.webp" srcset="/img/standard/thumbs/sheet.webp 448w, /img/standard/apps/sheet.webp 1152w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1152" height="768" fetchpriority="high" decoding="async" alt="Dois colegas comparam colunas de uma planilha e um gráfico de barras em um monitor grande." data-i18n-attr="alt:apppages.sheet.photo_alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">Como funciona</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#reply"></use>
+            </svg>
+            <span data-i18n="general-bots.llm.step1">Peça aos dois modelos uma resposta sobre a retirada, com os mesmos dados do pedido.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#review"></use>
+            </svg>
+            <span data-i18n="general-bots.llm.step2">Veja se cada resposta distingue pagamento confirmado de pedido pronto para retirada.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#route"></use>
+            </svg>
+            <span data-i18n="general-bots.llm.step3">Em um ambiente de teste, deixe o perfil principal indisponível. Confirme que só um perfil de reserva autorizado recebe a solicitação.</span>
+          </li></ol>
+        </div>
+        <div class="lesson">
+          <h2 id="question" data-i18n="general-bots.llm.question">Qual perfil custa menos?</h2>
+          <p data-i18n="general-bots.llm.context">Cada resposta usa 2.000 tokens de entrada e 1.000 de saída. Considere que não há outras tarifas.</p>
+          <table>
+            <caption data-i18n="general-bots.llm.caption">Custos fictícios por 1.000 tokens</caption>
+            <thead><tr><th scope="col" data-i18n="general-bots.llm.profile">Perfil</th><th scope="col" data-i18n="general-bots.llm.input">Entrada</th><th scope="col" data-i18n="general-bots.llm.output">Saída</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td>1</td><td>4</td></tr>
+              <tr><th scope="row">B</th><td>2</td><td>1</td></tr>
+            </tbody>
+          </table>
+          <details>
+            <summary><span data-i18n="features.check">Conferir a resposta</span></summary>
+            <p data-i18n="general-bots.llm.answer">B custa 5 unidades e A custa 6. Repita a comparação com uma resposta mais curta. Com 500 tokens de saída, A custa 4 e B custa 4,5.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/pt/hosting/"><span data-i18n="standard.partner_cta">Ver opções de hospedagem</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/pt/contact/#demo"><span data-i18n="standard.book">Solicitar demonstração</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="guide.series">Guias práticos</h2>
+        <a class="st-link" href="/intl/pt/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">Retirada de pedidos pelo WhatsApp</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/features/llm-tools/"><span data-i18n="features.llm-tools.title">Consulte preços pelo Chat</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botllm/src/observability/from_config.rs"><span data-i18n="standard.source">Código-fonte</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/resources/"><span data-i18n="guide.all">Todos os recursos</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Leitura Relacionada</h2>
+        <a class="st-link" href="/intl/pt/blog/what-is-llm/"><span data-i18n="standard.article_what_is_llm_title">Como um modelo de linguagem usa o contexto</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/blog/llm-myths-2025/"><span data-i18n="standard.article_llm_myths_2025_title">O que perguntar antes de contratar um modelo de linguagem</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/blog/llm-boom-is-over/"><span data-i18n="standard.article_llm_boom_is_over_title">Como comparar modelos de IA depois do piloto</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

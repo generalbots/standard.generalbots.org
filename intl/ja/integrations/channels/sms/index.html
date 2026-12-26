@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="system" data-page-language="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="channels.sms.meta">TwilioでSMSのリマインダーを送る | General Bots Standard</title>
+  <meta name="description" content="受信に同意した顧客に短いリマインダーを送ります。SMS の配信はチャットゲートウェイとは別に Twilio が担当します。" data-i18n="channels.sms.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ja/integrations/channels/sms/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="TwilioでSMSのリマインダーを送る | General Bots Standard" data-i18n="channels.sms.meta">
+  <meta property="og:description" content="受信に同意した顧客に短いリマインダーを送ります。SMS の配信はチャットゲートウェイとは別に Twilio が担当します。" data-i18n="channels.sms.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ja/integrations/channels/sms/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/tickets.webp">
+  <meta property="og:image:alt" content="上級カメラ技術者と同僚が、カメラの横にあるオープン修理チケットを確認します。" data-i18n="apppages.tickets.photo_alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/channels/sms/", "headline": "TwilioでSMSのリマインダーを送る", "name": "TwilioでSMSのリマインダーを送る | General Bots Standard", "inLanguage": "ja", "description": "受信に同意した顧客に短いリマインダーを送ります。SMS の配信はチャットゲートウェイとは別に Twilio が担当します。", "image": "https://standard.generalbots.org/img/standard/apps/tickets.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/sms/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/sms/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/sms/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/channels/sms/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/channels/sms/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/channels/sms/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/channels/sms/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/channels/sms/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/channels/sms/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/sms/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/sms/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/ja/">General Bots Standard</a>
+      <a href="/intl/ja/resources/" data-i18n="gb.nav.resources">資料・ガイド</a>
+      <a href="/intl/ja/apps/" data-i18n="nav.apps">アプリ</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/ja/integrations/channels/" data-i18n="channels.series">メッセージチャネル</a>
+          <h1 id="guide-title" data-i18n="channels.sms.title">TwilioでSMSのリマインダーを送る</h1>
+          <p data-i18n="channels.sms.intro">受信に同意した顧客に短いリマインダーを送ります。SMS の配信はチャットゲートウェイとは別に Twilio が担当します。</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">例を見る</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botchannels/src/twilio_sms/send_sms.rs"><span data-i18n="features.reference">技術資料</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/apps/tickets.webp" srcset="/img/standard/thumbs/tickets.webp 448w, /img/standard/apps/tickets.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="700" fetchpriority="high" decoding="async" alt="上級カメラ技術者と同僚が、カメラの横にあるオープン修理チケットを確認します。" data-i18n-attr="alt:apppages.tickets.photo_alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">仕組み</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#phone"></use>
+            </svg>
+            <span data-i18n="channels.sms.step1">電話番号と同意の有無を確認します。</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#route"></use>
+            </svg>
+            <span data-i18n="channels.sms.step2">Twilio で送信元を選びます。</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#receipt"></use>
+            </svg>
+            <span data-i18n="channels.sms.step3">配信状況を確認します。</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridSMS">
+          <h2 id="question" data-i18n="channels.sms.question">リマインダーは届きましたか？</h2>
+          <figure class="channel-sample">
+            <figcaption data-i18n="channels.sample">メッセージ例</figcaption>
+            <blockquote data-i18n="channels.sms.message">カメラのお渡し準備ができました。18時までにお越しください。</blockquote>
+          </figure>
+          <details>
+            <summary><span data-i18n="channels.verify">確認のポイント</span></summary>
+            <p data-i18n="channels.sms.answer">メッセージ ID で状況を調べます。キューにある間はまだ送信待ちです。配信済みでも、顧客が読んだかどうかは分かりません。</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/ja/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="channels.series">メッセージチャネル</h2>
+        <a class="st-link" href="/intl/ja/integrations/channels/instagram/"><span data-i18n="channels.instagram.title">Instagramのダイレクトメッセージ</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/channels/facebook-pages/"><span data-i18n="channels.facebook-pages.title">FacebookページのMessenger</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/channels/"><span data-i18n="channels.home.title">チームに合うチャネルを選ぶ</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/resources/"><span data-i18n="guide.all">資料一覧</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">関連書籍</h2>
+        <a class="st-link" href="/intl/ja/blog/rcs-vs-whatsapp/"><span data-i18n="standard.article_rcs_vs_whatsapp_title">顧客サービスについて WhatsApp Business と RCS を評価する</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/blog/no-forms/"><span data-i18n="standard.article_no_forms_title">会話型のインテーク ワークフローを設計する</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/blog/own-your-authenticator/"><span data-i18n="standard.article_own_your_authenticator_title">2 番目の要素の選択と回復</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

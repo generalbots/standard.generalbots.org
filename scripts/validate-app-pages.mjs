@@ -104,7 +104,7 @@ for (const [id, { caption, stages }] of Object.entries(figures)) {
 for (const lang of LANGS) {
   const catalog = catalogs[lang];
   const missing = keys.filter((key) => !(key in catalog));
-  const blank = keys.filter(key => en[key].trim() && key in catalog && !catalog[key]?.trim());
+  const blank = keys.filter(key => key in catalog && !catalog[key]?.trim());
   const extra = Object.keys(catalog).filter((key) => !(key in en));
   if (missing.length) error('catalog', `${lang} missing ${missing.length} keys (${missing.slice(0, 3).join(', ')})`);
   if (blank.length) error('catalog', `${lang} has ${blank.length} blank translations (${blank.slice(0, 3).join(', ')})`);

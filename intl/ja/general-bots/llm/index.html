@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="system" data-page-language="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="general-bots.llm.meta">言語モデルの選び方 | General Bots Standard</title>
+  <meta name="description" content="2つのモデルプロファイルで同じ問い合わせを試します。回答を比較してトークンの費用を見積もり、最初のプロファイルが使えない場合の転送先を確認します。" data-i18n="general-bots.llm.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ja/general-bots/llm/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="言語モデルの選び方 | General Bots Standard" data-i18n="general-bots.llm.meta">
+  <meta property="og:description" content="2つのモデルプロファイルで同じ問い合わせを試します。回答を比較してトークンの費用を見積もり、最初のプロファイルが使えない場合の転送先を確認します。" data-i18n="general-bots.llm.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ja/general-bots/llm/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/sheet.webp">
+  <meta property="og:image:alt" content="大きなモニターで表の列と棒グラフを見比べる同僚 2 人" data-i18n="apppages.sheet.photo_alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/general-bots/llm/", "headline": "言語モデルの選び方", "name": "言語モデルの選び方 | General Bots Standard", "inLanguage": "ja", "description": "2つのモデルプロファイルで同じ問い合わせを試します。回答を比較してトークンの費用を見積もり、最初のプロファイルが使えない場合の転送先を確認します。", "image": "https://standard.generalbots.org/img/standard/apps/sheet.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/general-bots/llm/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/general-bots/llm/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/general-bots/llm/">
+</head>
+<body class="standard-page workshop feature-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/ja/">General Bots Standard</a>
+      <a href="/intl/ja/resources/" data-i18n="gb.nav.resources">資料・ガイド</a>
+      <a href="/intl/ja/apps/" data-i18n="nav.apps">アプリ</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/ja/resources/" data-i18n="guide.series">実践ガイド</a>
+          <h1 id="guide-title" data-i18n="general-bots.llm.title">言語モデルの選び方</h1>
+          <p data-i18n="general-bots.llm.intro">2つのモデルプロファイルで同じ問い合わせを試します。回答を比較してトークンの費用を見積もり、最初のプロファイルが使えない場合の転送先を確認します。</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">例を見る</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botllm/src/router.rs"><span data-i18n="features.reference">技術資料</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/apps/sheet.webp" srcset="/img/standard/thumbs/sheet.webp 448w, /img/standard/apps/sheet.webp 1152w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1152" height="768" fetchpriority="high" decoding="async" alt="大きなモニターで表の列と棒グラフを見比べる同僚 2 人" data-i18n-attr="alt:apppages.sheet.photo_alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">仕組み</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#reply"></use>
+            </svg>
+            <span data-i18n="general-bots.llm.step1">同じ注文内容を使い、両方のモデルに受け取りについての返信を作らせます。</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#review"></use>
+            </svg>
+            <span data-i18n="general-bots.llm.step2">支払い済みと受け渡し準備完了を区別しているか確認します。</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#route"></use>
+            </svg>
+            <span data-i18n="general-bots.llm.step3">テスト環境でメインのプロファイルを無効にし、承認した予備のプロファイルだけに依頼が届くか確認します。</span>
+          </li></ol>
+        </div>
+        <div class="lesson">
+          <h2 id="question" data-i18n="general-bots.llm.question">どちらの費用が安くなりますか？</h2>
+          <p data-i18n="general-bots.llm.context">1回の回答に入力2,000トークンと出力1,000トークンを使い、追加料金はないとします。</p>
+          <table>
+            <caption data-i18n="general-bots.llm.caption">1,000トークンあたりの仮の費用</caption>
+            <thead><tr><th scope="col" data-i18n="general-bots.llm.profile">プロファイル</th><th scope="col" data-i18n="general-bots.llm.input">入力</th><th scope="col" data-i18n="general-bots.llm.output">出力</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td>1</td><td>4</td></tr>
+              <tr><th scope="row">B</th><td>2</td><td>1</td></tr>
+            </tbody>
+          </table>
+          <details>
+            <summary><span data-i18n="features.check">答えを確認する</span></summary>
+            <p data-i18n="general-bots.llm.answer">B は5単位、A は6単位です。短い回答でも比べてみましょう。出力が500トークンなら A は4単位、B は4.5単位です。</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/ja/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="guide.series">実践ガイド</h2>
+        <a class="st-link" href="/intl/ja/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsAppで注文品の受け取りを案内</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/features/llm-tools/"><span data-i18n="features.llm-tools.title">Chat で価格を照会する</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botllm/src/observability/from_config.rs"><span data-i18n="standard.source">ソースコード</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/resources/"><span data-i18n="guide.all">資料一覧</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">関連書籍</h2>
+        <a class="st-link" href="/intl/ja/blog/what-is-llm/"><span data-i18n="standard.article_what_is_llm_title">言語モデルがコンテキストを使用する方法</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/blog/llm-myths-2025/"><span data-i18n="standard.article_llm_myths_2025_title">エンタープライズ言語モデルについて尋ねるべき質問</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/blog/llm-boom-is-over/"><span data-i18n="standard.article_llm_boom_is_over_title">パイロット後のモデルの評価</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

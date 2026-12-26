@@ -5,7 +5,8 @@ const { chromium } = require('playwright');
 const origin = process.env.STANDARD_PREVIEW_URL || 'http://localhost:3000';
 const routes = ['/', '/apps/', '/billing/', '/intl/de/billing/', '/blog/', '/blog/what-is-llm/',
   '/use-cases/sales-pipeline/', '/technical/', '/contact/', '/resources/', '/hosting/', '/downloads/',
-  '/resources/already-using/data-science/', '/features/ai-search/', '/lite/', '/404.html'];
+  '/resources/already-using/data-science/', '/features/ai-search/', '/integrations/channels/',
+  '/intl/pt/integrations/channels/email/', '/intl/ru/general-bots/llm/', '/lite/', '/404.html'];
 
 async function check() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE });
@@ -90,15 +91,32 @@ async function check() {
       await page.locator('.gb-language-menu button[data-lang="ja"]').click();
       await page.waitForURL('**/intl/ja/features/ai-search/?origin=help#example');
       assert.equal(await page.locator('.feature-flow svg use').count(), 3);
+      await page.goto(new URL('/integrations/channels/whatsapp/?lang=es&origin=help#gridWA', origin).href);
+      await page.waitForURL('**/intl/es/integrations/channels/whatsapp/?origin=help#gridWA');
+      await page.locator('#gridWA summary').focus();
+      await page.keyboard.press('Enter');
+      assert.ok(await page.locator('#gridWA details p').isVisible());
+      await page.locator('.gb-language-control summary').click();
+      await page.locator('.gb-language-menu button[data-lang="pt"]').click();
+      await page.waitForURL('**/intl/pt/integrations/channels/whatsapp/?origin=help#gridWA');
+      await page.locator('.st-kicker[href$="/integrations/channels/"]').click();
+      await page.waitForURL('**/intl/pt/integrations/channels/');
+      assert.equal(await page.locator('a.topic[href^="/intl/pt/integrations/channels/"]').count(), 9);
       // Runtime translations must not expose English links while the translated cards are visible.
       await page.addInitScript(() => {
+        localStorage.setItem('gb_translations_es_v5', JSON.stringify({ 'gb.nav.menu': 'Menú' }));
         document.addEventListener('gb-i18n-ready', () => {
           window.firstRelatedLink = document.querySelector('.related-post-card')?.pathname;
+          window.firstRelatedTitle = document.title;
         }, { once: true });
       });
-      await page.goto(new URL('/integrations/channels/whatsapp/?lang=es', origin).href, { waitUntil: 'domcontentloaded' });
+      await page.goto(new URL('/integrations/enterprise/sharepoint/?lang=es', origin).href, { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => window.gbT && document.documentElement.lang === 'es');
       assert.match(await page.evaluate(() => window.firstRelatedLink), /^\/intl\/es\/blog\//);
+      assert.equal(await page.title(), 'Búsqueda de documentos en SharePoint | General Bots');
+      assert.equal(await page.evaluate(() => window.firstRelatedTitle), await page.title());
+      assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'), await page.title());
+      assert.equal(await page.locator('meta[property="og:locale"]').getAttribute('content'), 'es_ES');
       await page.close();
     }
   } finally {

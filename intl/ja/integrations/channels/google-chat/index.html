@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="system" data-page-language="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="channels.google-chat.meta">Google Chatのスペースに通知 | General Bots Standard</title>
+  <meta name="description" content="Google Chat で時間の変更を知らせます。ゲートウェイが指定のスペースに投稿します。返信を読むには別途連携が必要です。" data-i18n="channels.google-chat.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ja/integrations/channels/google-chat/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Google Chatのスペースに通知 | General Bots Standard" data-i18n="channels.google-chat.meta">
+  <meta property="og:description" content="Google Chat で時間の変更を知らせます。ゲートウェイが指定のスペースに投稿します。返信を読むには別途連携が必要です。" data-i18n="channels.google-chat.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ja/integrations/channels/google-chat/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/calendar.webp">
+  <meta property="og:image:alt" content="舞台裏の画面で稽古の予定を確認するスタッフ2人。" data-i18n="apppages.calendar.photo_alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/channels/google-chat/", "headline": "Google Chatのスペースに通知", "name": "Google Chatのスペースに通知 | General Bots Standard", "inLanguage": "ja", "description": "Google Chat で時間の変更を知らせます。ゲートウェイが指定のスペースに投稿します。返信を読むには別途連携が必要です。", "image": "https://standard.generalbots.org/img/standard/apps/calendar.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/google-chat/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/google-chat/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/google-chat/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/channels/google-chat/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/channels/google-chat/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/channels/google-chat/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/channels/google-chat/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/channels/google-chat/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/channels/google-chat/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/google-chat/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/google-chat/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/ja/">General Bots Standard</a>
+      <a href="/intl/ja/resources/" data-i18n="gb.nav.resources">資料・ガイド</a>
+      <a href="/intl/ja/apps/" data-i18n="nav.apps">アプリ</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/ja/integrations/channels/" data-i18n="channels.series">メッセージチャネル</a>
+          <h1 id="guide-title" data-i18n="channels.google-chat.title">Google Chatのスペースに通知</h1>
+          <p data-i18n="channels.google-chat.intro">Google Chat で時間の変更を知らせます。ゲートウェイが指定のスペースに投稿します。返信を読むには別途連携が必要です。</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">例を見る</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">技術資料</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/apps/calendar.webp" srcset="/img/standard/thumbs/calendar.webp 448w, /img/standard/apps/calendar.webp 1536w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1536" height="1024" fetchpriority="high" decoding="async" alt="舞台裏の画面で稽古の予定を確認するスタッフ2人。" data-i18n-attr="alt:apppages.calendar.photo_alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">仕組み</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#route"></use>
+            </svg>
+            <span data-i18n="channels.google-chat.step1">Google Chat でリハーサル用スペースを選びます。</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#review"></use>
+            </svg>
+            <span data-i18n="channels.google-chat.step2">スペース ID を確認します。</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/channel-flow.svg#schedule"></use>
+            </svg>
+            <span data-i18n="channels.google-chat.step3">新しい時間を投稿します。</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridGC">
+          <h2 id="question" data-i18n="channels.google-chat.question">どのグループに届きますか？</h2>
+          <figure class="channel-sample">
+            <figcaption data-i18n="channels.sample">メッセージ例</figcaption>
+            <blockquote data-i18n="channels.google-chat.message">今日のリハーサルは16時からスタジオBで行います。</blockquote>
+          </figure>
+          <details>
+            <summary><span data-i18n="channels.verify">確認のポイント</span></summary>
+            <p data-i18n="channels.google-chat.answer">送信前に宛先の ID をリハーサル用スペースの ID と照合します。同名のグループがある場合は特に、目的のスペースに投稿されたか確認します。</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/ja/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="channels.series">メッセージチャネル</h2>
+        <a class="st-link" href="/intl/ja/integrations/channels/slack/"><span data-i18n="channels.slack.title">Slackのスレッドに配送状況を投稿</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Microsoft Teamsでサポートを依頼</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/channels/"><span data-i18n="channels.home.title">チームに合うチャネルを選ぶ</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/resources/"><span data-i18n="guide.all">資料一覧</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">関連書籍</h2>
+        <a class="st-link" href="/intl/ja/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">オープンソースのエンタープライズスタックの評価</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/blog/beyond-chatbots/"><span data-i18n="standard.article_beyond_chatbots_title">会話をビジネス システムに接続する</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/blog/mcp-is-the-new-api/"><span data-i18n="standard.article_mcp_is_the_new_api_title">MCP が AI ツールを既存の API に接続する方法</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

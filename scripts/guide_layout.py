@@ -1,4 +1,4 @@
-"""Page structure shared by the Resources and Features generators."""
+"""Page structure shared by the learning, feature and channel guides."""
 from html import escape
 import json
 from pathlib import Path
@@ -30,6 +30,19 @@ def app_cover(app):
 def cover(stem, key):
     img = f'/img/standard/{stem}.webp'
     return img, f'/img/standard/thumbs/{stem}.webp 448w, {img} 944w', 944, 531, key
+
+
+def diagram(base, symbols, sprite):
+    # SVGs carry no embedded labels. Each step remains readable as localized HTML.
+    steps = []
+    for i, symbol in enumerate(symbols.split(), 1):
+        steps.append(f'''<li>
+            <svg aria-hidden="true" viewBox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/{sprite}.svg#{symbol}"></use>
+            </svg>
+            {label(base + f'step{i}')}
+          </li>''')
+    return '<ol class="feature-flow">' + '\n          '.join(steps) + '</ol>'
 
 
 def layout(*, base, route, photo, content, buttons, posts, related, collection=False, script='',
