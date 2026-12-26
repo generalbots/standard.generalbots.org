@@ -45,28 +45,46 @@
   },
   "automations": {
     "title": "Scheduled workflows with Automations",
-    "lead": "Set a recurring goal for an agent and inspect the runs produced by its schedule.",
-    "exampleTitle": "Review a recurring report",
-    "example": "An operations team wants a weekly list of overdue deliveries. Give the agent access to the relevant records, run the goal once and compare its output with the source data before enabling the schedule.",
-    "setup": "Enable Preview mode and configure the model, data tools and schedule for the agent.",
-    "photoAlt": "Rail planners review scheduled operations at a control desk.",
+    "lead": "Schedule an agent to prepare recurring reports. Check which steps ran and whether the report reached its destination.",
+    "exampleTitle": "Review the weekly delivery report",
+    "example": "Every Monday, the team checks for late deliveries. This week the report never arrived. Open the run history to see where the work stopped.",
+    "setup": "Enable Preview. Configure the agent’s model and give it access to the shipment records and the delivery channel.",
+    "photoAlt": "A logistics manager shows a colleague a flagged shipment on the screen.",
     "hints": [
       [
         "Goal",
-        "Describe the result the agent should produce each time."
+        "Specify which shipments to check and what to do if a delivery date is missing."
       ],
       [
         "Timezone",
-        "Set the schedule against the working day of the team receiving the result."
+        "For a team in São Paulo, choose its time zone and schedule the report for Monday at 9 am."
       ]
     ],
-    "prompt": "Create a weekly task to summarize delivery exceptions from the records I provide.",
-    "result": "With automation tools enabled, Chat can create a scheduled task. Check its goal, timezone and first run in Automations.",
+    "prompt": "Every Monday at 9 am São Paulo time, check the delivery records for late shipments. If a due date is missing, stop before sending the report.",
+    "result": "Check the time zone and destination in Automations. Inspect a failed run to see which steps were skipped. You can ask Chat to explain the failure.",
     "source": "botserver/src/core/bot/api_catalog/execute_command.rs",
     "photoSize": [
-      1400,
-      933
-    ]
+      1152,
+      768
+    ],
+    "heroPhoto": "delivery-review",
+    "sample": {
+      "title": "Why didn’t the report arrive?",
+      "note": "Open each step in this example. The preview runs locally and sends nothing.",
+      "load": "Read shipments",
+      "load_value": "Completed",
+      "load_result": "The agent read 12 shipment records, including D-104.",
+      "check": "Check due dates",
+      "check_value": "Failed",
+      "check_result": "D-104 has no due date. The agent cannot tell whether this shipment is late.",
+      "send": "Send report",
+      "send_value": "Skipped",
+      "send_result": "Correct the date in the source. Before running the workflow again, check which actions would repeat."
+    },
+    "capabilityLabels": {
+      "run-dashboard": "Run history and results",
+      "natural-language-setup": "Scheduling in plain language"
+    }
   },
   "billing": {
     "title": "Billing for quotes, invoices and payments",
@@ -173,7 +191,31 @@
     "photoSize": [
       1400,
       933
-    ]
+    ],
+    "capabilityLabels": {
+      "streaming-real-time-turns": "Replies appear as they are generated",
+      "public-and-private-bot-access": "Access to public and private bots",
+      "up-to-ten-conversation-tabs": "Up to ten conversation tabs",
+      "turn-based-voice-transcription": "Transcription of recorded voice messages",
+      "continuous-duplex-voice": "Live voice conversations with interruptions",
+      "camera-capture-and-media-description": "Camera capture and media descriptions",
+      "web-search-with-dated-sources": "Web results with publication dates when available",
+      "entity-mentions-and-app-actions": "Mentions of people and records, and actions in apps",
+      "configured-model-tiers": "Choice of configured model profiles",
+      "markdown-export-and-print": "Export conversations as Markdown or print them",
+      "multiple-attachments-in-one-turn": "Several attachments in one message",
+      "response-format-switchers": "Choice of response format",
+      "rich-markdown-math-and-code": "Formatted Markdown, equations and code",
+      "artifact-preview-and-drive-save": "Preview generated files and save them to Drive",
+      "document-and-media-output-choices": "Document, image, audio and video output",
+      "allowlist-sanitization-and-sandboxed-artifacts": "HTML filtering and isolated previews",
+      "agent-work-with-visible-consent": "Approval or refusal of agent actions",
+      "persistent-history-management": "Manage saved conversations",
+      "per-person-memory-with-an-on-off-switch": "Turn personal memory on or off",
+      "mobile-intake-sheet": "Mobile menu for camera, photos, files and voice",
+      "keyboard-and-assistive-technology": "Keyboard and screen reader support",
+      "local-answer-feedback": "Ratings and comments saved in this browser"
+    }
   },
   "crm": {
     "title": "Track accounts and opportunities in CRM (XRM)",
@@ -326,7 +368,7 @@
     "exampleTitle": "Review a service connection",
     "example": "Identify the provider and account used by a workflow. Check the connection status and inspect a recent synchronization before relying on incoming data.",
     "setup": "Prepare provider credentials and limit the connected account to the data and actions the workflow requires.",
-    "photoAlt": "A network engineer guides a colleague through a connection check at a fiber rack.",
+    "photoAlt": "An engineer checks synchronization between two services on a laptop.",
     "hints": [
       [
         "Explore",
@@ -341,9 +383,20 @@
     "result": "Chat can search the integration catalog and list provider actions. Connecting an account requires that provider’s authorization.",
     "source": "botserver/src/core/bot/api_catalog/chat_executable.rs",
     "photoSize": [
-      1400,
-      933
-    ]
+      760,
+      506
+    ],
+    "heroPhoto": "service-sync",
+    "capabilityLabels": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "running": "Running",
+      "completed": "Completed",
+      "failed": "Failed",
+      "paused": "Paused",
+      "sync-monitoring": "Sync monitoring",
+      "connect-with-oauth": "Connect with OAuth"
+    }
   },
   "mail": {
     "title": "Reply, forward and review drafts in Mail",
