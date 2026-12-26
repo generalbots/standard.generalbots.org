@@ -4,18 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="standard.tech_meta">Architettura e flusso dei dati | General Bots Standard</title>
-  <meta name="description" content="Scopri come l'interfaccia HTMX, i servizi Rust, gli strumenti degli agenti, le basi di conoscenza e i modelli si incastrano in General Bots Standard." data-i18n="standard.tech_intro">
+  <meta name="description" content="Scopri come l’interfaccia HTMX, i servizi in Rust e i modelli di IA di General Bots Standard collaborano per rispondere a una domanda in Chat." data-i18n="standard.tech_intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/it/technical/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Architettura e flusso dei dati | General Bots Standard" data-i18n="standard.tech_meta">
-  <meta property="og:description" content="Scopri come l'interfaccia HTMX, i servizi Rust, gli strumenti degli agenti, le basi di conoscenza e i modelli si incastrano in General Bots Standard." data-i18n="standard.tech_intro">
+  <meta property="og:description" content="Scopri come l’interfaccia HTMX, i servizi in Rust e i modelli di IA di General Bots Standard collaborano per rispondere a una domanda in Chat." data-i18n="standard.tech_intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/it/technical/">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/systems-engineers.webp">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:image:alt" content="Due tecnici controllano un rack di server con un tablet." data-i18n="standard.systems_engineers_alt">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=11">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/hosting.css">
   <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Architettura e flusso dei dati | General Bots Standard", "description": "Scopri come l’interfaccia HTMX, i servizi in Rust e i modelli di IA di General Bots Standard collaborano per rispondere a una domanda in Chat.", "url": "https://standard.generalbots.org/intl/it/technical/", "inLanguage": "it", "image": "https://standard.generalbots.org/img/standard/systems-engineers.webp", "isPartOf": {"@type": "WebSite", "name": "General Bots Standard", "url": "https://standard.generalbots.org/"}}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/technical/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/technical/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/technical/">
@@ -43,7 +48,7 @@
         <div>
           <p class="st-kicker" data-i18n="standard.docs">Guida tecnica</p>
           <h1 id="technical-title" data-i18n="standard.tech_title">Come funziona General Bots Standard</h1>
-          <p data-i18n="standard.tech_intro">Scopri come l'interfaccia HTMX, i servizi Rust, gli strumenti degli agenti, le basi di conoscenza e i modelli si incastrano in General Bots Standard.</p>
+          <p data-i18n="standard.tech_intro">Scopri come l’interfaccia HTMX, i servizi in Rust e i modelli di IA di General Bots Standard collaborano per rispondere a una domanda in Chat.</p>
           <div class="st-actions">
             <a class="st-button st-button-primary" href="#architecture"><span data-i18n="standard.tech_flow">Segui una richiesta</span> <span aria-hidden="true">↓</span></a>
             <a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots"><span data-i18n="standard.source">Codice sorgente</span> <span class="st-diag" aria-hidden="true">→</span></a>
@@ -59,7 +64,7 @@
           <p class="st-kicker" data-i18n="standard.tech_flow">Segui una richiesta</p>
           <h2 id="architecture-title" data-i18n="standard.tech_path">Dall'ambiente di lavoro al modello</h2>
         </div>
-        <p data-i18n="standard.tech_example">Esempio: un compagno di squadra chiede informazioni su una politica in Chat. Questo diagramma segue una richiesta che necessita sia del recupero che di un modello.</p>
+        <p data-i18n="standard.tech_example">Una persona chiede chiarimenti su una procedura interna in Chat. Segui la richiesta mentre il sistema cerca i passaggi pertinenti e li invia al modello.</p>
       </div>
       <figure class="st-architecture">
         <ol class="st-architecture-flow">
@@ -88,7 +93,7 @@
             <p data-i18n="standard.tech_model_text">Utilizza la domanda e il contesto recuperato per generare una risposta.</p>
           </li>
         </ol>
-        <figcaption data-i18n="standard.tech_return">La risposta torna a Chat. L'applicazione può mostrare citazioni che il compagno di squadra può controllare.</figcaption>
+        <figcaption data-i18n="standard.tech_return">Chat mostra la risposta man mano che arriva. Se sono presenti riferimenti, puoi confrontarla con il testo originale.</figcaption>
       </figure>
     </section>
 
@@ -99,7 +104,7 @@
             <p class="st-kicker" data-i18n="standard.deploy_kicker">Distribuzione</p>
             <h2 id="boundaries-title" data-i18n="standard.tech_boundary">Scegli dove avviene l'elaborazione</h2>
           </div>
-          <p data-i18n="standard.tech_boundary_text">Un'area di lavoro self-hosted può utilizzare un modello locale o un provider ospitato. Le integrazioni esterne influiscono anche sulla destinazione delle richieste e dei dati.</p>
+          <p data-i18n="standard.tech_boundary_text">Anche se gestisci il tuo ambiente di lavoro, puoi usare un modello esterno. Verifica quali servizi ricevono la domanda e gli estratti dei tuoi file.</p>
         </div>
         <div class="st-app-grid st-tech-grid">
           <article>
@@ -120,6 +125,19 @@
             <h3 data-i18n="standard.tech_route">Instradamento del modello</h3>
             <p data-i18n="standard.tech_route_text">Utilizza un endpoint locale come llama.cpp o scegli un provider di modelli ospitati per il flusso di lavoro.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-container recovery-guide" id="recovery" aria-labelledby="recovery-title">
+      <svg aria-hidden="true" viewbox="0 0 200 100"><use href="/img/standard/hosting.svg#restore"></use></svg>
+      <div>
+        <h2 id="recovery-title" data-i18n="hosting.rehearsal">Prova il ripristino</h2>
+        <p data-i18n="hosting.test">In un ambiente di prova isolato, ripristina i record di PostgreSQL e i file nello spazio di archiviazione a oggetti. Verifica che Chat risponda e che ogni organizzazione possa aprire solo i propri file.</p>
+        <div class="st-source-links">
+          <a class="st-link" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/10-configuration-deployment/operations/runbook-restore-backup.md"><span data-i18n="hosting.runbook">Guida al ripristino</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          <a class="st-link" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/10-configuration-deployment/llm-config.md"><span data-i18n="hosting.model_config">Configurazione del modello</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          <a class="st-link" href="/intl/it/hosting/#compare"><span data-i18n="standard.partner_cta">Esplora le opzioni di hosting</span> <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -153,7 +171,7 @@
         <a href="https://github.com/generalbots/generalbots/tree/main/botui"><span data-i18n="standard.tech_ui_code">Sorgente dell'interfaccia Web</span> <span class="st-diag" aria-hidden="true">→</span></a>
         <a href="https://github.com/generalbots/generalbots/tree/main/botserver/src/apps/registry"><span data-i18n="standard.catalog_source">Visualizza il registro dell'app su GitHub</span> <span class="st-diag" aria-hidden="true">→</span></a>
         <a href="https://features.generalbots.org/"><span data-i18n="standard.compare">Confronta le capacità</span> <span class="st-diag" aria-hidden="true">→</span></a>
-        <a href="/hosting/"><span data-i18n="standard.partner_cta">Esplora le opzioni di hosting</span> <span aria-hidden="true">→</span></a>
+        <a href="/intl/it/hosting/"><span data-i18n="standard.partner_cta">Esplora le opzioni di hosting</span> <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>

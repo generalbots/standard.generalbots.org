@@ -4,18 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="standard.tech_meta">Architecture and data flow | General Bots Standard</title>
-  <meta name="description" content="See how the HTMX interface, Rust services, agent tools, knowledge bases and models fit together in General Bots Standard." data-i18n="standard.tech_intro">
+  <meta name="description" content="See how the HTMX interface, Rust services and AI models work together in General Bots Standard, from a question in Chat to a reply with sources." data-i18n="standard.tech_intro">
   <link rel="canonical" href="https://standard.generalbots.org/technical/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Architecture and data flow | General Bots Standard" data-i18n="standard.tech_meta">
-  <meta property="og:description" content="See how the HTMX interface, Rust services, agent tools, knowledge bases and models fit together in General Bots Standard." data-i18n="standard.tech_intro">
+  <meta property="og:description" content="See how the HTMX interface, Rust services and AI models work together in General Bots Standard, from a question in Chat to a reply with sources." data-i18n="standard.tech_intro">
   <meta property="og:url" content="https://standard.generalbots.org/technical/">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/systems-engineers.webp">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image:alt" content="Two engineers inspect a server rack with a tablet." data-i18n="standard.systems_engineers_alt">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=11">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/hosting.css">
   <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Architecture and data flow | General Bots Standard", "description": "See how the HTMX interface, Rust services and AI models work together in General Bots Standard, from a question in Chat to a reply with sources.", "url": "https://standard.generalbots.org/technical/", "inLanguage": "en", "image": "https://standard.generalbots.org/img/standard/systems-engineers.webp", "isPartOf": {"@type": "WebSite", "name": "General Bots Standard", "url": "https://standard.generalbots.org/"}}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/technical/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/technical/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/technical/">
@@ -43,9 +48,9 @@
         <div>
           <p class="st-kicker" data-i18n="standard.docs">Technical companion</p>
           <h1 id="technical-title" data-i18n="standard.tech_title">Inside General Bots Standard</h1>
-          <p data-i18n="standard.tech_intro">See how the HTMX interface, Rust services, agent tools, knowledge bases and models fit together in General Bots Standard.</p>
+          <p data-i18n="standard.tech_intro">See how the HTMX interface, Rust services and AI models work together in General Bots Standard, from a question in Chat to a reply with sources.</p>
           <div class="st-actions">
-            <a class="st-button st-button-primary" href="#architecture"><span data-i18n="standard.tech_flow">Follow a request</span> <span aria-hidden="true">↓</span></a>
+            <a class="st-button st-button-primary" href="#architecture"><span data-i18n="standard.tech_flow">Trace a request</span> <span aria-hidden="true">↓</span></a>
             <a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots"><span data-i18n="standard.source">Source code</span> <span class="st-diag" aria-hidden="true">→</span></a>
           </div>
         </div>
@@ -60,10 +65,10 @@
     <section class="st-container st-section" id="architecture" aria-labelledby="architecture-title">
       <div class="st-section-head">
         <div>
-          <p class="st-kicker" data-i18n="standard.tech_flow">Follow a request</p>
+          <p class="st-kicker" data-i18n="standard.tech_flow">Trace a request</p>
           <h2 id="architecture-title" data-i18n="standard.tech_path">From the workspace to the model</h2>
         </div>
-        <p data-i18n="standard.tech_example">Example: A teammate asks about a policy in Chat. This diagram follows a request that needs both retrieval and a model.</p>
+        <p data-i18n="standard.tech_example">A teammate asks about a company policy in Chat. Follow the question as the system finds relevant passages and sends them to the model.</p>
       </div>
       <figure class="st-architecture">
         <ol class="st-architecture-flow">
@@ -92,7 +97,7 @@
             <p data-i18n="standard.tech_model_text">Uses the question and retrieved context to generate a reply.</p>
           </li>
         </ol>
-        <figcaption data-i18n="standard.tech_return">The reply streams back to Chat. The application can show citations for the teammate to inspect.</figcaption>
+        <figcaption data-i18n="standard.tech_return">Chat displays the reply as it arrives. When citations are available, you can check the answer against the original text.</figcaption>
       </figure>
     </section>
 
@@ -103,7 +108,7 @@
             <p class="st-kicker" data-i18n="standard.deploy_kicker">Deployment</p>
             <h2 id="boundaries-title" data-i18n="standard.tech_boundary">Choose where processing happens</h2>
           </div>
-          <p data-i18n="standard.tech_boundary_text">A self-hosted workspace can use either a local model or a hosted provider. External integrations also affect where requests and data go.</p>
+          <p data-i18n="standard.tech_boundary_text">You can run your own workspace and still use an external model. Check which services receive the question and the passages retrieved from your files.</p>
         </div>
         <div class="st-app-grid st-tech-grid">
           <article>
@@ -124,6 +129,19 @@
             <h3 data-i18n="standard.tech_route">Model routing</h3>
             <p data-i18n="standard.tech_route_text">Use a local endpoint such as llama.cpp or choose a hosted model provider for the workflow.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-container recovery-guide" id="recovery" aria-labelledby="recovery-title">
+      <svg aria-hidden="true" viewBox="0 0 200 100"><use href="/img/standard/hosting.svg#restore"></use></svg>
+      <div>
+        <h2 id="recovery-title" data-i18n="hosting.rehearsal">Test recovery</h2>
+        <p data-i18n="hosting.test">In an isolated test environment, restore the PostgreSQL records and the files in object storage. Check that Chat responds and that each organization can open only its own files.</p>
+        <div class="st-source-links">
+          <a class="st-link" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/10-configuration-deployment/operations/runbook-restore-backup.md"><span data-i18n="hosting.runbook">Recovery runbook</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          <a class="st-link" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/10-configuration-deployment/llm-config.md"><span data-i18n="hosting.model_config">Model configuration</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          <a class="st-link" href="/hosting/#compare"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>

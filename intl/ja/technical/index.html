@@ -4,18 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="standard.tech_meta">アーキテクチャとデータフロー | General Bots Standard</title>
-  <meta name="description" content="HTMX インターフェース、Rust サービス、エージェント ツール、ナレッジ ベース、およびモデルが General Bots Standard でどのように組み合わされるかをご覧ください。" data-i18n="standard.tech_intro">
+  <meta name="description" content="General Bots Standard で Chat の質問に回答するまでに、HTMX の画面、Rust のサービス、AI モデルがどのように連携するかを紹介します。" data-i18n="standard.tech_intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ja/technical/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="アーキテクチャとデータフロー | General Bots Standard" data-i18n="standard.tech_meta">
-  <meta property="og:description" content="HTMX インターフェース、Rust サービス、エージェント ツール、ナレッジ ベース、およびモデルが General Bots Standard でどのように組み合わされるかをご覧ください。" data-i18n="standard.tech_intro">
+  <meta property="og:description" content="General Bots Standard で Chat の質問に回答するまでに、HTMX の画面、Rust のサービス、AI モデルがどのように連携するかを紹介します。" data-i18n="standard.tech_intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ja/technical/">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/systems-engineers.webp">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image:alt" content="2人のエンジニアがタブレットを使ってサーバーラックを点検している様子。" data-i18n="standard.systems_engineers_alt">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=11">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/hosting.css">
   <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "アーキテクチャとデータフロー | General Bots Standard", "description": "General Bots Standard で Chat の質問に回答するまでに、HTMX の画面、Rust のサービス、AI モデルがどのように連携するかを紹介します。", "url": "https://standard.generalbots.org/intl/ja/technical/", "inLanguage": "ja", "image": "https://standard.generalbots.org/img/standard/systems-engineers.webp", "isPartOf": {"@type": "WebSite", "name": "General Bots Standard", "url": "https://standard.generalbots.org/"}}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/technical/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/technical/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/technical/">
@@ -43,9 +48,9 @@
         <div>
           <p class="st-kicker" data-i18n="standard.docs">技術ガイド</p>
           <h1 id="technical-title" data-i18n="standard.tech_title">General Bots Standardの仕組み</h1>
-          <p data-i18n="standard.tech_intro">HTMX インターフェース、Rust サービス、エージェント ツール、ナレッジ ベース、およびモデルが General Bots Standard でどのように組み合わされるかをご覧ください。</p>
+          <p data-i18n="standard.tech_intro">General Bots Standard で Chat の質問に回答するまでに、HTMX の画面、Rust のサービス、AI モデルがどのように連携するかを紹介します。</p>
           <div class="st-actions">
-            <a class="st-button st-button-primary" href="#architecture"><span data-i18n="standard.tech_flow">リクエストに従う</span> <span aria-hidden="true">↓</span></a>
+            <a class="st-button st-button-primary" href="#architecture"><span data-i18n="standard.tech_flow">リクエストの流れを見る</span> <span aria-hidden="true">↓</span></a>
             <a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots"><span data-i18n="standard.source">ソースコード</span> <span class="st-diag" aria-hidden="true">→</span></a>
           </div>
         </div>
@@ -56,10 +61,10 @@
     <section class="st-container st-section" id="architecture" aria-labelledby="architecture-title">
       <div class="st-section-head">
         <div>
-          <p class="st-kicker" data-i18n="standard.tech_flow">リクエストに従う</p>
+          <p class="st-kicker" data-i18n="standard.tech_flow">リクエストの流れを見る</p>
           <h2 id="architecture-title" data-i18n="standard.tech_path">ワークスペースからモデルへ</h2>
         </div>
-        <p data-i18n="standard.tech_example">例: チームメイトがChat でポリシーについて尋ねます。この図は、取得とモデルの両方を必要とするリクエストを示しています。</p>
+        <p data-i18n="standard.tech_example">社内規定について Chat で質問したとします。システムが関連する箇所を探し、モデルに送信するまでの流れを見てみましょう。</p>
       </div>
       <figure class="st-architecture">
         <ol class="st-architecture-flow">
@@ -88,7 +93,7 @@
             <p data-i18n="standard.tech_model_text">質問と取得したコンテキストを使用して応答を生成します。</p>
           </li>
         </ol>
-        <figcaption data-i18n="standard.tech_return">応答は Chat にストリームバックされます。アプリケーションは、チームメイトが検査するための引用を表示できます。</figcaption>
+        <figcaption data-i18n="standard.tech_return">Chat には回答が届いた部分から順に表示されます。出典がある場合は、原文と回答を照らし合わせることができます。</figcaption>
       </figure>
     </section>
 
@@ -99,7 +104,7 @@
             <p class="st-kicker" data-i18n="standard.deploy_kicker">導入</p>
             <h2 id="boundaries-title" data-i18n="standard.tech_boundary">処理が行われる場所を選択する</h2>
           </div>
-          <p data-i18n="standard.tech_boundary_text">自己ホスト型ワークスペースは、ローカル モデルまたはホストされたプロバイダーのいずれかを使用できます。外部統合は、リクエストとデータの送信先にも影響します。</p>
+          <p data-i18n="standard.tech_boundary_text">自社でワークスペースを運用する場合も、外部のモデルを利用できます。質問やファイルからの抜粋がどのサービスに送られるかを確認しましょう。</p>
         </div>
         <div class="st-app-grid st-tech-grid">
           <article>
@@ -120,6 +125,19 @@
             <h3 data-i18n="standard.tech_route">モデルルーティング</h3>
             <p data-i18n="standard.tech_route_text">llama.cpp などのローカル エンドポイントを使用するか、ワークフローのホストされたモデル プロバイダーを選択します。</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-container recovery-guide" id="recovery" aria-labelledby="recovery-title">
+      <svg aria-hidden="true" viewbox="0 0 200 100"><use href="/img/standard/hosting.svg#restore"></use></svg>
+      <div>
+        <h2 id="recovery-title" data-i18n="hosting.rehearsal">復旧をテストする</h2>
+        <p data-i18n="hosting.test">隔離したテスト環境で PostgreSQL のレコードとオブジェクトストレージのファイルを復元します。Chat が応答し、各組織が自分の組織のファイルだけを開けることを確認します。</p>
+        <div class="st-source-links">
+          <a class="st-link" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/10-configuration-deployment/operations/runbook-restore-backup.md"><span data-i18n="hosting.runbook">復旧手順書</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          <a class="st-link" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/10-configuration-deployment/llm-config.md"><span data-i18n="hosting.model_config">モデルの設定</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          <a class="st-link" href="/intl/ja/hosting/#compare"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -153,7 +171,7 @@
         <a href="https://github.com/generalbots/generalbots/tree/main/botui"><span data-i18n="standard.tech_ui_code">Webインターフェースソース</span> <span class="st-diag" aria-hidden="true">→</span></a>
         <a href="https://github.com/generalbots/generalbots/tree/main/botserver/src/apps/registry"><span data-i18n="standard.catalog_source">GitHub でアプリ レジストリを表示する</span> <span class="st-diag" aria-hidden="true">→</span></a>
         <a href="https://features.generalbots.org/"><span data-i18n="standard.compare">機能を比較する</span> <span class="st-diag" aria-hidden="true">→</span></a>
-        <a href="/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
+        <a href="/intl/ja/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
