@@ -20,7 +20,7 @@ const cases = [
         lead: 'Give employees a conversational way to find policies, onboarding steps and product details. Use a knowledge base to ground answers in the material your team maintains.',
         apps: [
             ['Drive', '/drive/'],
-            ['AI Search', '/features/ai-search/'],
+            ['AI Search', '/features/ai-search/', 'feature.ai-search'],
             ['Chat', '/chat/'],
         ],
         steps: [
@@ -89,7 +89,7 @@ const cases = [
         lead: 'Connect a WhatsApp Business number to General Bots to answer incoming text questions. Give the assistant approved information and a clear way to flag requests for your team.',
         apps: [
             ['WhatsApp Business', '/integrations/channels/whatsapp/'],
-            ['AI Search', '/features/ai-search/'],
+            ['AI Search', '/features/ai-search/', 'feature.ai-search'],
             ['Tickets', '/tickets/'],
         ],
         steps: [
@@ -129,7 +129,8 @@ const cases = [
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const casePath = entry => `/use-cases/${entry.id}/`;
 const caseKey = (entry, field) => `standard.case_${entry.id.replaceAll('-', '_')}_${field}`;
-const stepList = entry => entry.apps.map(([name]) => `<li><b>${name}</b></li>`).join('');
+const stepList = entry => entry.apps.map(([name, , labelKey]) =>
+    `<li><b${labelKey ? ` data-i18n="${labelKey}"` : ''}>${name}</b></li>`).join('');
 const sharedCta = `<a class="st-button st-button-primary" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>`;
 
 function photo(entry, loading = 'lazy') {
@@ -274,7 +275,7 @@ ${entry.steps.map(([heading, body], index) => `          <li>
         <h2 data-i18n="standard.case_requirements">What you’ll need</h2>
         <p data-i18n="${caseKey(entry, 'setup')}">${entry.setup}</p>
         <nav aria-label="Apps and documentation" data-i18n-attr="aria-label:standard.case_apps_docs">
-${entry.apps.map(([name, href]) => `          <a class="st-link" href="${href}">${name} <span aria-hidden="true">→</span></a>`).join('\n')}
+${entry.apps.map(([name, href, labelKey]) => `          <a class="st-link" href="${href}">${labelKey ? `<span data-i18n="${labelKey}">${name}</span>` : name} <span aria-hidden="true">→</span></a>`).join('\n')}
           <a class="st-link" href="${entry.guide[1]}" hreflang="en"><span data-i18n="${caseKey(entry, 'guide')}">${entry.guide[0]}</span> <span class="st-diag" aria-hidden="true">→</span></a>
         </nav>
       </aside>

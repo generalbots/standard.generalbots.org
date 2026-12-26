@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-cn" data-theme="system" data-page-language="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="features.create-apis-in-word.meta">通过 Webhook 接收订单 | General Bots Standard</title>
+  <meta name="description" content="在 BASIC 脚本中为接收 HTTP 请求的端点命名。用于自动化之前，先核对订单系统发送的字段。" data-i18n="features.create-apis-in-word.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/features/create-apis-in-word/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="通过 Webhook 接收订单 | General Bots Standard" data-i18n="features.create-apis-in-word.meta">
+  <meta property="og:description" content="在 BASIC 脚本中为接收 HTTP 请求的端点命名。用于自动化之前，先核对订单系统发送的字段。" data-i18n="features.create-apis-in-word.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/features/create-apis-in-word/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/service-sync.webp">
+  <meta property="og:image:alt" content="工程师在笔记本电脑上检查两个服务之间的同步情况。" data-i18n="apppages.integrations.photo_alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/features/create-apis-in-word/", "headline": "通过 Webhook 接收订单", "name": "通过 Webhook 接收订单 | General Bots Standard", "inLanguage": "zh-cn", "description": "在 BASIC 脚本中为接收 HTTP 请求的端点命名。用于自动化之前，先核对订单系统发送的字段。", "image": "https://standard.generalbots.org/img/standard/service-sync.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/create-apis-in-word/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/create-apis-in-word/">
+</head>
+<body class="standard-page workshop feature-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/zh-cn/">General Bots Standard</a>
+      <a href="/intl/zh-cn/resources/" data-i18n="gb.nav.resources">资源</a>
+      <a href="/intl/zh-cn/apps/" data-i18n="nav.apps">应用程序</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+          <h1 id="guide-title" data-i18n="features.create-apis-in-word.title">通过 Webhook 接收订单</h1>
+          <p data-i18n="features.create-apis-in-word.intro">在 BASIC 脚本中为接收 HTTP 请求的端点命名。用于自动化之前，先核对订单系统发送的字段。</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/04-basic-scripting/keyword-webhook.md"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/service-sync.webp" srcset="/img/standard/thumbs/service-sync.webp 448w, /img/standard/service-sync.webp 760w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="760" height="506" fetchpriority="high" decoding="async" alt="工程师在笔记本电脑上检查两个服务之间的同步情况。" data-i18n-attr="alt:apppages.integrations.photo_alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/feature-flow.svg#send"></use>
+            </svg>
+            <span data-i18n="features.create-apis-in-word.step1">在脚本顶层声明 Webhook</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/feature-flow.svg#tool"></use>
+            </svg>
+            <span data-i18n="features.create-apis-in-word.step2">检查 body 的内容</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/feature-flow.svg#verify"></use>
+            </svg>
+            <span data-i18n="features.create-apis-in-word.step3">验证订单 ID</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridAPI">
+          <h2 id="question" data-i18n="features.create-apis-in-word.question">缺少订单 ID 怎么办？</h2>
+          <p data-i18n="features.create-apis-in-word.context">配送服务只发送了客户姓名，没有订单号。脚本需要 body 中的 id 字段。</p>
+          <pre dir="ltr"><code>WEBHOOK "incoming-order"
+order = body</code></pre>
+          <details>
+            <summary><span data-i18n="features.check">核对答案</span></summary>
+            <p data-i18n="features.create-apis-in-word.answer">该指令负责注册端点。脚本需要自行验证数据。在修改任何记录之前停止处理，并明确处理缺少 ID 的情况。</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="nav.features">功能</h2>
+        <a class="st-link" href="/intl/zh-cn/features/llm-tools/"><span data-i18n="features.llm-tools.label">大模型工具</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/features/web-automation/"><span data-i18n="features.web-automation.label">网页自动化</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/features/broadcast/"><span data-i18n="features.broadcast.label">群发消息</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/resources/"><span data-i18n="guide.all">全部资源</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">相关阅读</h2>
+        <a class="st-link" href="/intl/zh-cn/blog/basic-for-everyone/"><span data-i18n="standard.article_basic_for_everyone_title">在 BASIC 中编写第一个自动化</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/blog/basic-llm-tools/"><span data-i18n="standard.article_basic_llm_tools_title">为人工智能助手设计注册工具</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/blog/no-forms/"><span data-i18n="standard.article_no_forms_title">设计对话式接收工作流程</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

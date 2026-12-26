@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="system" data-page-language="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="features.advanced-rag.meta">Comment le RAG hybride classe les passages | General Bots Standard</title>
+  <meta name="description" content="En mode hybride, General Bots combine recherche vectorielle et recherche par mots-clés. La position dans chaque liste influe sur les passages fournis au modèle." data-i18n="features.advanced-rag.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/fr/features/advanced-rag/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Comment le RAG hybride classe les passages | General Bots Standard" data-i18n="features.advanced-rag.meta">
+  <meta property="og:description" content="En mode hybride, General Bots combine recherche vectorielle et recherche par mots-clés. La position dans chaque liste influe sur les passages fournis au modèle." data-i18n="features.advanced-rag.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/fr/features/advanced-rag/">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-advanced-rag.webp">
+  <meta property="og:image:alt" content="Deux ingénieurs vérifient une source sur une tablette à l’aide d’un stylet." data-i18n="features.advanced-rag.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/fr/features/advanced-rag/", "headline": "Comment le RAG hybride classe les passages", "name": "Comment le RAG hybride classe les passages | General Bots Standard", "inLanguage": "fr", "description": "En mode hybride, General Bots combine recherche vectorielle et recherche par mots-clés. La position dans chaque liste influe sur les passages fournis au modèle.", "image": "https://standard.generalbots.org/img/standard/feature-advanced-rag.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/advanced-rag/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/advanced-rag/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/advanced-rag/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/features/advanced-rag/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/features/advanced-rag/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/features/advanced-rag/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/features/advanced-rag/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/features/advanced-rag/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/features/advanced-rag/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/advanced-rag/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/advanced-rag/">
+</head>
+<body class="standard-page workshop feature-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Passer au contenu</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/fr/">General Bots Standard</a>
+      <a href="/intl/fr/resources/" data-i18n="gb.nav.resources">Ressources</a>
+      <a href="/intl/fr/apps/" data-i18n="nav.apps">Applications</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/fr/features/" data-i18n="nav.features">Fonctionnalités</a>
+          <h1 id="guide-title" data-i18n="features.advanced-rag.title">Comment le RAG hybride classe les passages</h1>
+          <p data-i18n="features.advanced-rag.intro">En mode hybride, General Bots combine recherche vectorielle et recherche par mots-clés. La position dans chaque liste influe sur les passages fournis au modèle.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Voir l’exemple</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/kb_context/rag_modes/reciprocal_rank_fusion.rs"><span data-i18n="features.reference">Référence technique</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/feature-advanced-rag.webp" srcset="/img/standard/thumbs/feature-advanced-rag.webp 448w, /img/standard/feature-advanced-rag.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Deux ingénieurs vérifient une source sur une tablette à l’aide d’un stylet." data-i18n-attr="alt:features.advanced-rag.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">Fonctionnement</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/feature-flow.svg#search"></use>
+            </svg>
+            <span data-i18n="features.advanced-rag.step1">Recherchez par sens et par mots-clés</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/feature-flow.svg#rank"></use>
+            </svg>
+            <span data-i18n="features.advanced-rag.step2">Comparez les deux classements</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/feature-flow.svg#merge"></use>
+            </svg>
+            <span data-i18n="features.advanced-rag.step3">Additionnez les scores des passages identiques</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridAdvRag">
+          <h2 id="question" data-i18n="features.advanced-rag.question">Un passage classé deuxième peut-il gagner ?</h2>
+          <p data-i18n="features.advanced-rag.context">La recherche vectorielle place A avant B. Les mots-clés placent C avant B. Le code Rust attribue à chaque résultat 1 divisé par (60 + rang), en comptant à partir de zéro.</p>
+          <table>
+            <caption data-i18n="features.scores">Score de chaque passage dans les deux recherches</caption>
+            <thead><tr><th scope="col" data-i18n="features.passage">Passage</th><th scope="col" data-i18n="features.vector">Vecteur</th><th scope="col" data-i18n="features.keyword">Mot-clé</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td>1/60</td><td>0</td></tr>
+              <tr class="match"><th scope="row">B</th><td>1/61</td><td>1/61</td></tr>
+              <tr><th scope="row">C</th><td>0</td><td>1/60</td></tr>
+            </tbody>
+          </table>
+          <pre dir="ltr"><code>B = 1/61 + 1/61</code></pre>
+          <details>
+            <summary><span data-i18n="features.check">Vérifier la réponse</span></summary>
+            <p data-i18n="features.advanced-rag.answer">B arrive en tête. Ses deux deuxièmes places valent 2/61, contre 1/60 pour A et pour C. Si une liste est vide, le système utilise l’autre. Vérifiez le passage avant de vous fier à la réponse.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/fr/hosting/"><span data-i18n="standard.partner_cta">Explorez les options d'hébergement</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/fr/contact/#demo"><span data-i18n="standard.book">Demander une démo</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="nav.features">Fonctionnalités</h2>
+        <a class="st-link" href="/intl/fr/features/ai-search/"><span data-i18n="features.ai-search.label">Recherche par IA</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/features/training/"><span data-i18n="features.training.label">Base de connaissances</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/features/llm-tools/"><span data-i18n="features.llm-tools.label">Outils pour modèles de langage</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/resources/"><span data-i18n="guide.all">Toutes les ressources</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Lecture connexe</h2>
+        <a class="st-link" href="/intl/fr/blog/illusion-of-intelligence/"><span data-i18n="standard.article_illusion_of_intelligence_title">Vérifier une réponse générée par l'IA</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/blog/general-bots-ai-templates/"><span data-i18n="standard.article_general_bots_ai_templates_title">Adaptation d'un modèle General Bots</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/blog/what-is-llm/"><span data-i18n="standard.article_what_is_llm_title">Comment un modèle de langage utilise le contexte</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

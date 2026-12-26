@@ -28,6 +28,8 @@ async function check() {
       await page.waitForURL('**/intl/pt/#features');
       await page.waitForSelector('.gb-download[aria-label="Baixar Standard"]');
       assert.equal(await page.locator('.gb-download').getAttribute('href'), '/intl/pt/downloads/');
+      const search = page.locator('main a[data-i18n="feature.ai-search"]').first();
+      assert.equal(await search.getAttribute('href'), '/intl/pt/features/ai-search/');
       const hosting = page.locator('a[data-i18n="nav.hosting"]');
       assert.deepEqual(await hosting.evaluateAll(links => links.map(a => a.pathname)),
         ['/intl/pt/hosting/', '/intl/pt/hosting/'], 'Desktop and mobile menus should preserve the language');
@@ -79,13 +81,22 @@ async function check() {
       await page.waitForURL('**/intl/de/contact/#demo');
       const draft = new URL(await page.locator('[data-demo-draft]').getAttribute('href'));
       assert.equal(draft.searchParams.get('body'), (await page.locator('.desk-contact li').allTextContents()).join('\r\n\r\n'));
+      await page.goto(new URL('/features/ai-search/?lang=pt&origin=help#example', origin).href);
+      await page.waitForURL('**/intl/pt/features/ai-search/?origin=help#example');
+      await page.locator('#example summary').focus();
+      await page.keyboard.press('Enter');
+      assert.ok(await page.locator('#example details p').isVisible());
+      await page.locator('.gb-language-control summary').click();
+      await page.locator('.gb-language-menu button[data-lang="ja"]').click();
+      await page.waitForURL('**/intl/ja/features/ai-search/?origin=help#example');
+      assert.equal(await page.locator('.feature-flow svg use').count(), 3);
       // Runtime translations must not expose English links while the translated cards are visible.
       await page.addInitScript(() => {
         document.addEventListener('gb-i18n-ready', () => {
           window.firstRelatedLink = document.querySelector('.related-post-card')?.pathname;
         }, { once: true });
       });
-      await page.goto(new URL('/features/ai-search/?lang=es', origin).href, { waitUntil: 'domcontentloaded' });
+      await page.goto(new URL('/integrations/channels/whatsapp/?lang=es', origin).href, { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => window.gbT && document.documentElement.lang === 'es');
       assert.match(await page.evaluate(() => window.firstRelatedLink), /^\/intl\/es\/blog\//);
       await page.close();

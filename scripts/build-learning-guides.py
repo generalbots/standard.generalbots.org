@@ -2,14 +2,9 @@
 """Generate English Resources guides. Follow with build-localized-pages.py."""
 from hashlib import sha256
 from html import escape
-import json
-from pathlib import Path
 
-from lxml import html
+from guide_layout import ROOT, TEXT, app_cover, cover, label, layout, link, write_page
 
-ROOT = Path(__file__).resolve().parents[1]
-SITE = 'https://standard.generalbots.org'
-TEXT = json.loads((ROOT / 'lang/en.json').read_text())
 EXAMPLE = '/js/workshop.js'
 VERSION = sha256((ROOT / EXAMPLE[1:]).read_bytes()).hexdigest()[:12]
 BOOK = 'https://github.com/generalbots/generalbots/blob/main/botbook/src/'
@@ -72,16 +67,6 @@ def reference(name):
         field = 'label' if name in GUIDES else 'title'
         return link(path(name), f'guide.{name}.{field}')
     return link('/' + name + '/', 'apps.' + name + '.hero_title')
-
-
-def label(key, tag='span', attrs=''):
-    return f'<{tag}{attrs} data-i18n="{key}">{escape(TEXT[key])}</{tag}>'
-
-
-def link(url, key, style='st-link'):
-    arrow = '↓' if url.startswith('#') else '→'
-    angle = ' class="st-diag"' if url.startswith('https:') else ''
-    return f'<a class="{style}" href="{url}">{label(key)} <span{angle} aria-hidden="true">{arrow}</span></a>'
 
 
 def seat_map():
@@ -195,15 +180,10 @@ def overview(name, children):
 
 def render(name):
     base = 'guide.' + name + '.'
-    url = SITE + path(name)
-    title, intro = TEXT[base + 'meta'], TEXT[base + 'intro']
     script = ''
     if name in GUIDES:
         _, photo, source, posts = GUIDES[name]
-        img = '/img/standard/guide-' + photo + '.webp'
-        srcset = f'/img/standard/thumbs/guide-{photo}.webp 448w, {img} 944w'
-        width, height = 944, 531
-        alt_key = base + 'alt'
+        photo = cover('guide-' + photo, base + 'alt')
         buttons = (link('#exercise', 'guide.exercise', 'st-button st-button-primary') + '\n            ' +
                    link(source, base + 'source', 'st-button st-button-outline'))
         content = workshop(name, source)
@@ -211,98 +191,16 @@ def render(name):
         related = [g for g in GUIDES if g != name]
     else:
         app, children, posts = (HUBS if name in HUBS else TOPICS)[name]
-        # Share the matching app's image, its responsive sizes and its alt text.
-        cover = html.parse(str(ROOT / app / 'index.html')).xpath('//img[@class="app-editorial-photo"]')[0]
-        img, srcset = cover.get('src'), cover.get('srcset')
-        width, height = cover.get('width'), cover.get('height')
-        alt_key = f'apppages.{app}.photo_alt'
+        photo = app_cover(app)
         buttons = (link(path('first'), 'guide.first.label', 'st-button st-button-primary') + '\n            ' +
                    link('/contact/', 'nav.contact', 'st-button st-button-outline'))
         content = overview(name, children)
         related = [g for g in HUBS if g != name]
-    alt = TEXT[alt_key]
-    schema = {
-        '@context': 'https://schema.org', '@type': 'CollectionPage' if name in HUBS else 'TechArticle',
-        'url': url, 'headline': TEXT[base + 'title'], 'name': title, 'inLanguage': 'en', 'description': intro,
-        'image': SITE + img, 'author': {'@type': 'Organization', 'name': 'General Bots'},
-    }
-    reading = '\n        '.join(link('/blog/' + post + '/', 'standard.article_' + post.replace('-', '_') + '_title')
-                               for post in posts)
-    other = '\n        '.join(reference(g) for g in related)
-    return f'''<!DOCTYPE html>
-<html lang="en" data-theme="system">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  {label(base + 'meta', 'title')}
-  <meta name="description" content="{escape(intro)}" data-i18n="{base}intro">
-  <link rel="canonical" href="{url}">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="{escape(title)}" data-i18n="{base}meta">
-  <meta property="og:description" content="{escape(intro)}" data-i18n="{base}intro">
-  <meta property="og:url" content="{url}">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="{SITE}{img}">
-  <meta property="og:image:alt" content="{escape(alt)}" data-i18n="{alt_key}">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/css/site.min.css?v=11">
-  <link rel="stylesheet" href="/css/design-system.css?v=11">
-  <link rel="stylesheet" href="/css/standard.css">
-  <link rel="stylesheet" href="/css/workshop.css">
-  <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
-</head>
-<body class="standard-page workshop">
-  {label('common.skip_to_content', 'a', ' class="st-skip" href="#main-content"')}
-  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
-    <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
-      <a href="/">General Bots Standard</a>
-      {label('gb.nav.resources', 'a', ' href="/resources/"')}
-      {label('nav.apps', 'a', ' href="/apps/"')}
-    </nav>
-  </div>
-  <main id="main-content">
-    <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          {label('guide.series', 'a', ' class="st-kicker" href="/resources/"')}
-          {label(base + 'title', 'h1', ' id="guide-title"')}
-          {label(base + 'intro', 'p')}
-          <div class="st-actions">
-            {buttons}
-          </div>
-        </div>
-        <img class="st-case-photo" src="{img}"
-             srcset="{srcset}"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="{width}" height="{height}" fetchpriority="high" decoding="async"
-             alt="{escape(alt)}" data-i18n-attr="alt:{alt_key}">
-      </div>
-    </section>
-    {content}
-    <div class="st-container study-links">
-      <section aria-labelledby="guides">
-        {label('guide.series', 'h2', ' id="guides" class="st-kicker"')}
-        {other}
-        {link('/resources/', 'guide.all')}
-      </section>
-      <section aria-labelledby="reading">
-        {label('common.related_reading', 'h2', ' id="reading" class="st-kicker"')}
-        {reading}
-      </section>
-    </div>
-  </main>
-  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
-  <script defer src="/lite/vendor/htmx.min.js"></script>
-  <script defer src="/js/site.min.js?v=11"></script>
-  {script}
-</body>
-</html>'''
+    return layout(base=base, route=path(name), photo=photo, content=content, buttons=buttons,
+                  posts=posts, related=[reference(g) for g in related], collection=name in HUBS,
+                  script=script)
 
 
 if __name__ == '__main__':
     for guide in (*GUIDES, *HUBS, *TOPICS):
-        page = ROOT / path(guide)[1:] / 'index.html'
-        content = render(guide)
-        page.write_text('\n'.join(line.rstrip() for line in content.splitlines() if line.strip()) + '\n')
+        write_page(path(guide), render(guide))
