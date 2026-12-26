@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate the transfer examples before running build-localized-pages.py."""
-from guide_layout import app_cover, cover, diagram, label, layout, link, write_page
+from guide_layout import app_cover, cover, diagram, label, layout, link, photo_directory, write_page
 
 INDEX = '/integrations/enterprise/'
 RUST = 'https://github.com/generalbots/generalbots/blob/main/botserver/crates/'
@@ -31,20 +31,8 @@ def page(slug, photo, content, primary, reference, related):
 
 
 def directory():
-    entries = []
-    for slug in GUIDES:
-        base = 'enterprise.' + slug + '.'
-        entries.append(f'''<a class="topic" href="{INDEX}{slug}/">
-            <img src="/img/standard/thumbs/enterprise-{slug}.webp" width="448" height="252"
-                 loading="lazy" decoding="async" alt="">
-            {label(base + 'title', 'h3')}
-            {label(base + 'intro', 'p')}
-            <span aria-hidden="true">→</span>
-          </a>''')
-    content = f'''<section class="st-container feature-group" id="examples">
-        {label('enterprise.choose', 'h2')}
-        <div class="topics">{''.join(entries)}</div>
-      </section>'''
+    entries = [(INDEX + slug + '/', 'enterprise-' + slug, 'enterprise.' + slug + '.') for slug in GUIDES]
+    content = photo_directory('enterprise.choose', entries)
     related = [link('/integrations/', 'apps.integrations.title'), link('/drive/', 'apps.drive.title'),
                link('/integrations/channels/', 'channels.series'), link('/contact/#demo', 'standard.book')]
     page('home', app_cover('integrations'), content, ('#examples', 'features.browse'),

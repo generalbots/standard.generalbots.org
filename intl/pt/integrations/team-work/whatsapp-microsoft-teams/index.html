@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="system" data-page-language="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="teamwork.teams.meta">Atendimento pelo WhatsApp e Microsoft Teams | General Bots Standard</title>
+  <meta name="description" content="Um cliente quer saber se o conserto ficou pronto. Consulte a oficina no Teams e responda na conversa original do WhatsApp. As duas conversas ficam separadas." data-i18n="teamwork.teams.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/pt/integrations/team-work/whatsapp-microsoft-teams/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Atendimento pelo WhatsApp e Microsoft Teams | General Bots Standard" data-i18n="teamwork.teams.meta">
+  <meta property="og:description" content="Um cliente quer saber se o conserto ficou pronto. Consulte a oficina no Teams e responda na conversa original do WhatsApp. As duas conversas ficam separadas." data-i18n="teamwork.teams.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/pt/integrations/team-work/whatsapp-microsoft-teams/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/team-repair.webp">
+  <meta property="og:image:alt" content="Com um celular na mão, a gerente de atendimento conversa com um mecânico ao lado do freio dianteiro de uma bicicleta." data-i18n="teamwork.teams.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/pt/integrations/team-work/whatsapp-microsoft-teams/", "headline": "Atendimento pelo WhatsApp e Microsoft Teams", "name": "Atendimento pelo WhatsApp e Microsoft Teams | General Bots Standard", "inLanguage": "pt", "description": "Um cliente quer saber se o conserto ficou pronto. Consulte a oficina no Teams e responda na conversa original do WhatsApp. As duas conversas ficam separadas.", "image": "https://standard.generalbots.org/img/standard/team-repair.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/team-work/whatsapp-microsoft-teams/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/team-work/whatsapp-microsoft-teams/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Pular para o conteúdo</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/pt/">General Bots Standard</a>
+      <a href="/intl/pt/resources/" data-i18n="gb.nav.resources">Recursos</a>
+      <a href="/intl/pt/apps/" data-i18n="nav.apps">Aplicativos</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/pt/integrations/team-work/" data-i18n="teamwork.series">Comunicação em equipe</a>
+          <h1 id="guide-title" data-i18n="teamwork.teams.title">Atendimento pelo WhatsApp e Microsoft Teams</h1>
+          <p data-i18n="teamwork.teams.intro">Um cliente quer saber se o conserto ficou pronto. Consulte a oficina no Teams e responda na conversa original do WhatsApp. As duas conversas ficam separadas.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver exemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botmsteams/src/webhook.rs"><span data-i18n="features.reference">Referência técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/team-repair.webp" srcset="/img/standard/thumbs/team-repair.webp 448w, /img/standard/team-repair.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Com um celular na mão, a gerente de atendimento conversa com um mecânico ao lado do freio dianteiro de uma bicicleta." data-i18n-attr="alt:teamwork.teams.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">Como funciona</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/team-flow.svg#repair"></use>
+            </svg>
+            <span data-i18n="teamwork.teams.step1">Confirme o número da ordem de serviço com o cliente pelo WhatsApp.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/team-flow.svg#case"></use>
+            </svg>
+            <span data-i18n="teamwork.teams.step2">Envie à oficina pelo Teams apenas o número da ordem e a pergunta.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/team-flow.svg#reply"></use>
+            </svg>
+            <span data-i18n="teamwork.teams.step3">Aguarde a confirmação do mecânico antes de responder pelo WhatsApp.</span>
+          </li></ol>
+          <p class="channel-beta" data-i18n="teamwork.beta">Use contas de teste neste exercício. Os adaptadores do WhatsApp e do Microsoft Teams estão em fase beta.</p>
+        </div>
+        <div class="lesson" id="gridTeamsB">
+          <h2 id="question" data-i18n="teamwork.teams.question">O que o mecânico precisa saber?</h2>
+          <figure class="channel-sample">
+            <figcaption data-i18n="teamwork.teams.origin">WhatsApp · Cliente</figcaption>
+            <blockquote data-i18n="teamwork.teams.message">Aqui é o Alex. Posso buscar minha bicicleta às 17h? O conserto do freio está na ordem B-42.</blockquote>
+          </figure>
+          <details>
+            <summary><span data-i18n="teamwork.reveal">Ver sugestão de mensagem</span></summary>
+            <figure class="channel-sample">
+            <figcaption data-i18n="teamwork.teams.destination">Teams · Oficina</figcaption>
+            <blockquote data-i18n="teamwork.teams.suggested">B-42 — O freio estará consertado a tempo de retirar a bicicleta às 17h?</blockquote>
+          </figure>
+            <p data-i18n="teamwork.teams.answer">Omita o nome e o telefone do cliente. O adaptador do Teams localiza a sessão pelo ID da conversa. Atribuir a sessão a um atendente não envia uma resposta ao cliente.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/pt/hosting/"><span data-i18n="standard.partner_cta">Ver opções de hospedagem</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/pt/contact/#demo"><span data-i18n="standard.book">Solicitar demonstração</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="teamwork.series">Comunicação em equipe</h2>
+        <a class="st-link" href="/intl/pt/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">Retirada de pedidos pelo WhatsApp</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Pedidos de suporte no Microsoft Teams</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/integrations/team-work/whatsapp-google-workspace/"><span data-i18n="teamwork.workspace.title">Avisos do WhatsApp no Google Workspace</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/integrations/team-work/whatsapp-facebook-workplace/"><span data-i18n="teamwork.workplace.title">Avisos de turno após o fim do Workplace da Meta</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/resources/"><span data-i18n="guide.all">Todos os recursos</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Leitura Relacionada</h2>
+        <a class="st-link" href="/intl/pt/blog/rcs-vs-whatsapp/"><span data-i18n="standard.article_rcs_vs_whatsapp_title">WhatsApp Business ou RCS para atender clientes?</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/blog/beyond-chatbots/"><span data-i18n="standard.article_beyond_chatbots_title">Do atendimento à abertura de um chamado</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">Como avaliar alternativas de código aberto</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

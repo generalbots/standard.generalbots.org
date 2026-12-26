@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="system" data-page-language="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="teamwork.workspace.meta">WhatsApp 알림을 Google Workspace에 공유하기 | General Bots Standard</title>
+  <meta name="description" content="운전기사가 WhatsApp으로 출발 지연을 알립니다. 승객 정보를 전달하지 않고 배차팀의 Google Chat 스페이스에 변경된 출발 시각을 알리세요." data-i18n="teamwork.workspace.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ko/integrations/team-work/whatsapp-google-workspace/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="WhatsApp 알림을 Google Workspace에 공유하기 | General Bots Standard" data-i18n="teamwork.workspace.meta">
+  <meta property="og:description" content="운전기사가 WhatsApp으로 출발 지연을 알립니다. 승객 정보를 전달하지 않고 배차팀의 Google Chat 스페이스에 변경된 출발 시각을 알리세요." data-i18n="teamwork.workspace.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ko/integrations/team-work/whatsapp-google-workspace/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/team-shuttle.webp">
+  <meta property="og:image:alt" content="공항에 늘어선 보라색 셔틀버스 옆에서 운송 담당자가 휴대전화를 확인합니다." data-i18n="teamwork.workspace.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/integrations/team-work/whatsapp-google-workspace/", "headline": "WhatsApp 알림을 Google Workspace에 공유하기", "name": "WhatsApp 알림을 Google Workspace에 공유하기 | General Bots Standard", "inLanguage": "ko", "description": "운전기사가 WhatsApp으로 출발 지연을 알립니다. 승객 정보를 전달하지 않고 배차팀의 Google Chat 스페이스에 변경된 출발 시각을 알리세요.", "image": "https://standard.generalbots.org/img/standard/team-shuttle.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/team-work/whatsapp-google-workspace/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/team-work/whatsapp-google-workspace/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/ko/">General Bots Standard</a>
+      <a href="/intl/ko/resources/" data-i18n="gb.nav.resources">자료실</a>
+      <a href="/intl/ko/apps/" data-i18n="nav.apps">앱</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/ko/integrations/team-work/" data-i18n="teamwork.series">팀 커뮤니케이션</a>
+          <h1 id="guide-title" data-i18n="teamwork.workspace.title">WhatsApp 알림을 Google Workspace에 공유하기</h1>
+          <p data-i18n="teamwork.workspace.intro">운전기사가 WhatsApp으로 출발 지연을 알립니다. 승객 정보를 전달하지 않고 배차팀의 Google Chat 스페이스에 변경된 출발 시각을 알리세요.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">예시 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/team-shuttle.webp" srcset="/img/standard/thumbs/team-shuttle.webp 448w, /img/standard/team-shuttle.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="공항에 늘어선 보라색 셔틀버스 옆에서 운송 담당자가 휴대전화를 확인합니다." data-i18n-attr="alt:teamwork.workspace.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">작동 방식</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/team-flow.svg#shuttle"></use>
+            </svg>
+            <span data-i18n="teamwork.workspace.step1">운전기사에게 노선과 출발 시각을 확인합니다.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/team-flow.svg#space"></use>
+            </svg>
+            <span data-i18n="teamwork.workspace.step2">스페이스 ID를 확인하고 기존 스레드라면 Chat API의 스레드 이름도 확인합니다.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/team-flow.svg#clock"></use>
+            </svg>
+            <span data-i18n="teamwork.workspace.step3">Google Chat에 공지합니다. 해당 승객에게는 개별적으로 연락합니다.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridGWS">
+          <h2 id="question" data-i18n="teamwork.workspace.question">배차팀 스페이스에 무엇을 게시할까요?</h2>
+          <figure class="channel-sample">
+            <figcaption data-i18n="teamwork.workspace.origin">WhatsApp · 운전기사</figcaption>
+            <blockquote data-i18n="teamwork.workspace.message">오후 2시 공항 셔틀이 20분 늦게 출발합니다. 승객 명단도 보낼까요?</blockquote>
+          </figure>
+          <details>
+            <summary><span data-i18n="teamwork.reveal">추천 메시지 보기</span></summary>
+            <figure class="channel-sample">
+            <figcaption data-i18n="teamwork.workspace.destination">Google Chat · 배차팀</figcaption>
+            <blockquote data-i18n="teamwork.workspace.suggested">공항 셔틀 출발 시각이 오후 2시에서 2시 20분으로 변경되었습니다.</blockquote>
+          </figure>
+            <p data-i18n="teamwork.workspace.answer">배차팀에는 노선과 새 출발 시각이 필요합니다. 승객 명단은 비공개로 유지하세요. 게이트웨이는 지정된 스페이스로 메시지를 보냅니다. 답장을 읽으려면 별도 연동이 필요합니다.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="teamwork.series">팀 커뮤니케이션</h2>
+        <a class="st-link" href="/intl/ko/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsApp으로 주문 상품 수령 안내하기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/channels/google-chat/"><span data-i18n="channels.google-chat.title">Google Chat 스페이스에 공지하기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/team-work/whatsapp-microsoft-teams/"><span data-i18n="teamwork.teams.title">WhatsApp과 Microsoft Teams로 수리 문의 처리하기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/team-work/whatsapp-facebook-workplace/"><span data-i18n="teamwork.workplace.title">Workplace 종료 후 교대 근무 공지하기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/resources/"><span data-i18n="guide.all">전체 자료</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">관련 독서</h2>
+        <a class="st-link" href="/intl/ko/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">오픈 소스 엔터프라이즈 스택 평가</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/blog/marginalized-e-mail-services/"><span data-i18n="standard.article_marginalized_e_mail_services_title">독립 메일 서비스 연결</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/blog/saas-hidden-costs/"><span data-i18n="standard.article_saas_hidden_costs_title">AI 작업 영역의 총 비용 계산</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

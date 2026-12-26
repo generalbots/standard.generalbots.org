@@ -92,6 +92,13 @@ for (const app of DATA.apps) {
 
 // Catalog parity and English leakage in translated values.
 const keys = Object.keys(en);
+// Translate surrounding copy, but keep channel brands and Rust crate identifiers intact.
+const channelNames = [
+  'home.channel_google_chat', 'home.channel_teams', 'home.channel_slack', 'home.channel_telegram',
+  'home.channel_instagram', 'home.microsoft_teams', 'home.whatsapp', 'home.whatsapp_business',
+];
+const crateNames = keys.filter(key => /^integrations\.bot[a-z0-9]+$/.test(key) && key === 'integrations.' + en[key]);
+const technicalNames = [...channelNames, ...crateNames];
 const pageKeys = Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app-page-keys.json'), 'utf8')).keys);
 for (const [id, { caption, stages }] of Object.entries(figures)) {
   const prefix = 'standard.figure_' + id.replaceAll('-', '_');
@@ -108,6 +115,9 @@ for (const lang of LANGS) {
   const extra = Object.keys(catalog).filter((key) => !(key in en));
   if (missing.length) error('catalog', `${lang} missing ${missing.length} keys (${missing.slice(0, 3).join(', ')})`);
   if (blank.length) error('catalog', `${lang} has ${blank.length} blank translations (${blank.slice(0, 3).join(', ')})`);
+  for (const key of technicalNames) {
+    if (catalog[key] !== en[key]) error('catalog', `${lang} changed the technical name in ${key}`);
+  }
   if (extra.length) error('catalog', `${lang} has ${extra.length} extra keys`);
   if (catalog['apppages.products.feature_price-lists']?.toLowerCase() !== catalog['apppages.products.group_pricing']?.toLowerCase()) {
     error('products', `${lang} price list labels differ between the heading and capability`);
