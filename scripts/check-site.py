@@ -7,7 +7,7 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 
 from lxml import etree, html
 
@@ -36,11 +36,26 @@ def check_downloads(doc, route, errors):
             errors.append(f'{route} missing localized copy button for {command}')
 
 
+def check_demo(doc, route, errors):
+    strings = json.loads((ROOT / 'lang' / (doc.get('lang') + '.json')).read_text())
+    links = doc.xpath('//a[@data-demo-draft]/@href')
+    questions = doc.xpath('//*[@aria-labelledby="brief-title"]//li/text()')
+    if len(links) != 1 or len(questions) != 3:
+        errors.append(f'{route} requires a demo draft and three visible questions')
+        return
+    draft = urlsplit(links[0])
+    expected = {'subject': [strings['contact.subject']], 'body': ['\r\n\r\n'.join(questions)]}
+    if (draft.scheme != 'mailto' or draft.path != 'info@pragmatismo.com.br'
+            or parse_qs(draft.query, keep_blank_values=True) != expected):
+        errors.append(f'{route} demo draft differs from the localized brief')
+
+
 def check():
     known_ids = {}
     references = []
     alternates = {}
     edition_links = []
+    runtime_keys = set()
     inline_links = {}
     localized_attributes = {}
     guide_photos = {}
@@ -62,6 +77,12 @@ def check():
         for tag in doc.iter():
             if not isinstance(tag.tag, str):
                 continue
+            for attr in ('data-i18n', 'data-i18n-html'):
+                if tag.get(attr):
+                    runtime_keys.add(tag.get(attr))
+            for binding in tag.get('data-i18n-attr', '').split(','):
+                if binding:
+                    runtime_keys.add(binding.partition(':')[2].strip())
             for attr in ('aria-labelledby', 'aria-describedby', 'aria-controls'):
                 for target in tag.get(attr, '').split():
                     if target not in known_ids[file]:
@@ -81,6 +102,13 @@ def check():
             for a in doc.xpath('//a[starts-with(@href, "/")]'):
                 edition_links.append((route, None, a.get('href'), a.get('data-edition-link')))
             continue
+        for card in doc.xpath('//a[@class="related-post-card"]'):
+            href = card.get('href', '')
+            key = 'standard.article_' + href.rstrip('/').split('/')[-1].replace('-', '_')
+            if (card.get('data-edition-link') != href
+                    or card.xpath('./h3/@data-i18n') != [key + '_title']
+                    or card.xpath('./p/@data-i18n') != [key + '_subtitle']):
+                errors.append(f'{route} related reading does not match {href}')
         canonical = doc.xpath('//link[@rel="canonical"]/@href')
         if len(canonical) != 1:
             errors.append(f'{route} requires one canonical URL')
@@ -99,12 +127,12 @@ def check():
             except (ValueError, TypeError):
                 errors.append(f'{route} has invalid JSON-LD')
                 continue
-            editorial = route.endswith(('/downloads/', '/hosting/', '/technical/'))
+            editorial = route.endswith(('/downloads/', '/hosting/', '/technical/', '/resources/', '/contact/'))
             if isinstance(schema, dict) and (schema.get('@type') == 'Blog' or
-                                             (schema.get('@type') == 'WebPage' and editorial)):
+                    (editorial and schema.get('@type') in ('WebPage', 'ContactPage', 'CollectionPage'))):
                 if schema.get('name') != doc.findtext('.//title'):
                     errors.append(f'{route} structured name differs from the localized page title')
-                if schema.get('@type') == 'WebPage' and (schema.get('inLanguage') != doc.get('lang')
+                if editorial and (schema.get('inLanguage') != doc.get('lang')
                         or [schema.get('url')] != canonical
                         or [schema.get('description')] != doc.xpath('//meta[@name="description"]/@content')):
                     errors.append(f'{route} structured metadata does not match the page')
@@ -139,6 +167,13 @@ def check():
             indexed.add(canonical[0])
         pairs = doc.xpath('//link[@data-static-locale]')
         if pairs:
+            if route.endswith('/contact/'):
+                check_demo(doc, route, errors)
+            if route.endswith('/resources/'):
+                if 'BASIC' not in doc.xpath('string(//*[@data-i18n="resources.basic_programming"])'):
+                    errors.append(f'{route} must preserve the BASIC language name')
+                if len(doc.xpath('//*[@id="example"]//li[.//use and .//strong[normalize-space()]]')) != 3:
+                    errors.append(f'{route} has an incomplete order review example')
             for href in doc.xpath('//main//a[starts-with(@href, "/")]/@href'):
                 edition_links.append((route, doc.get('lang'), href, None))
             for node in doc.xpath('//*[@data-i18n-attr]'):
@@ -217,6 +252,11 @@ def check():
     for lang in alternates['/']:
         shared = json.loads((ROOT / 'lang/shared' / (lang + '.json')).read_text())
         strings = json.loads((ROOT / 'lang' / (lang + '.json')).read_text())
+        for key in sorted(runtime_keys):
+            if not strings.get(key, '').strip():
+                errors.append(f'{lang} missing or empty translation for {key}')
+            elif re.search(r'roGeneral Bots|General Botss', strings[key]):
+                errors.append(f'{lang} malformed General Bots name in {key}')
         for route, key, attribute, value in localized_attributes.get(lang, []):
             if value != strings.get(key):
                 errors.append(f'{route} {attribute} does not match {key}')

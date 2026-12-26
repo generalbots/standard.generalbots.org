@@ -9,7 +9,7 @@ import json
 import re
 from copy import deepcopy
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.parse import quote, urlencode, urljoin, urlsplit, urlunsplit
 from xml.etree import ElementTree as XML
 
 from lxml import etree, html
@@ -27,6 +27,12 @@ def catalog(file):
 
 def localized(route, lang):
     return route if lang == 'en' else '/intl/' + lang + route
+
+
+def demo_link(strings):
+    questions = [strings['contact.' + key] for key in ('request', 'tools', 'result')]
+    query = urlencode({'subject': strings['contact.subject'], 'body': '\r\n\r\n'.join(questions)}, quote_via=quote)
+    return 'mailto:info@pragmatismo.com.br?' + query
 
 
 def build_shared_catalogs(catalogs):
@@ -106,6 +112,11 @@ def render(original, route, lang, strings, routes):
         parts = urlsplit(node.get('href'))
         if parts.path in routes and not parts.netloc:
             node.set('href', urlunsplit(('', '', localized(parts.path, lang), parts.query, parts.fragment)))
+        elif parts.path.startswith('/resources/') and not parts.netloc and not parts.query:
+            # Older resource guides still switch language in the browser.
+            node.set('href', urlunsplit(('', '', parts.path, 'lang=' + lang, parts.fragment)))
+    for node in doc.xpath('//a[@data-demo-draft]'):
+        node.set('href', demo_link(strings))
     for node in doc.xpath('//script[@type="application/ld+json"]'):
         schema = json.loads(node.text)
         kind = schema.get('@type')
@@ -122,12 +133,12 @@ def render(original, route, lang, strings, routes):
             if route == '/downloads/' and kind == 'SoftwareApplication':
                 schema['softwareRequirements'] = ' '.join(strings['downloads.' + k] for k in (
                     'req_os_d', 'req_win_d', 'ios_tile_desc', 'android_tile_desc'))
-            if kind in ('BlogPosting', 'WebPage', 'Blog', 'CollectionPage'):
+            if kind in ('BlogPosting', 'WebPage', 'Blog', 'CollectionPage', 'ContactPage'):
                 schema['inLanguage'] = lang
                 if 'headline' in schema:
                     schema['headline'] = title
                 # App guides use the product name. Editorial pages use the localized title.
-                if kind in ('Blog', 'CollectionPage') or (kind == 'WebPage' and route in (
+                if kind in ('Blog', 'CollectionPage', 'ContactPage') or (kind == 'WebPage' and route in (
                         '/downloads/', '/hosting/', '/technical/')):
                     schema['name'] = doc.findtext('.//title')
                 if kind == 'CollectionPage' and route == '/apps/':
@@ -157,7 +168,7 @@ def build():
         if doc.xpath('//link[@rel="canonical"]/@href') != [SITE + route] or doc.xpath('//meta[contains(@content,"noindex")]'):
             continue
         indexed.add(route)
-        # Syndicated pages and contact pages without translated metadata retain their existing canonical.
+        # Only templates with translated metadata have static language editions.
         if doc.xpath('//title[@data-i18n]'):
             pages[route] = file
     strings = {lang: catalog(ROOT / 'lang' / (lang + '.json')) for lang in LANGUAGES}

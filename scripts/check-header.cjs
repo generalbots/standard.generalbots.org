@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 
 const origin = process.env.STANDARD_PREVIEW_URL || 'http://localhost:3000';
 const routes = ['/', '/apps/', '/billing/', '/intl/de/billing/', '/blog/', '/blog/what-is-llm/',
-  '/use-cases/sales-pipeline/', '/technical/', '/contact/', '/hosting/', '/downloads/',
+  '/use-cases/sales-pipeline/', '/technical/', '/contact/', '/resources/', '/hosting/', '/downloads/',
   '/resources/already-using/data-science/', '/features/ai-search/', '/lite/', '/404.html'];
 
 async function check() {
@@ -56,6 +56,30 @@ async function check() {
       await page.locator('.hosting-questions a').click();
       await page.waitForURL('**/intl/de/technical/#recovery');
       assert.equal(await page.locator('#recovery a').last().getAttribute('href'), '/intl/de/hosting/#compare');
+      const resources = page.locator('a[data-edition-link="/resources/"]');
+      await resources.first().waitFor({ state: 'attached' });
+      if (!await resources.first().isVisible()) await page.locator('[data-mobile-menu]').click();
+      await page.locator('a[data-edition-link="/resources/"]:visible').click();
+      await page.waitForURL('**/intl/de/resources/');
+      assert.equal(await page.locator('main a[href*="basic-course"]').getAttribute('href'),
+        '/resources/community/basic-course/?lang=de');
+      await page.locator('a[data-edition-link="/contact/#demo"]').first().waitFor({ state: 'attached' });
+      if (!await page.locator('a[data-edition-link="/contact/#demo"]').first().isVisible()) {
+        await page.locator('[data-mobile-menu]').click();
+      }
+      await page.locator('a[data-edition-link="/contact/#demo"]:visible').click();
+      await page.waitForURL('**/intl/de/contact/#demo');
+      const draft = new URL(await page.locator('[data-demo-draft]').getAttribute('href'));
+      assert.equal(draft.searchParams.get('body'), (await page.locator('.desk-contact li').allTextContents()).join('\r\n\r\n'));
+      // Runtime translations must not expose English links while the translated cards are visible.
+      await page.addInitScript(() => {
+        document.addEventListener('gb-i18n-ready', () => {
+          window.firstRelatedLink = document.querySelector('.related-post-card')?.pathname;
+        }, { once: true });
+      });
+      await page.goto(new URL('/resources/community/basic-course/?lang=es', origin).href, { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => window.gbT && document.documentElement.lang === 'es');
+      assert.match(await page.evaluate(() => window.firstRelatedLink), /^\/intl\/es\/blog\//);
       await page.close();
     }
   } finally {
