@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="system" data-page-language="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="enterprise.project.meta">Importer un planning Microsoft Project | General Bots Standard</title>
+  <meta name="description" content="Testez un planning XML dans la version préliminaire de Project. Découvrez pourquoi une tâche de quatre heures peut s’afficher comme une journée après l’importation." data-i18n="enterprise.project.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/fr/integrations/enterprise/project/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Importer un planning Microsoft Project | General Bots Standard" data-i18n="enterprise.project.meta">
+  <meta property="og:description" content="Testez un planning XML dans la version préliminaire de Project. Découvrez pourquoi une tâche de quatre heures peut s’afficher comme une journée après l’importation." data-i18n="enterprise.project.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/fr/integrations/enterprise/project/">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/enterprise-project.webp">
+  <meta property="og:image:alt" content="Une planificatrice montre une tâche sur un diagramme de Gantt numérique à un collègue qui suit le planning." data-i18n="enterprise.project.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/fr/integrations/enterprise/project/", "headline": "Importer un planning Microsoft Project", "name": "Importer un planning Microsoft Project | General Bots Standard", "inLanguage": "fr", "description": "Testez un planning XML dans la version préliminaire de Project. Découvrez pourquoi une tâche de quatre heures peut s’afficher comme une journée après l’importation.", "image": "https://standard.generalbots.org/img/standard/enterprise-project.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/project/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/project/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/project/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/enterprise/project/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/enterprise/project/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/enterprise/project/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/project/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/enterprise/project/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/enterprise/project/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/project/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/project/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Passer au contenu</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/fr/">General Bots Standard</a>
+      <a href="/intl/fr/resources/" data-i18n="gb.nav.resources">Ressources</a>
+      <a href="/intl/fr/apps/" data-i18n="nav.apps">Applications</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/fr/integrations/enterprise/" data-i18n="enterprise.series">Intégrations d’entreprise</a>
+          <h1 id="guide-title" data-i18n="enterprise.project.title">Importer un planning Microsoft Project</h1>
+          <p data-i18n="enterprise.project.intro">Testez un planning XML dans la version préliminaire de Project. Découvrez pourquoi une tâche de quatre heures peut s’afficher comme une journée après l’importation.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Voir l’exemple</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botproject/src/import/import_xml_fidelity.rs"><span data-i18n="features.reference">Référence technique</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/enterprise-project.webp" srcset="/img/standard/thumbs/enterprise-project.webp 448w, /img/standard/enterprise-project.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Une planificatrice montre une tâche sur un diagramme de Gantt numérique à un collègue qui suit le planning." data-i18n-attr="alt:enterprise.project.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">Fonctionnement</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#xml"></use>
+            </svg>
+            <span data-i18n="enterprise.project.step1">Enregistrez une copie du planning au format XML dans Microsoft Project.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#calendar"></use>
+            </svg>
+            <span data-i18n="enterprise.project.step2">Importez-la dans Project et consultez les avertissements sur les durées et les calendriers.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#schedule"></use>
+            </svg>
+            <span data-i18n="enterprise.project.step3">Comparez les dépendances entre tâches et les horaires de travail au planning initial.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridProject">
+          <h2 id="question" data-i18n="enterprise.project.question">Le travail a-t-il pris deux jours ?</h2>
+          <table>
+            <caption data-i18n="enterprise.project.caption">Deux tâches sur une même journée de huit heures</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="enterprise.project.item">Tâche</th>
+              <th scope="col" data-i18n="enterprise.project.value">Heures dans le XML</th>
+            </tr></thead>
+            <tbody><tr><th scope="row"><span data-i18n="enterprise.project.assembly">Montage</span></th><td>4</td></tr><tr><th scope="row"><span data-i18n="enterprise.project.inspection">Contrôle</span></th><td>2</td></tr></tbody>
+          </table>
+          <details>
+            <summary><span data-i18n="enterprise.explain">Voir l’explication</span></summary>
+            <p data-i18n="enterprise.project.answer">Les tâches totalisent six heures. La vue en jours arrondit chaque durée à la journée supérieure. Project conserve les minutes exactes pour l’exportation. Vérifiez l’ordre des tâches avant de modifier les dates.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/fr/hosting/"><span data-i18n="standard.partner_cta">Explorez les options d'hébergement</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/fr/contact/#demo"><span data-i18n="standard.book">Demander une démo</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="enterprise.series">Intégrations d’entreprise</h2>
+        <a class="st-link" href="/intl/fr/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">Importer un CSV dans une liste SharePoint</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/integrations/enterprise/minio/"><span data-i18n="enterprise.minio.title">Copier des fichiers de MinIO vers Drive</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="https://features.generalbots.org/apps/project.html"><span data-i18n="apps.project.title">Project</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/resources/"><span data-i18n="guide.all">Toutes les ressources</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Lecture connexe</h2>
+        <a class="st-link" href="/intl/fr/blog/beyond-chatbots/"><span data-i18n="standard.article_beyond_chatbots_title">Connecter une conversation à un système d'entreprise</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/blog/digital-twins/"><span data-i18n="standard.article_digital_twins_title">Tester un modèle de processus par rapport à des opérations réelles</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/blog/cost-effective-bot-orchestration/"><span data-i18n="standard.article_cost_effective_bot_orchestration_title">Estimer le coût de l’orchestration de l’IA</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

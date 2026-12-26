@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="system" data-page-language="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="enterprise.minio.meta">MinIO から Drive にファイルをコピーする | General Bots Standard</title>
+  <meta name="description" content="移行前にファイルを一つコピーして確認します。Drive の既定のストレージは OtterIO で、設定に MinIO 専用の選択肢はありません。" data-i18n="enterprise.minio.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ja/integrations/enterprise/minio/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MinIO から Drive にファイルをコピーする | General Bots Standard" data-i18n="enterprise.minio.meta">
+  <meta property="og:description" content="移行前にファイルを一つコピーして確認します。Drive の既定のストレージは OtterIO で、設定に MinIO 専用の選択肢はありません。" data-i18n="enterprise.minio.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ja/integrations/enterprise/minio/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/enterprise-minio.webp">
+  <meta property="og:image:alt" content="青いシャツを着たエンジニアがサーバーラックの間でタブレットを確認している。" data-i18n="enterprise.minio.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/enterprise/minio/", "headline": "MinIO から Drive にファイルをコピーする", "name": "MinIO から Drive にファイルをコピーする | General Bots Standard", "inLanguage": "ja", "description": "移行前にファイルを一つコピーして確認します。Drive の既定のストレージは OtterIO で、設定に MinIO 専用の選択肢はありません。", "image": "https://standard.generalbots.org/img/standard/enterprise-minio.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/minio/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/minio/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/ja/">General Bots Standard</a>
+      <a href="/intl/ja/resources/" data-i18n="gb.nav.resources">資料・ガイド</a>
+      <a href="/intl/ja/apps/" data-i18n="nav.apps">アプリ</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/ja/integrations/enterprise/" data-i18n="enterprise.series">企業向け連携</a>
+          <h1 id="guide-title" data-i18n="enterprise.minio.title">MinIO から Drive にファイルをコピーする</h1>
+          <p data-i18n="enterprise.minio.intro">移行前にファイルを一つコピーして確認します。Drive の既定のストレージは OtterIO で、設定に MinIO 専用の選択肢はありません。</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">例を見る</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botdrive/src/storage_backends.rs"><span data-i18n="features.reference">技術資料</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/enterprise-minio.webp" srcset="/img/standard/thumbs/enterprise-minio.webp 448w, /img/standard/enterprise-minio.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="青いシャツを着たエンジニアがサーバーラックの間でタブレットを確認している。" data-i18n-attr="alt:enterprise.minio.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">仕組み</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#bucket"></use>
+            </svg>
+            <span data-i18n="enterprise.minio.step1">MinIO で小さなファイルを選び、サイズとチェックサムを記録します。</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#transfer"></use>
+            </svg>
+            <span data-i18n="enterprise.minio.step2">ファイルをダウンロードし、コピーを Drive の非公開フォルダーにアップロードします。</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#compare"></use>
+            </svg>
+            <span data-i18n="enterprise.minio.step3">権限のあるアカウントでコピーをダウンロードし、元のファイルとバイト単位で比較します。</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridMinio">
+          <h2 id="question" data-i18n="enterprise.minio.question">元のファイルを削除してもよいですか？</h2>
+          <table>
+            <caption data-i18n="enterprise.minio.caption">コピー前後の test.csv のサイズ</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="enterprise.minio.item">保存先</th>
+              <th scope="col" data-i18n="enterprise.minio.value">バイト数</th>
+            </tr></thead>
+            <tbody><tr><th scope="row">MinIO</th><td>8192</td></tr><tr><th scope="row">Drive</th><td>8120</td></tr></tbody>
+          </table>
+          <details>
+            <summary><span data-i18n="enterprise.explain">解説を見る</span></summary>
+            <p data-i18n="enterprise.minio.answer">元のファイルは残してください。コピーは 72 バイト小さくなっています。もう一度転送し、サイズが一致してもチェックサムを比較します。誰がコピーを開けるかも確認してください。</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/ja/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="enterprise.series">企業向け連携</h2>
+        <a class="st-link" href="/intl/ja/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">SharePoint リストに CSV を取り込む</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">Microsoft Project の予定を取り込む</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/drive/"><span data-i18n="apps.drive.title">Drive</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/resources/"><span data-i18n="guide.all">資料一覧</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">関連書籍</h2>
+        <a class="st-link" href="/intl/ja/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">オープンソースのエンタープライズスタックの評価</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/blog/saas-hidden-costs/"><span data-i18n="standard.article_saas_hidden_costs_title">AI ワークスペースの総コストの計算</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/blog/the-economic-impact-of-us-tariffs-on-ai/"><span data-i18n="standard.article_the_economic_impact_of_us_tariffs_on_ai_title">AI インフラストラクチャ予算における料金エクスポージャのモデリング</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

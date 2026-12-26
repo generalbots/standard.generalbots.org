@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-cn" data-theme="system" data-page-language="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="enterprise.sharepoint.meta">将 CSV 导入 SharePoint 列表 | General Bots Standard</title>
+  <meta name="description" content="将库存数据映射到 SharePoint 列，找出无法通过验证的数量。每次传输只按所选方向执行一次。" data-i18n="enterprise.sharepoint.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/sharepoint/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="将 CSV 导入 SharePoint 列表 | General Bots Standard" data-i18n="enterprise.sharepoint.meta">
+  <meta property="og:description" content="将库存数据映射到 SharePoint 列，找出无法通过验证的数量。每次传输只按所选方向执行一次。" data-i18n="enterprise.sharepoint.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/sharepoint/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/enterprise-sharepoint.webp">
+  <meta property="og:image:alt" content="在零件展厅里，库存主管指着显示器上的条目向同事讲解。" data-i18n="enterprise.sharepoint.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/sharepoint/", "headline": "将 CSV 导入 SharePoint 列表", "name": "将 CSV 导入 SharePoint 列表 | General Bots Standard", "inLanguage": "zh-cn", "description": "将库存数据映射到 SharePoint 列，找出无法通过验证的数量。每次传输只按所选方向执行一次。", "image": "https://standard.generalbots.org/img/standard/enterprise-sharepoint.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/sharepoint/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/sharepoint/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/sharepoint/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/enterprise/sharepoint/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/enterprise/sharepoint/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/enterprise/sharepoint/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/sharepoint/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/enterprise/sharepoint/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/enterprise/sharepoint/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/sharepoint/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/sharepoint/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/zh-cn/">General Bots Standard</a>
+      <a href="/intl/zh-cn/resources/" data-i18n="gb.nav.resources">资源</a>
+      <a href="/intl/zh-cn/apps/" data-i18n="nav.apps">应用程序</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/zh-cn/integrations/enterprise/" data-i18n="enterprise.series">企业集成</a>
+          <h1 id="guide-title" data-i18n="enterprise.sharepoint.title">将 CSV 导入 SharePoint 列表</h1>
+          <p data-i18n="enterprise.sharepoint.intro">将库存数据映射到 SharePoint 列，找出无法通过验证的数量。每次传输只按所选方向执行一次。</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botdrive/src/external/sharepoint/columns.rs"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/enterprise-sharepoint.webp" srcset="/img/standard/thumbs/enterprise-sharepoint.webp 448w, /img/standard/enterprise-sharepoint.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="在零件展厅里，库存主管指着显示器上的条目向同事讲解。" data-i18n-attr="alt:enterprise.sharepoint.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#list"></use>
+            </svg>
+            <span data-i18n="enterprise.sharepoint.step1">选择一个测试列表，确认连接具有写入权限。</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#mapping"></use>
+            </svg>
+            <span data-i18n="enterprise.sharepoint.step2">将 CSV 中的每个表头映射到列表中对应列的内部名称。</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#validate"></use>
+            </svg>
+            <span data-i18n="enterprise.sharepoint.step3">导入数据行前，检查必填字段和数据类型。</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridSP">
+          <h2 id="question" data-i18n="enterprise.sharepoint.question">哪个数量需要修改？</h2>
+          <table>
+            <caption data-i18n="enterprise.sharepoint.caption">要导入数字列的库存示例</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="enterprise.sharepoint.item">零件编号</th>
+              <th scope="col" data-i18n="enterprise.sharepoint.value">数量</th>
+            </tr></thead>
+            <tbody><tr><th scope="row">AX-17</th><td>12</td></tr><tr><th scope="row">BX-04</th><td><span data-i18n="enterprise.sharepoint.quantity">12 件</span></td></tr></tbody>
+          </table>
+          <details>
+            <summary><span data-i18n="enterprise.explain">查看解析</span></summary>
+            <p data-i18n="enterprise.sharepoint.answer">将 BX-04 的数量填为 12，把单位放在单独的文本列中。数字字段不接受汉字。导入后，将这两条记录与 CSV 逐一核对。</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="enterprise.series">企业集成</h2>
+        <a class="st-link" href="/intl/zh-cn/integrations/enterprise/minio/"><span data-i18n="enterprise.minio.title">从 MinIO 复制文件到 Drive</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">导入 Microsoft Project 计划</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/"><span data-i18n="apps.integrations.title">Integrations</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/resources/"><span data-i18n="guide.all">全部资源</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">相关阅读</h2>
+        <a class="st-link" href="/intl/zh-cn/blog/deswindonization/"><span data-i18n="standard.article_deswindonization_title">将开发工作流程迁移到开源</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">评估开源企业堆栈</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/blog/marginalized-e-mail-services/"><span data-i18n="standard.article_marginalized_e_mail_services_title">连接独立邮件服务</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

@@ -6,7 +6,8 @@ const origin = process.env.STANDARD_PREVIEW_URL || 'http://localhost:3000';
 const routes = ['/', '/apps/', '/billing/', '/intl/de/billing/', '/blog/', '/blog/what-is-llm/',
   '/use-cases/sales-pipeline/', '/technical/', '/contact/', '/resources/', '/hosting/', '/downloads/',
   '/resources/already-using/data-science/', '/features/ai-search/', '/integrations/channels/',
-  '/intl/pt/integrations/channels/email/', '/intl/ru/general-bots/llm/', '/lite/', '/404.html'];
+  '/intl/pt/integrations/channels/email/', '/integrations/enterprise/', '/intl/de/integrations/enterprise/project/',
+  '/intl/ru/general-bots/llm/', '/lite/', '/404.html'];
 
 async function check() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE });
@@ -102,6 +103,12 @@ async function check() {
       await page.locator('.st-kicker[href$="/integrations/channels/"]').click();
       await page.waitForURL('**/intl/pt/integrations/channels/');
       assert.equal(await page.locator('a.topic[href^="/intl/pt/integrations/channels/"]').count(), 9);
+      await page.goto(new URL('/integrations/enterprise/sharepoint/?lang=de&origin=help#gridSP', origin).href);
+      await page.waitForURL('**/intl/de/integrations/enterprise/sharepoint/?origin=help#gridSP');
+      assert.equal(await page.locator('#gridSP tbody tr').last().locator('td').textContent(), '12 Stück');
+      await page.locator('#gridSP summary').focus();
+      await page.keyboard.press('Enter');
+      assert.match(await page.locator('#gridSP details[open] p').innerText(), /BX-04/);
       // Runtime translations must not expose English links while the translated cards are visible.
       await page.addInitScript(() => {
         localStorage.setItem('gb_translations_es_v5', JSON.stringify({ 'gb.nav.menu': 'Menú' }));
@@ -110,10 +117,10 @@ async function check() {
           window.firstRelatedTitle = document.title;
         }, { once: true });
       });
-      await page.goto(new URL('/integrations/enterprise/sharepoint/?lang=es', origin).href, { waitUntil: 'domcontentloaded' });
+      await page.goto(new URL('/integrations/finance/?lang=es', origin).href, { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => window.gbT && document.documentElement.lang === 'es');
       assert.match(await page.evaluate(() => window.firstRelatedLink), /^\/intl\/es\/blog\//);
-      assert.equal(await page.title(), 'Búsqueda de documentos en SharePoint | General Bots');
+      assert.equal(await page.title(), 'Servicios financieros | General Bots');
       assert.equal(await page.evaluate(() => window.firstRelatedTitle), await page.title());
       assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'), await page.title());
       assert.equal(await page.locator('meta[property="og:locale"]').getAttribute('content'), 'es_ES');

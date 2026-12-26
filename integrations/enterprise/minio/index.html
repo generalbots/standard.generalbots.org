@@ -1,180 +1,126 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="system">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-i18n="integrations.enterprise.minio.meta_title">Object storage with MinIO | General Bots</title>
-<meta name="description" content="Explore how to store documents in MinIO using an S3-compatible interface." data-i18n="integrations.enterprise.minio.meta_description">
-    <meta property="og:locale" content="en_US" data-i18n="common.og_locale">
-<meta property="og:title" content="Object storage with MinIO | General Bots" data-i18n="integrations.enterprise.minio.meta_title">
-    <meta property="og:description" content="Explore how to store documents in MinIO using an S3-compatible interface." data-i18n="integrations.enterprise.minio.meta_description">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://generalbots.org/integrations/enterprise/minio/">
-    <meta property="og:image" content="https://generalbots.org/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="General Bots — Multi-Agent AI Platform &amp; Agentic Orchestration | Open Source">
-    <meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://generalbots.org/integrations/enterprise/minio/">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/svg+xml" href="/logo.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/site.min.css?v=11">
-<link rel="stylesheet" href="/css/design-system.css?v=12">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
-
-    <link rel="alternate" hreflang="x-default" href="https://generalbots.org/integrations/enterprise/minio/" />
-    <link rel="alternate" hreflang="pt" href="https://generalbots.org/pt/integrations/enterprise/minio/" />
-    <link rel="alternate" hreflang="es" href="https://generalbots.org/es/integrations/enterprise/minio/" />
-    <link rel="alternate" hreflang="fr" href="https://generalbots.org/fr/integrations/enterprise/minio/" />
-    <link rel="alternate" hreflang="de" href="https://generalbots.org/de/integrations/enterprise/minio/" />
-    <link rel="alternate" hreflang="ja" href="https://generalbots.org/ja/integrations/enterprise/minio/" />
-    <link rel="alternate" hreflang="zh-cn" href="https://generalbots.org/zh-cn/integrations/enterprise/minio/" />
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Object storage with MinIO",
-  "description": "Explore how to store documents in MinIO using an S3-compatible interface.",
-  "url": "https://generalbots.org/integrations/enterprise/minio/",
-  "isPartOf": {"@type": "WebSite", "name": "General Bots", "url": "https://generalbots.org"}
-}
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="enterprise.minio.meta">Copy files from MinIO to Drive | General Bots Standard</title>
+  <meta name="description" content="Check a sample file before a migration. Drive uses OtterIO by default. Its storage settings have no dedicated MinIO option." data-i18n="enterprise.minio.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/integrations/enterprise/minio/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Copy files from MinIO to Drive | General Bots Standard" data-i18n="enterprise.minio.meta">
+  <meta property="og:description" content="Check a sample file before a migration. Drive uses OtterIO by default. Its storage settings have no dedicated MinIO option." data-i18n="enterprise.minio.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/integrations/enterprise/minio/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/enterprise-minio.webp">
+  <meta property="og:image:alt" content="An engineer in blue checks a tablet between two rows of servers." data-i18n="enterprise.minio.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/integrations/enterprise/minio/", "headline": "Copy files from MinIO to Drive", "name": "Copy files from MinIO to Drive | General Bots Standard", "inLanguage": "en", "description": "Check a sample file before a migration. Drive uses OtterIO by default. Its storage settings have no dedicated MinIO option.", "image": "https://standard.generalbots.org/img/standard/enterprise-minio.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/minio/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/minio/">
 </head>
-<body>
-<a href="#main-content" class="sr-only skip-link" data-i18n="common.skip_to_content">Skip to content</a>
-
-<div hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<main id="main-content" role="main" style="padding-top:4rem">
-<section class="page-section-lg vitral-bg">
-<div class="container">
-<div class="grid-2 items-center">
-<div class="reveal">
-<div class="badge mb-4" data-i18n="integrations.enterprise.minio.storage_infrastructure">Storage Infrastructure</div>
-<h1 class="text-5xl font-bold tracking-tighter mb-6" style="line-height:1.1" data-i18n="integrations.enterprise.minio.hero">Object storage with MinIO</h1>
-<p class="text-xl text-muted leading-relaxed mb-8" data-i18n="integrations.enterprise.minio.hero_sub">Explore how to store documents in MinIO using an S3-compatible interface.</p>
-<div class="flex flex-wrap items-center gap-4">
-<a href="/contact/" class="btn btn-primary btn-lg" data-i18n="integrations.enterprise.minio.sync_buckets">Sync Buckets</a>
-<a href="/contact/" class="btn btn-outline btn-lg" data-i18n="integrations.enterprise.minio.s3_config">S3 Config</a>
-</div>
-</div>
-<div class="reveal">
-<div style="aspect-ratio:1/1;background:var(--bg-tertiary);border:1px solid var(--border-subtle);border-radius:2rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,0.06)">
-  <svg width="80%" height="80%" viewBox="0 0 400 400" fill="none">
-    <defs><pattern id="gridMinio" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,0,0,0.03)" stroke-width="1"/></pattern></defs>
-    <rect width="400" height="400" fill="url(#gridMinio)"/>
-    <rect x="100" y="100" width="200" height="200" rx="20" stroke="#111" stroke-width="2" fill="none" />
-    <path d="M120 180 H280" stroke="#059669" stroke-width="2" />
-    <circle cx="200" cy="230" r="30" stroke="#059669" stroke-width="2" fill="none" opacity="0.4" />
-  </svg>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="page-section-lg">
-<div class="container">
-<div class="text-center mb-16 reveal">
-<h2 class="text-3xl font-bold tracking-tighter mb-4" data-i18n="integrations.enterprise.minio.the_synapse_of_object_storage">Storing and finding objects</h2>
-<p class="text-lg text-muted max-w-2xl mx-auto" data-i18n="integrations.enterprise.minio.minio_is_the_data_bedrock_for_sovereign_enterprises_gener">MinIO is the "Data Bedrock" for sovereign enterprises. General Bots upgrades this infrastructure with didactic AI Search and deep-object retrieval.</p>
-</div>
-<div class="grid-3">
-<div class="glass-card p-8 reveal">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:1rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewBox="0 0 400 225" fill="none">
-    <path d="M160 112 H240" stroke="#059669" stroke-width="2" />
-    <circle cx="200" cy="112" r="25" stroke="#111" stroke-width="1" opacity="0.2" />
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.enterprise.minio.direct_object_search">Direct Object Search</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.enterprise.minio.query_your_sovereign_minio_buckets_as_a_vector_index_our_bo">Query your sovereign MinIO buckets as a vector index. Our bot retrieves document-backed answers from unstructured files with absolute fidelity.</p>
-</div>
-<div class="glass-card p-8 reveal" style="transition-delay:0.1s">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:1rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewBox="0 0 400 225" fill="none">
-    <rect x="150" y="80" width="100" height="65" rx="8" stroke="#111" stroke-width="2" fill="none" />
-    <path d="M170 112 H230" stroke="#059669" stroke-width="2" />
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.enterprise.minio.s3_orchestration">S3 Orchestration</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.enterprise.minio.manage_objects_via_natural_language_upload_tag_and_organi">Manage objects via natural language. Upload, tag, and organize files across buckets using our BASIC-based API orchestration layer.</p>
-</div>
-<div class="glass-card p-8 reveal" style="transition-delay:0.2s">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:1rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewBox="0 0 400 225" fill="none">
-    <circle cx="200" cy="112" r="35" stroke="#059669" stroke-width="2" fill="none" />
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.enterprise.minio.in_perimeter_ai">In-Perimeter AI</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.enterprise.minio.keep_your_data_behind_your_firewall_our_sovereign_architect">Keep your data behind your firewall. Our sovereign architecture ensures that all processing and retrieval remain within your certified MinIO perimeter.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="page-section-lg reveal">
-<div class="container">
-<h2 class="text-3xl font-bold tracking-tighter text-center mb-12" data-i18n="integrations.enterprise.minio.minio_s3_compatible_object_storage">MinIO — S3-Compatible Object Storage</h2>
-<div class="grid-3" style="gap:2rem">
-
-<div class="glass-card p-6 card-hover reveal">
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.enterprise.minio.high_performance_object_storage">High-Performance Object Storage</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.enterprise.minio.minio_delivers_s3_compatible_object_storage_with_industry_le">MinIO delivers S3-compatible object storage with industry-leading performance. Store and retrieve any amount of data — documents, images, videos, backups — with sub-millisecond latency.</p>
-</div>
-<div class="glass-card p-6 card-hover reveal">
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.enterprise.minio.s3_api_compatibility">S3 API Compatibility</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.enterprise.minio.fully_compatible_with_the_amazon_s3_api_use_any_s3_sdk_or_t">Fully compatible with the Amazon S3 API. Use any S3 SDK or tool — AWS CLI, boto3, MinIO Client — without modifications. Seamless migration path to and from AWS S3.</p>
-</div>
-<div class="glass-card p-6 card-hover reveal">
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.enterprise.minio.encryption_erasure_coding">Encryption & Erasure Coding</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.enterprise.minio.built_in_encryption_at_rest_with_aes_256_erasure_coding_pro">Built-in encryption at rest with AES-256. Erasure coding provides data durability across multiple drives and servers with minimal storage overhead.</p>
-</div>
-</div>
-</div>
-</section>
-<section class="page-section-lg vitral-bg reveal">
-<div class="container text-center">
-<h2 class="text-3xl font-bold tracking-tighter mb-4" data-i18n="integrations.enterprise.minio.get_started">Get Started</h2>
-<p class="text-lg text-muted max-w-2xl mx-auto mb-8" data-i18n="integrations.enterprise.minio.integrate_minio_with_general_bots">Integrate Minio with General Bots.</p>
-<div class="flex items-center justify-center gap-4 flex-wrap">
-<a href="/contact/" class="btn btn-primary btn-lg" data-i18n="integrations.enterprise.minio.contact_us">Contact Us</a>
-<a href="/hosting/" class="btn btn-outline btn-lg" data-i18n="integrations.enterprise.minio.view_pricing">View Pricing</a>
-</div>
-</div>
-</section><section class="related-posts">
-<div class="container">
-  <h2 class="section-title" data-i18n="common.related_reading">Related Reading</h2>
-  <p class="section-desc" data-i18n="common.from_the_blog">From the General Bots blog</p>
-  <div class="related-posts-grid">
-<a href="/blog/escape-from-bigtech/" data-edition-link="/blog/escape-from-bigtech/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.escape_from_bigtech">2025</time>
-  <h3 data-i18n="standard.article_escape_from_bigtech_title">Assessing an open-source enterprise stack</h3>
-  <p data-i18n="standard.article_escape_from_bigtech_subtitle">A business case for moving a workload should include operating effort, portability and the cost of leaving either provider.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/saas-hidden-costs/" data-edition-link="/blog/saas-hidden-costs/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.saas_hidden_costs">Apr 1, 2025</time>
-  <h3 data-i18n="standard.article_saas_hidden_costs_title">Calculating total cost for an AI workspace</h3>
-  <p data-i18n="standard.article_saas_hidden_costs_subtitle">A per-seat price is one line of a budget. Usage, integration and the people operating the service determine the total.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/the-economic-impact-of-us-tariffs-on-ai/" data-edition-link="/blog/the-economic-impact-of-us-tariffs-on-ai/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.the_economic_impact_of_us_tariffs_on_ai">2025</time>
-  <h3 data-i18n="standard.article_the_economic_impact_of_us_tariffs_on_ai_title">Modeling tariff exposure in an AI infrastructure budget</h3>
-  <p data-i18n="standard.article_the_economic_impact_of_us_tariffs_on_ai_subtitle">A change in hardware import costs can affect a deployment budget. Its impact depends on the item, destination, timing and supplier terms.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/">General Bots Standard</a>
+      <a href="/resources/" data-i18n="gb.nav.resources">Resources</a>
+      <a href="/apps/" data-i18n="nav.apps">Apps</a>
+    </nav>
   </div>
-</div>
-</section>
-
-<!-- related-posts -->
-</main>
-<div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<script defer src="/lite/vendor/htmx.min.js"></script>
-<script defer src="/js/site.min.js?v=12"></script>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/integrations/enterprise/" data-i18n="enterprise.series">Enterprise integrations</a>
+          <h1 id="guide-title" data-i18n="enterprise.minio.title">Copy files from MinIO to Drive</h1>
+          <p data-i18n="enterprise.minio.intro">Check a sample file before a migration. Drive uses OtterIO by default. Its storage settings have no dedicated MinIO option.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Explore the example</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botdrive/src/storage_backends.rs"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/enterprise-minio.webp"
+             srcset="/img/standard/thumbs/enterprise-minio.webp 448w, /img/standard/enterprise-minio.webp 944w"
+             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+             width="944" height="531" fetchpriority="high" decoding="async"
+             alt="An engineer in blue checks a tablet between two rows of servers." data-i18n-attr="alt:enterprise.minio.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">How it works</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewBox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#bucket"></use>
+            </svg>
+            <span data-i18n="enterprise.minio.step1">Choose a small test file in MinIO and record its size and checksum.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#transfer"></use>
+            </svg>
+            <span data-i18n="enterprise.minio.step2">Download the file and upload a copy to a private folder in Drive.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#compare"></use>
+            </svg>
+            <span data-i18n="enterprise.minio.step3">Download the copy with an authorized account and compare the bytes.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridMinio">
+          <h2 id="question" data-i18n="enterprise.minio.question">Can you retire the original?</h2>
+          <table>
+            <caption data-i18n="enterprise.minio.caption">Size of test.csv before and after copying</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="enterprise.minio.item">Location</th>
+              <th scope="col" data-i18n="enterprise.minio.value">Bytes</th>
+            </tr></thead>
+            <tbody><tr><th scope="row">MinIO</th><td>8192</td></tr><tr><th scope="row">Drive</th><td>8120</td></tr></tbody>
+          </table>
+          <details>
+            <summary><span data-i18n="enterprise.explain">Show the explanation</span></summary>
+            <p data-i18n="enterprise.minio.answer">Keep the original. The copy is 72 bytes shorter. Repeat the transfer and compare checksums even when the sizes match. Verify who can open the copy.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="enterprise.series">Enterprise integrations</h2>
+        <a class="st-link" href="/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">Import CSV into a SharePoint list</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">Import a Microsoft Project schedule</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/drive/"><span data-i18n="apps.drive.title">Drive</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/resources/"><span data-i18n="guide.all">All resources</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Related Reading</h2>
+        <a class="st-link" href="/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">Assessing an open-source enterprise stack</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/blog/saas-hidden-costs/"><span data-i18n="standard.article_saas_hidden_costs_title">Calculating total cost for an AI workspace</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/blog/the-economic-impact-of-us-tariffs-on-ai/"><span data-i18n="standard.article_the_economic_impact_of_us_tariffs_on_ai_title">Modeling tariff exposure in an AI infrastructure budget</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
 </body>
 </html>

@@ -1,181 +1,126 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="system">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-i18n="integrations.enterprise.project.meta_title">Project schedules in Microsoft Project | General Bots</title>
-<meta name="description" content="Review tasks, dependencies and milestones when importing a Microsoft Project schedule." data-i18n="integrations.enterprise.project.meta_description">
-    <meta property="og:locale" content="en_US" data-i18n="common.og_locale">
-<meta property="og:title" content="Project schedules in Microsoft Project | General Bots" data-i18n="integrations.enterprise.project.meta_title">
-    <meta property="og:description" content="Review tasks, dependencies and milestones when importing a Microsoft Project schedule." data-i18n="integrations.enterprise.project.meta_description">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://generalbots.org/integrations/enterprise/project/">
-    <meta property="og:image" content="https://generalbots.org/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="General Bots — Multi-Agent AI Platform &amp; Agentic Orchestration | Open Source">
-    <meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://generalbots.org/integrations/enterprise/project/">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/svg+xml" href="/logo.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/site.min.css?v=11">
-<link rel="stylesheet" href="/css/design-system.css?v=12">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
-
-    <link rel="alternate" hreflang="x-default" href="https://generalbots.org/integrations/enterprise/project/" />
-    <link rel="alternate" hreflang="pt" href="https://generalbots.org/pt/integrations/enterprise/project/" />
-    <link rel="alternate" hreflang="es" href="https://generalbots.org/es/integrations/enterprise/project/" />
-    <link rel="alternate" hreflang="fr" href="https://generalbots.org/fr/integrations/enterprise/project/" />
-    <link rel="alternate" hreflang="de" href="https://generalbots.org/de/integrations/enterprise/project/" />
-    <link rel="alternate" hreflang="ja" href="https://generalbots.org/ja/integrations/enterprise/project/" />
-    <link rel="alternate" hreflang="zh-cn" href="https://generalbots.org/zh-cn/integrations/enterprise/project/" />
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Project schedules in Microsoft Project",
-  "description": "Review tasks, dependencies and milestones when importing a Microsoft Project schedule.",
-  "url": "https://generalbots.org/integrations/enterprise/project/",
-  "isPartOf": {"@type": "WebSite", "name": "General Bots", "url": "https://generalbots.org"}
-}
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="enterprise.project.meta">Import a Microsoft Project schedule | General Bots Standard</title>
+  <meta name="description" content="Test an XML schedule in the preview version of Project. Learn why a four-hour task can appear as a full day after import." data-i18n="enterprise.project.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/integrations/enterprise/project/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Import a Microsoft Project schedule | General Bots Standard" data-i18n="enterprise.project.meta">
+  <meta property="og:description" content="Test an XML schedule in the preview version of Project. Learn why a four-hour task can appear as a full day after import." data-i18n="enterprise.project.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/integrations/enterprise/project/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/enterprise-project.webp">
+  <meta property="og:image:alt" content="A planner points to a task on a digital Gantt chart while a colleague follows the schedule." data-i18n="enterprise.project.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/integrations/enterprise/project/", "headline": "Import a Microsoft Project schedule", "name": "Import a Microsoft Project schedule | General Bots Standard", "inLanguage": "en", "description": "Test an XML schedule in the preview version of Project. Learn why a four-hour task can appear as a full day after import.", "image": "https://standard.generalbots.org/img/standard/enterprise-project.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/project/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/project/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/project/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/enterprise/project/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/enterprise/project/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/enterprise/project/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/project/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/enterprise/project/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/enterprise/project/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/project/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/project/">
 </head>
-<body>
-<a href="#main-content" class="sr-only skip-link" data-i18n="common.skip_to_content">Skip to content</a>
-
-<div hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<main id="main-content" role="main" style="padding-top:4rem">
-<section class="page-section-lg vitral-bg">
-<div class="container">
-<div class="grid-2 items-center">
-<div class="reveal">
-<div class="badge mb-4" data-i18n="integrations.enterprise.project.portfolio_infrastructure">Portfolio Infrastructure</div>
-<h1 class="text-5xl font-bold tracking-tighter mb-6" style="line-height:1.1" data-i18n="integrations.enterprise.project.hero">Project schedules in Microsoft Project</h1>
-<p class="text-xl text-muted leading-relaxed mb-8" data-i18n="integrations.enterprise.project.hero_sub">Review tasks, dependencies and milestones when importing a Microsoft Project schedule.</p>
-<div class="flex flex-wrap items-center gap-4">
-<a href="/contact/" class="btn btn-primary btn-lg" data-i18n="integrations.enterprise.project.sync_portfolio">Sync Portfolio</a>
-<a href="/contact/" class="btn btn-outline btn-lg" data-i18n="integrations.enterprise.project.project_config">Project Config</a>
-</div>
-</div>
-<div class="reveal">
-<div style="aspect-ratio:1/1;background:var(--bg-tertiary);border:1px solid var(--border-subtle);border-radius:2rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,0.06)">
-  <svg width="80%" height="80%" viewBox="0 0 400 400" fill="none">
-    <defs><pattern id="gridProject" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,0,0,0.03)" stroke-width="1"/></pattern></defs>
-    <rect width="400" height="400" fill="url(#gridProject)"/>
-    <rect x="80" y="80" width="240" height="40" rx="4" stroke="#111" stroke-width="2" fill="none" />
-    <rect x="80" y="140" width="180" height="40" rx="4" stroke="#059669" stroke-width="2" fill="none" />
-    <rect x="120" y="200" width="200" height="40" rx="4" stroke="#111" stroke-width="2" fill="none" opacity="0.3" />
-    <path d="M80 80 V240" stroke="#111" stroke-width="1" opacity="0.1" />
-  </svg>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="page-section-lg">
-<div class="container">
-<div class="text-center mb-16 reveal">
-<h2 class="text-3xl font-bold tracking-tighter mb-4" data-i18n="integrations.enterprise.project.the_synapse_of_enterprise_delivery">Tasks and milestones</h2>
-<p class="text-lg text-muted max-w-2xl mx-auto" data-i18n="integrations.enterprise.project.microsoft_project_is_the_strategic_compass_for_delivery_fo">MS Project is the "Strategic Compass" for delivery-focused organizations. General Bots upgrades this infrastructure with didactic AI Search and timeline retrieval.</p>
-</div>
-<div class="grid-3">
-<div class="glass-card p-8 reveal">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:1rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewBox="0 0 400 225" fill="none">
-    <path d="M160 112 H240" stroke="#059669" stroke-width="2" />
-    <path d="M180 90 V134" stroke="#111" stroke-width="1" opacity="0.2" />
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.enterprise.project.portfolio_ai_search">Portfolio AI Search</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.enterprise.project.query_your_project_portfolio_as_a_live_knowledge_index_our">Query your project portfolio as a live knowledge index. Our bot retrieves document-backed status updates and timeline projections with absolute fidelity.</p>
-</div>
-<div class="glass-card p-8 reveal" style="transition-delay:0.1s">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:1rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewBox="0 0 400 225" fill="none">
-    <circle cx="200" cy="112" r="30" stroke="#111" stroke-width="2" fill="none" />
-    <path d="M170 112 H230" stroke="#059669" stroke-width="2" />
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.enterprise.project.timeline_orchestration">Timeline Orchestration</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.enterprise.project.update_task_statuses_via_natural_language_adjust_milestones">Update task statuses via natural language. Adjust milestones and resource allocations across your enterprise project server using our BASIC-based API layer.</p>
-</div>
-<div class="glass-card p-8 reveal" style="transition-delay:0.2s">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:1rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewBox="0 0 400 225" fill="none">
-    <path d="M150 112 L200 62 L250 112 L200 162 Z" stroke="#059669" stroke-width="2" fill="none" />
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.enterprise.project.certified_delivery">Certified Delivery</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.enterprise.project.ensure_high_density_compliance_in_project_reporting_our_sov">Ensure high-density compliance in project reporting. Our sovereign architecture keeps your strategic roadmap within your certified digital perimeter.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="page-section-lg reveal">
-<div class="container">
-<h2 class="text-3xl font-bold tracking-tighter text-center mb-12" data-i18n="integrations.enterprise.project.microsoft_project_project_management">MS Project — Project Management</h2>
-<div class="grid-3" style="gap:2rem">
-
-<div class="glass-card p-6 card-hover reveal">
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.enterprise.project.ms_project_xml_import">MS Project XML Import</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.enterprise.project.import_and_parse_microsoft_project_files_mpp_via_xml_rea">Import and parse MS Project files (.mpp via XML). Read task hierarchies, resource assignments, dependencies, and timelines from existing project plans.</p>
-</div>
-<div class="glass-card p-6 card-hover reveal">
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.enterprise.project.gantt_chart_generation">Gantt Chart Generation</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.enterprise.project.generate_gantt_charts_and_project_timelines_from_structured">Generate Gantt charts and project timelines from structured data. Visualize project schedules, critical paths, and resource allocation.</p>
-</div>
-<div class="glass-card p-6 card-hover reveal">
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.enterprise.project.automated_reporting">Automated Reporting</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.enterprise.project.generate_project_status_reports_automatically_track_milesto">Generate project status reports automatically. Track milestones, completion percentages, and resource utilization across multiple projects.</p>
-</div>
-</div>
-</div>
-</section>
-<section class="page-section-lg vitral-bg reveal">
-<div class="container text-center">
-<h2 class="text-3xl font-bold tracking-tighter mb-4" data-i18n="integrations.enterprise.project.get_started">Get Started</h2>
-<p class="text-lg text-muted max-w-2xl mx-auto mb-8" data-i18n="integrations.enterprise.project.integrate_project_with_general_bots">Integrate Project with General Bots.</p>
-<div class="flex items-center justify-center gap-4 flex-wrap">
-<a href="/contact/" class="btn btn-primary btn-lg" data-i18n="integrations.enterprise.project.contact_us">Contact Us</a>
-<a href="/hosting/" class="btn btn-outline btn-lg" data-i18n="integrations.enterprise.project.view_pricing">View Pricing</a>
-</div>
-</div>
-</section><section class="related-posts">
-<div class="container">
-  <h2 class="section-title" data-i18n="common.related_reading">Related Reading</h2>
-  <p class="section-desc" data-i18n="common.from_the_blog">From the General Bots blog</p>
-  <div class="related-posts-grid">
-<a href="/blog/beyond-chatbots/" data-edition-link="/blog/beyond-chatbots/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.beyond_chatbots">Apr 15, 2025</time>
-  <h3 data-i18n="standard.article_beyond_chatbots_title">Connecting a conversation to a business system</h3>
-  <p data-i18n="standard.article_beyond_chatbots_subtitle">An enterprise assistant becomes operational when it can hand a request to an authorized tool and report the outcome accurately.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/digital-twins/" data-edition-link="/blog/digital-twins/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.digital_twins">May 13, 2025</time>
-  <h3 data-i18n="standard.article_digital_twins_title">Testing a process model against real operations</h3>
-  <p data-i18n="standard.article_digital_twins_subtitle">A digital twin links a model to observations from the system it represents. The update interval and the decision it supports determine how accurate it needs to be.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/cost-effective-bot-orchestration/" data-edition-link="/blog/cost-effective-bot-orchestration/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.cost_effective_bot_orchestration">Apr 20, 2025</time>
-  <h3 data-i18n="standard.article_cost_effective_bot_orchestration_title">Estimating the cost of AI orchestration</h3>
-  <p data-i18n="standard.article_cost_effective_bot_orchestration_subtitle">Model choice is one part of the bill. Request volume, routing decisions, retries and document retrieval also affect cost per completed task.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/">General Bots Standard</a>
+      <a href="/resources/" data-i18n="gb.nav.resources">Resources</a>
+      <a href="/apps/" data-i18n="nav.apps">Apps</a>
+    </nav>
   </div>
-</div>
-</section>
-
-<!-- related-posts -->
-</main>
-<div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<script defer src="/lite/vendor/htmx.min.js"></script>
-<script defer src="/js/site.min.js?v=12"></script>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/integrations/enterprise/" data-i18n="enterprise.series">Enterprise integrations</a>
+          <h1 id="guide-title" data-i18n="enterprise.project.title">Import a Microsoft Project schedule</h1>
+          <p data-i18n="enterprise.project.intro">Test an XML schedule in the preview version of Project. Learn why a four-hour task can appear as a full day after import.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Explore the example</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botproject/src/import/import_xml_fidelity.rs"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/enterprise-project.webp"
+             srcset="/img/standard/thumbs/enterprise-project.webp 448w, /img/standard/enterprise-project.webp 944w"
+             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+             width="944" height="531" fetchpriority="high" decoding="async"
+             alt="A planner points to a task on a digital Gantt chart while a colleague follows the schedule." data-i18n-attr="alt:enterprise.project.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">How it works</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewBox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#xml"></use>
+            </svg>
+            <span data-i18n="enterprise.project.step1">Save a copy of the plan as XML in Microsoft Project.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#calendar"></use>
+            </svg>
+            <span data-i18n="enterprise.project.step2">Import it into Project and review warnings about durations and calendars.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#schedule"></use>
+            </svg>
+            <span data-i18n="enterprise.project.step3">Compare task dependencies and working hours with the original plan.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridProject">
+          <h2 id="question" data-i18n="enterprise.project.question">Did the work take two days?</h2>
+          <table>
+            <caption data-i18n="enterprise.project.caption">Two tasks on the same eight-hour workday</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="enterprise.project.item">Task</th>
+              <th scope="col" data-i18n="enterprise.project.value">Hours in XML</th>
+            </tr></thead>
+            <tbody><tr><th scope="row"><span data-i18n="enterprise.project.assembly">Assembly</span></th><td>4</td></tr><tr><th scope="row"><span data-i18n="enterprise.project.inspection">Inspection</span></th><td>2</td></tr></tbody>
+          </table>
+          <details>
+            <summary><span data-i18n="enterprise.explain">Show the explanation</span></summary>
+            <p data-i18n="enterprise.project.answer">The tasks add up to six hours. The day view rounds each duration up to one day. Project keeps the exact minutes for export. Check the sequence before changing any dates.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="enterprise.series">Enterprise integrations</h2>
+        <a class="st-link" href="/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">Import CSV into a SharePoint list</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/enterprise/minio/"><span data-i18n="enterprise.minio.title">Copy files from MinIO to Drive</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="https://features.generalbots.org/apps/project.html"><span data-i18n="apps.project.title">Project</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/resources/"><span data-i18n="guide.all">All resources</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Related Reading</h2>
+        <a class="st-link" href="/blog/beyond-chatbots/"><span data-i18n="standard.article_beyond_chatbots_title">Connecting a conversation to a business system</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/blog/digital-twins/"><span data-i18n="standard.article_digital_twins_title">Testing a process model against real operations</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/blog/cost-effective-bot-orchestration/"><span data-i18n="standard.article_cost_effective_bot_orchestration_title">Estimating the cost of AI orchestration</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
 </body>
 </html>

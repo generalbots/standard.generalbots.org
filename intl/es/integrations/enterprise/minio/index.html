@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="system" data-page-language="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="enterprise.minio.meta">Copia archivos de MinIO a Drive | General Bots Standard</title>
+  <meta name="description" content="Prueba con un archivo antes de la migración. Drive usa OtterIO de forma predeterminada y no tiene una opción de almacenamiento específica para MinIO." data-i18n="enterprise.minio.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/es/integrations/enterprise/minio/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Copia archivos de MinIO a Drive | General Bots Standard" data-i18n="enterprise.minio.meta">
+  <meta property="og:description" content="Prueba con un archivo antes de la migración. Drive usa OtterIO de forma predeterminada y no tiene una opción de almacenamiento específica para MinIO." data-i18n="enterprise.minio.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/es/integrations/enterprise/minio/">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/enterprise-minio.webp">
+  <meta property="og:image:alt" content="Un ingeniero vestido de azul consulta una tableta entre dos filas de servidores." data-i18n="enterprise.minio.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/es/integrations/enterprise/minio/", "headline": "Copia archivos de MinIO a Drive", "name": "Copia archivos de MinIO a Drive | General Bots Standard", "inLanguage": "es", "description": "Prueba con un archivo antes de la migración. Drive usa OtterIO de forma predeterminada y no tiene una opción de almacenamiento específica para MinIO.", "image": "https://standard.generalbots.org/img/standard/enterprise-minio.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/integrations/enterprise/minio/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/minio/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/minio/">
+</head>
+<body class="standard-page workshop feature-guide channel-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Saltar al contenido</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menú" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/es/">General Bots Standard</a>
+      <a href="/intl/es/resources/" data-i18n="gb.nav.resources">Recursos</a>
+      <a href="/intl/es/apps/" data-i18n="nav.apps">Aplicaciones</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/es/integrations/enterprise/" data-i18n="enterprise.series">Integraciones empresariales</a>
+          <h1 id="guide-title" data-i18n="enterprise.minio.title">Copia archivos de MinIO a Drive</h1>
+          <p data-i18n="enterprise.minio.intro">Prueba con un archivo antes de la migración. Drive usa OtterIO de forma predeterminada y no tiene una opción de almacenamiento específica para MinIO.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver ejemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botdrive/src/storage_backends.rs"><span data-i18n="features.reference">Referencia técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/enterprise-minio.webp" srcset="/img/standard/thumbs/enterprise-minio.webp 448w, /img/standard/enterprise-minio.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Un ingeniero vestido de azul consulta una tableta entre dos filas de servidores." data-i18n-attr="alt:enterprise.minio.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">Cómo funciona</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#bucket"></use>
+            </svg>
+            <span data-i18n="enterprise.minio.step1">Elige un archivo pequeño en MinIO y registra su tamaño y su suma de comprobación.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#transfer"></use>
+            </svg>
+            <span data-i18n="enterprise.minio.step2">Descarga el archivo y sube una copia a una carpeta privada de Drive.</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/enterprise-flow.svg#compare"></use>
+            </svg>
+            <span data-i18n="enterprise.minio.step3">Descarga la copia con una cuenta autorizada y compara los archivos byte a byte.</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridMinio">
+          <h2 id="question" data-i18n="enterprise.minio.question">¿Puedes eliminar el original?</h2>
+          <table>
+            <caption data-i18n="enterprise.minio.caption">Tamaño de test.csv antes y después de la copia</caption>
+            <thead><tr>
+              <th scope="col" data-i18n="enterprise.minio.item">Ubicación</th>
+              <th scope="col" data-i18n="enterprise.minio.value">Bytes</th>
+            </tr></thead>
+            <tbody><tr><th scope="row">MinIO</th><td>8192</td></tr><tr><th scope="row">Drive</th><td>8120</td></tr></tbody>
+          </table>
+          <details>
+            <summary><span data-i18n="enterprise.explain">Ver explicación</span></summary>
+            <p data-i18n="enterprise.minio.answer">Conserva el original. La copia tiene 72 bytes menos. Repite la transferencia y compara las sumas de comprobación aunque los tamaños coincidan. Revisa quién puede abrir la copia.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/es/hosting/"><span data-i18n="standard.partner_cta">Explora las opciones de alojamiento</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="enterprise.series">Integraciones empresariales</h2>
+        <a class="st-link" href="/intl/es/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">Importa un CSV a una lista de SharePoint</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">Importa un cronograma de Microsoft Project</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/drive/"><span data-i18n="apps.drive.title">Drive</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/resources/"><span data-i18n="guide.all">Todos los recursos</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Lectura relacionada</h2>
+        <a class="st-link" href="/intl/es/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">Evaluación de una pila empresarial de código abierto</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/blog/saas-hidden-costs/"><span data-i18n="standard.article_saas_hidden_costs_title">Calcular el costo total de un espacio de trabajo de IA</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/blog/the-economic-impact-of-us-tariffs-on-ai/"><span data-i18n="standard.article_the_economic_impact_of_us_tariffs_on_ai_title">Modelización de la exposición arancelaria en un presupuesto de infraestructura de IA</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>
