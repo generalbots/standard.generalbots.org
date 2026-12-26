@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="system" data-page-language="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="features.talk-to-data.meta">Как узнать число заказов с помощью вопроса | General Bots Standard</title>
+  <meta name="description" content="Бета-версия шаблона Talk to Data переводит вопросы в SQL. Укажите магазин и единицу подсчёта. Проверьте запрос, прежде чем делиться диаграммой." data-i18n="features.talk-to-data.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ru/features/talk-to-data/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Как узнать число заказов с помощью вопроса | General Bots Standard" data-i18n="features.talk-to-data.meta">
+  <meta property="og:description" content="Бета-версия шаблона Talk to Data переводит вопросы в SQL. Укажите магазин и единицу подсчёта. Проверьте запрос, прежде чем делиться диаграммой." data-i18n="features.talk-to-data.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ru/features/talk-to-data/">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-talk-to-data.webp">
+  <meta property="og:image:alt" content="Аналитик в распределительном центре сравнивает столбцы диаграммы заказов." data-i18n="features.talk-to-data.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/features/talk-to-data/", "headline": "Как узнать число заказов с помощью вопроса", "name": "Как узнать число заказов с помощью вопроса | General Bots Standard", "inLanguage": "ru", "description": "Бета-версия шаблона Talk to Data переводит вопросы в SQL. Укажите магазин и единицу подсчёта. Проверьте запрос, прежде чем делиться диаграммой.", "image": "https://standard.generalbots.org/img/standard/feature-talk-to-data.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/talk-to-data/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/talk-to-data/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/talk-to-data/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/features/talk-to-data/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/features/talk-to-data/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/features/talk-to-data/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/features/talk-to-data/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/features/talk-to-data/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/features/talk-to-data/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/talk-to-data/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/talk-to-data/">
+</head>
+<body class="standard-page workshop feature-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Меню" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/ru/">General Bots Standard</a>
+      <a href="/intl/ru/resources/" data-i18n="gb.nav.resources">Материалы</a>
+      <a href="/intl/ru/apps/" data-i18n="nav.apps">Приложения</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
+          <h1 id="guide-title" data-i18n="features.talk-to-data.title">Как узнать число заказов с помощью вопроса</h1>
+          <p data-i18n="features.talk-to-data.intro">Бета-версия шаблона Talk to Data переводит вопросы в SQL. Укажите магазин и единицу подсчёта. Проверьте запрос, прежде чем делиться диаграммой.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Посмотреть пример</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/04-basic-scripting/templates/talk-to-data.md"><span data-i18n="features.reference">Техническая справка</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/feature-talk-to-data.webp" srcset="/img/standard/thumbs/feature-talk-to-data.webp 448w, /img/standard/feature-talk-to-data.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Аналитик в распределительном центре сравнивает столбцы диаграммы заказов." data-i18n-attr="alt:features.talk-to-data.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">Принцип работы</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/feature-flow.svg#chat"></use>
+            </svg>
+            <span data-i18n="features.talk-to-data.step1">Спросите о числе заказов в магазине 7</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/feature-flow.svg#table"></use>
+            </svg>
+            <span data-i18n="features.talk-to-data.step2">Проверьте фильтр и идентификатор в SQL</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/feature-flow.svg#bars"></use>
+            </svg>
+            <span data-i18n="features.talk-to-data.step3">Сверьте итог с исходными строками</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridData">
+          <h2 id="question" data-i18n="features.talk-to-data.question">Три строки или три заказа?</h2>
+          <p data-i18n="features.talk-to-data.context">В строках магазина 7 указаны номера заказов 104, 104 и 108. Каждая строка соответствует одному товару в заказе. Сколько заказов покажет отчёт?</p>
+          <pre dir="ltr"><code>SELECT COUNT(DISTINCT order_id)
+FROM order_lines
+WHERE store_id = 7</code></pre>
+          <details>
+            <summary><span data-i18n="features.check">Проверить ответ</span></summary>
+            <p data-i18n="features.talk-to-data.answer">Два заказа. COUNT(DISTINCT order_id) учитывает номер 104 только один раз. COUNT(*) вернул бы все три строки. Перед запуском приведите имена таблиц и полей в соответствие со схемой вашей базы данных.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/ru/hosting/"><span data-i18n="standard.partner_cta">Изучите варианты хостинга</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="nav.features">Возможности</h2>
+        <a class="st-link" href="/intl/ru/features/ai-search/"><span data-i18n="features.ai-search.label">Поиск с ИИ</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/features/llm-tools/"><span data-i18n="features.llm-tools.label">Инструменты для языковых моделей</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/features/broadcast/"><span data-i18n="features.broadcast.label">Рассылка</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/resources/"><span data-i18n="guide.all">Все материалы</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Связанное чтение</h2>
+        <a class="st-link" href="/intl/ru/blog/digital-twins/"><span data-i18n="standard.article_digital_twins_title">Тестирование модели процесса на реальных операциях</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/blog/illusion-of-intelligence/"><span data-i18n="standard.article_illusion_of_intelligence_title">Проверка ответа, сгенерированного ИИ</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/blog/general-bots-ai-templates/"><span data-i18n="standard.article_general_bots_ai_templates_title">Адаптация шаблона General Bots</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

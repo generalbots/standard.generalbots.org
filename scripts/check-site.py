@@ -51,13 +51,23 @@ def check_demo(doc, route, errors):
         errors.append(f'{route} demo draft differs from the localized brief')
 
 
-def check_resource(doc, route, errors):
+def check_guide(doc, route, errors):
     if len(doc.xpath('//link[@data-static-locale]')) != 10:
         errors.append(f'{route} needs static language editions')
     for photo in doc.xpath('//main//img[@class="st-case-photo"]'):
         if (doc.xpath('//meta[@property="og:image"]/@content') != ['https://' + HOST + photo.get('src', '')]
                 or doc.xpath('//meta[@property="og:image:alt"]/@content') != [photo.get('alt')]):
             errors.append(f'{route} cover differs from its social image or alt text')
+    if route.endswith('/features/'):
+        # Every feature guide should be reachable exactly once from each edition.
+        expected = sorted(route + path.parent.name + '/' for path in (ROOT / 'features').glob('*/index.html'))
+        if sorted(doc.xpath('//main//a[@class="topic"]/@href')) != expected:
+            errors.append(f'{route} feature directory is incomplete or links to another edition')
+    elif '/features/' in route:
+        if (len(doc.xpath('//ol[@class="feature-flow"]/li[svg/use and span[@data-i18n and normalize-space()]]')) != 3
+                or not doc.xpath('//*[@id="example"]//details[summary/span[@data-i18n] and p[@data-i18n and normalize-space()]]')
+                or not doc.xpath('//*[@id="example"]//code[normalize-space()]')):
+            errors.append(f'{route} needs three illustrated steps and a localized example with an answer')
     if not doc.xpath('//*[@data-guide]'):
         return
     version = sha256((ROOT / 'js/workshop.js').read_bytes()).hexdigest()[:12]
@@ -141,8 +151,9 @@ def check():
             continue
         if route.endswith('/downloads/'):
             check_downloads(doc, route, errors)
-        if '/resources/' in route:
-            check_resource(doc, route, errors)
+        guide = '/resources/' in route or '/features/' in route
+        if guide:
+            check_guide(doc, route, errors)
         for element in ('//title', '//main', '//h1', '//meta[@name="description"]'):
             if len(doc.xpath(element)) != 1:
                 errors.append(f'{route} requires one {element}')
@@ -154,7 +165,7 @@ def check():
             except (ValueError, TypeError):
                 errors.append(f'{route} has invalid JSON-LD')
                 continue
-            editorial = route.endswith(('/downloads/', '/hosting/', '/technical/', '/contact/')) or '/resources/' in route
+            editorial = route.endswith(('/downloads/', '/hosting/', '/technical/', '/contact/')) or guide
             if isinstance(schema, dict) and (schema.get('@type') == 'Blog' or
                     (editorial and schema.get('@type') in ('WebPage', 'ContactPage', 'CollectionPage', 'TechArticle'))):
                 if schema.get('name') != doc.findtext('.//title'):

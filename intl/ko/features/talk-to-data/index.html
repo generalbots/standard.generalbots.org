@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="system" data-page-language="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="features.talk-to-data.meta">질문으로 주문 건수 집계하기 | General Bots Standard</title>
+  <meta name="description" content="Talk to Data 베타 템플릿은 질문을 SQL로 변환합니다. 매장과 집계 대상을 명시하고 차트를 공유하기 전에 쿼리를 확인하세요." data-i18n="features.talk-to-data.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ko/features/talk-to-data/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="질문으로 주문 건수 집계하기 | General Bots Standard" data-i18n="features.talk-to-data.meta">
+  <meta property="og:description" content="Talk to Data 베타 템플릿은 질문을 SQL로 변환합니다. 매장과 집계 대상을 명시하고 차트를 공유하기 전에 쿼리를 확인하세요." data-i18n="features.talk-to-data.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ko/features/talk-to-data/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-talk-to-data.webp">
+  <meta property="og:image:alt" content="물류 센터에서 분석가가 주문 차트의 막대를 비교합니다." data-i18n="features.talk-to-data.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/features/talk-to-data/", "headline": "질문으로 주문 건수 집계하기", "name": "질문으로 주문 건수 집계하기 | General Bots Standard", "inLanguage": "ko", "description": "Talk to Data 베타 템플릿은 질문을 SQL로 변환합니다. 매장과 집계 대상을 명시하고 차트를 공유하기 전에 쿼리를 확인하세요.", "image": "https://standard.generalbots.org/img/standard/feature-talk-to-data.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/talk-to-data/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/talk-to-data/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/talk-to-data/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/features/talk-to-data/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/features/talk-to-data/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/features/talk-to-data/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/features/talk-to-data/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/features/talk-to-data/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/features/talk-to-data/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/talk-to-data/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/talk-to-data/">
+</head>
+<body class="standard-page workshop feature-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/ko/">General Bots Standard</a>
+      <a href="/intl/ko/resources/" data-i18n="gb.nav.resources">자료실</a>
+      <a href="/intl/ko/apps/" data-i18n="nav.apps">앱</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/ko/features/" data-i18n="nav.features">기능</a>
+          <h1 id="guide-title" data-i18n="features.talk-to-data.title">질문으로 주문 건수 집계하기</h1>
+          <p data-i18n="features.talk-to-data.intro">Talk to Data 베타 템플릿은 질문을 SQL로 변환합니다. 매장과 집계 대상을 명시하고 차트를 공유하기 전에 쿼리를 확인하세요.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">예시 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/04-basic-scripting/templates/talk-to-data.md"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/feature-talk-to-data.webp" srcset="/img/standard/thumbs/feature-talk-to-data.webp 448w, /img/standard/feature-talk-to-data.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="물류 센터에서 분석가가 주문 차트의 막대를 비교합니다." data-i18n-attr="alt:features.talk-to-data.alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">작동 방식</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/feature-flow.svg#chat"></use>
+            </svg>
+            <span data-i18n="features.talk-to-data.step1">7번 매장의 주문 건수 질문하기</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/feature-flow.svg#table"></use>
+            </svg>
+            <span data-i18n="features.talk-to-data.step2">SQL의 필터와 식별자 확인하기</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/feature-flow.svg#bars"></use>
+            </svg>
+            <span data-i18n="features.talk-to-data.step3">집계 결과와 원본 행 비교하기</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridData">
+          <h2 id="question" data-i18n="features.talk-to-data.question">세 행이면 주문도 세 건일까요?</h2>
+          <p data-i18n="features.talk-to-data.context">7번 매장의 주문 내역에 104, 104, 108이라는 주문 번호가 있습니다. 한 행은 한 주문에 포함된 상품 하나를 나타냅니다. 보고서에 표시할 주문은 몇 건일까요?</p>
+          <pre dir="ltr"><code>SELECT COUNT(DISTINCT order_id)
+FROM order_lines
+WHERE store_id = 7</code></pre>
+          <details>
+            <summary><span data-i18n="features.check">정답 확인</span></summary>
+            <p data-i18n="features.talk-to-data.answer">두 건입니다. COUNT(DISTINCT order_id)는 104를 한 번만 셉니다. COUNT(*)는 세 행을 모두 셉니다. 실행 전에 예시의 이름을 실제 데이터베이스 스키마에 맞추세요.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="nav.features">기능</h2>
+        <a class="st-link" href="/intl/ko/features/ai-search/"><span data-i18n="features.ai-search.label">AI 검색</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/features/llm-tools/"><span data-i18n="features.llm-tools.label">LLM 도구</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/features/broadcast/"><span data-i18n="features.broadcast.label">일괄 발송</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/resources/"><span data-i18n="guide.all">전체 자료</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">관련 독서</h2>
+        <a class="st-link" href="/intl/ko/blog/digital-twins/"><span data-i18n="standard.article_digital_twins_title">실제 운영에 대한 프로세스 모델 테스트</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/blog/illusion-of-intelligence/"><span data-i18n="standard.article_illusion_of_intelligence_title">AI가 생성한 답변 확인</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/blog/general-bots-ai-templates/"><span data-i18n="standard.article_general_bots_ai_templates_title">General Bots 템플릿 적용</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="system" data-page-language="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="features.create-apis-in-word.meta">웹훅으로 주문 받기 | General Bots Standard</title>
+  <meta name="description" content="BASIC 스크립트에서 수신용 HTTP 엔드포인트 이름을 지정하세요. 자동화에 쓰기 전에 주문 시스템이 보내는 필드를 확인하세요." data-i18n="features.create-apis-in-word.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ko/features/create-apis-in-word/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="웹훅으로 주문 받기 | General Bots Standard" data-i18n="features.create-apis-in-word.meta">
+  <meta property="og:description" content="BASIC 스크립트에서 수신용 HTTP 엔드포인트 이름을 지정하세요. 자동화에 쓰기 전에 주문 시스템이 보내는 필드를 확인하세요." data-i18n="features.create-apis-in-word.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ko/features/create-apis-in-word/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/service-sync.webp">
+  <meta property="og:image:alt" content="엔지니어가 노트북으로 두 서비스 간의 동기화 상태를 확인합니다." data-i18n="apppages.integrations.photo_alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/features/create-apis-in-word/", "headline": "웹훅으로 주문 받기", "name": "웹훅으로 주문 받기 | General Bots Standard", "inLanguage": "ko", "description": "BASIC 스크립트에서 수신용 HTTP 엔드포인트 이름을 지정하세요. 자동화에 쓰기 전에 주문 시스템이 보내는 필드를 확인하세요.", "image": "https://standard.generalbots.org/img/standard/service-sync.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/create-apis-in-word/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/create-apis-in-word/">
+</head>
+<body class="standard-page workshop feature-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/ko/">General Bots Standard</a>
+      <a href="/intl/ko/resources/" data-i18n="gb.nav.resources">자료실</a>
+      <a href="/intl/ko/apps/" data-i18n="nav.apps">앱</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/ko/features/" data-i18n="nav.features">기능</a>
+          <h1 id="guide-title" data-i18n="features.create-apis-in-word.title">웹훅으로 주문 받기</h1>
+          <p data-i18n="features.create-apis-in-word.intro">BASIC 스크립트에서 수신용 HTTP 엔드포인트 이름을 지정하세요. 자동화에 쓰기 전에 주문 시스템이 보내는 필드를 확인하세요.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">예시 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/04-basic-scripting/keyword-webhook.md"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/service-sync.webp" srcset="/img/standard/thumbs/service-sync.webp 448w, /img/standard/service-sync.webp 760w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="760" height="506" fetchpriority="high" decoding="async" alt="엔지니어가 노트북으로 두 서비스 간의 동기화 상태를 확인합니다." data-i18n-attr="alt:apppages.integrations.photo_alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">작동 방식</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/feature-flow.svg#send"></use>
+            </svg>
+            <span data-i18n="features.create-apis-in-word.step1">스크립트 최상위에 웹훅 선언하기</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/feature-flow.svg#tool"></use>
+            </svg>
+            <span data-i18n="features.create-apis-in-word.step2">body 내용 살펴보기</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/feature-flow.svg#verify"></use>
+            </svg>
+            <span data-i18n="features.create-apis-in-word.step3">주문 ID 검증하기</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridAPI">
+          <h2 id="question" data-i18n="features.create-apis-in-word.question">주문 ID가 없으면 어떻게 할까요?</h2>
+          <p data-i18n="features.create-apis-in-word.context">배송 서비스가 주문 번호 없이 고객 이름만 보냈습니다. 스크립트는 body 안의 id 필드를 필요로 합니다.</p>
+          <pre dir="ltr"><code>WEBHOOK "incoming-order"
+order = body</code></pre>
+          <details>
+            <summary><span data-i18n="features.check">정답 확인</span></summary>
+            <p data-i18n="features.create-apis-in-word.answer">이 지시문은 엔드포인트를 등록합니다. 데이터는 스크립트에서 검증해야 합니다. 레코드를 변경하기 전에 처리를 멈추고 ID 누락을 처리하세요.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="nav.features">기능</h2>
+        <a class="st-link" href="/intl/ko/features/llm-tools/"><span data-i18n="features.llm-tools.label">LLM 도구</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/features/web-automation/"><span data-i18n="features.web-automation.label">웹 자동화</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/features/broadcast/"><span data-i18n="features.broadcast.label">일괄 발송</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/resources/"><span data-i18n="guide.all">전체 자료</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">관련 독서</h2>
+        <a class="st-link" href="/intl/ko/blog/basic-for-everyone/"><span data-i18n="standard.article_basic_for_everyone_title">BASIC에서 첫 번째 자동화 작성</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/blog/basic-llm-tools/"><span data-i18n="standard.article_basic_llm_tools_title">AI 도우미를 위한 등록 도구 설계</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/blog/no-forms/"><span data-i18n="standard.article_no_forms_title">대화형 접수 워크플로우 설계</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>

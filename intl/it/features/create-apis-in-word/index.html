@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="system" data-page-language="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="features.create-apis-in-word.meta">Ricevi ordini tramite webhook | General Bots Standard</title>
+  <meta name="description" content="Assegna un nome a un endpoint HTTP in ingresso in uno script BASIC. Verifica i campi inviati dal sistema degli ordini prima di usarli in un’automazione." data-i18n="features.create-apis-in-word.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/it/features/create-apis-in-word/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ricevi ordini tramite webhook | General Bots Standard" data-i18n="features.create-apis-in-word.meta">
+  <meta property="og:description" content="Assegna un nome a un endpoint HTTP in ingresso in uno script BASIC. Verifica i campi inviati dal sistema degli ordini prima di usarli in un’automazione." data-i18n="features.create-apis-in-word.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/it/features/create-apis-in-word/">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/service-sync.webp">
+  <meta property="og:image:alt" content="Un tecnico controlla la sincronizzazione tra due servizi sul portatile." data-i18n="apppages.integrations.photo_alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=11">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/feature-guides.css">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/it/features/create-apis-in-word/", "headline": "Ricevi ordini tramite webhook", "name": "Ricevi ordini tramite webhook | General Bots Standard", "inLanguage": "it", "description": "Assegna un nome a un endpoint HTTP in ingresso in uno script BASIC. Verifica i campi inviati dal sistema degli ordini prima di usarli in un’automazione.", "image": "https://standard.generalbots.org/img/standard/service-sync.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="fr" href="https://standard.generalbots.org/intl/fr/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="de" href="https://standard.generalbots.org/intl/de/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="ja" href="https://standard.generalbots.org/intl/ja/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="zh-cn" href="https://standard.generalbots.org/intl/zh-cn/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="it" href="https://standard.generalbots.org/intl/it/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="ko" href="https://standard.generalbots.org/intl/ko/features/create-apis-in-word/">
+  <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/create-apis-in-word/">
+  <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/create-apis-in-word/">
+</head>
+<body class="standard-page workshop feature-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Vai al contenuto</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/it/">General Bots Standard</a>
+      <a href="/intl/it/resources/" data-i18n="gb.nav.resources">Risorse</a>
+      <a href="/intl/it/apps/" data-i18n="nav.apps">App</a>
+    </nav>
+  </div>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container st-case-hero-grid st-technical-hero">
+        <div>
+          <a class="st-kicker" href="/intl/it/features/" data-i18n="nav.features">Funzionalità</a>
+          <h1 id="guide-title" data-i18n="features.create-apis-in-word.title">Ricevi ordini tramite webhook</h1>
+          <p data-i18n="features.create-apis-in-word.intro">Assegna un nome a un endpoint HTTP in ingresso in uno script BASIC. Verifica i campi inviati dal sistema degli ordini prima di usarli in un’automazione.</p>
+          <div class="st-actions">
+            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Vedi l’esempio</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botbook/src/04-basic-scripting/keyword-webhook.md"><span data-i18n="features.reference">Riferimento tecnico</span> <span class="st-diag" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <img class="st-case-photo" src="/img/standard/service-sync.webp" srcset="/img/standard/thumbs/service-sync.webp 448w, /img/standard/service-sync.webp 760w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="760" height="506" fetchpriority="high" decoding="async" alt="Un tecnico controlla la sincronizzazione tra due servizi sul portatile." data-i18n-attr="alt:apppages.integrations.photo_alt">
+      </div>
+    </section>
+    <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
+        <div>
+          <h2 class="st-kicker" data-i18n="features.flow">Come funziona</h2>
+          <ol class="feature-flow"><li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/feature-flow.svg#send"></use>
+            </svg>
+            <span data-i18n="features.create-apis-in-word.step1">Dichiara il webhook al livello principale dello script</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/feature-flow.svg#tool"></use>
+            </svg>
+            <span data-i18n="features.create-apis-in-word.step2">Esamina il contenuto di body</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
+              <use href="/img/standard/feature-flow.svg#verify"></use>
+            </svg>
+            <span data-i18n="features.create-apis-in-word.step3">Convalida l’identificativo dell’ordine</span>
+          </li></ol>
+        </div>
+        <div class="lesson" id="gridAPI">
+          <h2 id="question" data-i18n="features.create-apis-in-word.question">E se manca il numero dell’ordine?</h2>
+          <p data-i18n="features.create-apis-in-word.context">Il servizio invia il nome del cliente senza numero d’ordine. Lo script si aspetta il campo id in body.</p>
+          <pre dir="ltr"><code>WEBHOOK "incoming-order"
+order = body</code></pre>
+          <details>
+            <summary><span data-i18n="features.check">Verifica la risposta</span></summary>
+            <p data-i18n="features.create-apis-in-word.answer">La direttiva registra l’endpoint. Lo script deve convalidare i dati. Interrompi il processo prima di modificare i record e gestisci esplicitamente l’assenza dell’identificativo.</p>
+          </details>
+          <div class="st-source-links">
+            <a class="st-link" href="/intl/it/hosting/"><span data-i18n="standard.partner_cta">Esplora le opzioni di hosting</span> <span aria-hidden="true">→</span></a>
+            <a class="st-link" href="/intl/it/contact/#demo"><span data-i18n="standard.book">Richiedi una demo</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="nav.features">Funzionalità</h2>
+        <a class="st-link" href="/intl/it/features/llm-tools/"><span data-i18n="features.llm-tools.label">Strumenti per LLM</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/features/web-automation/"><span data-i18n="features.web-automation.label">Automazione web</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/features/broadcast/"><span data-i18n="features.broadcast.label">Invio collettivo</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/resources/"><span data-i18n="guide.all">Tutte le risorse</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Lettura correlata</h2>
+        <a class="st-link" href="/intl/it/blog/basic-for-everyone/"><span data-i18n="standard.article_basic_for_everyone_title">Scrivere una prima automazione in BASIC</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/blog/basic-llm-tools/"><span data-i18n="standard.article_basic_llm_tools_title">Progettazione di uno strumento di registrazione per un assistente AI</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/blog/no-forms/"><span data-i18n="standard.article_no_forms_title">Progettare un flusso di lavoro di assunzione conversazionale</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=11"></script>
+</body>
+</html>
