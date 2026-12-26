@@ -9,7 +9,7 @@ import json
 import re
 from copy import deepcopy
 from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import urljoin, urlsplit, urlunsplit
 from xml.etree import ElementTree as XML
 
 from lxml import etree, html
@@ -119,12 +119,17 @@ def render(original, route, lang, strings, routes):
         else:
             if 'url' in schema:
                 schema['url'] = url
-            if kind in ('BlogPosting', 'WebPage', 'Blog'):
+            if kind in ('BlogPosting', 'WebPage', 'Blog', 'CollectionPage'):
                 schema['inLanguage'] = lang
                 if 'headline' in schema:
                     schema['headline'] = title
-                if kind == 'Blog':
+                if kind in ('Blog', 'CollectionPage'):
                     schema['name'] = doc.findtext('.//title')
+                if kind == 'CollectionPage' and route == '/apps/':
+                    cards = doc.xpath('//a[@data-app]')
+                    for item, card in zip(schema['mainEntity']['itemListElement'], cards, strict=True):
+                        item['url'] = urljoin(SITE, card.get('href'))
+                        item['name'] = card.findtext('strong')
                 if 'description' in schema:
                     schema['description'] = doc.xpath('//meta[@name="description"]/@content')[0]
                 if 'mainEntityOfPage' in schema:

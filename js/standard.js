@@ -75,13 +75,13 @@ if (directory) {
     }
     const search = directory.querySelector('input[type="search"]');
     const filters = [...directory.querySelectorAll('[data-category-filter]')];
-    const groups = [...directory.querySelectorAll('[data-category]')].map(element => ({
-        element,
-        cards: [...element.querySelectorAll('.st-directory-card')],
-    }));
+    const groups = [...directory.querySelectorAll('[data-category]')].map(element => {
+        const cards = [...element.querySelectorAll('.st-directory-card')];
+        const comparison = element.querySelector('[data-compare]');
+        const targets = new Set(Array.from(comparison?.querySelectorAll('a') || [], link => link.href));
+        return { element, cards, comparison, compared: cards.filter(card => targets.has(card.href)) };
+    });
     const count = directory.querySelector('[data-directory-count]');
-    const comparison = directory.querySelector('.st-time-comparison');
-    const timeCards = [...directory.querySelectorAll('[data-app="clock"], [data-app="timer"], [data-app="timeclock"]')];
     const empty = directory.querySelector('[data-directory-empty]');
     const total = groups.reduce((sum, group) => sum + group.cards.length, 0);
     let category = 'all';
@@ -94,7 +94,7 @@ if (directory) {
         const query = searchable(search.value.trim());
         let visible = 0;
 
-        for (const { element, cards } of groups) {
+        for (const { element, cards, comparison, compared } of groups) {
             const inCategory = category === 'all' || element.dataset.category === category;
             let matching = 0;
             for (const card of cards) {
@@ -103,10 +103,10 @@ if (directory) {
                 matching += Number(!card.hidden);
             }
             element.hidden = matching === 0;
+            if (comparison) comparison.hidden = compared.every(card => card.hidden);
             visible += matching;
         }
 
-        if (comparison) comparison.hidden = timeCards.every(card => card.hidden);
         const message = window.gbT?.('standard.catalog_count', '%shown% of %total% apps') || '%shown% of %total% apps';
         count.textContent = message.replace('%shown%', visible).replace('%total%', total);
         empty.hidden = visible > 0;

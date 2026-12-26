@@ -169,11 +169,17 @@ for (const lang of LANGS) {
     const aliases = catalogs[lang]['standard.catalog_search_' + id];
     if (aliases && !page.includes(`data-aliases="${aliases}"`)) error(id, `${lang} missing localized search terms`);
   }
-  for (const id of ['timer', 'clock', 'timeclock']) {
-    if (!page.includes(`/time-tools.svg#${id}`) || !page.includes(`data-i18n="standard.time_example_${id}"`)) {
-      error('directory', `${lang} incomplete time comparison for ${id}`);
+  for (const [topic, ids] of [['time', ['clock', 'timer', 'timeclock']], ['retail', ['products', 'pos', 'retail']]]) {
+    for (const id of ids) {
+      if (!page.includes(`/${topic}-tools.svg#${id}`) || !page.includes(`data-i18n="standard.${topic}_example_${id}"`)) {
+        error('directory', `${lang} incomplete ${topic} comparison for ${id}`);
+      }
     }
   }
+  for (const term of ['NF-e', 'NFS-e', 'CT-e']) {
+    if (!catalogs[lang]['standard.catalog_extra_tax']?.includes(term)) error('directory', `${lang} lost ${term}`);
+  }
+  if (!catalogs[lang]['standard.retail_example_products']?.includes('SKU')) error('directory', `${lang} lost SKU`);
   for (const [, card] of cards) {
     const image = card.match(/<img class="st-directory-photo"[^>]*>/)?.[0] || '';
     const src = image.match(/ src="([^"]+)"/)?.[1];
@@ -197,7 +203,7 @@ for (const entry of catalog.apps) {
 for (const [, key] of directory.matchAll(/data-i18n="([^"]+)"/g)) {
   for (const lang of LANGS) {
     if (!catalogs[lang][key]?.trim()) error('directory', `${lang} missing ${key}`);
-    if (lang !== 'en' && /^standard\.(catalog_extra_|time_example_)/.test(key) && catalogs[lang][key] === en[key]) {
+    if (lang !== 'en' && /^standard\.(catalog_extra_|(?:time|retail)_(?:example_|compare))/.test(key) && catalogs[lang][key] === en[key]) {
       error('directory', `${lang} still English in ${key}`);
     }
     if (/^apps\.[\w-]+\.title$/.test(key) && catalogs[lang][key] !== en[key]) {
