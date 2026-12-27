@@ -19,8 +19,11 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/resources/community/basic-course/", "headline": "编写第一条 BASIC 规则", "name": "用 BASIC 实现对话自动化的入门课程 | General Bots Standard", "inLanguage": "zh-cn", "description": "使用 IF 和 TALK 告知用户研讨班是否还有空位。将脚本用于实际对话前，先测试只剩一个座位的情况。", "image": "https://standard.generalbots.org/img/standard/guide-basic.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "资源", "item": "https://standard.generalbots.org/intl/zh-cn/resources/"}, {"@type": "ListItem", "position": 3, "name": "社区与合作伙伴", "item": "https://standard.generalbots.org/intl/zh-cn/resources/community/"}, {"@type": "ListItem", "position": 4, "name": "编写第一条 BASIC 规则", "item": "https://standard.generalbots.org/intl/zh-cn/resources/community/basic-course/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "这个 BASIC 规则有什么作用？", "acceptedAnswer": {"@type": "Answer", "text": "它将预订的座位与容量进行比较，并使用 TALK 发送两个回复之一。"}}, {"@type": "Question", "name": "我可以预览回复而不发送吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的。交互式面板显示选择了哪个分支；它不预订座位或向客户发送消息。"}}, {"@type": "Question", "name": "规则在哪里运行？", "acceptedAnswer": {"@type": "Answer", "text": "在为该对话配置的机器人对话框中；连接实时频道之前，请在测试对话框中进行测试。"}}, {"@type": "Question", "name": "接下来我应该学什么？", "acceptedAnswer": {"@type": "Answer", "text": "继续 BASIC 关键字参考、变量和对话流，然后从模板测试机器人。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/resources/community/basic-course/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/resources/community/basic-course/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/resources/community/basic-course/">
@@ -33,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/resources/community/basic-course/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/resources/community/basic-course/">
 </head>
-<body class="standard-page workshop">
+<body class="standard-page workshop long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -44,19 +47,32 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/resources/" data-i18n="guide.series">实践指南</a>
-          <h1 id="guide-title" data-i18n="guide.basic.title">编写第一条 BASIC 规则</h1>
-          <p data-i18n="guide.basic.intro">使用 IF 和 TALK 告知用户研讨班是否还有空位。将脚本用于实际对话前，先测试只剩一个座位的情况。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">试用示例</span> <span aria-hidden="true">↓</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/resources/" data-i18n="nav.resources">资源</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/resources/community/" data-i18n="guide.community.title">社区与合作伙伴</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="guide.basic.title">编写第一条 BASIC 规则</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/resources/" data-i18n="guide.series">实践指南</a>
+            <h1 id="guide-title" data-i18n="guide.basic.title">编写第一条 BASIC 规则</h1>
+            <p data-i18n="guide.basic.intro">使用 IF 和 TALK 告知用户研讨班是否还有空位。将脚本用于实际对话前，先测试只剩一个座位的情况。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">试用示例</span> <span aria-hidden="true">↓</span></a>
             <a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-talk.md"><span data-i18n="guide.basic.source">TALK 参考文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/guide-basic.webp" srcset="/img/standard/thumbs/guide-basic.webp 448w, /img/standard/guide-basic.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="一名身穿橙色毛衣的开发人员正在笔记本电脑上编写脚本。" data-i18n-attr="alt:guide.basic.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/guide-basic.webp" srcset="/img/standard/thumbs/guide-basic.webp 448w, /img/standard/guide-basic.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="一名身穿橙色毛衣的开发人员正在笔记本电脑上编写脚本。" data-i18n-attr="alt:guide.basic.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="guide.basic.status">支持的课程 — 一条带有交互式检查的基本规则。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="guide.basic.best_for">新构建者在 BASIC 中学习条件和对话回复。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="guide.basic.prereq">一个测试机器人对话框，您可以在其中粘贴简短的 BASIC 分支，而不会影响实时对话。</span></dd></div></dl>
+      </section>
         <section id="exercise" class="st-container" aria-labelledby="question" data-guide="basic">
       <div class="st-section-head">
         <h2 id="question" data-i18n="guide.basic.question">什么时候满员？</h2>
@@ -99,6 +115,34 @@ booked = <span data-workshop-booked>8</span>
         </div>
       </div>
     </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="guide.basic.security">在非生产对话框中测试脚本，并且不在提示或示例变量中包含机密或真实客户数据。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="guide.basic.limits">本课程涵盖一个 IF/ELSE 边界。继续查看 BASIC 文档以了解循环、关键字参考和部署。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="guide.basic.faq1_q">这个 BASIC 规则有什么作用？</span></summary>
+            <p><span data-i18n="guide.basic.faq1_a">它将预订的座位与容量进行比较，并使用 TALK 发送两个回复之一。</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.basic.faq2_q">我可以预览回复而不发送吗？</span></summary>
+            <p><span data-i18n="guide.basic.faq2_a">是的。交互式面板显示选择了哪个分支；它不预订座位或向客户发送消息。</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.basic.faq3_q">规则在哪里运行？</span></summary>
+            <p><span data-i18n="guide.basic.faq3_a">在为该对话配置的机器人对话框中；连接实时频道之前，请在测试对话框中进行测试。</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.basic.faq4_q">接下来我应该学什么？</span></summary>
+            <p><span data-i18n="guide.basic.faq4_a">继续 BASIC 关键字参考、变量和对话流，然后从模板测试机器人。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/intl/zh-cn/resources/"><span data-i18n="nav.resources">资源</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/"><span data-i18n="nav.contact">联系我们</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/features/bot-factory/"><span data-i18n="features.bot-factory.label">机器人创建</span> <span aria-hidden="true">→</span></a></div>
+      </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="guide.series">实践指南</h2>

@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.slack.meta">Slack 스레드에 배송 소식 올리기 | General Bots Standard</title>
-  <meta name="description" content="chat.postMessage로 Slack 스레드에 배송 소식을 올리세요. 게이트웨이가 알림을 보내며 수신한 답글은 별도로 처리해야 합니다." data-i18n="channels.slack.intro">
+  <title data-i18n="channels.slack.meta">메시징 게이트웨이를 통한 Slack 스레드 업데이트 | 일반 봇 표준</title>
+  <meta name="description" content="메시징 게이트웨이를 통해 Slack 채널이나 스레드에 간결한 배송 또는 작업 업데이트를 게시합니다. 들어오는 Slack 대화는 이 아웃바운드 경로로 처리되지 않습니다." data-i18n="channels.slack.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ko/integrations/channels/slack/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Slack 스레드에 배송 소식 올리기 | General Bots Standard" data-i18n="channels.slack.meta">
-  <meta property="og:description" content="chat.postMessage로 Slack 스레드에 배송 소식을 올리세요. 게이트웨이가 알림을 보내며 수신한 답글은 별도로 처리해야 합니다." data-i18n="channels.slack.intro">
+  <meta property="og:title" content="메시징 게이트웨이를 통한 Slack 스레드 업데이트 | 일반 봇 표준" data-i18n="channels.slack.meta">
+  <meta property="og:description" content="메시징 게이트웨이를 통해 Slack 채널이나 스레드에 간결한 배송 또는 작업 업데이트를 게시합니다. 들어오는 Slack 대화는 이 아웃바운드 경로로 처리되지 않습니다." data-i18n="channels.slack.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ko/integrations/channels/slack/">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/delivery-review.webp">
-  <meta property="og:image:alt" content="물류 관리자가 화면에 표시된 주의 대상 배송 건을 동료에게 보여 줍니다." data-i18n="apppages.automations.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-slack.webp">
+  <meta property="og:image:alt" content="운영팀 구성원이 모니터에서 배송 스레드를 업데이트합니다." data-i18n="channels.slack.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/integrations/channels/slack/", "headline": "Slack 스레드에 배송 소식 올리기", "name": "Slack 스레드에 배송 소식 올리기 | General Bots Standard", "inLanguage": "ko", "description": "chat.postMessage로 Slack 스레드에 배송 소식을 올리세요. 게이트웨이가 알림을 보내며 수신한 답글은 별도로 처리해야 합니다.", "image": "https://standard.generalbots.org/img/standard/delivery-review.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/integrations/channels/slack/", "headline": "Slack 스레드 업데이트", "name": "메시징 게이트웨이를 통한 Slack 스레드 업데이트 | 일반 봇 표준", "inLanguage": "ko", "description": "메시징 게이트웨이를 통해 Slack 채널이나 스레드에 간결한 배송 또는 작업 업데이트를 게시합니다. 들어오는 Slack 대화는 이 아웃바운드 경로로 처리되지 않습니다.", "image": "https://standard.generalbots.org/img/standard/channel-slack.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "집", "item": "https://standard.generalbots.org/intl/ko/"}, {"@type": "ListItem", "position": 2, "name": "통합", "item": "https://standard.generalbots.org/intl/ko/integrations/"}, {"@type": "ListItem", "position": 3, "name": "메시지 채널", "item": "https://standard.generalbots.org/intl/ko/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Slack 스레드 업데이트", "item": "https://standard.generalbots.org/intl/ko/integrations/channels/slack/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "봇이 Slack 응답을 읽을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 아웃바운드 게이트웨이 경로를 통하지 않습니다. 들어오는 Slack 대화에는 별도의 통합이 필요합니다."}}, {"@type": "Question", "name": "기존 스레드에 어떻게 게시하나요?", "acceptedAnswer": {"@type": "Answer", "text": "상위 메시지 타임스탬프를 thread_ts로 전달합니다. 생략하면 채널에서 새 메시지가 시작됩니다."}}, {"@type": "Question", "name": "어떤 Slack 자격 증명이 필요합니까?", "acceptedAnswer": {"@type": "Answer", "text": "Slack 프로필에는 연결의 Vault 항목을 통해 저장되는 봇 토큰, 서명 비밀 및 앱 ID가 필요합니다."}}, {"@type": "Question", "name": "파일이나 블록 키트 메시지를 보낼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "첨부 파일이나 풍부한 블록을 약속하기 전에 배포에서 지원되는 전송 계약 및 범위를 확인하세요. 내부 채널로 테스트하세요."}}, {"@type": "Question", "name": "메시지가 스레드 외부에 전달된 이유는 무엇입니까?", "acceptedAnswer": {"@type": "Answer", "text": "thread_ts가 누락되었거나 다른 메시지의 타임스탬프를 사용했을 수 있습니다. 상위 메시지 타임스탬프를 복사하고 다시 시도하세요."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/slack/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/slack/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/slack/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/slack/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/slack/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ko/integrations/channels/" data-i18n="channels.series">메시지 채널</a>
-          <h1 id="guide-title" data-i18n="channels.slack.title">Slack 스레드에 배송 소식 올리기</h1>
-          <p data-i18n="channels.slack.intro">chat.postMessage로 Slack 스레드에 배송 소식을 올리세요. 게이트웨이가 알림을 보내며 수신한 답글은 별도로 처리해야 합니다.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">예시 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="현재 위치" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ko/" data-i18n="nav.home">집</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/integrations/" data-i18n="nav.integrations">통합</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/integrations/channels/" data-i18n="channels.series">메시지 채널</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.slack.title">Slack 스레드 업데이트</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ko/integrations/channels/" data-i18n="channels.series">메시지 채널</a>
+            <h1 id="guide-title" data-i18n="channels.slack.title">Slack 스레드 업데이트</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.outbound_only">아웃바운드 전용</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">배 밖으로</span></span></div>
+            <p data-i18n="channels.slack.intro">메시징 게이트웨이를 통해 Slack 채널이나 스레드에 간결한 배송 또는 작업 업데이트를 게시합니다. 들어오는 Slack 대화는 이 아웃바운드 경로로 처리되지 않습니다.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">설정 단계</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-slack.webp" srcset="/img/standard/thumbs/channel-slack.webp 448w, /img/standard/channel-slack.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="운영팀 구성원이 모니터에서 배송 스레드를 업데이트합니다." data-i18n-attr="alt:channels.slack.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/delivery-review.webp" srcset="/img/standard/thumbs/delivery-review.webp 448w, /img/standard/delivery-review.webp 1152w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1152" height="768" fetchpriority="high" decoding="async" alt="물류 관리자가 화면에 표시된 주의 대상 배송 건을 동료에게 보여 줍니다." data-i18n-attr="alt:apppages.automations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">한눈에</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">공급자</span></dt><dd><span data-i18n="channels.slack.provider">메시징 게이트웨이를 통한 Slack 웹 API</span></dd></div><div><dt><span data-i18n="guide.common.best_for">다음에 가장 적합</span></dt><dd><span data-i18n="channels.slack.best_for">배송 업데이트, 운영 알림 및 간결한 팀 알림.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">필요한 것</span></dt><dd><span data-i18n="channels.slack.prereq">봇 토큰과 서명 비밀, 대상 채널 ID 및 선택적으로 상위 메시지 타임스탬프와 함께 작업 공간에 설치된 Slack 앱.</span></dd></div><div><dt><span data-i18n="guide.common.status">상태</span></dt><dd><span data-i18n="channels.slack.status_detail">아웃바운드 전용 — Slack 채널 또는 스레드에 업데이트를 게시합니다.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">기능</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.slack.matrix_caption">Slack 스레드 업데이트 기능</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">능력</th><th scope="col" data-i18n="guide.common.col_support">상태 / 메모</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.slack.matrix_r1_cap">아웃바운드 메시지</th><td data-i18n="channels.slack.matrix_r1_val">지원됨 — Slack 봇 토큰을 사용하여 게이트웨이를 통한 chat.postMessage.</td></tr><tr><th scope="row" data-i18n="channels.slack.matrix_r2_cap">스레드 응답</th><td data-i18n="channels.slack.matrix_r2_val">지원됨 — thread_ts를 상위 메시지 타임스탬프로 설정합니다. 새 채널 메시지를 시작하려면 이를 생략하세요.</td></tr><tr><th scope="row" data-i18n="channels.slack.matrix_r3_cap">들어오는 Slack 대화</th><td data-i18n="channels.slack.matrix_r3_val">이 아웃바운드 경로에서는 처리되지 않습니다. 양방향 Slack 지원을 위해 별도의 통합을 사용합니다.</td></tr><tr><th scope="row" data-i18n="channels.slack.matrix_r4_cap">파일 및 리치 블록</th><td data-i18n="channels.slack.matrix_r4_val">첨부 파일 또는 Block Kit 렌더링을 약속하기 전에 지원되는 배송 계약을 확인하세요.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">작동 원리</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.slack.flow1">봇은 간단한 작업이나 배송 업데이트를 준비합니다.</span></li><li><span data-i18n="channels.slack.flow2">게이트웨이는 Vault에서 Slack 작업 공간 자격 증명을 확인합니다.</span></li><li><span data-i18n="channels.slack.flow3">채널 ID와 선택적 thread_ts를 사용하여 chat.postMessage를 호출합니다.</span></li><li><span data-i18n="channels.slack.flow4">선택한 채널이나 스레드에 업데이트가 나타납니다.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">연결 및 구성</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.slack.setup1_t">Slack 앱 생성 및 설치</h3><p data-i18n="channels.slack.setup1_b">작업 공간에 Slack 앱을 추가하고, 메시지 게시에 필요한 범위를 봇에 부여하고, 봇 토큰, 서명 비밀 및 앱 ID를 Slack 연결에 복사합니다.</p></li><li><h3 data-i18n="channels.slack.setup2_t">목적지를 선택하세요</h3><p data-i18n="channels.slack.setup2_b">대상의 채널 ID를 기록합니다. 기존 토론의 경우 상위 메시지 타임스탬프를 가져와 이를 thread_ts로 전달합니다.</p></li><li><h3 data-i18n="channels.slack.setup3_t">테스트 업데이트 보내기</h3><p data-i18n="channels.slack.setup3_b">내부 채널에 테스트 메시지를 게시한 후 스레드에 응답하고 상위 관계를 확인하세요.</p></li><li><h3 data-i18n="channels.slack.setup4_t">들어오는 응답을 처리하는 방법 결정</h3><p data-i18n="channels.slack.setup4_b">들어오는 Slack 응답은 별도로 처리해야 합니다. Slack이 알림 전용인지 아니면 다른 통합을 통해 연결되어 있는지 팀에 동의하세요.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">작동 방식</h2>
@@ -89,16 +118,43 @@
             <summary><span data-i18n="channels.verify">확인할 사항</span></summary>
             <p data-i18n="channels.slack.answer">배송 관련 원본 메시지를 열고 답글을 확인하세요. thread_ts를 생략하면 채널에 새 메시지로 게시됩니다.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">보안 및 데이터 처리</h2>
+        <p data-i18n="channels.slack.security_body">Slack 봇 토큰과 서명 비밀 정보를 Vault에 저장하고 게시에 필요한 범위만 부여하세요. 명확한 정책 없이 고객 개인 데이터를 공유 채널에 전달하지 마십시오.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">제한 사항 및 문제 해결</h2>
+        <p data-i18n="channels.slack.ops1">Slack이 호출을 거부하는 경우 앱이 의도한 작업 공간에 설치되어 있는지, 채널 ID가 올바른지, 봇이 채널의 멤버인지 확인하세요.</p><p data-i18n="channels.slack.ops2">thread_ts 없이 게시하면 새로운 최상위 메시지가 생성됩니다. 활성 사고 또는 배송 스레드를 업데이트하기 전에 상위 타임스탬프를 확인하세요.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">자주 묻는 질문</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.slack.faq1_q">봇이 Slack 응답을 읽을 수 있나요?</span></summary>
+            <p><span data-i18n="channels.slack.faq1_a">이 아웃바운드 게이트웨이 경로를 통하지 않습니다. 들어오는 Slack 대화에는 별도의 통합이 필요합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq2_q">기존 스레드에 어떻게 게시하나요?</span></summary>
+            <p><span data-i18n="channels.slack.faq2_a">상위 메시지 타임스탬프를 thread_ts로 전달합니다. 생략하면 채널에서 새 메시지가 시작됩니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq3_q">어떤 Slack 자격 증명이 필요합니까?</span></summary>
+            <p><span data-i18n="channels.slack.faq3_a">Slack 프로필에는 연결의 Vault 항목을 통해 저장되는 봇 토큰, 서명 비밀 및 앱 ID가 필요합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq4_q">파일이나 블록 키트 메시지를 보낼 수 있나요?</span></summary>
+            <p><span data-i18n="channels.slack.faq4_a">첨부 파일이나 풍부한 블록을 약속하기 전에 배포에서 지원되는 전송 계약 및 범위를 확인하세요. 내부 채널로 테스트하세요.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq5_q">메시지가 스레드 외부에 전달된 이유는 무엇입니까?</span></summary>
+            <p><span data-i18n="channels.slack.faq5_a">thread_ts가 누락되었거나 다른 메시지의 타임스탬프를 사용했을 수 있습니다. 상위 메시지 타임스탬프를 복사하고 다시 시도하세요.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">다음 단계</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/integrations/channels/"><span data-i18n="channels.series">메시지 채널</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">메시지 채널</h2>
-        <a class="st-link" href="/intl/ko/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Microsoft Teams 지원 요청</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Microsoft 팀 통합</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ko/integrations/channels/google-chat/"><span data-i18n="channels.google-chat.title">Google Chat 스페이스에 공지하기</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ko/integrations/channels/"><span data-i18n="channels.home.title">팀에 맞는 채널 선택하기</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ko/resources/"><span data-i18n="guide.all">전체 자료</span> <span aria-hidden="true">→</span></a>

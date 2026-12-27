@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.slack.meta">Suivi des expéditions dans un fil Slack | General Bots Standard</title>
-  <meta name="description" content="Publiez des nouvelles d’une expédition dans un fil Slack avec chat.postMessage. La passerelle envoie le message. Les réponses nécessitent un traitement distinct." data-i18n="channels.slack.intro">
+  <title data-i18n="channels.slack.meta">Mises à jour des fils de discussion Slack via la passerelle de messagerie | Norme générale sur les robots</title>
+  <meta name="description" content="Publiez des mises à jour concises sur les expéditions ou les opérations sur un canal Slack ou via la passerelle de messagerie. Les conversations Slack entrantes ne sont pas gérées par ce chemin sortant." data-i18n="channels.slack.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/fr/integrations/channels/slack/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Suivi des expéditions dans un fil Slack | General Bots Standard" data-i18n="channels.slack.meta">
-  <meta property="og:description" content="Publiez des nouvelles d’une expédition dans un fil Slack avec chat.postMessage. La passerelle envoie le message. Les réponses nécessitent un traitement distinct." data-i18n="channels.slack.intro">
+  <meta property="og:title" content="Mises à jour des fils de discussion Slack via la passerelle de messagerie | Norme générale sur les robots" data-i18n="channels.slack.meta">
+  <meta property="og:description" content="Publiez des mises à jour concises sur les expéditions ou les opérations sur un canal Slack ou via la passerelle de messagerie. Les conversations Slack entrantes ne sont pas gérées par ce chemin sortant." data-i18n="channels.slack.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/fr/integrations/channels/slack/">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/delivery-review.webp">
-  <meta property="og:image:alt" content="Une responsable logistique montre à un collègue une expédition signalée à l’écran." data-i18n="apppages.automations.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-slack.webp">
+  <meta property="og:image:alt" content="Un membre de l'équipe opérationnelle met à jour un fil d'expédition sur un moniteur." data-i18n="channels.slack.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/fr/integrations/channels/slack/", "headline": "Suivi des expéditions dans un fil Slack", "name": "Suivi des expéditions dans un fil Slack | General Bots Standard", "inLanguage": "fr", "description": "Publiez des nouvelles d’une expédition dans un fil Slack avec chat.postMessage. La passerelle envoie le message. Les réponses nécessitent un traitement distinct.", "image": "https://standard.generalbots.org/img/standard/delivery-review.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/fr/integrations/channels/slack/", "headline": "Mises à jour du fil Slack", "name": "Mises à jour des fils de discussion Slack via la passerelle de messagerie | Norme générale sur les robots", "inLanguage": "fr", "description": "Publiez des mises à jour concises sur les expéditions ou les opérations sur un canal Slack ou via la passerelle de messagerie. Les conversations Slack entrantes ne sont pas gérées par ce chemin sortant.", "image": "https://standard.generalbots.org/img/standard/channel-slack.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Maison", "item": "https://standard.generalbots.org/intl/fr/"}, {"@type": "ListItem", "position": 2, "name": "Intégrations", "item": "https://standard.generalbots.org/intl/fr/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Canaux de communication", "item": "https://standard.generalbots.org/intl/fr/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Mises à jour du fil Slack", "item": "https://standard.generalbots.org/intl/fr/integrations/channels/slack/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Le robot peut-il lire les réponses Slack ?", "acceptedAnswer": {"@type": "Answer", "text": "Pas via ce chemin de passerelle sortante. Les conversations Slack entrantes nécessitent une intégration distincte."}}, {"@type": "Question", "name": "Comment publier dans un fil de discussion existant ?", "acceptedAnswer": {"@type": "Answer", "text": "Transmettez l'horodatage du message parent en tant que thread_ts ; l'omettre démarre un nouveau message dans le canal."}}, {"@type": "Question", "name": "Quelles informations d’identification Slack sont requises ?", "acceptedAnswer": {"@type": "Answer", "text": "Le profil Slack attend un jeton de bot, un secret de signature et un identifiant d'application, stockés via l'entrée Vault de la connexion."}}, {"@type": "Question", "name": "Puis-je envoyer des fichiers ou des messages Block Kit ?", "acceptedAnswer": {"@type": "Answer", "text": "Vérifiez le contrat d'envoi et les étendues pris en charge dans votre déploiement avant de promettre des pièces jointes ou des blocs enrichis ; tester avec un canal interne."}}, {"@type": "Question", "name": "Pourquoi un message est-il arrivé en dehors du fil de discussion ?", "acceptedAnswer": {"@type": "Answer", "text": "thread_ts était probablement manquant ou utilisait un horodatage d'un autre message. Copiez l'horodatage du message parent et réessayez."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/slack/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/slack/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/slack/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/slack/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/slack/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Passer au contenu</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/fr/integrations/channels/" data-i18n="channels.series">Canaux de communication</a>
-          <h1 id="guide-title" data-i18n="channels.slack.title">Suivi des expéditions dans un fil Slack</h1>
-          <p data-i18n="channels.slack.intro">Publiez des nouvelles d’une expédition dans un fil Slack avec chat.postMessage. La passerelle envoie le message. Les réponses nécessitent un traitement distinct.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Voir l’exemple</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">Référence technique</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Fil d’Ariane" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/fr/" data-i18n="nav.home">Maison</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/fr/integrations/" data-i18n="nav.integrations">Intégrations</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/fr/integrations/channels/" data-i18n="channels.series">Canaux de communication</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.slack.title">Mises à jour du fil Slack</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/fr/integrations/channels/" data-i18n="channels.series">Canaux de communication</a>
+            <h1 id="guide-title" data-i18n="channels.slack.title">Mises à jour du fil Slack</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.outbound_only">Sortant uniquement</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">Sortant</span></span></div>
+            <p data-i18n="channels.slack.intro">Publiez des mises à jour concises sur les expéditions ou les opérations sur un canal Slack ou via la passerelle de messagerie. Les conversations Slack entrantes ne sont pas gérées par ce chemin sortant.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Étapes de configuration</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Lire la documentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-slack.webp" srcset="/img/standard/thumbs/channel-slack.webp 448w, /img/standard/channel-slack.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Un membre de l'équipe opérationnelle met à jour un fil d'expédition sur un moniteur." data-i18n-attr="alt:channels.slack.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/delivery-review.webp" srcset="/img/standard/thumbs/delivery-review.webp 448w, /img/standard/delivery-review.webp 1152w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1152" height="768" fetchpriority="high" decoding="async" alt="Une responsable logistique montre à un collègue une expédition signalée à l’écran." data-i18n-attr="alt:apppages.automations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">En un coup d'œil</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Fournisseur</span></dt><dd><span data-i18n="channels.slack.provider">API Web Slack via la passerelle de messagerie</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Idéal pour</span></dt><dd><span data-i18n="channels.slack.best_for">Mises à jour des expéditions, alertes opérationnelles et notifications concises de l'équipe.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Ce dont vous avez besoin</span></dt><dd><span data-i18n="channels.slack.prereq">Une application Slack installée dans l'espace de travail avec un jeton de bot et un secret de signature, l'ID du canal cible et éventuellement un horodatage du message parent.</span></dd></div><div><dt><span data-i18n="guide.common.status">Statut</span></dt><dd><span data-i18n="channels.slack.status_detail">Sortant uniquement : publiez des mises à jour sur une chaîne ou un fil de discussion Slack.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacités</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.slack.matrix_caption">Capacités de mise à jour du fil Slack</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacité</th><th scope="col" data-i18n="guide.common.col_support">Statut / remarques</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.slack.matrix_r1_cap">Message sortant</th><td data-i18n="channels.slack.matrix_r1_val">Pris en charge : chat.postMessage via la passerelle à l'aide du jeton du bot Slack.</td></tr><tr><th scope="row" data-i18n="channels.slack.matrix_r2_cap">Réponses au fil de discussion</th><td data-i18n="channels.slack.matrix_r2_val">Pris en charge : définissez thread_ts sur l'horodatage du message parent ; omettez-le pour démarrer un nouveau message de chaîne.</td></tr><tr><th scope="row" data-i18n="channels.slack.matrix_r3_cap">Conversations Slack entrantes</th><td data-i18n="channels.slack.matrix_r3_val">Non géré par ce chemin sortant ; utilisez une intégration distincte pour la prise en charge bidirectionnelle de Slack.</td></tr><tr><th scope="row" data-i18n="channels.slack.matrix_r4_cap">Fichiers et blocs riches</th><td data-i18n="channels.slack.matrix_r4_val">Confirmez le contrat de livraison pris en charge avant de promettre des pièces jointes ou un rendu Block Kit.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Comment ça marche</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.slack.flow1">Le bot prépare une courte mise à jour des opérations ou de l'expédition.</span></li><li><span data-i18n="channels.slack.flow2">La passerelle résout les informations d'identification de l'espace de travail Slack de Vault.</span></li><li><span data-i18n="channels.slack.flow3">Il appelle chat.postMessage avec l'ID de canal et thread_ts facultatif.</span></li><li><span data-i18n="channels.slack.flow4">La mise à jour apparaît dans la chaîne ou le fil de discussion sélectionné.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connectez-vous et configurez</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.slack.setup1_t">Créer et installer l'application Slack</h3><p data-i18n="channels.slack.setup1_b">Ajoutez une application Slack à l'espace de travail, accordez au bot les étendues nécessaires pour publier des messages et copiez le jeton du bot, le secret de signature et l'ID de l'application dans la connexion Slack.</p></li><li><h3 data-i18n="channels.slack.setup2_t">Choisissez la destination</h3><p data-i18n="channels.slack.setup2_b">Enregistrez l’ID du canal pour la destination. Pour une discussion existante, récupérez l'horodatage du message parent et transmettez-le en tant que thread_ts.</p></li><li><h3 data-i18n="channels.slack.setup3_t">Envoyer une mise à jour test</h3><p data-i18n="channels.slack.setup3_b">Publiez un message test sur un canal interne, puis répondez dans le fil de discussion et confirmez la relation parent.</p></li><li><h3 data-i18n="channels.slack.setup4_t">Décidez comment les réponses entrantes sont traitées</h3><p data-i18n="channels.slack.setup4_b">Les réponses Slack entrantes nécessitent un traitement séparé ; Convenez avec l'équipe si Slack est uniquement doté de notifications ou connecté via une autre intégration.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Fonctionnement</h2>
@@ -89,16 +118,43 @@
             <summary><span data-i18n="channels.verify">Points à vérifier</span></summary>
             <p data-i18n="channels.slack.answer">Ouvrez le message initial et consultez les réponses. Si vous omettez thread_ts, le message apparaît directement dans le canal.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/fr/hosting/"><span data-i18n="standard.partner_cta">Explorez les options d'hébergement</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/fr/contact/#demo"><span data-i18n="standard.book">Demander une démo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Sécurité et traitement des données</h2>
+        <p data-i18n="channels.slack.security_body">Stockez le jeton du bot Slack et le secret de signature dans Vault et accordez uniquement les étendues nécessaires à la publication. Ne transmettez pas les données personnelles des clients vers des canaux partagés sans une politique claire.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limites et dépannage</h2>
+        <p data-i18n="channels.slack.ops1">Si Slack rejette l'appel, vérifiez que l'application est installée dans l'espace de travail prévu, que l'ID du canal est correct et que le bot est membre du canal.</p><p data-i18n="channels.slack.ops2">La publication sans thread_ts crée un nouveau message de niveau supérieur. Confirmez l'horodatage parent avant de mettre à jour un fil d'incident ou d'expédition actif.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Questions fréquemment posées</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.slack.faq1_q">Le robot peut-il lire les réponses Slack ?</span></summary>
+            <p><span data-i18n="channels.slack.faq1_a">Pas via ce chemin de passerelle sortante. Les conversations Slack entrantes nécessitent une intégration distincte.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq2_q">Comment publier dans un fil de discussion existant ?</span></summary>
+            <p><span data-i18n="channels.slack.faq2_a">Transmettez l'horodatage du message parent en tant que thread_ts ; l'omettre démarre un nouveau message dans le canal.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq3_q">Quelles informations d’identification Slack sont requises ?</span></summary>
+            <p><span data-i18n="channels.slack.faq3_a">Le profil Slack attend un jeton de bot, un secret de signature et un identifiant d'application, stockés via l'entrée Vault de la connexion.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq4_q">Puis-je envoyer des fichiers ou des messages Block Kit ?</span></summary>
+            <p><span data-i18n="channels.slack.faq4_a">Vérifiez le contrat d'envoi et les étendues pris en charge dans votre déploiement avant de promettre des pièces jointes ou des blocs enrichis ; tester avec un canal interne.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq5_q">Pourquoi un message est-il arrivé en dehors du fil de discussion ?</span></summary>
+            <p><span data-i18n="channels.slack.faq5_a">thread_ts était probablement manquant ou utilisait un horodatage d'un autre message. Copiez l'horodatage du message parent et réessayez.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Prochaines étapes</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Lire la documentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/fr/integrations/channels/"><span data-i18n="channels.series">Canaux de communication</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/fr/contact/#demo"><span data-i18n="standard.book">Demander une démo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Canaux de communication</h2>
-        <a class="st-link" href="/intl/fr/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Demandes d’assistance dans Microsoft Teams</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Intégration de Microsoft Teams</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/fr/integrations/channels/google-chat/"><span data-i18n="channels.google-chat.title">Notifications dans les espaces Google Chat</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/fr/integrations/channels/"><span data-i18n="channels.home.title">Choisir un canal pour votre équipe</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/fr/resources/"><span data-i18n="guide.all">Toutes les ressources</span> <span aria-hidden="true">→</span></a>

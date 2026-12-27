@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.email.meta">Ответы на письма в одной цепочке | General Bots Standard</title>
-  <meta name="description" content="Отвечайте в Mail и проверяйте получателей перед отправкой. Входящие письма поступают по IMAP, а ответы уходят по SMTP." data-i18n="channels.email.intro">
+  <title data-i18n="channels.email.meta">Интеграция электронной почты: IMAP, SMTP и OAuth для почты | Общий стандарт ботов</title>
+  <meta name="description" content="Подключите Gmail, Microsoft 365, Outlook.com или общий почтовый ящик IMAP/SMTP к General Bots Mail. Читайте, отвечайте, систематизируйте и автоматизируйте электронную почту, сохраняя при этом все разговоры в одном месте." data-i18n="channels.email.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ru/integrations/channels/email/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Ответы на письма в одной цепочке | General Bots Standard" data-i18n="channels.email.meta">
-  <meta property="og:description" content="Отвечайте в Mail и проверяйте получателей перед отправкой. Входящие письма поступают по IMAP, а ответы уходят по SMTP." data-i18n="channels.email.intro">
+  <meta property="og:title" content="Интеграция электронной почты: IMAP, SMTP и OAuth для почты | Общий стандарт ботов" data-i18n="channels.email.meta">
+  <meta property="og:description" content="Подключите Gmail, Microsoft 365, Outlook.com или общий почтовый ящик IMAP/SMTP к General Bots Mail. Читайте, отвечайте, систематизируйте и автоматизируйте электронную почту, сохраняя при этом все разговоры в одном месте." data-i18n="channels.email.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ru/integrations/channels/email/">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-email.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/integrations/channels/email/", "headline": "Ответы на письма в одной цепочке", "name": "Ответы на письма в одной цепочке | General Bots Standard", "inLanguage": "ru", "description": "Отвечайте в Mail и проверяйте получателей перед отправкой. Входящие письма поступают по IMAP, а ответы уходят по SMTP.", "image": "https://standard.generalbots.org/img/standard/channel-email.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/integrations/channels/email/", "headline": "Интеграция электронной почты для почты", "name": "Интеграция электронной почты: IMAP, SMTP и OAuth для почты | Общий стандарт ботов", "inLanguage": "ru", "description": "Подключите Gmail, Microsoft 365, Outlook.com или общий почтовый ящик IMAP/SMTP к General Bots Mail. Читайте, отвечайте, систематизируйте и автоматизируйте электронную почту, сохраняя при этом все разговоры в одном месте.", "image": "https://standard.generalbots.org/img/standard/channel-email.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Дом", "item": "https://standard.generalbots.org/intl/ru/"}, {"@type": "ListItem", "position": 2, "name": "Интеграции", "item": "https://standard.generalbots.org/intl/ru/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Каналы связи", "item": "https://standard.generalbots.org/intl/ru/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Интеграция электронной почты для почты", "item": "https://standard.generalbots.org/intl/ru/integrations/channels/email/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какие почтовые ящики можно подключить?", "acceptedAnswer": {"@type": "Answer", "text": "Gmail, Microsoft 365, Outlook.com и общие почтовые ящики IMAP/SMTP. Почтовые ящики Microsoft требуют входа в систему поставщика, а Gmail с 2FA использует пароль приложения или вход в Google."}}, {"@type": "Question", "name": "Почему Microsoft 365 требует входа в систему поставщика?", "acceptedAnswer": {"@type": "Answer", "text": "Microsoft больше не принимает пароли через IMAP/SMTP, поэтому Mail подключается через согласие Microsoft OAuth и сохраняет токен обновления, который обновляется в фоновом режиме."}}, {"@type": "Question", "name": "Ответы хранятся в одной теме?", "acceptedAnswer": {"@type": "Answer", "text": "Используйте «Ответить»; Mail группирует разговоры по заголовкам In-Reply-To и References с резервной нормализованной темой внутри каждой учетной записи и отправляет ответ через SMTP или OAuth."}}, {"@type": "Question", "name": "Отправляют ли изменения тона AI автоматически электронную почту?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Тоновые правки отображают сравнение до и после с помощью функций «Применить», «Отменить» и «Отменить», маскируют цитируемый текст, ссылки, адреса и фактические значения и требуют подтверждения для конфиденциальных черновиков."}}, {"@type": "Question", "name": "Всегда ли включено отслеживание чтения?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Отслеживание чтения отключено по умолчанию и должно быть включено администратором с источником HTTPS; это необязательно и должно соответствовать вашей политике конфиденциальности."}}, {"@type": "Question", "name": "Каков лимит вложений?", "acceptedAnswer": {"@type": "Answer", "text": "Почта поддерживает вложения размером до 25 МБ; полученные вложения анализируются из частей MIME и сохраняются вместе с сообщением."}}, {"@type": "Question", "name": "Могу ли я управлять несколькими почтовыми ящиками одновременно?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Почта поддерживает несколько учетных записей и единый почтовый ящик; учетные записи могут использовать пароль или вход через поставщика, и каждая учетная запись сохраняет свое собственное состояние синхронизации."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/email/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/email/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/email/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/email/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/email/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Меню" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,52 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ru/integrations/channels/" data-i18n="channels.series">Каналы связи</a>
-          <h1 id="guide-title" data-i18n="channels.email.title">Ответы на письма в одной цепочке</h1>
-          <p data-i18n="channels.email.intro">Отвечайте в Mail и проверяйте получателей перед отправкой. Входящие письма поступают по IMAP, а ответы уходят по SMTP.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Посмотреть пример</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botemail/src/handlers/messages/reply_headers.rs"><span data-i18n="features.reference">Техническая справка</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ru/" data-i18n="nav.home">Дом</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/integrations/" data-i18n="nav.integrations">Интеграции</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/integrations/channels/" data-i18n="channels.series">Каналы связи</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.email.title">Интеграция электронной почты для почты</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ru/integrations/channels/" data-i18n="channels.series">Каналы связи</a>
+            <h1 id="guide-title" data-i18n="channels.email.title">Интеграция электронной почты для почты</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">Поддерживается</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">двусторонний</span></span></div>
+            <p data-i18n="channels.email.intro">Подключите Gmail, Microsoft 365, Outlook.com или общий почтовый ящик IMAP/SMTP к General Bots Mail. Читайте, отвечайте, систематизируйте и автоматизируйте электронную почту, сохраняя при этом все разговоры в одном месте.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Шаги настройки</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/07-mail/mail.html"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-email.webp" srcset="/img/standard/thumbs/channel-email.webp 448w, /img/standard/channel-email.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Специалист по тканям вместе с коллегой проверяет ответ на ноутбуке на фоне разноцветных рулонов ткани." data-i18n-attr="alt:channels.email.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/channel-email.webp" srcset="/img/standard/thumbs/channel-email.webp 448w, /img/standard/channel-email.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Специалист по тканям вместе с коллегой проверяет ответ на ноутбуке на фоне разноцветных рулонов ткани." data-i18n-attr="alt:channels.email.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">С первого взгляда</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Поставщик</span></dt><dd><span data-i18n="channels.email.provider">Почтовые ящики IMAP/SMTP и поставщик OAuth (Gmail, Microsoft 365, Outlook.com)</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Лучшее для</span></dt><dd><span data-i18n="channels.email.best_for">Общие почтовые ящики служб, отслеживание продаж и операций, а также команды, которым нужна помощь ИИ без автоматической отправки.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Что вам нужно</span></dt><dd><span data-i18n="channels.email.prereq">Адрес почтового ящика и либо хосты IMAP/SMTP с паролем или паролем приложения, либо настроенные администратором учетные данные клиента OAuth для Google или Microsoft.</span></dd></div><div><dt><span data-i18n="guide.common.status">Статус</span></dt><dd><span data-i18n="channels.email.status_detail">Поддерживается: «Почта» — это поддерживаемое приложение General Bots для чтения, ответа и организации электронной почты.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Возможности</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.email.matrix_caption">Интеграция электронной почты для возможностей почты</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Возможность</th><th scope="col" data-i18n="guide.common.col_support">Статус / примечания</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.email.matrix_r1_cap">Входящая почта</th><td data-i18n="channels.email.matrix_r1_val">Синхронизация IMAP переносит сообщения в хранилище почтовых ящиков и единый почтовый ящик.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r2_cap">Исходящая почта</th><td data-i18n="channels.email.matrix_r2_val">Ответы и новые сообщения отправляются через SMTP или почтовые области OAuth подключенного провайдера.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r3_cap">Потоки и организация</th><td data-i18n="channels.email.matrix_r3_val">Группа бесед по заголовкам In-Reply-To и References с резервной темой; доступны папки, ярлыки, правила, поиск и массовые действия.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r4_cap">Черновики, шаблоны и подписи</th><td data-i18n="channels.email.matrix_r4_val">Черновики автоматически сохраняются локально с чипами получателей для «Кому», «Копия» и «СК», форматированием, шаблонами и подписями.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r5_cap">Обзорное написание ИИ</th><td data-i18n="channels.email.matrix_r5_val">Изменения тона отображаются до и после с помощью функций «Применить», «Отменить» и «Отменить», маскируют цитируемый текст, ссылки, адреса и фактические значения и никогда не отправляются автоматически.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r6_cap">Помощник по теме и контекст</th><td data-i18n="channels.email.matrix_r6_val">Спросите, подведите итоги, найдите обязательства и набросайте ответы; свяжите записи контактов, учетных записей, возможностей и билетов.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r7_cap">Сортировка и интеграция</th><td data-i18n="channels.email.matrix_r7_val">Категории сортировки электронной почты, панель CRM, предложения потенциальных клиентов, действия кампании, отсрочка и отслеживание; Отслеживание чтения не является обязательным и по умолчанию отключено.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="providers" aria-labelledby="providers-title">
+        <h2 id="providers-title" data-i18n="channels.email.providers_caption">Сравните способы подключения почтового ящика</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.email.providers_caption">Сравните способы подключения почтового ящика</caption><thead><tr><th scope="col" data-i18n="channels.email.providers_col_connection">Связь</th><th scope="col" data-i18n="channels.email.providers_col_auth">Аутентификация</th><th scope="col" data-i18n="channels.email.providers_col_notes">Что нужно знать</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.email.providers_r1_c1">Пароль (IMAP/SMTP)</th><td data-i18n="channels.email.providers_r1_c2">Адрес почтового ящика, пароль или пароль приложения, хосты и порты IMAP/SMTP.</td><td data-i18n="channels.email.providers_r1_c3">Перед сохранением проверено на сервере; недоступные хосты отклоняются с указанием причины.</td></tr><tr><th scope="row" data-i18n="channels.email.providers_r2_c1">Gmail с двухэтапной аутентификацией</th><td data-i18n="channels.email.providers_r2_c2">Пароль приложения Gmail через IMAP/SMTP</td><td data-i18n="channels.email.providers_r2_c3">Создайте пароль приложения в учетной записи Google; обычные пароли не принимаются с 2FA.</td></tr><tr><th scope="row" data-i18n="channels.email.providers_r3_c1">Microsoft 365 или Outlook.com</th><td data-i18n="channels.email.providers_r3_c2">Вход в систему поставщика через согласие Microsoft OAuth</td><td data-i18n="channels.email.providers_r3_c3">Microsoft больше не принимает пароли IMAP/SMTP. Администратор настраивает идентификатор и секрет клиента OAuth, а также государственный секрет.</td></tr><tr><th scope="row" data-i18n="channels.email.providers_r4_c1">Gmail OAuth</th><td data-i18n="channels.email.providers_r4_c2">Вход в систему поставщика через согласие Google OAuth</td><td data-i18n="channels.email.providers_r4_c3">Администратор настраивает учетные данные клиента Google OAuth; токен обновления обновляется в фоновом режиме.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="interface" aria-labelledby="interface-title">
+        <h2 id="interface-title" data-i18n="app_page.interface">Руководство по интерфейсу</h2>
+        <figure class="guide-figure"><img src="/img/standard/email-mail-screen.svg" width="960" height="600" loading="lazy" decoding="async" alt="Почтовый интерфейс с папками, списком сообщений и областью чтения." data-i18n-attr="alt:channels.email.screen_alt"><figcaption data-i18n="channels.email.screen_caption">Почтовый интерфейс: папки, ярлыки, список сообщений и панель чтения из пакета.</figcaption></figure>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Как это работает</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.email.flow1">Поставщик почтовых ящиков хранит входящие сообщения; Опрос IMAP или синхронизация OAuth переносят их в хранилище почты.</span></li><li><span data-i18n="channels.email.flow2">Mail группирует беседы в цепочки, применяет папки, метки и правила и делает их доступными для поиска.</span></li><li><span data-i18n="channels.email.flow3">Товарищ по команде читает ветку, использует дополнительную сортировку или помощь искусственного интеллекта, а также просматривает черновик и получателей.</span></li><li><span data-i18n="channels.email.flow4">При отправке используются почтовые области SMTP или OAuth поставщика; запланированные отправки ожидаются в очереди электронной почты, а последующие сообщения остаются в ветке.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Подключите и настройте</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.email.setup1_t">Выберите способ аутентификации почтового ящика</h3><p data-i18n="channels.email.setup1_b">Используйте IMAP/SMTP с паролем или паролем приложения для общих почтовых ящиков и Gmail с 2FA или подключитесь к Gmail, Microsoft 365 или Outlook.com через вход в систему поставщика.</p></li><li><h3 data-i18n="channels.email.setup2_t">Подготовьте настройки OAuth администратора.</h3><p data-i18n="channels.email.setup2_b">Администратор устанавливает идентификатор и секрет клиента OAuth Google или Microsoft, MAIL_OAUTH_STATE_SECRET и, при необходимости, MAIL_OAUTH_REDIRECT_BASE. Секреты остаются в среде сервера или в хранилище, а не в копии страницы.</p></li><li><h3 data-i18n="channels.email.setup3_t">Добавьте почтовый ящик в Mail</h3><p data-i18n="channels.email.setup3_b">Откройте настройки учетной записи почты, введите адрес почтового ящика, затем выберите путь к паролю с хостами и портами IMAP/SMTP или кнопку провайдера «Подключиться» и подтвердите запрошенные области почты.</p></li><li><h3 data-i18n="channels.email.setup4_t">Проверьте работоспособность синхронизации и отправьте тестовое сообщение</h3><p data-i18n="channels.email.setup4_b">Убедитесь, что на учетной записи нет значка ошибки синхронизации, отправьте сообщение в тестовый почтовый ящик и ответьте, чтобы подтвердить, что In-Reply-To и цепочка сообщений остаются неизменными.</p></li><li><h3 data-i18n="channels.email.setup5_t">Обзор искусственного интеллекта, отслеживания и правил</h3><p data-i18n="channels.email.setup5_b">Включайте редактирование тона или отслеживание чтения, только если они нужны вашей команде; Отслеживание чтения по умолчанию отключено и требует наличия источника HTTPS, настроенного администратором. Проверьте сортировку и правила в отношении образцов почты.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Принцип работы</h2>
@@ -89,18 +126,52 @@
             <summary><span data-i18n="channels.verify">Что проверить</span></summary>
             <p data-i18n="channels.email.answer">Нажмите «Ответить». В тестовом ящике проверьте, совпадает ли In-Reply-To с Message-ID исходного письма. Одного совпадения темы недостаточно для связи писем.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ru/hosting/"><span data-i18n="standard.partner_cta">Изучите варианты хостинга</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Безопасность и обработка данных</h2>
+        <p data-i18n="channels.email.security_body">Учетные данные учетной записи, а также токены обновления и доступа OAuth шифруются с помощью AES-256-GCM под главным ключом платформы в Vault. Отслеживание чтения не является обязательным и по умолчанию отключено; изменения тона никогда не отправляются автоматически, а конфиденциальные черновики требуют подтверждения. Объясните, что Mail хранит в рабочей области, а что остается у поставщика почты, и проверьте доступ перед подключением общих почтовых ящиков.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Ограничения и устранение неполадок</h2>
+        <p data-i18n="channels.email.ops1">Если сообщения не загружаются, проверьте доступность сервера, учетные данные, хост и порт IMAP, а также причину значка ошибки синхронизации. Электронные письма могут отсутствовать из-за спам-фильтров поставщика, местных правил или задержки синхронизации.</p><p data-i18n="channels.email.ops2">Если отправка не удалась, проверьте адреса получателей, настройки SMTP и размер вложения (ограничение 25 МБ). Используйте тестовый почтовый ящик и проверьте заголовки веток. Ограничения паролей Microsoft и Gmail 2FA требуют указанных выше путей аутентификации.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Часто задаваемые вопросы</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.email.faq1_q">Какие почтовые ящики можно подключить?</span></summary>
+            <p><span data-i18n="channels.email.faq1_a">Gmail, Microsoft 365, Outlook.com и общие почтовые ящики IMAP/SMTP. Почтовые ящики Microsoft требуют входа в систему поставщика, а Gmail с 2FA использует пароль приложения или вход в Google.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq2_q">Почему Microsoft 365 требует входа в систему поставщика?</span></summary>
+            <p><span data-i18n="channels.email.faq2_a">Microsoft больше не принимает пароли через IMAP/SMTP, поэтому Mail подключается через согласие Microsoft OAuth и сохраняет токен обновления, который обновляется в фоновом режиме.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq3_q">Ответы хранятся в одной теме?</span></summary>
+            <p><span data-i18n="channels.email.faq3_a">Используйте «Ответить»; Mail группирует разговоры по заголовкам In-Reply-To и References с резервной нормализованной темой внутри каждой учетной записи и отправляет ответ через SMTP или OAuth.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq4_q">Отправляют ли изменения тона AI автоматически электронную почту?</span></summary>
+            <p><span data-i18n="channels.email.faq4_a">Нет. Тоновые правки отображают сравнение до и после с помощью функций «Применить», «Отменить» и «Отменить», маскируют цитируемый текст, ссылки, адреса и фактические значения и требуют подтверждения для конфиденциальных черновиков.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq5_q">Всегда ли включено отслеживание чтения?</span></summary>
+            <p><span data-i18n="channels.email.faq5_a">Нет. Отслеживание чтения отключено по умолчанию и должно быть включено администратором с источником HTTPS; это необязательно и должно соответствовать вашей политике конфиденциальности.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq6_q">Каков лимит вложений?</span></summary>
+            <p><span data-i18n="channels.email.faq6_a">Почта поддерживает вложения размером до 25 МБ; полученные вложения анализируются из частей MIME и сохраняются вместе с сообщением.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq7_q">Могу ли я управлять несколькими почтовыми ящиками одновременно?</span></summary>
+            <p><span data-i18n="channels.email.faq7_a">Да. Почта поддерживает несколько учетных записей и единый почтовый ящик; учетные записи могут использовать пароль или вход через поставщика, и каждая учетная запись сохраняет свое собственное состояние синхронизации.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Следующие шаги</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/intl/ru/mail/"><span data-i18n="nav.apps.mail">Mail</span> <span aria-hidden="true">→</span></a><a class="st-link" href="https://docs.generalbots.org/standard/en/07-mail/mail.html"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/integrations/channels/"><span data-i18n="channels.series">Каналы связи</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Каналы связи</h2>
-        <a class="st-link" href="/intl/ru/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">Самовывоз заказов через WhatsApp</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/ru/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">Помощь с выбором товара в чате на сайте</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">Интеграция WhatsApp Cloud API</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">Веб-чат для вашего сайта</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/integrations/channels/"><span data-i18n="channels.home.title">Выберите канал для команды</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/mail/"><span data-i18n="nav.apps.mail">Mail</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/resources/"><span data-i18n="guide.all">Все материалы</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">

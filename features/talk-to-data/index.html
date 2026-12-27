@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/features/talk-to-data/", "headline": "Count orders with a question", "name": "Count orders with a question | General Bots Standard", "inLanguage": "en", "description": "The Talk to Data beta template translates a question into SQL. Specify the store and what to count, then check the query before sharing a chart.", "image": "https://standard.generalbots.org/img/standard/feature-talk-to-data.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://standard.generalbots.org/features/"}, {"@type": "ListItem", "position": 3, "name": "Count orders with a question", "item": "https://standard.generalbots.org/features/talk-to-data/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Talk to Data write to my database?", "acceptedAnswer": {"@type": "Answer", "text": "The template is for analytical questions; use read-only credentials and do not grant write access for analysis."}}, {"@type": "Question", "name": "Can I trust the SQL it generates?", "acceptedAnswer": {"@type": "Answer", "text": "Treat generated SQL as a draft. Inspect filters, identifiers, joins and limits and compare with known results before sharing."}}, {"@type": "Question", "name": "Which databases are supported?", "acceptedAnswer": {"@type": "Answer", "text": "It uses the database connection configured for the bot; verify SQL dialect and schema compatibility in your test workspace."}}, {"@type": "Question", "name": "Why did it return the wrong count?", "acceptedAnswer": {"@type": "Answer", "text": "The model may count rows instead of distinct entities or miss a condition. Compare with the source table and refine the question or template."}}, {"@type": "Question", "name": "Is this feature stable?", "acceptedAnswer": {"@type": "Answer", "text": "The template is marked Beta; validate data access and queries with a test schema before production use."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/talk-to-data/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/talk-to-data/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/talk-to-data/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/talk-to-data/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/talk-to-data/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,22 +48,46 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/features/" data-i18n="nav.features">Features</a>
-          <h1 id="guide-title" data-i18n="features.talk-to-data.title">Count orders with a question</h1>
-          <p data-i18n="features.talk-to-data.intro">The Talk to Data beta template translates a question into SQL. Specify the store and what to count, then check the query before sharing a chart.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Explore the example</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/talk-to-data.md"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/features/" data-i18n="nav.features">Features</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.talk-to-data.title">Count orders with a question</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/features/" data-i18n="nav.features">Features</a>
+            <h1 id="guide-title" data-i18n="features.talk-to-data.title">Count orders with a question</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Beta</span></span></div>
+            <p data-i18n="features.talk-to-data.intro">The Talk to Data beta template translates a question into SQL. Specify the store and what to count, then check the query before sharing a chart.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Setup steps</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/talk-to-data.md"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-talk-to-data.webp"
+               srcset="/img/standard/thumbs/feature-talk-to-data.webp 448w, /img/standard/feature-talk-to-data.webp 944w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="944" height="531" fetchpriority="high" decoding="async"
+               alt="An analyst compares bars on an order dashboard at a distribution center." data-i18n-attr="alt:features.talk-to-data.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/feature-talk-to-data.webp"
-             srcset="/img/standard/thumbs/feature-talk-to-data.webp 448w, /img/standard/feature-talk-to-data.webp 944w"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="944" height="531" fetchpriority="high" decoding="async"
-             alt="An analyst compares bars on an order dashboard at a distribution center." data-i18n-attr="alt:features.talk-to-data.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">At a glance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="features.talk-to-data.status_detail">Beta — natural-language questions translated into SQL and checked before sharing.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Best for</span></dt><dd><span data-i18n="features.talk-to-data.best_for">Business users who need answers from a SQL database without writing queries.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">What you need</span></dt><dd><span data-i18n="features.talk-to-data.prereq">A configured database connection with read access and a bot using the Talk to Data template.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Related app</span></dt><dd><span data-i18n="features.talk-to-data.related_app">Database, Sheets and Chat</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capabilities</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.talk-to-data.matrix_caption">Business users who need answers from a SQL database without writing queries.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capability</th><th scope="col" data-i18n="guide.common.col_support">Status / notes</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r1_cap">Natural-language questions</th><td data-i18n="features.talk-to-data.matrix_r1_val">Translates a question into SQL against the configured database schema.</td></tr><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r2_cap">Query inspection</th><td data-i18n="features.talk-to-data.matrix_r2_val">Users can review filters, identifiers, joins and limits in the generated SQL.</td></tr><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r3_cap">Data access</th><td data-i18n="features.talk-to-data.matrix_r3_val">Uses the database connection configured for the bot; grant only the tables and columns analysis needs.</td></tr><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r4_cap">Maturity</th><td data-i18n="features.talk-to-data.matrix_r4_val">Beta template; compare answers with source rows before using them in reports.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">How it works</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.talk-to-data.flow1">Connect a read-only database and schema the bot may query.</span></li><li><span data-i18n="features.talk-to-data.flow2">Ask a question in natural language with the table and period.</span></li><li><span data-i18n="features.talk-to-data.flow3">Inspect the generated SQL filter, joins and identifier.</span></li><li><span data-i18n="features.talk-to-data.flow4">Compare the result with source rows or a known total before sharing.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connect and configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.talk-to-data.setup1_t">Connect a read-only database</h3><p data-i18n="features.talk-to-data.setup1_b">Configure the database connection the bot will use and grant only the tables and columns needed for analysis.</p></li><li><h3 data-i18n="features.talk-to-data.setup2_t">Start from the template</h3><p data-i18n="features.talk-to-data.setup2_b">Use the Talk to Data .gbai template and set the data source and example questions.</p></li><li><h3 data-i18n="features.talk-to-data.setup3_t">Inspect the generated SQL</h3><p data-i18n="features.talk-to-data.setup3_b">Ask a test question whose answer you know and check filters, grouping and identifiers in the query.</p></li><li><h3 data-i18n="features.talk-to-data.setup4_t">Set review rules</h3><p data-i18n="features.talk-to-data.setup4_b">Tell users which results need human review and link the source query or dashboard for important decisions.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">How it works</h2>
@@ -93,11 +120,38 @@ WHERE store_id = 7</code></pre>
             <summary><span data-i18n="features.check">Check your answer</span></summary>
             <p data-i18n="features.talk-to-data.answer">Two orders. COUNT(DISTINCT order_id) counts 104 once. COUNT(*) would count all three lines. These example names must match your database schema before you run the query.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Security and data handling</h2>
+        <p data-i18n="features.talk-to-data.security">Use read-only credentials and limit schemas the bot can see. Generated SQL can be wrong or expensive; review filters, joins and limits before running reports against production data.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limits and troubleshooting</h2>
+        <p data-i18n="features.talk-to-data.ops1">If counts differ from the source, check whether the query uses COUNT(*) instead of COUNT(DISTINCT ...) or misses a filter.</p><p data-i18n="features.talk-to-data.ops2">If the query targets a missing table or column, confirm the configured schema and question terms match the database.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Frequently asked questions</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.talk-to-data.faq1_q">Does Talk to Data write to my database?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq1_a">The template is for analytical questions; use read-only credentials and do not grant write access for analysis.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq2_q">Can I trust the SQL it generates?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq2_a">Treat generated SQL as a draft. Inspect filters, identifiers, joins and limits and compare with known results before sharing.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq3_q">Which databases are supported?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq3_a">It uses the database connection configured for the bot; verify SQL dialect and schema compatibility in your test workspace.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq4_q">Why did it return the wrong count?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq4_a">The model may count rows instead of distinct entities or miss a condition. Compare with the source table and refine the question or template.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq5_q">Is this feature stable?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq5_a">The template is marked Beta; validate data access and queries with a test schema before production use.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Next steps</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/talk-to-data.md"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/features/"><span data-i18n="nav.features">Features</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/use-cases/"><span data-i18n="standard.nav_workflows">Use cases</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

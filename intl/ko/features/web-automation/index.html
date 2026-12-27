@@ -11,17 +11,20 @@
   <meta property="og:description" content="베타 버전의 USE WEBSITE 지시문으로 허가된 문서 사이트의 수집 일정을 정하고 컬렉션을 세션에 연결하세요." data-i18n="features.web-automation.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ko/features/web-automation/">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/delivery-review.webp">
-  <meta property="og:image:alt" content="물류 관리자가 화면에 표시된 주의 대상 배송 건을 동료에게 보여 줍니다." data-i18n="apppages.automations.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-web-automation.webp">
+  <meta property="og:image:alt" content="문서 웹 사이트가 노트북 화면의 지식 소스로 새로 고쳐집니다." data-i18n="features.web-automation.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/features/web-automation/", "headline": "웹사이트에서 최신 자료 가져오기", "name": "웹사이트에서 최신 자료 가져오기 | General Bots Standard", "inLanguage": "ko", "description": "베타 버전의 USE WEBSITE 지시문으로 허가된 문서 사이트의 수집 일정을 정하고 컬렉션을 세션에 연결하세요.", "image": "https://standard.generalbots.org/img/standard/delivery-review.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/features/web-automation/", "headline": "웹사이트에서 최신 자료 가져오기", "name": "웹사이트에서 최신 자료 가져오기 | General Bots Standard", "inLanguage": "ko", "description": "베타 버전의 USE WEBSITE 지시문으로 허가된 문서 사이트의 수집 일정을 정하고 컬렉션을 세션에 연결하세요.", "image": "https://standard.generalbots.org/img/standard/feature-web-automation.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "집", "item": "https://standard.generalbots.org/intl/ko/"}, {"@type": "ListItem", "position": 2, "name": "기능", "item": "https://standard.generalbots.org/intl/ko/features/"}, {"@type": "ListItem", "position": 3, "name": "웹사이트에서 최신 자료 가져오기", "item": "https://standard.generalbots.org/intl/ko/features/web-automation/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "웹사이트 이용은 무엇을 합니까?", "acceptedAnswer": {"@type": "Answer", "text": "크롤링할 웹사이트를 등록하고 색인된 페이지를 지식 컬렉션에 연결합니다."}}, {"@type": "Question", "name": "얼마나 자주 새로고침할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "사이트 등록 시 1d와 같이 새로고침 간격을 설정하세요. 배포의 일정과 인덱싱을 확인하세요."}}, {"@type": "Question", "name": "모든 사이트를 크롤링할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "귀하가 사용하도록 승인된 사이트만; 크롤링하기 전에 범위를 제한하고 로봇과 용어를 검토하세요."}}, {"@type": "Question", "name": "컬렉션이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "예; 질문이 색인화된 페이지를 검색할 수 있도록 컬렉션을 봇이나 세션에 첨부합니다."}}, {"@type": "Question", "name": "웹 자동화는 안정적인가요?", "acceptedAnswer": {"@type": "Answer", "text": "웹사이트 사용은 베타로 표시되어 있습니다. 실시간 답변을 얻기 전에 크롤링 범위와 최신성을 테스트하세요."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/web-automation/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/web-automation/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/web-automation/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/web-automation/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/web-automation/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ko/features/" data-i18n="nav.features">기능</a>
-          <h1 id="guide-title" data-i18n="features.web-automation.title">웹사이트에서 최신 자료 가져오기</h1>
-          <p data-i18n="features.web-automation.intro">베타 버전의 USE WEBSITE 지시문으로 허가된 문서 사이트의 수집 일정을 정하고 컬렉션을 세션에 연결하세요.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">예시 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-website.md"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="현재 위치" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ko/" data-i18n="nav.home">집</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/features/" data-i18n="nav.features">기능</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.web-automation.title">웹사이트에서 최신 자료 가져오기</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ko/features/" data-i18n="nav.features">기능</a>
+            <h1 id="guide-title" data-i18n="features.web-automation.title">웹사이트에서 최신 자료 가져오기</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">베타</span></span></div>
+            <p data-i18n="features.web-automation.intro">베타 버전의 USE WEBSITE 지시문으로 허가된 문서 사이트의 수집 일정을 정하고 컬렉션을 세션에 연결하세요.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">설정 단계</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-website.md"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-web-automation.webp" srcset="/img/standard/thumbs/feature-web-automation.webp 448w, /img/standard/feature-web-automation.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="문서 웹 사이트가 노트북 화면의 지식 소스로 새로 고쳐집니다." data-i18n-attr="alt:features.web-automation.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/delivery-review.webp" srcset="/img/standard/thumbs/delivery-review.webp 448w, /img/standard/delivery-review.webp 1152w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1152" height="768" fetchpriority="high" decoding="async" alt="물류 관리자가 화면에 표시된 주의 대상 배송 건을 동료에게 보여 줍니다." data-i18n-attr="alt:apppages.automations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">한눈에</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">상태</span></dt><dd><span data-i18n="features.web-automation.status_detail">베타 — USE WEBSITE는 크롤링 및 새로 고침을 위해 사이트를 등록합니다.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">다음에 가장 적합</span></dt><dd><span data-i18n="features.web-automation.best_for">승인된 문서 웹사이트를 지식 소스로 새로 고치도록 예약합니다.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">필요한 것</span></dt><dd><span data-i18n="features.web-automation.prereq">승인된 공개 문서 URL, 웹 크롤링이 활성화된 봇 및 색인화된 페이지에 대한 컬렉션입니다.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">관련 앱</span></dt><dd><span data-i18n="features.web-automation.related_app">드라이브, 지식 컬렉션 및 채팅</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">기능</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.web-automation.matrix_caption">승인된 문서 웹사이트를 지식 소스로 새로 고치도록 예약합니다.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">능력</th><th scope="col" data-i18n="guide.common.col_support">상태 / 메모</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.web-automation.matrix_r1_cap">사이트 등록</th><td data-i18n="features.web-automation.matrix_r1_val">USE WEBSITE는 크롤링 및 새로 고침을 위해 승인된 웹 사이트를 등록합니다.</td></tr><tr><th scope="row" data-i18n="features.web-automation.matrix_r2_cap">새로 고침 일정</th><td data-i18n="features.web-automation.matrix_r2_val">새로고침 간격은 사이트를 다시 방문하는 빈도를 제어합니다.</td></tr><tr><th scope="row" data-i18n="features.web-automation.matrix_r3_cap">수집 범위</th><td data-i18n="features.web-automation.matrix_r3_val">크롤링된 페이지는 봇이나 세션에 연결된 컬렉션으로 인덱싱됩니다.</td></tr><tr><th scope="row" data-i18n="features.web-automation.matrix_r4_cap">성숙함</th><td data-i18n="features.web-automation.matrix_r4_val">베타 지침; 실시간 답변에 의존하기 전에 크롤링 범위, 최신성 및 권한을 테스트하세요.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">작동 원리</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.web-automation.flow1">승인된 문서 사이트와 범위를 선택하세요.</span></li><li><span data-i18n="features.web-automation.flow2">USE WEBSITE 및 새로 고침 간격으로 등록하십시오.</span></li><li><span data-i18n="features.web-automation.flow3">허용된 페이지를 컬렉션으로 크롤링하고 색인을 생성합니다.</span></li><li><span data-i18n="features.web-automation.flow4">질문을 하고 답변이 현재 콘텐츠를 인용하는지 확인하세요.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">연결 및 구성</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.web-automation.setup1_t">사이트 및 범위 승인</h3><p data-i18n="features.web-automation.setup1_b">사이트가 조직에 속해 있는지 또는 크롤링이 허용되는지 확인하고 필요한 경로를 제한하세요.</p></li><li><h3 data-i18n="features.web-automation.setup2_t">웹사이트 등록</h3><p data-i18n="features.web-automation.setup2_b">URL 및 새로고침 간격과 함께 USE WEBSITE를 사용하십시오. 색인이 생성된 페이지를 검토하세요.</p></li><li><h3 data-i18n="features.web-automation.setup3_t">컬렉션 첨부</h3><p data-i18n="features.web-automation.setup3_b">사이트에서 응답해야 하는 봇 또는 세션에 대한 컬렉션을 선택합니다.</p></li><li><h3 data-i18n="features.web-automation.setup4_t">신선도 테스트</h3><p data-i18n="features.web-automation.setup4_b">테스트 페이지를 업데이트하거나 새로 고침을 기다린 후 최신 인덱싱된 콘텐츠에서 봇 답변을 확인하세요.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">작동 방식</h2>
@@ -87,11 +114,38 @@
             <summary><span data-i18n="features.check">정답 확인</span></summary>
             <p data-i18n="features.web-automation.answer">다음 수집이 성공할 때까지 이전 문구가 남아 있을 수 있습니다. 새 기간을 안내하기 전에 실제 페이지를 확인하세요.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">보안 및 데이터 처리</h2>
+        <p data-i18n="features.web-automation.security">로봇 및 약관 정책을 사용하고 준수할 권한이 있는 사이트만 크롤링하세요. 크롤러가 안전한 액세스로 구성되어 있지 않으면 인증된 페이지나 비공개 페이지를 색인화하지 말고 사용자에게 도달하는 콘텐츠를 검토하세요.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">제한 사항 및 문제 해결</h2>
+        <p data-i18n="features.web-automation.ops1">콘텐츠가 오래된 경우 새로 고침 일정, 크롤링 로그, 페이지 건너뛰기 여부를 확인하세요.</p><p data-i18n="features.web-automation.ops2">봇이 잘못된 페이지를 인용하는 경우 크롤링 범위와 컬렉션 멤버십을 검토하고 알려진 페이지에 대해 질문을 테스트하세요.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">자주 묻는 질문</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.web-automation.faq1_q">웹사이트 이용은 무엇을 합니까?</span></summary>
+            <p><span data-i18n="features.web-automation.faq1_a">크롤링할 웹사이트를 등록하고 색인된 페이지를 지식 컬렉션에 연결합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq2_q">얼마나 자주 새로고침할 수 있나요?</span></summary>
+            <p><span data-i18n="features.web-automation.faq2_a">사이트 등록 시 1d와 같이 새로고침 간격을 설정하세요. 배포의 일정과 인덱싱을 확인하세요.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq3_q">모든 사이트를 크롤링할 수 있나요?</span></summary>
+            <p><span data-i18n="features.web-automation.faq3_a">귀하가 사용하도록 승인된 사이트만; 크롤링하기 전에 범위를 제한하고 로봇과 용어를 검토하세요.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq4_q">컬렉션이 필요한가요?</span></summary>
+            <p><span data-i18n="features.web-automation.faq4_a">예; 질문이 색인화된 페이지를 검색할 수 있도록 컬렉션을 봇이나 세션에 첨부합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq5_q">웹 자동화는 안정적인가요?</span></summary>
+            <p><span data-i18n="features.web-automation.faq5_a">웹사이트 사용은 베타로 표시되어 있습니다. 실시간 답변을 얻기 전에 크롤링 범위와 최신성을 테스트하세요.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">다음 단계</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-website.md"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/features/"><span data-i18n="nav.features">기능</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/use-cases/"><span data-i18n="standard.nav_workflows">사용 사례</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

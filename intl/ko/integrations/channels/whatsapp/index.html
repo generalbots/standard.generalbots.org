@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.whatsapp.meta">WhatsApp으로 주문 상품 수령 안내하기 | General Bots Standard</title>
-  <meta name="description" content="WhatsApp Cloud API로 매장 수령 문의에 답하세요. 시간을 안내하기 전에 웹훅을 검증하고 주문 상태를 확인하세요." data-i18n="channels.whatsapp.intro">
+  <title data-i18n="channels.whatsapp.meta">WhatsApp 클라우드 API 통합 | 일반 봇 표준</title>
+  <meta name="description" content="Meta의 Cloud API를 통해 WhatsApp Business 번호를 연결하여 고객 메시지에 응답하고, 사진과 파일을 받고, 복잡한 요청을 팀에 전달할 수 있습니다." data-i18n="channels.whatsapp.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ko/integrations/channels/whatsapp/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="WhatsApp으로 주문 상품 수령 안내하기 | General Bots Standard" data-i18n="channels.whatsapp.meta">
-  <meta property="og:description" content="WhatsApp Cloud API로 매장 수령 문의에 답하세요. 시간을 안내하기 전에 웹훅을 검증하고 주문 상태를 확인하세요." data-i18n="channels.whatsapp.intro">
+  <meta property="og:title" content="WhatsApp 클라우드 API 통합 | 일반 봇 표준" data-i18n="channels.whatsapp.meta">
+  <meta property="og:description" content="Meta의 Cloud API를 통해 WhatsApp Business 번호를 연결하여 고객 메시지에 응답하고, 사진과 파일을 받고, 복잡한 요청을 팀에 전달할 수 있습니다." data-i18n="channels.whatsapp.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ko/integrations/channels/whatsapp/">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-whatsapp.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/integrations/channels/whatsapp/", "headline": "WhatsApp으로 주문 상품 수령 안내하기", "name": "WhatsApp으로 주문 상품 수령 안내하기 | General Bots Standard", "inLanguage": "ko", "description": "WhatsApp Cloud API로 매장 수령 문의에 답하세요. 시간을 안내하기 전에 웹훅을 검증하고 주문 상태를 확인하세요.", "image": "https://standard.generalbots.org/img/standard/channel-whatsapp.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/integrations/channels/whatsapp/", "headline": "WhatsApp 클라우드 API 통합", "name": "WhatsApp 클라우드 API 통합 | 일반 봇 표준", "inLanguage": "ko", "description": "Meta의 Cloud API를 통해 WhatsApp Business 번호를 연결하여 고객 메시지에 응답하고, 사진과 파일을 받고, 복잡한 요청을 팀에 전달할 수 있습니다.", "image": "https://standard.generalbots.org/img/standard/channel-whatsapp.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "집", "item": "https://standard.generalbots.org/intl/ko/"}, {"@type": "ListItem", "position": 2, "name": "통합", "item": "https://standard.generalbots.org/intl/ko/integrations/"}, {"@type": "ListItem", "position": 3, "name": "메시지 채널", "item": "https://standard.generalbots.org/intl/ko/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "WhatsApp 클라우드 API 통합", "item": "https://standard.generalbots.org/intl/ko/integrations/channels/whatsapp/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "General Bots는 어떤 WhatsApp API를 사용합니까?", "acceptedAnswer": {"@type": "Answer", "text": "Meta의 WhatsApp Cloud API에 직접 연결됩니다. 그 사이에 비즈니스 솔루션 제공업체가 없습니다."}}, {"@type": "Question", "name": "고객이 사진과 문서를 보낼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "예. 인바운드 미디어는 액세스 토큰과 함께 다운로드되어 봇의 Drive inbox/ 폴더에 저장됩니다. 모델에는 마커와 캡션이 표시됩니다."}}, {"@type": "Question", "name": "봇이 이미지나 템플릿을 보낼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 아웃바운드 메시지는 일반 텍스트로만 제공되므로 템플릿이 필요한 경우 고객 측이나 WhatsApp 관리자에서 대화를 시작하세요."}}, {"@type": "Question", "name": "응답이 잘못된 봇에서 오는 이유는 무엇입니까?", "acceptedAnswer": {"@type": "Answer", "text": "인바운드 배송은 전화번호 ID와 일치합니다. 의도한 봇에 각 번호의 전화번호 ID를 연결하고 다중 번호 작업 공간에서 아웃바운드 통화를 위해 bot_id를 전달합니다."}}, {"@type": "Question", "name": "자격 증명은 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "비밀 필드는 연결의 Vault 항목에 저장되며 라우터는 봇 서버가 다시 시작된 후 변경 사항을 적용합니다."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/whatsapp/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/whatsapp/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/whatsapp/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/whatsapp/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/whatsapp/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ko/integrations/channels/" data-i18n="channels.series">메시지 채널</a>
-          <h1 id="guide-title" data-i18n="channels.whatsapp.title">WhatsApp으로 주문 상품 수령 안내하기</h1>
-          <p data-i18n="channels.whatsapp.intro">WhatsApp Cloud API로 매장 수령 문의에 답하세요. 시간을 안내하기 전에 웹훅을 검증하고 주문 상태를 확인하세요.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">예시 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botwhatsapp/src/webhooks.rs"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="현재 위치" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ko/" data-i18n="nav.home">집</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/integrations/" data-i18n="nav.integrations">통합</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/integrations/channels/" data-i18n="channels.series">메시지 채널</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.whatsapp.title">WhatsApp 클라우드 API 통합</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ko/integrations/channels/" data-i18n="channels.series">메시지 채널</a>
+            <h1 id="guide-title" data-i18n="channels.whatsapp.title">WhatsApp 클라우드 API 통합</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">베타</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">양방향</span></span></div>
+            <p data-i18n="channels.whatsapp.intro">Meta의 Cloud API를 통해 WhatsApp Business 번호를 연결하여 고객 메시지에 응답하고, 사진과 파일을 받고, 복잡한 요청을 팀에 전달할 수 있습니다.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">설정 단계</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/10-channels/whatsapp.html"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-whatsapp.webp" srcset="/img/standard/thumbs/channel-whatsapp.webp 448w, /img/standard/channel-whatsapp.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="물류 창고 관리자가 운송 상자 더미 옆에서 휴대전화로 메시지를 읽고 있습니다." data-i18n-attr="alt:channels.whatsapp.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/channel-whatsapp.webp" srcset="/img/standard/thumbs/channel-whatsapp.webp 448w, /img/standard/channel-whatsapp.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="물류 창고 관리자가 운송 상자 더미 옆에서 휴대전화로 메시지를 읽고 있습니다." data-i18n-attr="alt:channels.whatsapp.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">한눈에</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">공급자</span></dt><dd><span data-i18n="channels.whatsapp.provider">메타 WhatsApp 클라우드 API</span></dd></div><div><dt><span data-i18n="guide.common.best_for">다음에 가장 적합</span></dt><dd><span data-i18n="channels.whatsapp.best_for">WhatsApp이 주요 채널인 경우 픽업 질문, 주문 업데이트 및 고객 지원이 가능합니다.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">필요한 것</span></dt><dd><span data-i18n="channels.whatsapp.prereq">Meta WhatsApp Business 계정, 전화번호 ID, 액세스 토큰, 웹훅 확인 토큰 및 앱 비밀번호.</span></dd></div><div><dt><span data-i18n="guide.common.status">상태</span></dt><dd><span data-i18n="channels.whatsapp.status_detail">베타 — 인바운드 메시지와 인바운드 미디어가 지원됩니다. 아웃바운드 응답은 일반 텍스트입니다.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">기능</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.whatsapp.matrix_caption">WhatsApp Cloud API 통합 기능</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">능력</th><th scope="col" data-i18n="guide.common.col_support">상태 / 메모</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r1_cap">인바운드 문자</th><td data-i18n="channels.whatsapp.matrix_r1_val">지원됨 - 메시지는 일반 봇 파이프라인을 통해 실행됩니다.</td></tr><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r2_cap">인바운드 미디어</th><td data-i18n="channels.whatsapp.matrix_r2_val">지원됨 - 사진, 오디오, 문서 및 스티커가 드라이브 받은 편지함에 저장되고 마커와 캡션으로 전달됩니다.</td></tr><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r3_cap">아웃바운드 응답</th><td data-i18n="channels.whatsapp.matrix_r3_val">텍스트만 — 응답은 최대 4,096바이트의 일반 텍스트 부분으로 전송됩니다.</td></tr><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r4_cap">아웃바운드 미디어 및 템플릿</th><td data-i18n="channels.whatsapp.matrix_r4_val">아직 사용할 수 없습니다. 고객 측 또는 WhatsApp 관리자에서 대화를 시작하세요.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">작동 원리</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.whatsapp.flow1">고객이 귀하의 회사 전화번호로 WhatsApp 메시지를 보냅니다.</span></li><li><span data-i18n="channels.whatsapp.flow2">Meta는 서명된 웹훅을 /api/whatsapp/webhook에 게시하고 앱 비밀이 확인됩니다.</span></li><li><span data-i18n="channels.whatsapp.flow3">봇은 전화번호 ID로 연결을 확인하고 봇 파이프라인을 실행합니다.</span></li><li><span data-i18n="channels.whatsapp.flow4">응답은 Cloud API를 통해 일반 텍스트로 전달됩니다.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">연결 및 구성</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.whatsapp.setup1_t">WhatsApp 비즈니스 연결 만들기</h3><p data-i18n="channels.whatsapp.setup1_b">통합에서 봇의 WhatsApp Business 연결을 열고 전화번호 ID, 액세스 토큰, 웹후크 확인 토큰 및 앱 비밀번호를 입력하세요. 비밀은 Vault에 저장됩니다.</p></li><li><h3 data-i18n="channels.whatsapp.setup2_t">웹훅 등록</h3><p data-i18n="channels.whatsapp.setup2_b">Meta App 대시보드에서 콜백 URL을 https://your-host/api/whatsapp/webhook로 지정하고 동일한 확인 토큰을 사용하세요. GET /api/whatsapp/status 보고서가 구성되었는지 확인하세요.</p></li><li><h3 data-i18n="channels.whatsapp.setup3_t">번호를 봇에 바인딩</h3><p data-i18n="channels.whatsapp.setup3_b">응답해야 하는 연결의 전화번호 ID를 일치시킵니다. 다중 번호 작업 영역에서는 아웃바운드 호출에 bot_id를 전달합니다.</p></li><li><h3 data-i18n="channels.whatsapp.setup4_t">테스트 메시지 보내기</h3><p data-i18n="channels.whatsapp.setup4_b">고객 전화번호로 메시지를 보내고 봇의 응답을 확인한 후 사진을 보내 드라이브에 도착했는지 확인하세요.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">작동 방식</h2>
@@ -90,17 +119,44 @@
             <summary><span data-i18n="channels.verify">확인할 사항</span></summary>
             <p data-i18n="channels.whatsapp.answer">본인 확인 후 주문을 조회하세요. 결제 완료만 표시된다면 시간을 안내하기 전에 매장에 준비 여부를 확인하세요.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">보안 및 데이터 처리</h2>
+        <p data-i18n="channels.whatsapp.security_body">앱 비밀과 토큰은 연결의 Vault 항목에 있습니다. 모든 배송은 X-Hub-Signature-256을 기준으로 확인되며 유효하지 않거나 서명되지 않은 요청은 거부됩니다. 미디어는 드라이브 받은 편지함/에 저장됩니다. 정책 내에서 고객 콘텐츠를 유지하세요.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">제한 사항 및 문제 해결</h2>
+        <p data-i18n="channels.whatsapp.ops1">라우터는 시작 시 자격 증명을 읽습니다. 교체 후 봇서버를 다시 시작하세요. Meta의 24시간 고객 서비스 창 외에는 승인된 템플릿만 허용되며 이 채널에서는 아직 템플릿을 보낼 수 없습니다.</p><p data-i18n="channels.whatsapp.ops2">아무것도 도착하지 않으면 Meta에서 Webhook에 연결할 수 있는지, 확인 토큰이 일치하는지, 앱 비밀이 설정되었는지 확인하세요. 답변이 실패할 경우 전화번호 ID와 봇의 Vault 경로를 확인하세요.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">자주 묻는 질문</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.whatsapp.faq1_q">General Bots는 어떤 WhatsApp API를 사용합니까?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq1_a">Meta의 WhatsApp Cloud API에 직접 연결됩니다. 그 사이에 비즈니스 솔루션 제공업체가 없습니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq2_q">고객이 사진과 문서를 보낼 수 있나요?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq2_a">예. 인바운드 미디어는 액세스 토큰과 함께 다운로드되어 봇의 Drive inbox/ 폴더에 저장됩니다. 모델에는 마커와 캡션이 표시됩니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq3_q">봇이 이미지나 템플릿을 보낼 수 있나요?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq3_a">아니요. 아웃바운드 메시지는 일반 텍스트로만 제공되므로 템플릿이 필요한 경우 고객 측이나 WhatsApp 관리자에서 대화를 시작하세요.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq4_q">응답이 잘못된 봇에서 오는 이유는 무엇입니까?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq4_a">인바운드 배송은 전화번호 ID와 일치합니다. 의도한 봇에 각 번호의 전화번호 ID를 연결하고 다중 번호 작업 공간에서 아웃바운드 통화를 위해 bot_id를 전달합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq5_q">자격 증명은 어디에 저장되나요?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq5_a">비밀 필드는 연결의 Vault 항목에 저장되며 라우터는 봇 서버가 다시 시작된 후 변경 사항을 적용합니다.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">다음 단계</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/10-channels/whatsapp.html"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/integrations/channels/"><span data-i18n="channels.series">메시지 채널</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/use-cases/whatsapp-business-assistant/"><span data-i18n="standard.case_whatsapp_business_assistant_label">WhatsApp Business 도우미</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">메시지 채널</h2>
-        <a class="st-link" href="/intl/ko/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">웹 채팅으로 상품 선택 돕기</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/ko/integrations/channels/email/"><span data-i18n="channels.email.title">같은 대화목록에 이메일 답장하기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">귀하의 웹사이트를 위한 웹 채팅</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/channels/email/"><span data-i18n="channels.email.title">메일용 이메일 통합</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ko/use-cases/whatsapp-business-assistant/"><span data-i18n="standard.case_whatsapp_business_assistant_label">WhatsApp Business 도우미</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ko/integrations/channels/"><span data-i18n="channels.home.title">팀에 맞는 채널 선택하기</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ko/resources/"><span data-i18n="guide.all">전체 자료</span> <span aria-hidden="true">→</span></a>

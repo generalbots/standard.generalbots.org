@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.facebook-pages.meta">Messenger for Facebook Pages | General Bots Standard</title>
-  <meta name="description" content="Send a private response from a Facebook Page. The Messenger gateway supports outbound messages. Receiving questions requires a separate integration." data-i18n="channels.facebook-pages.intro">
+  <title data-i18n="channels.facebook-pages.meta">Facebook Page private replies through Messenger | General Bots Standard</title>
+  <meta name="description" content="Send a private Messenger reply from a Facebook Page through the messaging gateway. Incoming Page conversations need a separate inbox integration." data-i18n="channels.facebook-pages.intro">
   <link rel="canonical" href="https://standard.generalbots.org/integrations/channels/facebook-pages/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Messenger for Facebook Pages | General Bots Standard" data-i18n="channels.facebook-pages.meta">
-  <meta property="og:description" content="Send a private response from a Facebook Page. The Messenger gateway supports outbound messages. Receiving questions requires a separate integration." data-i18n="channels.facebook-pages.intro">
+  <meta property="og:title" content="Facebook Page private replies through Messenger | General Bots Standard" data-i18n="channels.facebook-pages.meta">
+  <meta property="og:description" content="Send a private Messenger reply from a Facebook Page through the messaging gateway. Incoming Page conversations need a separate inbox integration." data-i18n="channels.facebook-pages.intro">
   <meta property="og:url" content="https://standard.generalbots.org/integrations/channels/facebook-pages/">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/crm.webp">
-  <meta property="og:image:alt" content="An account manager and a studio owner review a sales opportunity on a digital pipeline board." data-i18n="apppages.crm.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-facebook-pages.webp">
+  <meta property="og:image:alt" content="A support specialist replies privately from a tidy desk." data-i18n="channels.facebook-pages.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/integrations/channels/facebook-pages/", "headline": "Messenger for Facebook Pages", "name": "Messenger for Facebook Pages | General Bots Standard", "inLanguage": "en", "description": "Send a private response from a Facebook Page. The Messenger gateway supports outbound messages. Receiving questions requires a separate integration.", "image": "https://standard.generalbots.org/img/standard/apps/crm.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/integrations/channels/facebook-pages/", "headline": "Facebook Page private replies", "name": "Facebook Page private replies through Messenger | General Bots Standard", "inLanguage": "en", "description": "Send a private Messenger reply from a Facebook Page through the messaging gateway. Incoming Page conversations need a separate inbox integration.", "image": "https://standard.generalbots.org/img/standard/channel-facebook-pages.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://standard.generalbots.org/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Messaging channels", "item": "https://standard.generalbots.org/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Facebook Page private replies", "item": "https://standard.generalbots.org/integrations/channels/facebook-pages/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can the bot read Facebook Page messages?", "acceptedAnswer": {"@type": "Answer", "text": "Not through this outbound path. Receiving Page questions requires a separate integration with its own webhook and permissions."}}, {"@type": "Question", "name": "Will the reply appear as a comment?", "acceptedAnswer": {"@type": "Answer", "text": "No. The gateway sends a private Messenger reply to the recipient ID; it does not publish on the public Page."}}, {"@type": "Question", "name": "Where do I find the recipient ID?", "acceptedAnswer": {"@type": "Answer", "text": "It is the Page-scoped ID associated with the conversation or test event; make sure it belongs to the same Page as the token."}}, {"@type": "Question", "name": "Can I send attachments?", "acceptedAnswer": {"@type": "Answer", "text": "Confirm media support in your gateway contract and Page permissions before relying on attachments; test with an internal contact first."}}, {"@type": "Question", "name": "How are tokens protected?", "acceptedAnswer": {"@type": "Answer", "text": "Secrets are stored in Vault and used by the gateway; rotate them when Page permissions or staff access change."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/facebook-pages/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/facebook-pages/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/facebook-pages/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/facebook-pages/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/facebook-pages/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,22 +48,48 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/integrations/channels/" data-i18n="channels.series">Messaging channels</a>
-          <h1 id="guide-title" data-i18n="channels.facebook-pages.title">Messenger for Facebook Pages</h1>
-          <p data-i18n="channels.facebook-pages.intro">Send a private response from a Facebook Page. The Messenger gateway supports outbound messages. Receiving questions requires a separate integration.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Explore the example</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/integrations/" data-i18n="nav.integrations">Integrations</a>
+          <span aria-hidden="true">/</span>
+          <a href="/integrations/channels/" data-i18n="channels.series">Messaging channels</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.facebook-pages.title">Facebook Page private replies</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/integrations/channels/" data-i18n="channels.series">Messaging channels</a>
+            <h1 id="guide-title" data-i18n="channels.facebook-pages.title">Facebook Page private replies</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.outbound_only">Outbound only</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">Outbound</span></span></div>
+            <p data-i18n="channels.facebook-pages.intro">Send a private Messenger reply from a Facebook Page through the messaging gateway. Incoming Page conversations need a separate inbox integration.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Setup steps</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-facebook-pages.webp"
+               srcset="/img/standard/thumbs/channel-facebook-pages.webp 448w, /img/standard/channel-facebook-pages.webp 944w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="944" height="531" fetchpriority="high" decoding="async"
+               alt="A support specialist replies privately from a tidy desk." data-i18n-attr="alt:channels.facebook-pages.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/crm.webp"
-             srcset="/img/standard/thumbs/crm.webp 448w, /img/standard/apps/crm.webp 1400w"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="1400" height="933" fetchpriority="high" decoding="async"
-             alt="An account manager and a studio owner review a sales opportunity on a digital pipeline board." data-i18n-attr="alt:apppages.crm.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">At a glance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Provider</span></dt><dd><span data-i18n="channels.facebook-pages.provider">Meta Messenger Send API via messaging gateway</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Best for</span></dt><dd><span data-i18n="channels.facebook-pages.best_for">Private replies to Page inquiries and proactive Page updates.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">What you need</span></dt><dd><span data-i18n="channels.facebook-pages.prereq">A Facebook Page connected to Meta, an access token, an app secret, a verify token and the recipient&#x27;s Page-scoped ID.</span></dd></div><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="channels.facebook-pages.status_detail">Outbound only — private Page replies; incoming Page conversations need a separate integration.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capabilities</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.facebook-pages.matrix_caption">Facebook Page private replies capabilities</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capability</th><th scope="col" data-i18n="guide.common.col_support">Status / notes</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.facebook-pages.matrix_r1_cap">Outbound private reply</th><td data-i18n="channels.facebook-pages.matrix_r1_val">Supported — Messenger send contract through the gateway using the Page access token.</td></tr><tr><th scope="row" data-i18n="channels.facebook-pages.matrix_r2_cap">Incoming conversations</th><td data-i18n="channels.facebook-pages.matrix_r2_val">Not handled by this outbound send path; use a separate inbox integration if you need inbound Page messages.</td></tr><tr><th scope="row" data-i18n="channels.facebook-pages.matrix_r3_cap">Message types</th><td data-i18n="channels.facebook-pages.matrix_r3_val">Text replies through the documented Messenger send contract; confirm media support before promising attachments.</td></tr><tr><th scope="row" data-i18n="channels.facebook-pages.matrix_r4_cap">Public Page posts</th><td data-i18n="channels.facebook-pages.matrix_r4_val">Not changed — this path does not publish to the public Page feed.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">How it works</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.facebook-pages.flow1">A team or bot decides a Page contact needs a private Messenger reply.</span></li><li><span data-i18n="channels.facebook-pages.flow2">The gateway builds a Messenger send request with the Page-scoped recipient ID.</span></li><li><span data-i18n="channels.facebook-pages.flow3">The contract posts to the Meta Graph messages endpoint with the Page token.</span></li><li><span data-i18n="channels.facebook-pages.flow4">The reply appears in Messenger; incoming replies still need their own handling.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connect and configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.facebook-pages.setup1_t">Connect the Page credentials</h3><p data-i18n="channels.facebook-pages.setup1_b">Store the Page access token, app secret and verify token in the connection&#x27;s Vault entry and record the Page identity your workspace uses.</p></li><li><h3 data-i18n="channels.facebook-pages.setup2_t">Collect the recipient ID</h3><p data-i18n="channels.facebook-pages.setup2_b">Use the Page-scoped recipient ID from the conversation or test payload; do not use a personal profile ID from another app.</p></li><li><h3 data-i18n="channels.facebook-pages.setup3_t">Send a test reply</h3><p data-i18n="channels.facebook-pages.setup3_b">Send a test message to an internal Page contact and confirm it appears as a private Messenger reply, not a public comment.</p></li><li><h3 data-i18n="channels.facebook-pages.setup4_t">Plan incoming messages</h3><p data-i18n="channels.facebook-pages.setup4_b">Decide where customer replies should land; if you need two-way conversations, connect an inbound integration and test the handoff.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">How it works</h2>
@@ -93,17 +122,44 @@
             <summary><span data-i18n="channels.verify">What to verify</span></summary>
             <p data-i18n="channels.facebook-pages.answer">Use a test conversation. Confirm the response reaches the intended Messenger account and that nothing appears on the public Page.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Security and data handling</h2>
+        <p data-i18n="channels.facebook-pages.security_body">The Page access token and app secret belong in Vault and must never be exposed in chat or logs. Do not post private information publicly; check the recipient and Page identity before sending.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limits and troubleshooting</h2>
+        <p data-i18n="channels.facebook-pages.ops1">If the reply fails, confirm the recipient ID belongs to the same Page and the token is valid. Messenger tokens can expire or be revoked when Page permissions change.</p><p data-i18n="channels.facebook-pages.ops2">If a customer answers, check whether your separate inbox integration actually receives Page events; do not assume this outbound path reads replies.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Frequently asked questions</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.facebook-pages.faq1_q">Can the bot read Facebook Page messages?</span></summary>
+            <p><span data-i18n="channels.facebook-pages.faq1_a">Not through this outbound path. Receiving Page questions requires a separate integration with its own webhook and permissions.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.facebook-pages.faq2_q">Will the reply appear as a comment?</span></summary>
+            <p><span data-i18n="channels.facebook-pages.faq2_a">No. The gateway sends a private Messenger reply to the recipient ID; it does not publish on the public Page.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.facebook-pages.faq3_q">Where do I find the recipient ID?</span></summary>
+            <p><span data-i18n="channels.facebook-pages.faq3_a">It is the Page-scoped ID associated with the conversation or test event; make sure it belongs to the same Page as the token.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.facebook-pages.faq4_q">Can I send attachments?</span></summary>
+            <p><span data-i18n="channels.facebook-pages.faq4_a">Confirm media support in your gateway contract and Page permissions before relying on attachments; test with an internal contact first.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.facebook-pages.faq5_q">How are tokens protected?</span></summary>
+            <p><span data-i18n="channels.facebook-pages.faq5_a">Secrets are stored in Vault and used by the gateway; rotate them when Page permissions or staff access change.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Next steps</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/integrations/channels/"><span data-i18n="channels.series">Messaging channels</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Messaging channels</h2>
-        <a class="st-link" href="/integrations/channels/instagram/"><span data-i18n="channels.instagram.title">Private messages on Instagram</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/integrations/channels/sms/"><span data-i18n="channels.sms.title">SMS reminders with Twilio</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/channels/instagram/"><span data-i18n="channels.instagram.title">Instagram direct messages</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/channels/sms/"><span data-i18n="channels.sms.title">SMS messaging with Twilio</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/integrations/channels/"><span data-i18n="channels.home.title">Choose a channel for your team</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/resources/"><span data-i18n="guide.all">All resources</span> <span aria-hidden="true">→</span></a>
       </section>

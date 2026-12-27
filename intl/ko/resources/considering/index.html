@@ -11,16 +11,19 @@
   <meta property="og:description" content="배포 옵션과 사용 사례를 살펴보고 Chat에서 첫 테스트를 계획하세요." data-i18n="guide.considering.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ko/resources/considering/">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/meet.webp">
-  <meta property="og:image:alt" content="동료들은 화면에 표시된 원격 팀원과 함께 하이브리드 회의에 참여합니다." data-i18n="apppages.meet.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/guide-considering.webp">
+  <meta property="og:image:alt" content="밝은 사무실에서 노트북 주변의 옵션을 비교하는 동료들." data-i18n="guide.considering.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/intl/ko/resources/considering/", "headline": "General Bots 도입 검토", "name": "General Bots 도입 검토 | General Bots Standard", "inLanguage": "ko", "description": "배포 옵션과 사용 사례를 살펴보고 Chat에서 첫 테스트를 계획하세요.", "image": "https://standard.generalbots.org/img/standard/apps/meet.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/intl/ko/resources/considering/", "headline": "General Bots 도입 검토", "name": "General Bots 도입 검토 | General Bots Standard", "inLanguage": "ko", "description": "배포 옵션과 사용 사례를 살펴보고 Chat에서 첫 테스트를 계획하세요.", "image": "https://standard.generalbots.org/img/standard/guide-considering.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "집", "item": "https://standard.generalbots.org/intl/ko/"}, {"@type": "ListItem", "position": 2, "name": "자원", "item": "https://standard.generalbots.org/intl/ko/resources/"}, {"@type": "ListItem", "position": 3, "name": "General Bots 도입 검토", "item": "https://standard.generalbots.org/intl/ko/resources/considering/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "어디서부터 시작해야 할까요?", "acceptedAnswer": {"@type": "Answer", "text": "첫 번째 테스트 가이드를 읽은 다음 파일럿을 계획할지 아니면 시나리오를 검토할지 선택하세요."}}, {"@type": "Question", "name": "셀프 호스트할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "예; 자체 호스팅과 파트너 지원 호스팅 중에서 선택하려면 호스팅 옵션과 기술 가이드를 검토하세요."}}, {"@type": "Question", "name": "어떤 사용 사례를 비교해야 합니까?", "acceptedAnswer": {"@type": "Answer", "text": "측정 가능한 결과가 있는 하나의 작업을 선택하고 더 넓은 출시를 고려하기 전에 샘플 데이터로 테스트하세요."}}, {"@type": "Question", "name": "보안 및 개인정보 보호는 어디서 검토하나요?", "acceptedAnswer": {"@type": "Answer", "text": "프로덕션에 사용하기 전에 보안 및 개인 정보 보호 페이지와 자체 데이터 처리 요구 사항을 사용하세요."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/resources/considering/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/resources/considering/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/resources/considering/">
@@ -33,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/resources/considering/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/resources/considering/">
 </head>
-<body class="standard-page workshop">
+<body class="standard-page workshop long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
@@ -44,22 +47,33 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ko/resources/" data-i18n="guide.series">실습 가이드</a>
-          <h1 id="guide-title" data-i18n="guide.considering.title">General Bots 도입 검토</h1>
-          <p data-i18n="guide.considering.intro">배포 옵션과 사용 사례를 살펴보고 Chat에서 첫 테스트를 계획하세요.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="/intl/ko/resources/considering/onboard-support/"><span data-i18n="guide.first.label">시작하기</span> <span aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="현재 위치" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ko/" data-i18n="nav.home">집</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/resources/" data-i18n="nav.resources">자원</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="guide.considering.title">General Bots 도입 검토</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ko/resources/" data-i18n="guide.series">실습 가이드</a>
+            <h1 id="guide-title" data-i18n="guide.considering.title">General Bots 도입 검토</h1>
+            <p data-i18n="guide.considering.intro">배포 옵션과 사용 사례를 살펴보고 Chat에서 첫 테스트를 계획하세요.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="/intl/ko/resources/considering/onboard-support/"><span data-i18n="guide.first.label">시작하기</span> <span aria-hidden="true">→</span></a>
             <a class="st-button st-button-outline" href="/intl/ko/contact/"><span data-i18n="nav.contact">문의</span> <span aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/guide-considering.webp" srcset="/img/standard/thumbs/guide-considering.webp 448w, /img/standard/guide-considering.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="밝은 사무실에서 노트북 주변의 옵션을 비교하는 동료들." data-i18n-attr="alt:guide.considering.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/meet.webp" srcset="/img/standard/thumbs/meet.webp 448w, /img/standard/apps/meet.webp 1536w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1536" height="1024" fetchpriority="high" decoding="async" alt="동료들은 화면에 표시된 원격 팀원과 함께 하이브리드 회의에 참여합니다." data-i18n-attr="alt:apppages.meet.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">한눈에</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">상태</span></dt><dd><span data-i18n="guide.considering.status">평가 허브 — 배포, 파일럿, 시나리오 및 팀 패턴.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">다음에 가장 적합</span></dt><dd><span data-i18n="guide.considering.best_for">첫 번째 General Bots 파일럿을 실행할지 여부와 방법을 결정하는 팀입니다.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">필요한 것</span></dt><dd><span data-i18n="guide.considering.prereq">명확한 작업, 테스트 작업 공간, 배포 및 보안 정보에 대한 액세스, 결과를 사용할 사람.</span></dd></div></dl>
+      </section>
     <div class="st-container topics"><a class="topic" href="/intl/ko/resources/considering/onboard-support/"><span class="number" aria-hidden="true">01</span>
-          <h2 data-i18n="guide.first.title">Chat에서 첫 테스트 하기</h2>
-          <p data-i18n="guide.first.intro">직접 계산해 답을 확인할 수 있는 질문으로 General Bots를 테스트하세요. 직접 호스팅한다면 팀원을 초대하기 전에 서버를 확인하세요.</p>
+          <h2 data-i18n="guide.first.title">온보딩 확인: Chat의 첫 번째 테스트</h2>
+          <p data-i18n="guide.first.intro">좌석 수 질문을 사용하여 작업 공간을 확인하고, 서비스에 접근할 수 있는지 확인하고, 샘플 데이터로 온보딩 또는 지원 테스트를 준비하세요.</p>
           <span aria-hidden="true">→</span></a>
         <a class="topic" href="/intl/ko/resources/considering/ai-powered-org/"><span class="number" aria-hidden="true">02</span>
           <h2 data-i18n="guide.ai-powered-org.title">AI 시범 프로젝트 계획하기</h2>
@@ -67,12 +81,40 @@
           <span aria-hidden="true">→</span></a>
         <a class="topic" href="/intl/ko/resources/considering/case-studies/"><span class="number" aria-hidden="true">03</span>
           <h2 data-i18n="guide.case-studies.title">테스트할 시나리오 세 가지</h2>
-          <p data-i18n="guide.case-studies.intro">General Bots를 활용한 고객 지원, 사내 정보 검색, 주문 추적 사례를 확인하세요.</p>
+          <p data-i18n="guide.case-studies.intro">파일럿 전에 이러한 합성 테스트 시나리오를 시도해 보세요. 이는 고객 사례 연구가 아닌 테스트 작업 공간에서 실행하기 위한 검사입니다.</p>
           <span aria-hidden="true">→</span></a>
         <a class="topic" href="/intl/ko/resources/considering/customers/"><span class="number" aria-hidden="true">04</span>
-          <h2 data-i18n="guide.customers.title">업종별 General Bots 활용 사례</h2>
-          <p data-i18n="guide.customers.intro">다양한 산업에서 General Bots를 사용하는 방법과 업무 절차를 선택할 때 고려할 점을 알아보세요.</p>
+          <h2 data-i18n="guide.customers.title">일반 봇 산업 패턴</h2>
+          <p data-i18n="guide.customers.intro">보험, 소매, 재무 팀을 위한 패턴과 작업 공간에서 테스트할 항목을 살펴보세요. 이는 고객 이름이나 채택 주장이 아닌 디자인 패턴입니다.</p>
           <span aria-hidden="true">→</span></a></div>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">보안 및 데이터 처리</h2>
+        <p data-i18n="guide.considering.security">실제 시스템을 연결하기 전에 평가판 데이터를 제한하고 호스팅, 액세스 및 보안 요구 사항을 검토하십시오.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">제한 사항 및 문제 해결</h2>
+        <p data-i18n="guide.considering.limits">이 가이드를 자체 위험 평가를 대체하는 것이 아닌 결정 경로로 사용하세요. 작게 시작하고 확장하기 전에 무엇이 진실인지 기록하십시오.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">자주 묻는 질문</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="guide.considering.faq1_q">어디서부터 시작해야 할까요?</span></summary>
+            <p><span data-i18n="guide.considering.faq1_a">첫 번째 테스트 가이드를 읽은 다음 파일럿을 계획할지 아니면 시나리오를 검토할지 선택하세요.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.considering.faq2_q">셀프 호스트할 수 있나요?</span></summary>
+            <p><span data-i18n="guide.considering.faq2_a">예; 자체 호스팅과 파트너 지원 호스팅 중에서 선택하려면 호스팅 옵션과 기술 가이드를 검토하세요.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.considering.faq3_q">어떤 사용 사례를 비교해야 합니까?</span></summary>
+            <p><span data-i18n="guide.considering.faq3_a">측정 가능한 결과가 있는 하나의 작업을 선택하고 더 넓은 출시를 고려하기 전에 샘플 데이터로 테스트하세요.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.considering.faq4_q">보안 및 개인정보 보호는 어디서 검토하나요?</span></summary>
+            <p><span data-i18n="guide.considering.faq4_a">프로덕션에 사용하기 전에 보안 및 개인 정보 보호 페이지와 자체 데이터 처리 요구 사항을 사용하세요.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">다음 단계</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/intl/ko/resources/"><span data-i18n="nav.resources">자원</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/contact/"><span data-i18n="nav.contact">문의</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/security/"><span data-i18n="security.headline">보안 게시판.</span> <span aria-hidden="true">→</span></a></div>
+      </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="guide.series">실습 가이드</h2>

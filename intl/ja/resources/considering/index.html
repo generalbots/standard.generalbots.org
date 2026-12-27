@@ -11,16 +11,19 @@
   <meta property="og:description" content="導入方法と活用事例を比較し、Chat で最初のテストを計画します。" data-i18n="guide.considering.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ja/resources/considering/">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/meet.webp">
-  <meta property="og:image:alt" content="同僚は、画面上でリモートのチームメイトとハイブリッド会議に参加します。" data-i18n="apppages.meet.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/guide-considering.webp">
+  <meta property="og:image:alt" content="明るいオフィスでラップトップを囲んでオプションを比較する同僚。" data-i18n="guide.considering.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/intl/ja/resources/considering/", "headline": "General Bots の導入を検討する", "name": "General Bots の導入を検討する | General Bots Standard", "inLanguage": "ja", "description": "導入方法と活用事例を比較し、Chat で最初のテストを計画します。", "image": "https://standard.generalbots.org/img/standard/apps/meet.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/intl/ja/resources/considering/", "headline": "General Bots の導入を検討する", "name": "General Bots の導入を検討する | General Bots Standard", "inLanguage": "ja", "description": "導入方法と活用事例を比較し、Chat で最初のテストを計画します。", "image": "https://standard.generalbots.org/img/standard/guide-considering.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "リソース", "item": "https://standard.generalbots.org/intl/ja/resources/"}, {"@type": "ListItem", "position": 3, "name": "General Bots の導入を検討する", "item": "https://standard.generalbots.org/intl/ja/resources/considering/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "どこから始めればよいでしょうか?", "acceptedAnswer": {"@type": "Answer", "text": "最初のテスト ガイドを読み、パイロットを計画するかシナリオを確認するかを選択します。"}}, {"@type": "Question", "name": "セルフホストできますか?", "acceptedAnswer": {"@type": "Answer", "text": "はい;ホスティング オプションとテクニカル ガイドを確認して、セルフホスティングとパートナー サポートのホスティングのどちらかを選択してください。"}}, {"@type": "Question", "name": "どのユースケースを比較する必要がありますか?", "acceptedAnswer": {"@type": "Answer", "text": "より広範な展開を検討する前に、測定可能な結果が得られたタスクを 1 つ選択し、サンプル データでテストします。"}}, {"@type": "Question", "name": "セキュリティとプライバシーはどこで確認すればよいですか?", "acceptedAnswer": {"@type": "Answer", "text": "運用環境で使用する前に、セキュリティとプライバシーのページと独自のデータ処理要件を使用してください。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/resources/considering/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/resources/considering/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/resources/considering/">
@@ -33,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/resources/considering/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/resources/considering/">
 </head>
-<body class="standard-page workshop">
+<body class="standard-page workshop long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
@@ -44,22 +47,33 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ja/resources/" data-i18n="guide.series">実践ガイド</a>
-          <h1 id="guide-title" data-i18n="guide.considering.title">General Bots の導入を検討する</h1>
-          <p data-i18n="guide.considering.intro">導入方法と活用事例を比較し、Chat で最初のテストを計画します。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="/intl/ja/resources/considering/onboard-support/"><span data-i18n="guide.first.label">はじめに</span> <span aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ja/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/resources/" data-i18n="nav.resources">リソース</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="guide.considering.title">General Bots の導入を検討する</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ja/resources/" data-i18n="guide.series">実践ガイド</a>
+            <h1 id="guide-title" data-i18n="guide.considering.title">General Bots の導入を検討する</h1>
+            <p data-i18n="guide.considering.intro">導入方法と活用事例を比較し、Chat で最初のテストを計画します。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="/intl/ja/resources/considering/onboard-support/"><span data-i18n="guide.first.label">はじめに</span> <span aria-hidden="true">→</span></a>
             <a class="st-button st-button-outline" href="/intl/ja/contact/"><span data-i18n="nav.contact">お問い合わせ</span> <span aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/guide-considering.webp" srcset="/img/standard/thumbs/guide-considering.webp 448w, /img/standard/guide-considering.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="明るいオフィスでラップトップを囲んでオプションを比較する同僚。" data-i18n-attr="alt:guide.considering.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/meet.webp" srcset="/img/standard/thumbs/meet.webp 448w, /img/standard/apps/meet.webp 1536w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1536" height="1024" fetchpriority="high" decoding="async" alt="同僚は、画面上でリモートのチームメイトとハイブリッド会議に参加します。" data-i18n-attr="alt:apppages.meet.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目でわかる</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">状態</span></dt><dd><span data-i18n="guide.considering.status">評価ハブ - 導入、パイロット、シナリオ、チーム パターン。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">こんな方に最適</span></dt><dd><span data-i18n="guide.considering.best_for">最初の General Bots パイロットを実行するかどうか、またどのように実行するかを決定するチーム。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">必要なもの</span></dt><dd><span data-i18n="guide.considering.prereq">明確なタスク、テスト ワークスペース、展開およびセキュリティ情報へのアクセス、およびその結果を使用する人々。</span></dd></div></dl>
+      </section>
     <div class="st-container topics"><a class="topic" href="/intl/ja/resources/considering/onboard-support/"><span class="number" aria-hidden="true">01</span>
-          <h2 data-i18n="guide.first.title">Chat で最初の動作確認</h2>
-          <p data-i18n="guide.first.intro">手計算で答えを確認できる質問を使って General Bots を試します。自社で運用する場合は、チームを招待する前にサーバーを確認しましょう。</p>
+          <h2 data-i18n="guide.first.title">オンボーディング チェック: チャットでの最初のテスト</h2>
+          <p data-i18n="guide.first.intro">シート数の質問を使用してワークスペースをチェックし、サービスにアクセスできることを確認し、サンプル データを使用してオンボーディングまたはサポート テストを準備します。</p>
           <span aria-hidden="true">→</span></a>
         <a class="topic" href="/intl/ja/resources/considering/ai-powered-org/"><span class="number" aria-hidden="true">02</span>
           <h2 data-i18n="guide.ai-powered-org.title">AI の試験導入を計画する</h2>
@@ -67,12 +81,40 @@
           <span aria-hidden="true">→</span></a>
         <a class="topic" href="/intl/ja/resources/considering/case-studies/"><span class="number" aria-hidden="true">03</span>
           <h2 data-i18n="guide.case-studies.title">試してみたい 3 つの事例</h2>
-          <p data-i18n="guide.case-studies.intro">General Bots を使った顧客対応、社内情報の検索、注文追跡の例を紹介します。</p>
+          <p data-i18n="guide.case-studies.intro">パイロットの前に、これらの総合テスト シナリオを試してください。これらはテスト ワークスペースで実行するチェックであり、顧客のケーススタディではありません。</p>
           <span aria-hidden="true">→</span></a>
         <a class="topic" href="/intl/ja/resources/considering/customers/"><span class="number" aria-hidden="true">04</span>
-          <h2 data-i18n="guide.customers.title">業種別の General Bots 活用例</h2>
-          <p data-i18n="guide.customers.intro">さまざまな業界での General Bots の活用例と、対象業務を選ぶ際のポイントを紹介します。</p>
+          <h2 data-i18n="guide.customers.title">一般的なボットの業界パターン</h2>
+          <p data-i18n="guide.customers.intro">保険、小売、財務チームのパターンと、ワークスペースで何をテストするかを検討します。これらは設計パターンであり、顧客名や採用主張ではありません。</p>
           <span aria-hidden="true">→</span></a></div>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">セキュリティとデータの取り扱い</h2>
+        <p data-i18n="guide.considering.security">実際のシステムに接続する前に、試用データを制限し、ホスティング、アクセス、セキュリティ要件を確認してください。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">制限とトラブルシューティング</h2>
+        <p data-i18n="guide.considering.limits">これらのガイドは、独自のリスク評価の代わりとしてではなく、意思決定の道筋として使用してください。小規模から始めて、拡大する前に真実でなければならないことを記録します。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">よくある質問</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="guide.considering.faq1_q">どこから始めればよいでしょうか?</span></summary>
+            <p><span data-i18n="guide.considering.faq1_a">最初のテスト ガイドを読み、パイロットを計画するかシナリオを確認するかを選択します。</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.considering.faq2_q">セルフホストできますか?</span></summary>
+            <p><span data-i18n="guide.considering.faq2_a">はい;ホスティング オプションとテクニカル ガイドを確認して、セルフホスティングとパートナー サポートのホスティングのどちらかを選択してください。</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.considering.faq3_q">どのユースケースを比較する必要がありますか?</span></summary>
+            <p><span data-i18n="guide.considering.faq3_a">より広範な展開を検討する前に、測定可能な結果が得られたタスクを 1 つ選択し、サンプル データでテストします。</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.considering.faq4_q">セキュリティとプライバシーはどこで確認すればよいですか?</span></summary>
+            <p><span data-i18n="guide.considering.faq4_a">運用環境で使用する前に、セキュリティとプライバシーのページと独自のデータ処理要件を使用してください。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">次のステップ</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/intl/ja/resources/"><span data-i18n="nav.resources">リソース</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/contact/"><span data-i18n="nav.contact">お問い合わせ</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/security/"><span data-i18n="security.headline">セキュリティ情報</span> <span aria-hidden="true">→</span></a></div>
+      </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="guide.series">実践ガイド</h2>

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.web-chat.meta">通过网站聊天帮助顾客选购 | General Bots Standard</title>
-  <meta name="description" content="帮助顾客在网站上比较商品。内置聊天功能通过浏览器已建立的 WebSocket 连接发送回复。" data-i18n="channels.web-chat.intro">
+  <title data-i18n="channels.web-chat.meta">用于产品建议和支持的网络聊天集成 |通用机器人标准</title>
+  <meta name="description" content="在您网站上的实时聊天中回答访客。消息通过浏览器的套接字传输到您的机器人，并且回复出现在同一个对话中。" data-i18n="channels.web-chat.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/integrations/channels/web-chat/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="通过网站聊天帮助顾客选购 | General Bots Standard" data-i18n="channels.web-chat.meta">
-  <meta property="og:description" content="帮助顾客在网站上比较商品。内置聊天功能通过浏览器已建立的 WebSocket 连接发送回复。" data-i18n="channels.web-chat.intro">
+  <meta property="og:title" content="用于产品建议和支持的网络聊天集成 |通用机器人标准" data-i18n="channels.web-chat.meta">
+  <meta property="og:description" content="在您网站上的实时聊天中回答访客。消息通过浏览器的套接字传输到您的机器人，并且回复出现在同一个对话中。" data-i18n="channels.web-chat.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/integrations/channels/web-chat/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-web-chat.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/web-chat/", "headline": "通过网站聊天帮助顾客选购", "name": "通过网站聊天帮助顾客选购 | General Bots Standard", "inLanguage": "zh-cn", "description": "帮助顾客在网站上比较商品。内置聊天功能通过浏览器已建立的 WebSocket 连接发送回复。", "image": "https://standard.generalbots.org/img/standard/channel-web-chat.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/web-chat/", "headline": "您网站的网络聊天", "name": "用于产品建议和支持的网络聊天集成 |通用机器人标准", "inLanguage": "zh-cn", "description": "在您网站上的实时聊天中回答访客。消息通过浏览器的套接字传输到您的机器人，并且回复出现在同一个对话中。", "image": "https://standard.generalbots.org/img/standard/channel-web-chat.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "集成", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/"}, {"@type": "ListItem", "position": 3, "name": "消息渠道", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "您网站的网络聊天", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/web-chat/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "访客需要帐户吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。网络聊天是为您网站上的访问者设计的；他们能到达的范围取决于机器人配置的知识和工具。"}}, {"@type": "Question", "name": "聊天能记住对话内容吗？", "acceptedAnswer": {"@type": "Answer", "text": "网关为开放对话保留一个会话，并且可以在需要时将会话交给人工。"}}, {"@type": "Question", "name": "网络聊天支持文件吗？", "acceptedAnswer": {"@type": "Answer", "text": "Web 传输在网关矩阵中通告媒体和文件支持；在承诺上传之前确认您选择的界面和权限。"}}, {"@type": "Question", "name": "如何将聊天交给某人？", "acceptedAnswer": {"@type": "Answer", "text": "在机器人逻辑中使用 TRANSFER TO HUMAN，并让 Handoff 和 attendant 应用程序管理队列。"}}, {"@type": "Question", "name": "我应该在哪里测试更改？", "acceptedAnswer": {"@type": "Answer", "text": "更新机器人后，使用测试工作区或暂存页面并打开新的聊天会话。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/web-chat/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/web-chat/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/web-chat/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/web-chat/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/web-chat/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
-          <h1 id="guide-title" data-i18n="channels.web-chat.title">通过网站聊天帮助顾客选购</h1>
-          <p data-i18n="channels.web-chat.intro">帮助顾客在网站上比较商品。内置聊天功能通过浏览器已建立的 WebSocket 连接发送回复。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/roster.rs"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/" data-i18n="nav.integrations">集成</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.web-chat.title">您网站的网络聊天</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
+            <h1 id="guide-title" data-i18n="channels.web-chat.title">您网站的网络聊天</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">支持</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">双向</span></span></div>
+            <p data-i18n="channels.web-chat.intro">在您网站上的实时聊天中回答访客。消息通过浏览器的套接字传输到您的机器人，并且回复出现在同一个对话中。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/02-talk/chat.html"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-web-chat.webp" srcset="/img/standard/thumbs/channel-web-chat.webp 448w, /img/standard/channel-web-chat.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="一名男子在网店浏览橙色电动自行车，使用商品图片旁的聊天窗口。" data-i18n-attr="alt:channels.web-chat.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/channel-web-chat.webp" srcset="/img/standard/thumbs/channel-web-chat.webp 448w, /img/standard/channel-web-chat.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="一名男子在网店浏览橙色电动自行车，使用商品图片旁的聊天窗口。" data-i18n-attr="alt:channels.web-chat.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">提供商</span></dt><dd><span data-i18n="channels.web-chat.provider">内置浏览器网络聊天</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="channels.web-chat.best_for">在您自己的网站上提供产品建议、售前问题和支持。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="channels.web-chat.prereq">启用网络聊天的机器人以及提供聊天界面的页面或工作区。</span></dd></div><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="channels.web-chat.status_detail">支持 — 使用套件套接字传输的完整网络聊天界面。</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.web-chat.matrix_caption">针对您的网站功能的网络聊天</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.web-chat.matrix_r1_cap">入站消息</th><td data-i18n="channels.web-chat.matrix_r1_val">支持 — 消息通过浏览器的打开套接字会话到达。</td></tr><tr><th scope="row" data-i18n="channels.web-chat.matrix_r2_cap">出站回复</th><td data-i18n="channels.web-chat.matrix_r2_val">支持 — 通过同一打开的连接返回回复。</td></tr><tr><th scope="row" data-i18n="channels.web-chat.matrix_r3_cap">媒体和文件</th><td data-i18n="channels.web-chat.matrix_r3_val">网关矩阵将网络传输标记为支持媒体和文件；在承诺上传之前先确认您的表面。</td></tr><tr><th scope="row" data-i18n="channels.web-chat.matrix_r4_cap">会话和切换</th><td data-i18n="channels.web-chat.matrix_r4_val">支持 — 对话使用网关会话，并且可以升级至服务员。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.web-chat.flow1">访问者在您的网站上打开聊天。</span></li><li><span data-i18n="channels.web-chat.flow2">浏览器通过打开的套接字连接到机器人并启动会话。</span></li><li><span data-i18n="channels.web-chat.flow3">机器人使用其配置的知识、工具和模型来处理消息。</span></li><li><span data-i18n="channels.web-chat.flow4">回复出现在同一个聊天中；切换可以将会话移至某个人。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.web-chat.setup1_t">选择机器人和工作区</h3><p data-i18n="channels.web-chat.setup1_b">设置网络访问者应访问的机器人、知识和模型，并决定聊天是公开的还是仅限于您的网站。</p></li><li><h3 data-i18n="channels.web-chat.setup2_t">放置网络聊天界面</h3><p data-i18n="channels.web-chat.setup2_b">使用受支持的套件界面在您的网站或工作区上公开网络聊天，然后从真实的浏览器会话中打开它。</p></li><li><h3 data-i18n="channels.web-chat.setup3_t">测试对话</h3><p data-i18n="channels.web-chat.setup3_b">提出一个已知答案的产品问题，并在聊天窗口中检查回复、链接和格式。</p></li><li><h3 data-i18n="channels.web-chat.setup4_t">计划交接和隐私</h3><p data-i18n="channels.web-chat.setup4_b">决定访问者何时应该联系某个人，并在公开聊天之前查看机器人可以访问哪些数据。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -89,17 +118,44 @@
             <summary><span data-i18n="channels.verify">核对要点</span></summary>
             <p data-i18n="channels.web-chat.answer">如果消息中没有型号，先询问顾客。照片可能包含选配件，回复前请核对随车配件清单。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="channels.web-chat.security_body">网络聊天使用与其他渠道相同的机器人管道和权限。限制机器人可以阅读的内容，切勿在提示中隐藏秘密，并告诉访客助理可以做什么和不能做什么。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="channels.web-chat.ops1">如果访问者没有看到回复，请检查机器人是否正在运行、聊天界面是否指向正确的机器人，以及网站的 CSP 或代理是否阻止连接。</p><p data-i18n="channels.web-chat.ops2">长答案可能会被聊天渲染器分割。启动前在桌面和移动设备上测试格式和附件。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.web-chat.faq1_q">访客需要帐户吗？</span></summary>
+            <p><span data-i18n="channels.web-chat.faq1_a">不会。网络聊天是为您网站上的访问者设计的；他们能到达的范围取决于机器人配置的知识和工具。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.web-chat.faq2_q">聊天能记住对话内容吗？</span></summary>
+            <p><span data-i18n="channels.web-chat.faq2_a">网关为开放对话保留一个会话，并且可以在需要时将会话交给人工。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.web-chat.faq3_q">网络聊天支持文件吗？</span></summary>
+            <p><span data-i18n="channels.web-chat.faq3_a">Web 传输在网关矩阵中通告媒体和文件支持；在承诺上传之前确认您选择的界面和权限。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.web-chat.faq4_q">如何将聊天交给某人？</span></summary>
+            <p><span data-i18n="channels.web-chat.faq4_a">在机器人逻辑中使用 TRANSFER TO HUMAN，并让 Handoff 和 attendant 应用程序管理队列。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.web-chat.faq5_q">我应该在哪里测试更改？</span></summary>
+            <p><span data-i18n="channels.web-chat.faq5_a">更新机器人后，使用测试工作区或暂存页面并打开新的聊天会话。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/02-talk/chat.html"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/integrations/channels/"><span data-i18n="channels.series">消息渠道</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">消息渠道</h2>
-        <a class="st-link" href="/intl/zh-cn/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">通过 WhatsApp 解答自提问题</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/zh-cn/integrations/channels/email/"><span data-i18n="channels.email.title">让邮件回复保留在同一会话中</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsApp 云 API 集成</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/channels/email/"><span data-i18n="channels.email.title">Mail 的电子邮件集成</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/zh-cn/integrations/channels/"><span data-i18n="channels.home.title">为团队选择合适的沟通渠道</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/zh-cn/resources/"><span data-i18n="guide.all">全部资源</span> <span aria-hidden="true">→</span></a>
       </section>

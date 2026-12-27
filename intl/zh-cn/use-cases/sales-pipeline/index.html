@@ -17,8 +17,10 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "General Bots Standard", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "使用案例", "item": "https://standard.generalbots.org/intl/zh-cn/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "销售跟进与开票", "item": "https://standard.generalbots.org/intl/zh-cn/use-cases/sales-pipeline/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "此工作流程由哪些应用程序组成？", "acceptedAnswer": {"@type": "Answer", "text": "用于客户和机会的 CRM、用于跟进的日历、用于报价和发票的计费以及用于目录的产品。"}}, {"@type": "Question", "name": "我可以发送摘要发票吗？", "acceptedAnswer": {"@type": "Answer", "text": "否。发送前请在“账单”中查看客户、行项目、数量和总计；自动输出是草稿。"}}, {"@type": "Question", "name": "我在哪里记录付款？", "acceptedAnswer": {"@type": "Answer", "text": "在客户付款后进行计费，并保持 CRM 中的机会阶段处于最新状态。"}}, {"@type": "Question", "name": "谁应该有权访问？", "acceptedAnswer": {"@type": "Answer", "text": "为销售和财务人员提供他们在工作流程中所需的最狭窄的角色。"}}, {"@type": "Question", "name": "报价前我应该检查什么？", "acceptedAnswer": {"@type": "Answer", "text": "确认范围、价格、产品可用性以及谁批准最终报价或发票。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/use-cases/sales-pipeline/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/use-cases/sales-pipeline/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/use-cases/sales-pipeline/">
@@ -31,7 +33,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/use-cases/sales-pipeline/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/use-cases/sales-pipeline/">
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -43,7 +45,7 @@
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
-        <nav class="st-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb">
           <a href="/intl/zh-cn/">General Bots Standard</a><span aria-hidden="true">/</span>
           <a href="/intl/zh-cn/use-cases/" data-i18n="standard.nav_workflows">使用案例</a><span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="standard.case_sales_pipeline_label">销售跟进与开票</span>
@@ -98,6 +100,41 @@
           <p data-i18n="standard.case_sales_pipeline_example_body">客户要求修改方案。销售人员更新商机并约好下次通话时间。双方确定服务范围和价格后，财务人员在 Billing 中开具发票，并在收到款项后登记。</p>
         </div>
       </section>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">地位</dt><dd data-i18n="standard.case_sales_pipeline_status">支持的模式——CRM、日历、计费和产品；验证权限和发票总额。</dd></div>
+        <div><dt data-i18n="guide.common.team">团队</dt><dd data-i18n="standard.case_sales_pipeline_team">销售和财务</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">使用的应用程序</dt><dd><span class="guide-inline-links"><a href="/intl/zh-cn/crm/">CRM</a> <a href="/intl/zh-cn/calendar/">Calendar</a> <a href="/intl/zh-cn/billing/">Billing</a></span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">你需要什么</dt><dd data-i18n="standard.case_sales_pipeline_setup">为销售和财务团队开通 CRM 和 Billing 的访问权限，并建立产品或服务目录。如果应用菜单中显示 XRM，请在其中查看销售进度。</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">安全和数据处理</h2>
+      <p data-i18n="standard.case_sales_pipeline_security">仅向销售和财务人员提供他们所需的 CRM、账单和产品访问权限。在发送报价或发票之前验证客户、行项目和总计。</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+      <p data-i18n="standard.case_sales_pipeline_limits">如果发票显示意外的总计，请检查产品目录价格和行项目。在向客户发送任何内容之前预览并验证操作。</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+      <div data-faq-list>
+        <details><summary data-i18n="standard.case_sales_pipeline_faq_0_q">此工作流程由哪些应用程序组成？</summary><p data-i18n="standard.case_sales_pipeline_faq_0_a">用于客户和机会的 CRM、用于跟进的日历、用于报价和发票的计费以及用于目录的产品。</p></details>
+        <details><summary data-i18n="standard.case_sales_pipeline_faq_1_q">我可以发送摘要发票吗？</summary><p data-i18n="standard.case_sales_pipeline_faq_1_a">否。发送前请在“账单”中查看客户、行项目、数量和总计；自动输出是草稿。</p></details>
+        <details><summary data-i18n="standard.case_sales_pipeline_faq_2_q">我在哪里记录付款？</summary><p data-i18n="standard.case_sales_pipeline_faq_2_a">在客户付款后进行计费，并保持 CRM 中的机会阶段处于最新状态。</p></details>
+        <details><summary data-i18n="standard.case_sales_pipeline_faq_3_q">谁应该有权访问？</summary><p data-i18n="standard.case_sales_pipeline_faq_3_a">为销售和财务人员提供他们在工作流程中所需的最狭窄的角色。</p></details>
+        <details><summary data-i18n="standard.case_sales_pipeline_faq_4_q">报价前我应该检查什么？</summary><p data-i18n="standard.case_sales_pipeline_faq_4_a">确认范围、价格、产品可用性以及谁批准最终报价或发票。</p></details>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="https://docs.generalbots.org/standard/en/06-business/people-crm.html" hreflang="en"><span data-i18n="standard.case_sales_pipeline_guide">CRM 使用指南（英文）</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/apps/"><span data-i18n="standard.all_apps">浏览应用程序目录</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="st-case-related" aria-label="其他用例" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">

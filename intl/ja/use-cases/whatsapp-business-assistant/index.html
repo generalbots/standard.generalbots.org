@@ -17,8 +17,10 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "General Bots Standard", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "ユースケース", "item": "https://standard.generalbots.org/intl/ja/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "WhatsApp Business アシスタント", "item": "https://standard.generalbots.org/intl/ja/use-cases/whatsapp-business-assistant/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "WhatsAppの統合は安定していますか?", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp Cloud API チャネルはベータ版です。まず、Webhook、電話番号のバインド、および内部アカウントでの応答をテストします。"}}, {"@type": "Question", "name": "ボットは画像やテンプレートを送信できますか?", "acceptedAnswer": {"@type": "Answer", "text": "現在の WhatsApp ガイドでは、アウトバウンド返信はテキストのみです。顧客側またはテンプレートの WhatsApp マネージャーから会話を開始します。"}}, {"@type": "Question", "name": "チケットは何に使用されますか?", "acceptedAnswer": {"@type": "Answer", "text": "Tickets は、アシスタントがフォローアップ リクエストを識別した後に、フォローアップ リクエストを記録して割り当てるためのプレビュー アプリです。"}}, {"@type": "Question", "name": "顧客を人に引き渡すにはどうすればよいですか?", "acceptedAnswer": {"@type": "Answer", "text": "ボット ロジックで TRANSFER TO HUMAN を使用し、Handoff と Attendant を通じてキューを管理します。"}}, {"@type": "Question", "name": "何を約束するのは避けるべきですか?", "acceptedAnswer": {"@type": "Answer", "text": "構成されたツールまたはチームメイトが注文を確認するまで、受け取り時間、返金、または在庫を約束しないでください。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/use-cases/whatsapp-business-assistant/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/use-cases/whatsapp-business-assistant/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/use-cases/whatsapp-business-assistant/">
@@ -31,7 +33,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/use-cases/whatsapp-business-assistant/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/use-cases/whatsapp-business-assistant/">
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -43,7 +45,7 @@
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
-        <nav class="st-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb">
           <a href="/intl/ja/">General Bots Standard</a><span aria-hidden="true">/</span>
           <a href="/intl/ja/use-cases/" data-i18n="standard.nav_workflows">ユースケース</a><span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="standard.case_whatsapp_business_assistant_label">WhatsApp Business アシスタント</span>
@@ -98,6 +100,41 @@
           <p data-i18n="standard.case_whatsapp_business_assistant_example_body">顧客が商品の受け取り場所を尋ねると、アシスタントが WhatsApp で住所と営業時間を案内します。商品の変更を希望された場合は、担当者が在庫を確認してから回答します。</p>
         </div>
       </section>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目でわかる</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">状態</dt><dd data-i18n="standard.case_whatsapp_business_assistant_status">ベータ パターン — WhatsApp Cloud API と AI Search テンプレートはベータ版です。チケットはプレビューです。まず内部アカウントでテストします。</dd></div>
+        <div><dt data-i18n="guide.common.team">チーム</dt><dd data-i18n="standard.case_whatsapp_business_assistant_team">顧客サービス</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">使用したアプリ</dt><dd><span class="guide-inline-links"><a href="/intl/ja/integrations/channels/whatsapp/">WhatsApp Business</a> <a href="/intl/ja/features/ai-search/" data-i18n="feature.ai-search">AI検索</a> <a href="/intl/ja/tickets/">Tickets</a></span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">必要なもの</dt><dd data-i18n="standard.case_whatsapp_business_assistant_setup">WhatsApp チャンネルはベータ版であり、Meta WhatsApp Business アカウントが必要です。このワークフローでは、受信メッセージとテキスト返信を使用します。 Ticketsはプレビューアプリです。</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">セキュリティとデータの取り扱い</h2>
+      <p data-i18n="standard.case_whatsapp_business_assistant_security">WhatsApp トークンと顧客の会話を保護し、必要なデータのみを収集し、機密リクエストを担当者に渡します。注文を確認せずに引き取りや返金を約束しないでください。</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">制限とトラブルシューティング</h2>
+      <p data-i18n="standard.case_whatsapp_business_assistant_limits">現在のチャネル ガイドでは、WhatsApp Cloud API の返信はテキストのみのアウトバウンドです。テンプレートとメディア返信はまだ利用できません。最初に Webhook 検証と電話番号バインディングをテストします。</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">よくある質問</h2>
+      <div data-faq-list>
+        <details><summary data-i18n="standard.case_whatsapp_business_assistant_faq_0_q">WhatsAppの統合は安定していますか?</summary><p data-i18n="standard.case_whatsapp_business_assistant_faq_0_a">WhatsApp Cloud API チャネルはベータ版です。まず、Webhook、電話番号のバインド、および内部アカウントでの応答をテストします。</p></details>
+        <details><summary data-i18n="standard.case_whatsapp_business_assistant_faq_1_q">ボットは画像やテンプレートを送信できますか?</summary><p data-i18n="standard.case_whatsapp_business_assistant_faq_1_a">現在の WhatsApp ガイドでは、アウトバウンド返信はテキストのみです。顧客側またはテンプレートの WhatsApp マネージャーから会話を開始します。</p></details>
+        <details><summary data-i18n="standard.case_whatsapp_business_assistant_faq_2_q">チケットは何に使用されますか?</summary><p data-i18n="standard.case_whatsapp_business_assistant_faq_2_a">Tickets は、アシスタントがフォローアップ リクエストを識別した後に、フォローアップ リクエストを記録して割り当てるためのプレビュー アプリです。</p></details>
+        <details><summary data-i18n="standard.case_whatsapp_business_assistant_faq_3_q">顧客を人に引き渡すにはどうすればよいですか?</summary><p data-i18n="standard.case_whatsapp_business_assistant_faq_3_a">ボット ロジックで TRANSFER TO HUMAN を使用し、Handoff と Attendant を通じてキューを管理します。</p></details>
+        <details><summary data-i18n="standard.case_whatsapp_business_assistant_faq_4_q">何を約束するのは避けるべきですか?</summary><p data-i18n="standard.case_whatsapp_business_assistant_faq_4_a">構成されたツールまたはチームメイトが注文を確認するまで、受け取り時間、返金、または在庫を約束しないでください。</p></details>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">次のステップ</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="https://docs.generalbots.org/standard/en/10-channels/whatsapp.html" hreflang="en"><span data-i18n="standard.case_whatsapp_business_assistant_guide">WhatsApp ガイド（英語）</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/apps/"><span data-i18n="standard.all_apps">アプリディレクトリを参照する</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="st-case-related" aria-label="その他の使用例" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">

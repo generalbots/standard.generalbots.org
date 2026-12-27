@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="guide.first.meta">Primi passi con Chat e botserver | General Bots Standard</title>
-  <meta name="description" content="Prova General Bots con una domanda di cui puoi verificare la risposta a mano. Se gestisci l’infrastruttura, controlla il server prima di invitare il gruppo di lavoro." data-i18n="guide.first.intro">
+  <title data-i18n="guide.first.meta">Verifica onboarding e primo test Chat | Standard generale dei robot</title>
+  <meta name="description" content="Utilizza una domanda sul conteggio dei posti per controllare uno spazio di lavoro, confermare che il servizio è raggiungibile e preparare un test di onboarding o di supporto con dati di esempio." data-i18n="guide.first.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/it/resources/considering/onboard-support/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Primi passi con Chat e botserver | General Bots Standard" data-i18n="guide.first.meta">
-  <meta property="og:description" content="Prova General Bots con una domanda di cui puoi verificare la risposta a mano. Se gestisci l’infrastruttura, controlla il server prima di invitare il gruppo di lavoro." data-i18n="guide.first.intro">
+  <meta property="og:title" content="Verifica onboarding e primo test Chat | Standard generale dei robot" data-i18n="guide.first.meta">
+  <meta property="og:description" content="Utilizza una domanda sul conteggio dei posti per controllare uno spazio di lavoro, confermare che il servizio è raggiungibile e preparare un test di onboarding o di supporto con dati di esempio." data-i18n="guide.first.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/it/resources/considering/onboard-support/">
   <meta property="og:locale" content="it_IT">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/guide-launch.webp">
@@ -19,8 +19,11 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/it/resources/considering/onboard-support/", "headline": "La tua prima prova in Chat", "name": "Primi passi con Chat e botserver | General Bots Standard", "inLanguage": "it", "description": "Prova General Bots con una domanda di cui puoi verificare la risposta a mano. Se gestisci l’infrastruttura, controlla il server prima di invitare il gruppo di lavoro.", "image": "https://standard.generalbots.org/img/standard/guide-launch.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/it/resources/considering/onboard-support/", "headline": "Verifica onboarding: primo test in Chat", "name": "Verifica onboarding e primo test Chat | Standard generale dei robot", "inLanguage": "it", "description": "Utilizza una domanda sul conteggio dei posti per controllare uno spazio di lavoro, confermare che il servizio è raggiungibile e preparare un test di onboarding o di supporto con dati di esempio.", "image": "https://standard.generalbots.org/img/standard/guide-launch.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Casa", "item": "https://standard.generalbots.org/intl/it/"}, {"@type": "ListItem", "position": 2, "name": "Risorse", "item": "https://standard.generalbots.org/intl/it/resources/"}, {"@type": "ListItem", "position": 3, "name": "Valuta General Bots", "item": "https://standard.generalbots.org/intl/it/resources/considering/"}, {"@type": "ListItem", "position": 4, "name": "Verifica onboarding: primo test in Chat", "item": "https://standard.generalbots.org/intl/it/resources/considering/onboard-support/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "A chi è rivolto questo controllo di onboarding?", "acceptedAnswer": {"@type": "Answer", "text": "Team di onboarding e supporto che controllano che uno spazio di lavoro sia pronto prima dell'arrivo degli utenti. Anche gli amministratori self-hosted eseguono i controlli del servizio."}}, {"@type": "Question", "name": "Posso testare Chat con dati reali dei clienti?", "acceptedAnswer": {"@type": "Answer", "text": "No. Utilizzare una domanda sul conteggio dei posti o altri dati di esempio in un'area di lavoro di test; passare ai dati reali solo dopo l'approvazione dell'accesso e della privacy."}}, {"@type": "Question", "name": "Quale comando conferma che il servizio è raggiungibile?", "acceptedAnswer": {"@type": "Answer", "text": "L'amministratore esegue il controllo documentato sul server, ad esempio curl contro /health sulla porta configurata."}}, {"@type": "Question", "name": "Cosa devo fare se la chat fallisce?", "acceptedAnswer": {"@type": "Answer", "text": "Conferma la configurazione del modello e della conoscenza e chiedi all'amministratore di verificare l'integrità del servizio prima di ripetere la domanda sul conteggio delle postazioni."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/resources/considering/onboard-support/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/resources/considering/onboard-support/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/resources/considering/onboard-support/">
@@ -33,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/resources/considering/onboard-support/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/resources/considering/onboard-support/">
 </head>
-<body class="standard-page workshop">
+<body class="standard-page workshop long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Vai al contenuto</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -44,19 +47,32 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/it/resources/" data-i18n="guide.series">Guide pratiche</a>
-          <h1 id="guide-title" data-i18n="guide.first.title">La tua prima prova in Chat</h1>
-          <p data-i18n="guide.first.intro">Prova General Bots con una domanda di cui puoi verificare la risposta a mano. Se gestisci l’infrastruttura, controlla il server prima di invitare il gruppo di lavoro.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">Prova l’esempio</span> <span aria-hidden="true">↓</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Percorso di navigazione" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/it/" data-i18n="nav.home">Casa</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/it/resources/" data-i18n="nav.resources">Risorse</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/it/resources/considering/" data-i18n="guide.considering.title">Valuta General Bots</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="guide.first.title">Verifica onboarding: primo test in Chat</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/it/resources/" data-i18n="guide.series">Guide pratiche</a>
+            <h1 id="guide-title" data-i18n="guide.first.title">Verifica onboarding: primo test in Chat</h1>
+            <p data-i18n="guide.first.intro">Utilizza una domanda sul conteggio dei posti per controllare uno spazio di lavoro, confermare che il servizio è raggiungibile e preparare un test di onboarding o di supporto con dati di esempio.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">Prova l’esempio</span> <span aria-hidden="true">↓</span></a>
             <a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/01-getting-started/installation.md"><span data-i18n="guide.first.source">Guida all’installazione</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/guide-launch.webp" srcset="/img/standard/thumbs/guide-launch.webp 448w, /img/standard/guide-launch.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Una responsabile tecnica guida un collega nella configurazione su un portatile." data-i18n-attr="alt:guide.first.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/guide-launch.webp" srcset="/img/standard/thumbs/guide-launch.webp 448w, /img/standard/guide-launch.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Una responsabile tecnica guida un collega nella configurazione su un portatile." data-i18n-attr="alt:guide.first.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">A colpo d'occhio</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Stato</span></dt><dd><span data-i18n="guide.first.status">Guida supportata: controlla un'area di lavoro ed esegui un primo test di Chat.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Meglio per</span></dt><dd><span data-i18n="guide.first.best_for">Team di onboarding e supporto che convalidano una nuova area di lavoro in Chat.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Di cosa hai bisogno</span></dt><dd><span data-i18n="guide.first.prereq">Uno spazio di lavoro funzionante, l'accesso alla Chat e una domanda di cui puoi verificare manualmente la risposta.</span></dd></div></dl>
+      </section>
         <section id="exercise" class="st-container" aria-labelledby="question" data-guide="first">
       <div class="st-section-head">
         <h2 id="question" data-i18n="guide.first.question">Quanti posti restano?</h2>
@@ -79,12 +95,12 @@
         <div class="lesson">
           <section aria-labelledby="step-1">
           <h3 id="step-1" data-i18n="guide.first.step1">Verifica l’installazione</h3>
-          <p data-i18n="guide.first.explain1">Per ospitare il sistema sul tuo server Linux, segui la guida di botserver, scritto in Rust. Dalla radice del repository controlla le dipendenze del sistema prima di installare i componenti.</p>
+          <p data-i18n="guide.first.explain1">Per un'installazione Linux self-hosted, un amministratore controlla le dipendenze dell'host prima di installare qualsiasi cosa. I team di onboarding e di supporto possono passare direttamente al test della chat una volta che lo spazio di lavoro è disponibile.</p>
           <pre><code>./PROD-DEPENDENCIES.sh --check</code></pre>
         </section>
           <section aria-labelledby="step-2">
           <h3 id="step-2" data-i18n="guide.first.step2">Verifica il servizio</h3>
-          <p data-i18n="guide.first.explain2">Dopo la configurazione esegui questi comandi sul server. Se necessario, modifica la porta. Una risposta conferma che il servizio è raggiungibile. Prova il modello separatamente in Chat.</p>
+          <p data-i18n="guide.first.explain2">Dopo l'installazione, un amministratore esegue questi controlli sul server. Se necessario, modifica la porta, conferma la risposta relativa all'integrità, quindi prova Chat separatamente con la domanda sul conteggio dei posti.</p>
           <pre><code>./botserver list
 curl -fsS http://localhost:8080/health</code></pre>
         </section>
@@ -96,6 +112,34 @@ curl -fsS http://localhost:8080/health</code></pre>
         </div>
       </div>
     </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Sicurezza e gestione dei dati</h2>
+        <p data-i18n="guide.first.security">Utilizza dati di esempio e un'area di lavoro di test durante l'onboarding. Non utilizzare record di clienti reali in un primo test di Chat e limitare chi può accedere allo spazio di lavoro prima di invitare gli utenti.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limiti e risoluzione dei problemi</h2>
+        <p data-i18n="guide.first.limits">Se il controllo del server fallisce, conferma che il servizio è in esecuzione e che la porta è corretta; se Chat risponde in modo diverso dal previsto, rivedi il modello e la configurazione della conoscenza prima di trattarlo come un passaggio di onboarding.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Domande frequenti</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="guide.first.faq1_q">A chi è rivolto questo controllo di onboarding?</span></summary>
+            <p><span data-i18n="guide.first.faq1_a">Team di onboarding e supporto che controllano che uno spazio di lavoro sia pronto prima dell'arrivo degli utenti. Anche gli amministratori self-hosted eseguono i controlli del servizio.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.first.faq2_q">Posso testare Chat con dati reali dei clienti?</span></summary>
+            <p><span data-i18n="guide.first.faq2_a">No. Utilizzare una domanda sul conteggio dei posti o altri dati di esempio in un'area di lavoro di test; passare ai dati reali solo dopo l'approvazione dell'accesso e della privacy.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.first.faq3_q">Quale comando conferma che il servizio è raggiungibile?</span></summary>
+            <p><span data-i18n="guide.first.faq3_a">L'amministratore esegue il controllo documentato sul server, ad esempio curl contro /health sulla porta configurata.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.first.faq4_q">Cosa devo fare se la chat fallisce?</span></summary>
+            <p><span data-i18n="guide.first.faq4_a">Conferma la configurazione del modello e della conoscenza e chiedi all'amministratore di verificare l'integrità del servizio prima di ripetere la domanda sul conteggio delle postazioni.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Prossimi passi</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/intl/it/resources/"><span data-i18n="nav.resources">Risorse</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/it/contact/"><span data-i18n="nav.contact">Contatti</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/it/technical/"><span data-i18n="standard.docs">Guida tecnica</span> <span aria-hidden="true">→</span></a></div>
+      </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="guide.series">Guide pratiche</h2>

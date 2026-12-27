@@ -11,17 +11,20 @@
   <meta property="og:description" content="准备 CSV 格式的联系人列表。向已同意接收消息的人发送之前，先测试群发模板的筛选条件。" data-i18n="features.broadcast.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/features/broadcast/">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/mail.webp">
-  <meta property="og:image:alt" content="设计师正在笔记本电脑上回复有关布料样品配送的邮件。" data-i18n="apppages.mail.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-broadcast.webp">
+  <meta property="og:image:alt" content="运营主管在发送公告之前检查联系人列表。" data-i18n="features.broadcast.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/features/broadcast/", "headline": "核对群发对象", "name": "核对群发对象 | General Bots Standard", "inLanguage": "zh-cn", "description": "准备 CSV 格式的联系人列表。向已同意接收消息的人发送之前，先测试群发模板的筛选条件。", "image": "https://standard.generalbots.org/img/standard/apps/mail.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/features/broadcast/", "headline": "核对群发对象", "name": "核对群发对象 | General Bots Standard", "inLanguage": "zh-cn", "description": "准备 CSV 格式的联系人列表。向已同意接收消息的人发送之前，先测试群发模板的筛选条件。", "image": "https://standard.generalbots.org/img/standard/feature-broadcast.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "功能", "item": "https://standard.generalbots.org/intl/zh-cn/features/"}, {"@type": "ListItem", "position": 3, "name": "核对群发对象", "item": "https://standard.generalbots.org/intl/zh-cn/features/broadcast/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "广播是否证明联系人已同意？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。联系人列表必须带有同意和选择退出状态；单独的活动标志并不能建立许可。"}}, {"@type": "Question", "name": "哪些频道可以接收广播？", "acceptedAnswer": {"@type": "Answer", "text": "它使用为机器人配置的消息传递通道和提供程序；在计划活动之前验证支持和限制。"}}, {"@type": "Question", "name": "我可以预览观众吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的。发送前过滤列表并查看匹配的联系人；预览是检查，而不是发送。"}}, {"@type": "Question", "name": "广播制作准备好了吗？", "acceptedAnswer": {"@type": "Answer", "text": "该模板标记为 Beta；运行受控测试并在大量发送之前保留批准步骤。"}}, {"@type": "Question", "name": "我如何处理选择退出？", "acceptedAnswer": {"@type": "Answer", "text": "在发送前排除选择退出的联系人，并在有人要求停止接收消息时更新列表。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/broadcast/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/broadcast/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/broadcast/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/broadcast/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/broadcast/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
-          <h1 id="guide-title" data-i18n="features.broadcast.title">核对群发对象</h1>
-          <p data-i18n="features.broadcast.intro">准备 CSV 格式的联系人列表。向已同意接收消息的人发送之前，先测试群发模板的筛选条件。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/bottemplates/bots/communications/broadcast.gbai/broadcast.gbdialog/broadcast.bas"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.broadcast.title">核对群发对象</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+            <h1 id="guide-title" data-i18n="features.broadcast.title">核对群发对象</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">贝塔</span></span></div>
+            <p data-i18n="features.broadcast.intro">准备 CSV 格式的联系人列表。向已同意接收消息的人发送之前，先测试群发模板的筛选条件。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/broadcast.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-broadcast.webp" srcset="/img/standard/thumbs/feature-broadcast.webp 448w, /img/standard/feature-broadcast.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="运营主管在发送公告之前检查联系人列表。" data-i18n-attr="alt:features.broadcast.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/mail.webp" srcset="/img/standard/thumbs/mail.webp 448w, /img/standard/apps/mail.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="700" fetchpriority="high" decoding="async" alt="设计师正在笔记本电脑上回复有关布料样品配送的邮件。" data-i18n-attr="alt:apppages.mail.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="features.broadcast.status_detail">Beta - 广播模板在发送之前预览观众。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="features.broadcast.best_for">通过支持的渠道准备和发送选择加入的公告。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="features.broadcast.prereq">选择加入的联系人列表、配置的消息传递渠道或提供商以及测试受众。</span></dd></div><div><dt><span data-i18n="guide.common.related_app">相关应用</span></dt><dd><span data-i18n="features.broadcast.related_app">活动、邮件和消息传递渠道</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.broadcast.matrix_caption">通过支持的渠道准备和发送选择加入的公告。</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.broadcast.matrix_r1_cap">受众过滤</th><td data-i18n="features.broadcast.matrix_r1_val">将筛选器（例如 status=active）应用于联系人列表并预览匹配的联系人。</td></tr><tr><th scope="row" data-i18n="features.broadcast.matrix_r2_cap">渠道</th><td data-i18n="features.broadcast.matrix_r2_val">使用为机器人配置的消息传递渠道和提供商；验证支持和限制。</td></tr><tr><th scope="row" data-i18n="features.broadcast.matrix_r3_cap">同意</th><td data-i18n="features.broadcast.matrix_r3_val">必须在列表中跟踪选择加入和选择退出状态，并在发送之前进行检查。</td></tr><tr><th scope="row" data-i18n="features.broadcast.matrix_r4_cap">到期</th><td data-i18n="features.broadcast.matrix_r4_val">测试版模板；运行受控测试并在大量发送之前保留批准步骤。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.broadcast.flow1">导入或准备具有同意状态的联系人列表。</span></li><li><span data-i18n="features.broadcast.flow2">应用过滤器并预览匹配的受众。</span></li><li><span data-i18n="features.broadcast.flow3">查看消息副本、渠道和选择退出。</span></li><li><span data-i18n="features.broadcast.flow4">发送测试，然后交付给批准的受众并跟踪结果。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.broadcast.setup1_t">准备同意的联系人</h3><p data-i18n="features.broadcast.setup1_b">保留明确的选择加入和选择退出字段，并排除不同意接收消息的联系人。</p></li><li><h3 data-i18n="features.broadcast.setup2_t">配置目标通道</h3><p data-i18n="features.broadcast.setup2_b">连接发送提供商或渠道并确认限制和发件人身份。</p></li><li><h3 data-i18n="features.broadcast.setup3_t">预览过滤后的受众</h3><p data-i18n="features.broadcast.setup3_b">使用模板过滤器，例如 status=active，并在发送之前检查匹配的联系人。</p></li><li><h3 data-i18n="features.broadcast.setup4_t">测试并发送</h3><p data-i18n="features.broadcast.setup4_b">发送到内部测试列表，查看消息，然后发送到批准的受众并记录活动。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -89,11 +116,38 @@ Sam,+12025550102,paused</code></pre>
             <summary><span data-i18n="features.check">核对答案</span></summary>
             <p data-i18n="features.broadcast.answer">只有 Lee 符合条件。账号处于活跃状态并不能证明用户同意接收消息。请核对退订记录，并先用内部名单测试发送。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="features.broadcast.security">同意和选择退出是强制性的。未经合法依据，请勿上传名单，并避免通过广播渠道发送敏感数据。在联系客户之前先使用内部列表进行测试。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="features.broadcast.ops1">如果计数似乎有误，请在发送前验证过滤器和同意字段；预览可能包含您应排除的联系人。</p><p data-i18n="features.broadcast.ops2">如果发送失败，请检查配置的通道授权、发送者和速率限制。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.broadcast.faq1_q">广播是否证明联系人已同意？</span></summary>
+            <p><span data-i18n="features.broadcast.faq1_a">不可以。联系人列表必须带有同意和选择退出状态；单独的活动标志并不能建立许可。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq2_q">哪些频道可以接收广播？</span></summary>
+            <p><span data-i18n="features.broadcast.faq2_a">它使用为机器人配置的消息传递通道和提供程序；在计划活动之前验证支持和限制。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq3_q">我可以预览观众吗？</span></summary>
+            <p><span data-i18n="features.broadcast.faq3_a">是的。发送前过滤列表并查看匹配的联系人；预览是检查，而不是发送。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq4_q">广播制作准备好了吗？</span></summary>
+            <p><span data-i18n="features.broadcast.faq4_a">该模板标记为 Beta；运行受控测试并在大量发送之前保留批准步骤。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq5_q">我如何处理选择退出？</span></summary>
+            <p><span data-i18n="features.broadcast.faq5_a">在发送前排除选择退出的联系人，并在有人要求停止接收消息时更新列表。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/broadcast.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/features/"><span data-i18n="nav.features">功能</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/use-cases/"><span data-i18n="standard.nav_workflows">使用案例</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

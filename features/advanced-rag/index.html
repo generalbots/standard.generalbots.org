@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/features/advanced-rag/", "headline": "How hybrid RAG ranks passages", "name": "How hybrid RAG ranks passages | General Bots Standard", "inLanguage": "en", "description": "In hybrid mode, General Bots combines vector search and keyword search. The position of each passage in both lists helps decide what the model sees.", "image": "https://standard.generalbots.org/img/standard/feature-advanced-rag.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://standard.generalbots.org/features/"}, {"@type": "ListItem", "position": 3, "name": "How hybrid RAG ranks passages", "item": "https://standard.generalbots.org/features/advanced-rag/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is hybrid RAG?", "acceptedAnswer": {"@type": "Answer", "text": "It combines vector similarity search with keyword search so both semantic matches and exact terms can reach the model."}}, {"@type": "Question", "name": "What is reciprocal rank fusion?", "acceptedAnswer": {"@type": "Answer", "text": "It merges ranked candidate lists by adding reciprocal scores based on each passage's position in each list."}}, {"@type": "Question", "name": "Can I use only vector search?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, retrieval mode is configurable; hybrid mode is intended when exact identifiers and paraphrased questions both matter."}}, {"@type": "Question", "name": "Why did a relevant document not appear?", "acceptedAnswer": {"@type": "Answer", "text": "Check indexing status, collection membership and whether the question's terms appear in the source; test keyword and vector retrieval separately."}}, {"@type": "Question", "name": "Does RAG guarantee correct answers?", "acceptedAnswer": {"@type": "Answer", "text": "No. It supplies context; the model can still misread it, so users should review source passages for important decisions."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/advanced-rag/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/advanced-rag/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/advanced-rag/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/advanced-rag/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/advanced-rag/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,22 +48,46 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/features/" data-i18n="nav.features">Features</a>
-          <h1 id="guide-title" data-i18n="features.advanced-rag.title">How hybrid RAG ranks passages</h1>
-          <p data-i18n="features.advanced-rag.intro">In hybrid mode, General Bots combines vector search and keyword search. The position of each passage in both lists helps decide what the model sees.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Explore the example</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/kb_context/rag_modes/reciprocal_rank_fusion.rs"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/features/" data-i18n="nav.features">Features</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.advanced-rag.title">How hybrid RAG ranks passages</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/features/" data-i18n="nav.features">Features</a>
+            <h1 id="guide-title" data-i18n="features.advanced-rag.title">How hybrid RAG ranks passages</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">Supported</span></span></div>
+            <p data-i18n="features.advanced-rag.intro">In hybrid mode, General Bots combines vector search and keyword search. The position of each passage in both lists helps decide what the model sees.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Setup steps</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/03-knowledge-ai/hybrid-search.md"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-advanced-rag.webp"
+               srcset="/img/standard/thumbs/feature-advanced-rag.webp 448w, /img/standard/feature-advanced-rag.webp 944w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="944" height="531" fetchpriority="high" decoding="async"
+               alt="Two engineers compare a source on a tablet using a stylus." data-i18n-attr="alt:features.advanced-rag.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/feature-advanced-rag.webp"
-             srcset="/img/standard/thumbs/feature-advanced-rag.webp 448w, /img/standard/feature-advanced-rag.webp 944w"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="944" height="531" fetchpriority="high" decoding="async"
-             alt="Two engineers compare a source on a tablet using a stylus." data-i18n-attr="alt:features.advanced-rag.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">At a glance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="features.advanced-rag.status_detail">Supported retrieval approach — explanation of hybrid ranking; configuration is deployment-dependent.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Best for</span></dt><dd><span data-i18n="features.advanced-rag.best_for">Teams tuning hybrid retrieval for knowledge-heavy assistants.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">What you need</span></dt><dd><span data-i18n="features.advanced-rag.prereq">A knowledge-base collection and a deployment using hybrid retrieval.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Related app</span></dt><dd><span data-i18n="features.advanced-rag.related_app">Chat, knowledge collections and AI Search</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capabilities</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.advanced-rag.matrix_caption">Teams tuning hybrid retrieval for knowledge-heavy assistants.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capability</th><th scope="col" data-i18n="guide.common.col_support">Status / notes</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.advanced-rag.matrix_r1_cap">Hybrid retrieval</th><td data-i18n="features.advanced-rag.matrix_r1_val">Combines keyword search and vector similarity so exact terms and paraphrased questions both find candidates.</td></tr><tr><th scope="row" data-i18n="features.advanced-rag.matrix_r2_cap">Rank fusion</th><td data-i18n="features.advanced-rag.matrix_r2_val">Merges ranked lists with reciprocal rank fusion before selecting passages for the model.</td></tr><tr><th scope="row" data-i18n="features.advanced-rag.matrix_r3_cap">Reviewability</th><td data-i18n="features.advanced-rag.matrix_r3_val">You can inspect which passages reached the model and compare retrieval modes on test questions.</td></tr><tr><th scope="row" data-i18n="features.advanced-rag.matrix_r4_cap">Dependencies</th><td data-i18n="features.advanced-rag.matrix_r4_val">Requires indexed knowledge collections and the configured retrieval mode in your deployment.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">How it works</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.advanced-rag.flow1">Split a question into keyword and vector retrieval candidates.</span></li><li><span data-i18n="features.advanced-rag.flow2">Rank each candidate list by its position.</span></li><li><span data-i18n="features.advanced-rag.flow3">Combine both ranks with reciprocal rank fusion.</span></li><li><span data-i18n="features.advanced-rag.flow4">Send the top passages to the model and review the source set.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connect and configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.advanced-rag.setup1_t">Use hybrid retrieval</h3><p data-i18n="features.advanced-rag.setup1_b">Confirm your deployment runs hybrid keyword and vector search for the collection; check the knowledge-base configuration.</p></li><li><h3 data-i18n="features.advanced-rag.setup2_t">Prepare representative queries</h3><p data-i18n="features.advanced-rag.setup2_b">Build a test set with exact terms, paraphrases and questions with no answer in the collection.</p></li><li><h3 data-i18n="features.advanced-rag.setup3_t">Review selected passages</h3><p data-i18n="features.advanced-rag.setup3_b">Inspect which passages reach the model and whether exact identifiers and semantic matches both appear.</p></li><li><h3 data-i18n="features.advanced-rag.setup4_t">Tune with caution</h3><p data-i18n="features.advanced-rag.setup4_b">Change weights or collection settings only with before-and-after tests and keep a baseline.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">How it works</h2>
@@ -100,11 +127,38 @@
             <summary><span data-i18n="features.check">Check your answer</span></summary>
             <p data-i18n="features.advanced-rag.answer">B comes first. Its two second places give it 2/61, more than the 1/60 each for A and C. If one list is empty, the other is used. Read the passage before relying on it.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Security and data handling</h2>
+        <p data-i18n="features.advanced-rag.security">Retrieval only sees collections and documents configured for the bot. Review document permissions and avoid indexing confidential material into shared collections.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limits and troubleshooting</h2>
+        <p data-i18n="features.advanced-rag.ops1">If exact names are missed, check that keyword search is enabled and that the term exists in indexed text.</p><p data-i18n="features.advanced-rag.ops2">If irrelevant passages dominate, test with a cleaner query and review collection chunking before changing ranking settings.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Frequently asked questions</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.advanced-rag.faq1_q">What is hybrid RAG?</span></summary>
+            <p><span data-i18n="features.advanced-rag.faq1_a">It combines vector similarity search with keyword search so both semantic matches and exact terms can reach the model.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.advanced-rag.faq2_q">What is reciprocal rank fusion?</span></summary>
+            <p><span data-i18n="features.advanced-rag.faq2_a">It merges ranked candidate lists by adding reciprocal scores based on each passage&#x27;s position in each list.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.advanced-rag.faq3_q">Can I use only vector search?</span></summary>
+            <p><span data-i18n="features.advanced-rag.faq3_a">Yes, retrieval mode is configurable; hybrid mode is intended when exact identifiers and paraphrased questions both matter.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.advanced-rag.faq4_q">Why did a relevant document not appear?</span></summary>
+            <p><span data-i18n="features.advanced-rag.faq4_a">Check indexing status, collection membership and whether the question&#x27;s terms appear in the source; test keyword and vector retrieval separately.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.advanced-rag.faq5_q">Does RAG guarantee correct answers?</span></summary>
+            <p><span data-i18n="features.advanced-rag.faq5_a">No. It supplies context; the model can still misread it, so users should review source passages for important decisions.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Next steps</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/03-knowledge-ai/hybrid-search.md"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/features/"><span data-i18n="nav.features">Features</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/use-cases/"><span data-i18n="standard.nav_workflows">Use cases</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

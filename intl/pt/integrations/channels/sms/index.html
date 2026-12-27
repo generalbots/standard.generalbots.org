@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.sms.meta">Lembretes por SMS com a Twilio | General Bots Standard</title>
-  <meta name="description" content="Envie um lembrete curto a quem autorizou o contato. O serviço de SMS da Twilio faz a entrega por uma via separada do gateway de chat." data-i18n="channels.sms.intro">
+  <title data-i18n="channels.sms.meta">Lembretes e alertas por SMS com Twilio | Padrão Geral de Bots</title>
+  <meta name="description" content="Envie lembretes SMS concisos e aceitos por meio do Twilio ou de outro provedor configurado e verifique o status de entrega do provedor antes de presumir que uma mensagem chegou." data-i18n="channels.sms.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/pt/integrations/channels/sms/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Lembretes por SMS com a Twilio | General Bots Standard" data-i18n="channels.sms.meta">
-  <meta property="og:description" content="Envie um lembrete curto a quem autorizou o contato. O serviço de SMS da Twilio faz a entrega por uma via separada do gateway de chat." data-i18n="channels.sms.intro">
+  <meta property="og:title" content="Lembretes e alertas por SMS com Twilio | Padrão Geral de Bots" data-i18n="channels.sms.meta">
+  <meta property="og:description" content="Envie lembretes SMS concisos e aceitos por meio do Twilio ou de outro provedor configurado e verifique o status de entrega do provedor antes de presumir que uma mensagem chegou." data-i18n="channels.sms.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/pt/integrations/channels/sms/">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/tickets.webp">
-  <meta property="og:image:alt" content="Um técnico de câmera sênior e um colega analisam o tíquete de reparo aberto ao lado da câmera." data-i18n="apppages.tickets.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-sms.webp">
+  <meta property="og:image:alt" content="Um pedido de retirada do cliente com notificação por telefone em uma loja moderna." data-i18n="channels.sms.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/pt/integrations/channels/sms/", "headline": "Lembretes por SMS com a Twilio", "name": "Lembretes por SMS com a Twilio | General Bots Standard", "inLanguage": "pt", "description": "Envie um lembrete curto a quem autorizou o contato. O serviço de SMS da Twilio faz a entrega por uma via separada do gateway de chat.", "image": "https://standard.generalbots.org/img/standard/apps/tickets.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/pt/integrations/channels/sms/", "headline": "Mensagens SMS com Twilio", "name": "Lembretes e alertas por SMS com Twilio | Padrão Geral de Bots", "inLanguage": "pt", "description": "Envie lembretes SMS concisos e aceitos por meio do Twilio ou de outro provedor configurado e verifique o status de entrega do provedor antes de presumir que uma mensagem chegou.", "image": "https://standard.generalbots.org/img/standard/channel-sms.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lar", "item": "https://standard.generalbots.org/intl/pt/"}, {"@type": "ListItem", "position": 2, "name": "Integrações", "item": "https://standard.generalbots.org/intl/pt/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Canais de comunicação", "item": "https://standard.generalbots.org/intl/pt/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Mensagens SMS com Twilio", "item": "https://standard.generalbots.org/intl/pt/integrations/channels/sms/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quais provedores de SMS posso usar?", "acceptedAnswer": {"@type": "Answer", "text": "Twilio é o padrão. Um bot pode selecionar AWS SNS, Vonage (Nexmo), MessageBird ou um provedor de webhook configurado; apenas um provedor está ativo por bot."}}, {"@type": "Question", "name": "Como faço para conectar o Twilio?", "acceptedAnswer": {"@type": "Answer", "text": "Em Integrações, abra o Twilio, insira o SID da conta, o token de autenticação e o número do remetente e salve com segurança; o token de autenticação é armazenado no Vault."}}, {"@type": "Question", "name": "Uma mensagem na fila significa que foi entregue?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Um status na fila significa apenas que o provedor o aceitou para processamento; verifique os recibos de entrega e nunca os trate como prova de leitura."}}, {"@type": "Question", "name": "Posso enviar imagens por SMS?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Este caminho é somente texto; use um canal de mensagens com suporte de mídia quando precisar de anexos."}}, {"@type": "Question", "name": "Como posso respeitar as desativações?", "acceptedAnswer": {"@type": "Answer", "text": "Rastreie o consentimento fora da chamada de envio de SMS, exclua contatos que optaram por não participar antes do envio e mantenha uma trilha de auditoria de quem autorizou cada mensagem."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/sms/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/sms/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/sms/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/sms/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/sms/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Pular para o conteúdo</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/pt/integrations/channels/" data-i18n="channels.series">Canais de comunicação</a>
-          <h1 id="guide-title" data-i18n="channels.sms.title">Lembretes por SMS com a Twilio</h1>
-          <p data-i18n="channels.sms.intro">Envie um lembrete curto a quem autorizou o contato. O serviço de SMS da Twilio faz a entrega por uma via separada do gateway de chat.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver exemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botchannels/src/twilio_sms/send_sms.rs"><span data-i18n="features.reference">Referência técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Caminho de navegação" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/pt/" data-i18n="nav.home">Lar</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/pt/integrations/" data-i18n="nav.integrations">Integrações</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/pt/integrations/channels/" data-i18n="channels.series">Canais de comunicação</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.sms.title">Mensagens SMS com Twilio</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/pt/integrations/channels/" data-i18n="channels.series">Canais de comunicação</a>
+            <h1 id="guide-title" data-i18n="channels.sms.title">Mensagens SMS com Twilio</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Beta</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">Saída</span></span></div>
+            <p data-i18n="channels.sms.intro">Envie lembretes SMS concisos e aceitos por meio do Twilio ou de outro provedor configurado e verifique o status de entrega do provedor antes de presumir que uma mensagem chegou.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Etapas de configuração</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/sms-providers.md"><span data-i18n="guide.common.docs">Leia a documentação</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-sms.webp" srcset="/img/standard/thumbs/channel-sms.webp 448w, /img/standard/channel-sms.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Um pedido de retirada do cliente com notificação por telefone em uma loja moderna." data-i18n-attr="alt:channels.sms.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/tickets.webp" srcset="/img/standard/thumbs/tickets.webp 448w, /img/standard/apps/tickets.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="700" fetchpriority="high" decoding="async" alt="Um técnico de câmera sênior e um colega analisam o tíquete de reparo aberto ao lado da câmera." data-i18n-attr="alt:apppages.tickets.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">De relance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Provedor</span></dt><dd><span data-i18n="channels.sms.provider">Twilio por padrão; AWS SNS, Vonage e MessageBird podem ser configurados por bot.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Melhor para</span></dt><dd><span data-i18n="channels.sms.best_for">Lembretes de coleta ativados, alertas de compromissos e notificações operacionais curtas.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">O que você precisa</span></dt><dd><span data-i18n="channels.sms.prereq">Uma conta de provedor conectada em integrações (Twilio é o padrão), um número de remetente e um processo documentado de aceitação e exclusão.</span></dd></div><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="channels.sms.status_detail">Beta — SMS de saída via SEND SMS com um provedor ativo por bot.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacidades</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.sms.matrix_caption">Mensagens SMS com recursos Twilio</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacidade</th><th scope="col" data-i18n="guide.common.col_support">Status/notas</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.sms.matrix_r1_cap">SMS de saída</th><td data-i18n="channels.sms.matrix_r1_val">Suportado — SEND SMS envia texto através do provedor selecionado e oferece suporte a níveis de prioridade.</td></tr><tr><th scope="row" data-i18n="channels.sms.matrix_r2_cap">Provedores</th><td data-i18n="channels.sms.matrix_r2_val">Twilio, AWS SNS, Vonage e MessageBird; um provedor está ativo por bot sem cadeia de fallback.</td></tr><tr><th scope="row" data-i18n="channels.sms.matrix_r3_cap">Status de entrega</th><td data-i18n="channels.sms.matrix_r3_val">Verifique a resposta e o status do provedor para o ID da mensagem; uma mensagem na fila não é prova de leitura.</td></tr><tr><th scope="row" data-i18n="channels.sms.matrix_r4_cap">Rich media e inbound</th><td data-i18n="channels.sms.matrix_r4_val">Não faz parte deste caminho de saída; use outro canal para conversas e anexos.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Como funciona</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.sms.flow1">Seu bot ou script decide que um cliente deve receber um lembrete.</span></li><li><span data-i18n="channels.sms.flow2">O bot confirma o número de telefone, o consentimento e o provedor de SMS configurado pelo bot.</span></li><li><span data-i18n="channels.sms.flow3">SEND SMS chama a API do provedor com a prioridade escolhida.</span></li><li><span data-i18n="channels.sms.flow4">O provedor retorna um ID de mensagem; verifique o status da entrega em vez de presumir a chegada.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Conecte e configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.sms.setup1_t">Conecte o Twilio em integrações</h3><p data-i18n="channels.sms.setup1_b">Abra Integrações, escolha Twilio e insira o SID da conta, o token de autenticação e o número do remetente. Salve com segurança para que o token de autenticação vá para o Vault.</p></li><li><h3 data-i18n="channels.sms.setup2_t">Escolha o provedor</h3><p data-i18n="channels.sms.setup2_b">Deixe o provedor de sms não definido para o Twilio ou defina-o como twilio, aws, vonage ou messagebird na linha de configuração do bot; o modo opcional seleciona um provedor para uma chamada.</p></li><li><h3 data-i18n="channels.sms.setup3_t">Elabore a mensagem e a regra de consentimento</h3><p data-i18n="channels.sms.setup3_b">Mantenha as mensagens curtas, identifique o remetente e confirme se o destinatário aceitou. Respeite as desativações e os horários de silêncio antes de enviar.</p></li><li><h3 data-i18n="channels.sms.setup4_t">Envie um teste para você mesmo</h3><p data-i18n="channels.sms.setup4_b">Execute ENVIAR SMS para um número interno e confirme se o provedor retorna um ID de mensagem e se o status de entrega chega ao seu aparelho de teste.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Como funciona</h2>
@@ -89,17 +118,44 @@
             <summary><span data-i18n="channels.verify">O que verificar</span></summary>
             <p data-i18n="channels.sms.answer">Consulte o status pelo identificador da mensagem. Se estiver na fila, o envio ainda está pendente. A confirmação de entrega não comprova a leitura.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/pt/hosting/"><span data-i18n="standard.partner_cta">Ver opções de hospedagem</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/pt/contact/#demo"><span data-i18n="standard.book">Solicitar demonstração</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Segurança e tratamento de dados</h2>
+        <p data-i18n="channels.sms.security_body">O token de autenticação e outros segredos do provedor são armazenados no Vault por meio do formulário de conexão. Envie apenas para destinatários que aceitaram; nunca coloque dados pessoais ou financeiros em uma visualização de SMS. Limite quem pode acionar ENVIAR SMS.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limites e solução de problemas</h2>
+        <p data-i18n="channels.sms.ops1">Se SEND SMS relatar que o Twilio não está configurado, verifique se a conexão do provedor existe para esse bot e se o provedor de sms nomeia o provedor conectado. Um provedor está ativo por vez, sem nova tentativa automática em outro provedor.</p><p data-i18n="channels.sms.ops2">Mensagens longas podem ser divididas em partes. Prioridades altas e urgentes adicionam marcadores ou roteamento específicos do provedor, então teste como cada provedor lida com elas.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Perguntas frequentes</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.sms.faq1_q">Quais provedores de SMS posso usar?</span></summary>
+            <p><span data-i18n="channels.sms.faq1_a">Twilio é o padrão. Um bot pode selecionar AWS SNS, Vonage (Nexmo), MessageBird ou um provedor de webhook configurado; apenas um provedor está ativo por bot.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.sms.faq2_q">Como faço para conectar o Twilio?</span></summary>
+            <p><span data-i18n="channels.sms.faq2_a">Em Integrações, abra o Twilio, insira o SID da conta, o token de autenticação e o número do remetente e salve com segurança; o token de autenticação é armazenado no Vault.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.sms.faq3_q">Uma mensagem na fila significa que foi entregue?</span></summary>
+            <p><span data-i18n="channels.sms.faq3_a">Não. Um status na fila significa apenas que o provedor o aceitou para processamento; verifique os recibos de entrega e nunca os trate como prova de leitura.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.sms.faq4_q">Posso enviar imagens por SMS?</span></summary>
+            <p><span data-i18n="channels.sms.faq4_a">Não. Este caminho é somente texto; use um canal de mensagens com suporte de mídia quando precisar de anexos.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.sms.faq5_q">Como posso respeitar as desativações?</span></summary>
+            <p><span data-i18n="channels.sms.faq5_a">Rastreie o consentimento fora da chamada de envio de SMS, exclua contatos que optaram por não participar antes do envio e mantenha uma trilha de auditoria de quem autorizou cada mensagem.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Próximas etapas</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/sms-providers.md"><span data-i18n="guide.common.docs">Leia a documentação</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/pt/integrations/channels/"><span data-i18n="channels.series">Canais de comunicação</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/pt/contact/#demo"><span data-i18n="standard.book">Solicitar demonstração</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Canais de comunicação</h2>
-        <a class="st-link" href="/intl/pt/integrations/channels/instagram/"><span data-i18n="channels.instagram.title">Mensagens privadas no Instagram</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/pt/integrations/channels/facebook-pages/"><span data-i18n="channels.facebook-pages.title">Messenger para páginas do Facebook</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/integrations/channels/instagram/"><span data-i18n="channels.instagram.title">Mensagens diretas do Instagram</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/integrations/channels/facebook-pages/"><span data-i18n="channels.facebook-pages.title">Respostas privadas da página do Facebook</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/pt/integrations/channels/"><span data-i18n="channels.home.title">Escolha um canal para sua equipe</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/pt/resources/"><span data-i18n="guide.all">Todos os recursos</span> <span aria-hidden="true">→</span></a>
       </section>

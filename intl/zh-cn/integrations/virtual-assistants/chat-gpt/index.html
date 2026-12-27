@@ -1,32 +1,29 @@
 <!DOCTYPE html>
-<html lang="zh-cn" data-page-language="zh-cn">
+<html lang="zh-cn" data-theme="system" data-page-language="zh-cn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-i18n="integrations.virtual-assistants.chat-gpt.meta_title">ChatGPT 与 OpenAI API | General Bots</title>
-<meta name="description" content="了解应用如何向 OpenAI 模型发送提示词并处理回答。" data-i18n="integrations.virtual-assistants.chat-gpt.meta_description">
-    <meta property="og:locale" content="zh_CN" data-i18n="common.og_locale">
-<meta property="og:title" content="ChatGPT 与 OpenAI API | General Bots" data-i18n="integrations.virtual-assistants.chat-gpt.meta_title">
-    <meta property="og:description" content="了解应用如何向 OpenAI 模型发送提示词并处理回答。" data-i18n="integrations.virtual-assistants.chat-gpt.meta_description">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/integrations/virtual-assistants/chat-gpt/">
-    <meta property="og:image" content="https://standard.generalbots.org/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="General Bots 开源 AI 平台" data-i18n="common.platform_alt">
-    <meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/integrations/virtual-assistants/chat-gpt/">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/svg+xml" href="/logo.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/site.min.css?v=12">
-<link rel="stylesheet" href="/css/design-system.css?v=12">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
-
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ChatGPT 与 OpenAI API | General Bots", "description": "了解应用如何向 OpenAI 模型发送提示词并处理回答。", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/virtual-assistants/chat-gpt/", "isPartOf": {"@type": "WebSite", "name": "General Bots Standard", "url": "https://standard.generalbots.org/"}, "inLanguage": "zh-cn"}</script>
-<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="openai.page.meta">OpenAI 模型和 ChatGPT 帐户连接 |通用机器人标准</title>
+  <meta name="description" content="将 OpenAI 模型或 ChatGPT 帐户连接到常规机器人，了解哪个帐户为请求付费以及令牌存储在哪里。" data-i18n="openai.page.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/integrations/virtual-assistants/chat-gpt/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="OpenAI 模型和 ChatGPT 帐户连接 |通用机器人标准" data-i18n="openai.page.meta">
+  <meta property="og:description" content="将 OpenAI 模型或 ChatGPT 帐户连接到常规机器人，了解哪个帐户为请求付费以及令牌存储在哪里。" data-i18n="openai.page.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/integrations/virtual-assistants/chat-gpt/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/integrations-openai.webp">
+  <meta property="og:image:alt" content="管理员在明亮的办公室中审查互联服务。" data-i18n="openai.page.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=12">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/virtual-assistants/chat-gpt/", "headline": "通用机器人中的 OpenAI 和 ChatGPT 帐户", "name": "OpenAI 模型和 ChatGPT 帐户连接 |通用机器人标准", "inLanguage": "zh-cn", "description": "将 OpenAI 模型或 ChatGPT 帐户连接到常规机器人，了解哪个帐户为请求付费以及令牌存储在哪里。", "image": "https://standard.generalbots.org/img/standard/integrations-openai.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "集成", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/"}, {"@type": "ListItem", "position": 3, "name": "通用机器人中的 OpenAI 和 ChatGPT 帐户", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/virtual-assistants/chat-gpt/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ChatGPT 计划是否涵盖 API 请求？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。使用 API 密钥发送的请求将与 ChatGPT 计划分开向 API 项目计费；检查使用情况和支出限制。"}}, {"@type": "Question", "name": "我应该在哪里存储我的 OpenAI 密钥？", "acceptedAnswer": {"@type": "Answer", "text": "在 Vault 或提供商连接中，切勿在聊天消息、提示或源文件中。"}}, {"@type": "Question", "name": "路由注意事项是什么？", "acceptedAnswer": {"@type": "Answer", "text": "BotBook model-routing.md 表示，多配置文件路由器和后备仅适用于库，无法连接到聊天；配置一个提供程序或记录部署运行手册。"}}, {"@type": "Question", "name": "我可以使用 OpenAI 模型作为后备吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是通过今天的无线多配置文件路由器。如果您需要后备，请在部署配置中进行规划并显式测试它。"}}, {"@type": "Question", "name": "此页面与模型指南相同吗？", "acceptedAnswer": {"@type": "Answer", "text": "重点关注 OpenAI 和 ChatGPT 账户选择；有关 Vault 路径和提供程序配置详细信息，请参阅语言模型指南。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/virtual-assistants/chat-gpt/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/virtual-assistants/chat-gpt/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/virtual-assistants/chat-gpt/">
@@ -39,138 +36,103 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/virtual-assistants/chat-gpt/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/virtual-assistants/chat-gpt/">
 </head>
-<body>
-<a href="#main-content" class="sr-only skip-link" data-i18n="common.skip_to_content">跳至内容</a>
-
-<div hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<main id="main-content" role="main" style="padding-top:4rem">
-<section class="page-section-lg vitral-bg">
-<div class="container">
-<div class="grid-2 items-center">
-<div class="reveal">
-<div class="badge mb-4" data-i18n="integrations.virtual-assistants.chat-gpt.plugin_infrastructure">插件基础设施</div>
-<h1 class="text-5xl font-bold tracking-tighter mb-6" style="line-height:1.1" data-i18n="integrations.virtual-assistants.chat-gpt.hero">ChatGPT 与 OpenAI API</h1>
-<p class="text-xl text-muted leading-relaxed mb-8" data-i18n="integrations.virtual-assistants.chat-gpt.hero_sub">了解应用如何向 OpenAI 模型发送提示词并处理回答。</p>
-<div class="flex flex-wrap items-center gap-4">
-<a href="/intl/zh-cn/contact/#demo" data-edition-link="/contact/#demo" class="btn btn-primary btn-lg" data-i18n="standard.book">预约演示</a>
-<a href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/ai_accounts_chatgpt/mod.rs" class="btn btn-outline btn-lg" data-i18n="features.reference">技术参考</a>
-</div>
-</div>
-<div class="reveal">
-<div style="aspect-ratio:1/1;background:var(--bg-tertiary);border:1px solid var(--border-subtle);border-radius:2rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,0.06)">
-  <svg width="80%" height="80%" viewbox="0 0 400 400" fill="none">
-    <defs><pattern id="gridGPT" width="40" height="40" patternunits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,0,0,0.03)" stroke-width="1"></path></pattern></defs>
-    <rect width="400" height="400" fill="url(#gridGPT)"></rect>
-    <path d="M100 200 H300 M200 100 V300" stroke="#111" stroke-width="1" opacity="0.1"></path>
-    <path d="M150 150 L250 250 M150 250 L250 150" stroke="#059669" stroke-width="2"></path>
-    <circle cx="200" cy="200" r="40" stroke="#059669" stroke-width="2" fill="none"></circle>
-  </svg>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="page-section-lg">
-<div class="container">
-<div class="text-center mb-16 reveal">
-<h2 class="text-3xl font-bold tracking-tighter mb-4" data-i18n="integrations.virtual-assistants.chat-gpt.the_synapse_of_conversational_reach">提示词与回答</h2>
-<p class="text-lg text-muted max-w-2xl mx-auto" data-i18n="integrations.virtual-assistants.chat-gpt.intro">在桌面版 General Bots 中，你可以通过 OAuth 连接 ChatGPT 订阅。估算费用前，请先确认应用发送请求的方式。</p>
-</div>
-<div class="grid-3">
-<div class="glass-card p-8 reveal">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:1rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewbox="0 0 400 225" fill="none">
-    <path d="M160 112 H240" stroke="#059669" stroke-width="2"></path>
-    <path d="M180 90 V134" stroke="#111" stroke-width="1" opacity="0.2"></path>
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.review.account">账户</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.chat-gpt.first">确认正在使用的账号和模型。</p>
-</div>
-<div class="glass-card p-8 reveal" style="transition-delay:0.1s">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:1rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewbox="0 0 400 225" fill="none">
-    <circle cx="200" cy="112" r="30" stroke="#111" stroke-width="2" fill="none"></circle>
-    <path d="M170 112 H230" stroke="#059669" stroke-width="2"></path>
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.review.authorization">授权</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.chat-gpt.second">在浏览器中授权。General Bots 将令牌保存在 Vault 中。</p>
-</div>
-<div class="glass-card p-8 reveal" style="transition-delay:0.2s">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:1rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewbox="0 0 400 225" fill="none">
-    <path d="M150 112 L200 62 L250 112 L200 162 Z" stroke="#059669" stroke-width="2" fill="none"></path>
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.review.usage">用量</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.chat-gpt.third">在密钥所属的项目中查看 API 用量。</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="page-section-lg reveal">
-<div class="container">
-<h2 class="text-3xl font-bold tracking-tighter text-center mb-12" data-i18n="integrations.review.example">示例</h2>
-<div class="grid-3" style="gap:2rem">
-
-<div class="glass-card p-6 card-hover reveal">
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.virtual-assistants.chat-gpt.speaker">开发者提问</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.chat-gpt.message">我已连接 ChatGPT 订阅。使用 OpenAI API 密钥发送的请求也包含在订阅内吗？</p>
-</div>
-<div class="glass-card p-6 card-hover reveal">
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.virtual-assistants.chat-gpt.question">这次请求由哪个账号付费？</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.chat-gpt.answer">不包含。使用 API 密钥发送的请求与 ChatGPT 订阅分开计费。请检查项目的用量和支出上限。切勿将密钥粘贴到聊天中。</p>
-</div>
-<div class="glass-card p-6 card-hover reveal">
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.review.verify">验证</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.review.configuration">开放访问权限前，请与团队核对配置。</p>
-</div>
-</div>
-</div>
-</section>
-<section class="page-section-lg vitral-bg reveal">
-<div class="container text-center">
-<h2 class="text-3xl font-bold tracking-tighter mb-4" data-i18n="contact.title">联系 General Bots 团队</h2>
-<p class="text-lg text-muted max-w-2xl mx-auto mb-8" data-i18n="standard.contact_demo">以团队的日常任务为例，预约 General Bots Standard 演示。你可以在发送前编辑邮件内容。</p>
-<div class="flex items-center justify-center gap-4 flex-wrap">
-<a href="/intl/zh-cn/contact/" data-edition-link="/contact/" class="btn btn-primary btn-lg" data-i18n="cta.contact">联系我们</a>
-<a href="/intl/zh-cn/hosting/" data-edition-link="/hosting/" class="btn btn-outline btn-lg" data-i18n="nav.hosting">托管</a>
-</div>
-</div>
-</section><section class="related-posts">
-<div class="container">
-  <h2 class="section-title" data-i18n="common.related_reading">相关阅读</h2>
-  <p class="section-desc" data-i18n="common.from_the_blog">来自 General Bots 的博客</p>
-  <div class="related-posts-grid">
-<a href="/intl/zh-cn/blog/carl-vs-wilson/" data-edition-link="/blog/carl-vs-wilson/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.carl_vs_wilson">2025</time>
-  <h3 data-i18n="standard.article_carl_vs_wilson_title">选择谁来运营您的 AI 工作空间</h3>
-  <p data-i18n="standard.article_carl_vs_wilson_subtitle">卡尔和威尔逊的原始文章通过两位虚构的高管制定了采购决策。有用的比较从每个团队将拥有的工作开始。</p>
-  <span class="read-more" data-i18n="common.read_more">阅读更多 →</span>
-</a>
-<a href="/intl/zh-cn/blog/llm-myths-2025/" data-edition-link="/blog/llm-myths-2025/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.llm_myths_2025">2025年3月28日</time>
-  <h3 data-i18n="standard.article_llm_myths_2025_title">有关企业语言模型的问题</h3>
-  <p data-i18n="standard.article_llm_myths_2025_subtitle">上下文长度、访问控制和部署位置回答了不同的购买问题。要求对每一个进行演示。</p>
-  <span class="read-more" data-i18n="common.read_more">阅读更多 →</span>
-</a>
-<a href="/intl/zh-cn/blog/the-economic-impact-of-us-tariffs-on-ai/" data-edition-link="/blog/the-economic-impact-of-us-tariffs-on-ai/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.the_economic_impact_of_us_tariffs_on_ai">2025</time>
-  <h3 data-i18n="standard.article_the_economic_impact_of_us_tariffs_on_ai_title">对人工智能基础设施预算中的关税风险进行建模</h3>
-  <p data-i18n="standard.article_the_economic_impact_of_us_tariffs_on_ai_subtitle">硬件导入成本的变化可能会影响部署预算。其影响取决于商品、目的地、时间和供应商条款。</p>
-  <span class="read-more" data-i18n="common.read_more">阅读更多 →</span>
-</a>
+<body class="standard-page workshop feature-guide long-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/zh-cn/">General Bots Standard</a>
+      <a href="/intl/zh-cn/resources/" data-i18n="gb.nav.resources">资源</a>
+      <a href="/intl/zh-cn/apps/" data-i18n="nav.apps">应用程序</a>
+    </nav>
   </div>
-</div>
-</section>
-
-<!-- related-posts -->
-</main>
-<div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<script defer src="/lite/vendor/htmx.min.js"></script>
-<script defer src="/js/site.min.js?v=14"></script>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/" data-i18n="nav.integrations">集成</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="openai.page.title">通用机器人中的 OpenAI 和 ChatGPT 帐户</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/integrations/" data-i18n="nav.integrations">集成</a>
+            <h1 id="guide-title" data-i18n="openai.page.title">通用机器人中的 OpenAI 和 ChatGPT 帐户</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">支持</span></span></div>
+            <p data-i18n="openai.page.intro">将 OpenAI 模型或 ChatGPT 帐户连接到常规机器人，了解哪个帐户为请求付费以及令牌存储在哪里。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/llm-config.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <img class="st-case-photo" src="/img/standard/integrations-openai.webp" srcset="/img/standard/thumbs/integrations-openai.webp 448w, /img/standard/integrations-openai.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="管理员在明亮的办公室中审查互联服务。" data-i18n-attr="alt:openai.page.alt">
+        </div>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">提供商</span></dt><dd><span data-i18n="openai.page.provider">OpenAI API 模型和 ChatGPT 帐户 OAuth（桌面）</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="openai.page.best_for">团队在桌面应用程序中选择 OpenAI 模型或连接 ChatGPT 计划。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="openai.page.prereq">桌面 OAuth 支持的 OpenAI API 密钥或 ChatGPT 帐户、配置的模型路由和测试工作区。</span></dd></div><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="openai.page.status_detail">支持但需要注意 — API 密钥模型配置和 ChatGPT 帐户 OAuth 存在；验证您的部署表面和计费。</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="openai.page.matrix_caption">常规机器人功能中的 OpenAI 和 ChatGPT 帐户</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="openai.page.matrix_r1_cap">OpenAI API 模型</th><td data-i18n="openai.page.matrix_r1_val">OpenAI 和 OpenAI 兼容提供商配置为 LLM 提供商； API 密钥请求与 ChatGPT 计划分开向 API 项目计费。</td></tr><tr><th scope="row" data-i18n="openai.page.matrix_r2_cap">ChatGPT 帐户 OAuth</th><td data-i18n="openai.page.matrix_r2_val">桌面表面包括 ChatGPT 帐户 OAuth 处理并将帐户令牌存储在 Vault 中；在依赖它之前验证范围和当前限制。</td></tr><tr><th scope="row" data-i18n="openai.page.matrix_r3_cap">秘密和计费</th><td data-i18n="openai.page.matrix_r3_val">API 密钥和令牌属于 Vault 或提供商连接存储。切勿将密钥粘贴到聊天消息、提示或源文件中。</td></tr><tr><th scope="row" data-i18n="openai.page.matrix_r4_cap">路由注意事项</th><td data-i18n="openai.page.matrix_r4_val">根据 model-routing.md，多配置文件后备路由仅是库；不要指望今天的聊天中会自动配置文件回退。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="openai.page.flow1">选择机器人是使用 OpenAI API 密钥还是连接的 ChatGPT 帐户。</span></li><li><span data-i18n="openai.page.flow2">配置提供商或 OAuth 连接并将凭据存储在 Vault 中。</span></li><li><span data-i18n="openai.page.flow3">路由聊天通过配置的提供商并记录使用情况。</span></li><li><span data-i18n="openai.page.flow4">查看所属 API 项目或 ChatGPT 计划中的计费并根据源数据测试答案。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="openai.page.setup1_t">选择账户模型</h3><p data-i18n="openai.page.setup1_b">使用 API 密钥进行项目范围的 API 计费和模型控制，或在可用的桌面上连接 ChatGPT 计划。</p></li><li><h3 data-i18n="openai.page.setup2_t">配置提供者</h3><p data-i18n="openai.page.setup2_b">打开集成或 LLM 配置，输入提供商 URL 和模型，并安全地存储密钥或 OAuth 令牌。</p></li><li><h3 data-i18n="openai.page.setup3_t">在聊天中保守秘密</h3><p data-i18n="openai.page.setup3_b">请勿将 API 密钥粘贴到提示中或将其存储在模板脚本中。当员工访问权限发生变化时，使用 Vault 并轮换密钥。</p></li><li><h3 data-i18n="openai.page.setup4_t">测试和检查计费</h3><p data-i18n="openai.page.setup4_b">发送测试问题，检查响应和使用情况，并确认在推出之前对哪个帐户或 API 项目进行计费。</p></li></ol>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="openai.page.security">API 密钥和 OAuth 令牌授予对付费模型和可能的帐户数据的访问权限。将它们存储在 Vault 中，授予最窄的可用范围，并在发送机密内容之前检查提供商的数据处理。 ChatGPT 计划访问和 API 密钥计费是分开的。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="openai.page.ops1">如果请求失败，请检查提供者 URL、模型名称、密钥有效性以及拥有该密钥的项目的配额。</p><p data-i18n="openai.page.ops2">如果 ChatGPT 帐户连接过期，请通过 OAuth 重新连接并在重试之前确认桌面表面和保管库条目。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="openai.page.faq1_q">ChatGPT 计划是否涵盖 API 请求？</span></summary>
+            <p><span data-i18n="openai.page.faq1_a">不需要。使用 API 密钥发送的请求将与 ChatGPT 计划分开向 API 项目计费；检查使用情况和支出限制。</span></p>
+          </details><details>
+            <summary><span data-i18n="openai.page.faq2_q">我应该在哪里存储我的 OpenAI 密钥？</span></summary>
+            <p><span data-i18n="openai.page.faq2_a">在 Vault 或提供商连接中，切勿在聊天消息、提示或源文件中。</span></p>
+          </details><details>
+            <summary><span data-i18n="openai.page.faq3_q">路由注意事项是什么？</span></summary>
+            <p><span data-i18n="openai.page.faq3_a">BotBook model-routing.md 表示，多配置文件路由器和后备仅适用于库，无法连接到聊天；配置一个提供程序或记录部署运行手册。</span></p>
+          </details><details>
+            <summary><span data-i18n="openai.page.faq4_q">我可以使用 OpenAI 模型作为后备吗？</span></summary>
+            <p><span data-i18n="openai.page.faq4_a">不是通过今天的无线多配置文件路由器。如果您需要后备，请在部署配置中进行规划并显式测试它。</span></p>
+          </details><details>
+            <summary><span data-i18n="openai.page.faq5_q">此页面与模型指南相同吗？</span></summary>
+            <p><span data-i18n="openai.page.faq5_a">重点关注 OpenAI 和 ChatGPT 账户选择；有关 Vault 路径和提供程序配置详细信息，请参阅语言模型指南。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/intl/zh-cn/general-bots/llm/"><span data-i18n="general-bots.llm.title">配置语言模型</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/features/llm-tools/"><span data-i18n="features.llm-tools.label">大模型工具</span> <span aria-hidden="true">→</span></a><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/llm-config.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="nav.integrations">集成</h2>
+        <a class="st-link" href="/intl/zh-cn/general-bots/llm/"><span data-i18n="general-bots.llm.title">配置语言模型</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/features/llm-tools/"><span data-i18n="features.llm-tools.label">大模型工具</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/"><span data-i18n="nav.integrations">集成</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/resources/"><span data-i18n="guide.all">全部资源</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">相关阅读</h2>
+        <a class="st-link" href="/intl/zh-cn/blog/what-is-llm/"><span data-i18n="standard.article_what_is_llm_title">语言模型如何使用上下文</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/blog/llm-myths-2025/"><span data-i18n="standard.article_llm_myths_2025_title">有关企业语言模型的问题</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/blog/llm-boom-is-over/"><span data-i18n="standard.article_llm_boom_is_over_title">试点后评估模型</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=14"></script>
 </body>
 </html>

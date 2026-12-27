@@ -4,24 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="channels.google-chat.meta">Hinweise in Google Chat-Gruppenbereichen | General Bots Standard</title>
-  <meta name="description" content="Teilen Sie Terminänderungen in Google Chat mit. Das Gateway postet im gewählten Gruppenbereich. Für das Lesen von Antworten ist eine eigene Integration nötig." data-i18n="channels.google-chat.intro">
+  <meta name="description" content="Veröffentlichen Sie Zeitplan- und Betriebsaktualisierungen über das Messaging-Gateway in einem Google Chat-Bereich. Das Lesen von Antworten in Google Chat erfordert eine separate Inbound-Integration." data-i18n="channels.google-chat.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/de/integrations/channels/google-chat/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Hinweise in Google Chat-Gruppenbereichen | General Bots Standard" data-i18n="channels.google-chat.meta">
-  <meta property="og:description" content="Teilen Sie Terminänderungen in Google Chat mit. Das Gateway postet im gewählten Gruppenbereich. Für das Lesen von Antworten ist eine eigene Integration nötig." data-i18n="channels.google-chat.intro">
+  <meta property="og:description" content="Veröffentlichen Sie Zeitplan- und Betriebsaktualisierungen über das Messaging-Gateway in einem Google Chat-Bereich. Das Lesen von Antworten in Google Chat erfordert eine separate Inbound-Integration." data-i18n="channels.google-chat.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/de/integrations/channels/google-chat/">
   <meta property="og:locale" content="de_DE">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/calendar.webp">
-  <meta property="og:image:alt" content="Zwei Mitglieder des Bühnenteams prüfen hinter der Bühne den Probenplan auf einem Bildschirm." data-i18n="apppages.calendar.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-google-chat.webp">
+  <meta property="og:image:alt" content="Ein Transportkoordinator überprüft neben Flughafen-Shuttles eine Versandaktualisierung." data-i18n="channels.google-chat.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/de/integrations/channels/google-chat/", "headline": "Hinweise in Google Chat-Gruppenbereichen", "name": "Hinweise in Google Chat-Gruppenbereichen | General Bots Standard", "inLanguage": "de", "description": "Teilen Sie Terminänderungen in Google Chat mit. Das Gateway postet im gewählten Gruppenbereich. Für das Lesen von Antworten ist eine eigene Integration nötig.", "image": "https://standard.generalbots.org/img/standard/apps/calendar.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/de/integrations/channels/google-chat/", "headline": "Hinweise in Google Chat-Gruppenbereichen", "name": "Hinweise in Google Chat-Gruppenbereichen | General Bots Standard", "inLanguage": "de", "description": "Veröffentlichen Sie Zeitplan- und Betriebsaktualisierungen über das Messaging-Gateway in einem Google Chat-Bereich. Das Lesen von Antworten in Google Chat erfordert eine separate Inbound-Integration.", "image": "https://standard.generalbots.org/img/standard/channel-google-chat.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Heim", "item": "https://standard.generalbots.org/intl/de/"}, {"@type": "ListItem", "position": 2, "name": "Integrationen", "item": "https://standard.generalbots.org/intl/de/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Nachrichtenkanäle", "item": "https://standard.generalbots.org/intl/de/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Hinweise in Google Chat-Gruppenbereichen", "item": "https://standard.generalbots.org/intl/de/integrations/channels/google-chat/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Können allgemeine Bots Google Chat-Antworten lesen?", "acceptedAnswer": {"@type": "Answer", "text": "Nicht über diesen ausgehenden Pfad. Das Lesen von Antworten erfordert eine separate Integration mit eigener Eingangsverarbeitung."}}, {"@type": "Question", "name": "Was soll ich als Ziel hinterlegen?", "acceptedAnswer": {"@type": "Answer", "text": "Die Google Chat-Bereichskennung, nicht nur der Anzeigename; Überprüfen Sie es zunächst in einem Testraum."}}, {"@type": "Question", "name": "Welche Google-Zugangsdaten werden benötigt?", "acceptedAnswer": {"@type": "Answer", "text": "Das Gateway-Profil verwendet ein Google Chat-Zugriffstoken oder ein Dienstkonto, das über den Vault-Eintrag der Verbindung gespeichert wird."}}, {"@type": "Question", "name": "Werden Links und Formatierungen in Google Chat angezeigt?", "acceptedAnswer": {"@type": "Answer", "text": "Testen Sie eine Nachricht in einem internen Bereich und bestätigen Sie den von Ihnen verwendeten Renderer. Halten Sie Aktualisierungen kurz und verlinken Sie auf Quelldatensätze."}}, {"@type": "Question", "name": "Wohin sollen Kundenantworten gehen?", "acceptedAnswer": {"@type": "Answer", "text": "Halten Sie Kundengespräche in ihrem ursprünglichen Kanal und nutzen Sie Google Chat für die interne Koordination."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/google-chat/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/google-chat/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/google-chat/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/google-chat/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/google-chat/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Zum Inhalt springen</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menü" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/de/integrations/channels/" data-i18n="channels.series">Nachrichtenkanäle</a>
-          <h1 id="guide-title" data-i18n="channels.google-chat.title">Hinweise in Google Chat-Gruppenbereichen</h1>
-          <p data-i18n="channels.google-chat.intro">Teilen Sie Terminänderungen in Google Chat mit. Das Gateway postet im gewählten Gruppenbereich. Für das Lesen von Antworten ist eine eigene Integration nötig.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Beispiel ansehen</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">Technische Referenz</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Navigationspfad" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/de/" data-i18n="nav.home">Heim</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/de/integrations/" data-i18n="nav.integrations">Integrationen</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/de/integrations/channels/" data-i18n="channels.series">Nachrichtenkanäle</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.google-chat.title">Hinweise in Google Chat-Gruppenbereichen</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/de/integrations/channels/" data-i18n="channels.series">Nachrichtenkanäle</a>
+            <h1 id="guide-title" data-i18n="channels.google-chat.title">Hinweise in Google Chat-Gruppenbereichen</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.outbound_only">Nur ausgehend</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">Ausgehend</span></span></div>
+            <p data-i18n="channels.google-chat.intro">Veröffentlichen Sie Zeitplan- und Betriebsaktualisierungen über das Messaging-Gateway in einem Google Chat-Bereich. Das Lesen von Antworten in Google Chat erfordert eine separate Inbound-Integration.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Einrichtungsschritte</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Lesen Sie die Dokumentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-google-chat.webp" srcset="/img/standard/thumbs/channel-google-chat.webp 448w, /img/standard/channel-google-chat.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Ein Transportkoordinator überprüft neben Flughafen-Shuttles eine Versandaktualisierung." data-i18n-attr="alt:channels.google-chat.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/calendar.webp" srcset="/img/standard/thumbs/calendar.webp 448w, /img/standard/apps/calendar.webp 1536w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1536" height="1024" fetchpriority="high" decoding="async" alt="Zwei Mitglieder des Bühnenteams prüfen hinter der Bühne den Probenplan auf einem Bildschirm." data-i18n-attr="alt:apppages.calendar.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">Auf einen Blick</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Anbieter</span></dt><dd><span data-i18n="channels.google-chat.provider">Google Chat API über Messaging-Gateway</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Am besten für</span></dt><dd><span data-i18n="channels.google-chat.best_for">Planen Sie Änderungen, versenden Sie Updates und interne Teammitteilungen.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Was Sie brauchen</span></dt><dd><span data-i18n="channels.google-chat.prereq">Ein Google Chat-Zugriffstoken oder ein Dienstkonto, die Zielbereichskennung und die Berechtigung zum Posten in diesem Bereich.</span></dd></div><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="channels.google-chat.status_detail">Nur ausgehend – Veröffentlichen Sie Benachrichtigungen in einem Google Chat-Bereich.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Fähigkeiten</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.google-chat.matrix_caption">Benachrichtigungsfunktionen für den Google Chat-Bereich</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Fähigkeit</th><th scope="col" data-i18n="guide.common.col_support">Status/Notizen</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.google-chat.matrix_r1_cap">Ausgehende Space-Nachricht</th><td data-i18n="channels.google-chat.matrix_r1_val">Unterstützt – das Gateway sendet eine Nachricht an den ausgewählten Google Chat-Bereich.</td></tr><tr><th scope="row" data-i18n="channels.google-chat.matrix_r2_cap">Eingehende Google Chat-Antworten</th><td data-i18n="channels.google-chat.matrix_r2_val">Wird von diesem ausgehenden Pfad nicht behandelt. Das Lesen von Antworten erfordert eine separate Integration.</td></tr><tr><th scope="row" data-i18n="channels.google-chat.matrix_r3_cap">Weltraum-Targeting</th><td data-i18n="channels.google-chat.matrix_r3_val">Verwenden Sie die Space-ID von Google Chat; Überprüfen Sie es, wenn zwei Leerzeichen ähnliche Namen haben.</td></tr><tr><th scope="row" data-i18n="channels.google-chat.matrix_r4_cap">Rich Cards und Medien</th><td data-i18n="channels.google-chat.matrix_r4_val">Bestätigen Sie den Gateway-Vertrag und die Konfiguration der Google Chat-App, bevor Sie Rich Cards oder Dateien versprechen.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Wie es funktioniert</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.google-chat.flow1">Der Bot bereitet ein prägnantes Update für das interne Team vor.</span></li><li><span data-i18n="channels.google-chat.flow2">Das Gateway löst Google Chat-Anmeldeinformationen aus der Verbindung auf.</span></li><li><span data-i18n="channels.google-chat.flow3">Die Nachricht wird an die konfigurierte Space-ID gesendet.</span></li><li><span data-i18n="channels.google-chat.flow4">Das Update erscheint in Google Chat, während Kundenantworten im ursprünglichen Kanal verbleiben.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Anschließen und konfigurieren</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.google-chat.setup1_t">Bereiten Sie die Google Chat-Verbindung vor</h3><p data-i18n="channels.google-chat.setup1_b">Erstellen Sie die Google Chat-App oder das Dienstkonto, das Ihr Arbeitsbereich zulässt, gewähren Sie Zugriff zum Posten im Zielbereich und speichern Sie das Zugriffstoken oder die Anmeldeinformationen des Dienstkontos in der Verbindung.</p></li><li><h3 data-i18n="channels.google-chat.setup2_t">Notieren Sie die Space-ID</h3><p data-i18n="channels.google-chat.setup2_b">Kopieren Sie die Bereichskennung aus Google Chat und testen Sie sie mit einem von Ihnen kontrollierten Bereich. Verlassen Sie sich nicht nur auf einen Anzeigenamen.</p></li><li><h3 data-i18n="channels.google-chat.setup3_t">Senden Sie einen Testbeitrag</h3><p data-i18n="channels.google-chat.setup3_b">Veröffentlichen Sie ein Testupdate und vergewissern Sie sich, dass es an der richtigen Stelle mit den erwarteten Text- und Linkvorschauen angezeigt wird.</p></li><li><h3 data-i18n="channels.google-chat.setup4_t">Vereinbaren Sie die Bearbeitung der Antworten</h3><p data-i18n="channels.google-chat.setup4_b">Eingehende Antworten bedürfen einer gesonderten Bearbeitung. Sagen Sie dem Team, wo es antworten soll und wie dringende Anfragen einen Menschen erreichen.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">So funktioniert es</h2>
@@ -89,25 +118,52 @@
             <summary><span data-i18n="channels.verify">Was Sie prüfen sollten</span></summary>
             <p data-i18n="channels.google-chat.answer">Vergleichen Sie die Ziel-ID vor dem Senden mit der ID des Probenbereichs. Prüfen Sie den Beitrag dort, besonders wenn zwei Gruppen gleich heißen.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/de/hosting/"><span data-i18n="standard.partner_cta">Entdecken Sie Hosting-Optionen</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/de/contact/#demo"><span data-i18n="standard.book">Demo anfragen</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Sicherheit und Datenverarbeitung</h2>
+        <p data-i18n="channels.google-chat.security_body">Behalten Sie die Anmeldedaten für Google Chat im Vault und gewähren Sie Veröffentlichungsrechte nur für den vorgesehenen Bereich. Fügen Sie keine persönlichen Kundendaten in freigegebene Bereiche ein, es sei denn, Ihre Richtlinien erlauben dies.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Grenzen und Fehlerbehebung</h2>
+        <p data-i18n="channels.google-chat.ops1">Wenn das Posten fehlschlägt, vergewissern Sie sich, dass die App installiert ist oder das Dienstkonto im Bereich zulässig ist und dass die Bereichs-ID mit dem beabsichtigten Ziel übereinstimmt.</p><p data-i18n="channels.google-chat.ops2">Namen können sich über Leerzeichen hinweg wiederholen. Vergleichen Sie die Raumkennung, bevor Sie einen Zeitplan ändern oder Mitteilungen an eine große Gruppe weiterleiten.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Häufig gestellte Fragen</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.google-chat.faq1_q">Können allgemeine Bots Google Chat-Antworten lesen?</span></summary>
+            <p><span data-i18n="channels.google-chat.faq1_a">Nicht über diesen ausgehenden Pfad. Das Lesen von Antworten erfordert eine separate Integration mit eigener Eingangsverarbeitung.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.google-chat.faq2_q">Was soll ich als Ziel hinterlegen?</span></summary>
+            <p><span data-i18n="channels.google-chat.faq2_a">Die Google Chat-Bereichskennung, nicht nur der Anzeigename; Überprüfen Sie es zunächst in einem Testraum.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.google-chat.faq3_q">Welche Google-Zugangsdaten werden benötigt?</span></summary>
+            <p><span data-i18n="channels.google-chat.faq3_a">Das Gateway-Profil verwendet ein Google Chat-Zugriffstoken oder ein Dienstkonto, das über den Vault-Eintrag der Verbindung gespeichert wird.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.google-chat.faq4_q">Werden Links und Formatierungen in Google Chat angezeigt?</span></summary>
+            <p><span data-i18n="channels.google-chat.faq4_a">Testen Sie eine Nachricht in einem internen Bereich und bestätigen Sie den von Ihnen verwendeten Renderer. Halten Sie Aktualisierungen kurz und verlinken Sie auf Quelldatensätze.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.google-chat.faq5_q">Wohin sollen Kundenantworten gehen?</span></summary>
+            <p><span data-i18n="channels.google-chat.faq5_a">Halten Sie Kundengespräche in ihrem ursprünglichen Kanal und nutzen Sie Google Chat für die interne Koordination.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Nächste Schritte</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Lesen Sie die Dokumentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/de/integrations/channels/"><span data-i18n="channels.series">Nachrichtenkanäle</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/de/contact/#demo"><span data-i18n="standard.book">Demo anfragen</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Nachrichtenkanäle</h2>
-        <a class="st-link" href="/intl/de/integrations/channels/slack/"><span data-i18n="channels.slack.title">Versandmeldungen im Slack-Thread</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/de/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Supportanfragen in Microsoft Teams</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/de/integrations/channels/slack/"><span data-i18n="channels.slack.title">Slack-Thread-Updates</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/de/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Microsoft Teams-Integration</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/de/integrations/channels/"><span data-i18n="channels.home.title">Den passenden Kanal fürs Team wählen</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/de/resources/"><span data-i18n="guide.all">Alle Ressourcen</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">
         <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Verwandte Lektüre</h2>
-        <a class="st-link" href="/intl/de/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">Bewertung eines Open-Source-Unternehmensstacks</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/de/blog/beyond-chatbots/"><span data-i18n="standard.article_beyond_chatbots_title">Eine Konversation mit einem Geschäftssystem verbinden</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/de/blog/mcp-is-the-new-api/"><span data-i18n="standard.article_mcp_is_the_new_api_title">Wie MCP KI-Tools mit vorhandenen APIs verbindet</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/de/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">Bewertung eines Open-Source-Unternehmensstacks</span> <span aria-hidden="true">→</span></a>
       </section>
     </div>
   </main>

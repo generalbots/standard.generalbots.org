@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="enterprise.minio.meta">MinIO에서 Drive로 파일 복사하기 | General Bots Standard</title>
-  <meta name="description" content="이전하기 전에 파일 하나를 복사해 보세요. Drive의 기본 저장소는 OtterIO이며 저장소 설정에는 MinIO 전용 옵션이 없습니다." data-i18n="enterprise.minio.intro">
+  <title data-i18n="enterprise.minio.meta">MinIO에서 드라이브로 파일을 안전하게 이동 | 일반 봇 표준</title>
+  <meta name="description" content="MinIO 데이터의 정직한 경로 이해: 드라이브는 OtterIO를 기본값으로 사용하여 S3 호환 스토리지에서 실행되며, 이 가이드에서는 확인을 통해 개인 드라이브 폴더로 파일을 제어된 방식으로 마이그레이션하는 방법을 다룹니다." data-i18n="enterprise.minio.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ko/integrations/enterprise/minio/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="MinIO에서 Drive로 파일 복사하기 | General Bots Standard" data-i18n="enterprise.minio.meta">
-  <meta property="og:description" content="이전하기 전에 파일 하나를 복사해 보세요. Drive의 기본 저장소는 OtterIO이며 저장소 설정에는 MinIO 전용 옵션이 없습니다." data-i18n="enterprise.minio.intro">
+  <meta property="og:title" content="MinIO에서 드라이브로 파일을 안전하게 이동 | 일반 봇 표준" data-i18n="enterprise.minio.meta">
+  <meta property="og:description" content="MinIO 데이터의 정직한 경로 이해: 드라이브는 OtterIO를 기본값으로 사용하여 S3 호환 스토리지에서 실행되며, 이 가이드에서는 확인을 통해 개인 드라이브 폴더로 파일을 제어된 방식으로 마이그레이션하는 방법을 다룹니다." data-i18n="enterprise.minio.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ko/integrations/enterprise/minio/">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/enterprise-minio.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/integrations/enterprise/minio/", "headline": "MinIO에서 Drive로 파일 복사하기", "name": "MinIO에서 Drive로 파일 복사하기 | General Bots Standard", "inLanguage": "ko", "description": "이전하기 전에 파일 하나를 복사해 보세요. Drive의 기본 저장소는 OtterIO이며 저장소 설정에는 MinIO 전용 옵션이 없습니다.", "image": "https://standard.generalbots.org/img/standard/enterprise-minio.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/integrations/enterprise/minio/", "headline": "MinIO에서 Drive로 파일 이동", "name": "MinIO에서 드라이브로 파일을 안전하게 이동 | 일반 봇 표준", "inLanguage": "ko", "description": "MinIO 데이터의 정직한 경로 이해: 드라이브는 OtterIO를 기본값으로 사용하여 S3 호환 스토리지에서 실행되며, 이 가이드에서는 확인을 통해 개인 드라이브 폴더로 파일을 제어된 방식으로 마이그레이션하는 방법을 다룹니다.", "image": "https://standard.generalbots.org/img/standard/enterprise-minio.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "집", "item": "https://standard.generalbots.org/intl/ko/"}, {"@type": "ListItem", "position": 2, "name": "통합", "item": "https://standard.generalbots.org/intl/ko/integrations/"}, {"@type": "ListItem", "position": 3, "name": "기업용 연동", "item": "https://standard.generalbots.org/intl/ko/integrations/enterprise/"}, {"@type": "ListItem", "position": 4, "name": "MinIO에서 Drive로 파일 이동", "item": "https://standard.generalbots.org/intl/ko/integrations/enterprise/minio/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "MinIO 커넥터가 내장되어 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "전용 커넥터로 문서화되지 않았습니다. Drive는 기본적으로 OtterIO를 사용하고 다른 S3 호환 백엔드를 지원하지만 페이지에서는 MinIO 마이그레이션을 수동으로 확인된 전송으로 처리합니다."}}, {"@type": "Question", "name": "MinIO의 Drive를 백엔드로 지정할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "배포를 위해 BotBook의 스토리지 백엔드 구성을 확인하세요. MinIO는 S3와 호환되지만 라이브 드라이브 백엔드를 변경하기 전에 관리자에게 확인하세요."}}, {"@type": "Question", "name": "체크섬을 비교하는 이유는 무엇입니까?", "acceptedAnswer": {"@type": "Answer", "text": "크기는 바이트가 다르지만 일치할 수 있으며 줄 끝이나 메타데이터 변경으로 인해 크기가 변경될 수 있습니다. 체크섬은 복사된 콘텐츠가 일치함을 증명합니다."}}, {"@type": "Question", "name": "MinIO 원본을 즉시 폐기할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 사본이 확인되고 사용자가 Drive 폴더가 예상대로 작동하는지 확인할 때까지 보관하세요."}}, {"@type": "Question", "name": "일괄적으로 마이그레이션할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "예. 소규모 테스트 세트로 시작하여 체크섬과 권한을 확인한 다음 대규모 배치에 대해 동일한 프로세스를 반복합니다."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/minio/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/minio/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/minio/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/minio/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/minio/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ko/integrations/enterprise/" data-i18n="enterprise.series">기업용 연동</a>
-          <h1 id="guide-title" data-i18n="enterprise.minio.title">MinIO에서 Drive로 파일 복사하기</h1>
-          <p data-i18n="enterprise.minio.intro">이전하기 전에 파일 하나를 복사해 보세요. Drive의 기본 저장소는 OtterIO이며 저장소 설정에는 MinIO 전용 옵션이 없습니다.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">예시 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botdrive/src/storage_backends.rs"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="현재 위치" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ko/" data-i18n="nav.home">집</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/integrations/" data-i18n="nav.integrations">통합</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/integrations/enterprise/" data-i18n="enterprise.series">기업용 연동</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="enterprise.minio.title">MinIO에서 Drive로 파일 이동</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ko/integrations/enterprise/" data-i18n="enterprise.series">기업용 연동</a>
+            <h1 id="guide-title" data-i18n="enterprise.minio.title">MinIO에서 Drive로 파일 이동</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.manual">수동 마이그레이션</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">배 밖으로</span></span></div>
+            <p data-i18n="enterprise.minio.intro">MinIO 데이터의 정직한 경로 이해: 드라이브는 OtterIO를 기본값으로 사용하여 S3 호환 스토리지에서 실행되며, 이 가이드에서는 확인을 통해 개인 드라이브 폴더로 파일을 제어된 방식으로 마이그레이션하는 방법을 다룹니다.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">설정 단계</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/otterio.md"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/enterprise-minio.webp" srcset="/img/standard/thumbs/enterprise-minio.webp 448w, /img/standard/enterprise-minio.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="파란 셔츠를 입은 엔지니어가 서버 랙 사이에서 태블릿을 확인하고 있습니다." data-i18n-attr="alt:enterprise.minio.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/enterprise-minio.webp" srcset="/img/standard/thumbs/enterprise-minio.webp 448w, /img/standard/enterprise-minio.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="파란 셔츠를 입은 엔지니어가 서버 랙 사이에서 태블릿을 확인하고 있습니다." data-i18n-attr="alt:enterprise.minio.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">한눈에</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">공급자</span></dt><dd><span data-i18n="enterprise.minio.provider">MinIO에서 Drive로 파일 이동</span></dd></div><div><dt><span data-i18n="guide.common.best_for">다음에 가장 적합</span></dt><dd><span data-i18n="enterprise.minio.best_for">확인된 사본이 필요한 경우 MinIO에서 Drive로 일회성 또는 단계적 마이그레이션이 가능합니다.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">필요한 것</span></dt><dd><span data-i18n="enterprise.minio.prereq">소스 MinIO 버킷 또는 객체 목록, 비공개 대상 폴더가 있는 Drive 계정, 체크섬 계산 방법에 대한 액세스입니다.</span></dd></div><div><dt><span data-i18n="guide.common.status">상태</span></dt><dd><span data-i18n="enterprise.minio.status_detail">수동 마이그레이션 — 전용 MinIO 커넥터 버튼이 문서화되어 있지 않습니다. 의도적으로 파일을 전송하고 확인합니다.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">기능</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="enterprise.minio.matrix_caption">MinIO에서 Drive 기능으로 파일 이동</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">능력</th><th scope="col" data-i18n="guide.common.col_support">상태 / 메모</th></tr></thead><tbody><tr><th scope="row" data-i18n="enterprise.minio.matrix_r1_cap">드라이브 스토리지 백엔드</th><td data-i18n="enterprise.minio.matrix_r1_val">드라이브는 기본적으로 OtterIO에 대해 실행됩니다. BotBook은 Backblaze B2 및 Cloudflare R2 백엔드도 문서화합니다. 전용 MinIO UI 커넥터는 문서화되어 있지 않습니다.</td></tr><tr><th scope="row" data-i18n="enterprise.minio.matrix_r2_cap">수동 복사 경로</th><td data-i18n="enterprise.minio.matrix_r2_val">MinIO에서 개체를 다운로드하여 개인 드라이브 폴더에 업로드하거나 동일한 전송에 승인된 저장 도구를 사용하세요.</td></tr><tr><th scope="row" data-i18n="enterprise.minio.matrix_r3_cap">확인</th><td data-i18n="enterprise.minio.matrix_r3_val">전송 전후에 크기와 체크섬을 기록합니다. 동일한 크기만으로는 바이트 일치를 증명할 수 없습니다.</td></tr><tr><th scope="row" data-i18n="enterprise.minio.matrix_r4_cap">컷오버</th><td data-i18n="enterprise.minio.matrix_r4_val">복사본이 확인되고 사용자가 새 위치가 작동하는지 확인할 때까지 MinIO 원본을 보관하십시오.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">작동 원리</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="enterprise.minio.flow1">소규모 테스트 세트에 대한 객체와 레코드 크기 및 체크섬을 나열합니다.</span></li><li><span data-i18n="enterprise.minio.flow2">MinIO에서 테스트 파일을 다운로드하고 사본을 비공개 드라이브 폴더에 업로드하세요.</span></li><li><span data-i18n="enterprise.minio.flow3">승인된 계정으로 드라이브 사본을 다운로드하고 체크섬과 바이트를 비교하세요.</span></li><li><span data-i18n="enterprise.minio.flow4">배치에 대해 반복한 다음 승인 후에만 원본을 폐기합니다.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">연결 및 구성</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="enterprise.minio.setup1_t">소스 인벤토리</h3><p data-i18n="enterprise.minio.setup1_b">이동할 버킷과 개체를 나열하고, 크기와 체크섬을 기록하고, 작은 대표 테스트 파일을 선택합니다.</p></li><li><h3 data-i18n="enterprise.minio.setup2_t">비공개 드라이브 폴더 준비</h3><p data-i18n="enterprise.minio.setup2_b">드라이브에 대상 폴더를 만들고 원하는 팀만 해당 폴더를 열 수 있는지 확인하세요. 폴더 권한을 매핑하는 방법을 결정합니다.</p></li><li><h3 data-i18n="enterprise.minio.setup3_t">샘플 전송</h3><p data-i18n="enterprise.minio.setup3_b">MinIO에서 테스트 파일을 다운로드하고 드라이브에 업로드한 후 전송을 반복하여 프로세스가 반복 가능한지 확인하세요.</p></li><li><h3 data-i18n="enterprise.minio.setup4_t">확인 및 승인</h3><p data-i18n="enterprise.minio.setup4_b">승인된 계정과 체크섬, 크기 및 권한을 비교하세요. 다음 배치를 이동하기 전에 차이점을 문서화하십시오.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">작동 방식</h2>
@@ -93,16 +122,43 @@
             <summary><span data-i18n="enterprise.explain">설명 보기</span></summary>
             <p data-i18n="enterprise.minio.answer">원본을 보관하세요. 복사본이 72바이트 더 작습니다. 다시 전송한 후 크기가 같더라도 체크섬을 비교하세요. 누가 복사본을 열 수 있는지도 확인하세요.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">보안 및 데이터 처리</h2>
+        <p data-i18n="enterprise.minio.security">소스에 대한 읽기 액세스만 가능한 전용 MinIO 자격 증명을 사용하고 스크립트가 아닌 비밀 관리자 또는 Vault에 저장하세요. 대상 드라이브 폴더를 비공개로 유지하고 컷오버 전에 공유를 검토하세요. 확인이 완료될 때까지 원본을 보존하세요.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">제한 사항 및 문제 해결</h2>
+        <p data-i18n="enterprise.minio.ops1">줄 끝이나 메타데이터가 변경될 수 있으므로 크기 차이가 항상 손상을 의미하는 것은 아닙니다. 크기가 동일해 보이는 경우에도 체크섬을 비교합니다.</p><p data-i18n="enterprise.minio.ops2">복사된 파일을 열 수 없는 경우 승인된 계정으로 드라이브 폴더 권한을 확인하고 원본 개체에서 다시 시도하세요.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">자주 묻는 질문</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="enterprise.minio.faq1_q">MinIO 커넥터가 내장되어 있나요?</span></summary>
+            <p><span data-i18n="enterprise.minio.faq1_a">전용 커넥터로 문서화되지 않았습니다. Drive는 기본적으로 OtterIO를 사용하고 다른 S3 호환 백엔드를 지원하지만 페이지에서는 MinIO 마이그레이션을 수동으로 확인된 전송으로 처리합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq2_q">MinIO의 Drive를 백엔드로 지정할 수 있나요?</span></summary>
+            <p><span data-i18n="enterprise.minio.faq2_a">배포를 위해 BotBook의 스토리지 백엔드 구성을 확인하세요. MinIO는 S3와 호환되지만 라이브 드라이브 백엔드를 변경하기 전에 관리자에게 확인하세요.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq3_q">체크섬을 비교하는 이유는 무엇입니까?</span></summary>
+            <p><span data-i18n="enterprise.minio.faq3_a">크기는 바이트가 다르지만 일치할 수 있으며 줄 끝이나 메타데이터 변경으로 인해 크기가 변경될 수 있습니다. 체크섬은 복사된 콘텐츠가 일치함을 증명합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq4_q">MinIO 원본을 즉시 폐기할 수 있나요?</span></summary>
+            <p><span data-i18n="enterprise.minio.faq4_a">아니요. 사본이 확인되고 사용자가 Drive 폴더가 예상대로 작동하는지 확인할 때까지 보관하세요.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq5_q">일괄적으로 마이그레이션할 수 있나요?</span></summary>
+            <p><span data-i18n="enterprise.minio.faq5_a">예. 소규모 테스트 세트로 시작하여 체크섬과 권한을 확인한 다음 대규모 배치에 대해 동일한 프로세스를 반복합니다.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">다음 단계</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/otterio.md"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/integrations/enterprise/"><span data-i18n="enterprise.series">기업용 연동</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/drive/"><span data-i18n="nav.apps.drive">Drive</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="enterprise.series">기업용 연동</h2>
-        <a class="st-link" href="/intl/ko/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">SharePoint 목록으로 CSV 가져오기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">SharePoint 목록 통합</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ko/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">Microsoft Project 일정 가져오기</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ko/drive/"><span data-i18n="apps.drive.title">Drive</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ko/resources/"><span data-i18n="guide.all">전체 자료</span> <span aria-hidden="true">→</span></a>

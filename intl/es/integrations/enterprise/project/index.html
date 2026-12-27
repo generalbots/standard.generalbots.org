@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="enterprise.project.meta">Importa un cronograma de Microsoft Project | General Bots Standard</title>
-  <meta name="description" content="Prueba un cronograma XML en la versión preliminar de Project. Descubre por qué una tarea de cuatro horas puede figurar como un día entero tras la importación." data-i18n="enterprise.project.intro">
+  <title data-i18n="enterprise.project.meta">Importar programaciones XML de Microsoft Project en vista previa | Estándar general de robots</title>
+  <meta name="description" content="Pruebe una programación XML de Microsoft Project en la aplicación Project de vista previa y comprenda por qué una tarea de cuatro horas puede aparecer como un día completo después de la importación. Verifique duraciones, calendarios y dependencias con el plan fuente." data-i18n="enterprise.project.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/es/integrations/enterprise/project/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Importa un cronograma de Microsoft Project | General Bots Standard" data-i18n="enterprise.project.meta">
-  <meta property="og:description" content="Prueba un cronograma XML en la versión preliminar de Project. Descubre por qué una tarea de cuatro horas puede figurar como un día entero tras la importación." data-i18n="enterprise.project.intro">
+  <meta property="og:title" content="Importar programaciones XML de Microsoft Project en vista previa | Estándar general de robots" data-i18n="enterprise.project.meta">
+  <meta property="og:description" content="Pruebe una programación XML de Microsoft Project en la aplicación Project de vista previa y comprenda por qué una tarea de cuatro horas puede aparecer como un día completo después de la importación. Verifique duraciones, calendarios y dependencias con el plan fuente." data-i18n="enterprise.project.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/es/integrations/enterprise/project/">
   <meta property="og:locale" content="es_ES">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/enterprise-project.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/es/integrations/enterprise/project/", "headline": "Importa un cronograma de Microsoft Project", "name": "Importa un cronograma de Microsoft Project | General Bots Standard", "inLanguage": "es", "description": "Prueba un cronograma XML en la versión preliminar de Project. Descubre por qué una tarea de cuatro horas puede figurar como un día entero tras la importación.", "image": "https://standard.generalbots.org/img/standard/enterprise-project.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/es/integrations/enterprise/project/", "headline": "Importación de programación de Microsoft Project", "name": "Importar programaciones XML de Microsoft Project en vista previa | Estándar general de robots", "inLanguage": "es", "description": "Pruebe una programación XML de Microsoft Project en la aplicación Project de vista previa y comprenda por qué una tarea de cuatro horas puede aparecer como un día completo después de la importación. Verifique duraciones, calendarios y dependencias con el plan fuente.", "image": "https://standard.generalbots.org/img/standard/enterprise-project.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hogar", "item": "https://standard.generalbots.org/intl/es/"}, {"@type": "ListItem", "position": 2, "name": "Integraciones", "item": "https://standard.generalbots.org/intl/es/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Integraciones empresariales", "item": "https://standard.generalbots.org/intl/es/integrations/enterprise/"}, {"@type": "ListItem", "position": 4, "name": "Importación de programación de Microsoft Project", "item": "https://standard.generalbots.org/intl/es/integrations/enterprise/project/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Está disponible la sincronización de Microsoft Project?", "acceptedAnswer": {"@type": "Answer", "text": "No. La ruta documentada es una importación XML de vista previa; no es una sincronización bidireccional con Microsoft Project."}}, {"@type": "Question", "name": "¿Por qué una tarea de cuatro horas aparece como un día?", "acceptedAnswer": {"@type": "Answer", "text": "El día visualiza las duraciones redondas para su visualización, mientras que el XML almacena los minutos exactos; Verifique la duración detallada antes de concluir que se perdió el tiempo."}}, {"@type": "Question", "name": "¿Qué campos debo verificar después de la importación?", "acceptedAnswer": {"@type": "Answer", "text": "Horas de trabajo, dependencias, calendarios laborales, hitos y cualquier advertencia que reporte el importador."}}, {"@type": "Question", "name": "¿Es estable la importación del proyecto?", "acceptedAnswer": {"@type": "Answer", "text": "La aplicación está marcada como Vista previa. Pruebe una copia de un plan real y revise las advertencias antes de confiar en él para los compromisos de entrega."}}, {"@type": "Question", "name": "¿Qué pasa con las palabras clave del proyecto BÁSICO?", "acceptedAnswer": {"@type": "Answer", "text": "No están registrados en el tiempo de ejecución actual; utilice las funciones documentadas de Objetivos y proyectos y esta ruta de importación."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/project/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/project/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/project/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/project/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/project/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Saltar al contenido</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menú" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/es/integrations/enterprise/" data-i18n="enterprise.series">Integraciones empresariales</a>
-          <h1 id="guide-title" data-i18n="enterprise.project.title">Importa un cronograma de Microsoft Project</h1>
-          <p data-i18n="enterprise.project.intro">Prueba un cronograma XML en la versión preliminar de Project. Descubre por qué una tarea de cuatro horas puede figurar como un día entero tras la importación.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver ejemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botproject/src/import/import_xml_fidelity.rs"><span data-i18n="features.reference">Referencia técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Ruta de navegación" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/es/" data-i18n="nav.home">Hogar</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/es/integrations/" data-i18n="nav.integrations">Integraciones</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/es/integrations/enterprise/" data-i18n="enterprise.series">Integraciones empresariales</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="enterprise.project.title">Importación de programación de Microsoft Project</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/es/integrations/enterprise/" data-i18n="enterprise.series">Integraciones empresariales</a>
+            <h1 id="guide-title" data-i18n="enterprise.project.title">Importación de programación de Microsoft Project</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.preview">Avance</span></span><span class="guide-chip"><span data-i18n="guide.common.inbound">Entrante</span></span></div>
+            <p data-i18n="enterprise.project.intro">Pruebe una programación XML de Microsoft Project en la aplicación Project de vista previa y comprenda por qué una tarea de cuatro horas puede aparecer como un día completo después de la importación. Verifique duraciones, calendarios y dependencias con el plan fuente.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Pasos de configuración</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/05-plan/goals-projects.html"><span data-i18n="guide.common.docs">Leer la documentación</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/enterprise-project.webp" srcset="/img/standard/thumbs/enterprise-project.webp 448w, /img/standard/enterprise-project.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Una planificadora señala una tarea en un diagrama de Gantt digital mientras un compañero sigue el cronograma." data-i18n-attr="alt:enterprise.project.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/enterprise-project.webp" srcset="/img/standard/thumbs/enterprise-project.webp 448w, /img/standard/enterprise-project.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Una planificadora señala una tarea en un diagrama de Gantt digital mientras un compañero sigue el cronograma." data-i18n-attr="alt:enterprise.project.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">De un vistazo</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Proveedor</span></dt><dd><span data-i18n="enterprise.project.provider">Importación de programación de Microsoft Project</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Lo mejor para</span></dt><dd><span data-i18n="enterprise.project.best_for">Llevar un plan XML de Microsoft Project existente a la aplicación de vista previa de Project para su revisión.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">lo que necesitas</span></dt><dd><span data-i18n="enterprise.project.prereq">Una copia del plan de origen guardada como XML desde Microsoft Project y acceso a la aplicación de vista previa de Project en un espacio de trabajo de prueba.</span></dd></div><div><dt><span data-i18n="guide.common.status">Estado</span></dt><dd><span data-i18n="enterprise.project.status_detail">Vista previa: importación de programación XML con comprobaciones de duración y calendario; Revise las advertencias antes de confiar en el plan.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacidades</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="enterprise.project.matrix_caption">Capacidades de importación de cronogramas de Microsoft Project</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacidad</th><th scope="col" data-i18n="guide.common.col_support">Estado / notas</th></tr></thead><tbody><tr><th scope="row" data-i18n="enterprise.project.matrix_r1_cap">Importación de programación XML</th><td data-i18n="enterprise.project.matrix_r1_val">Vista previa: importe una copia XML de un plan de Microsoft Project y revise las advertencias sobre duraciones y calendarios.</td></tr><tr><th scope="row" data-i18n="enterprise.project.matrix_r2_cap">Duración y fidelidad del calendario.</th><td data-i18n="enterprise.project.matrix_r2_val">Project mantiene los minutos exactos para la exportación, mientras que las vistas diarias pueden redondear una tarea de cuatro horas a un día.</td></tr><tr><th scope="row" data-i18n="enterprise.project.matrix_r3_cap">Dependencias y jornada laboral</th><td data-i18n="enterprise.project.matrix_r3_val">Compare las dependencias de tareas y los calendarios de trabajo con el plan fuente después de la importación.</td></tr><tr><th scope="row" data-i18n="enterprise.project.matrix_r4_cap">Alcance</th><td data-i18n="enterprise.project.matrix_r4_val">No asuma la sincronización bidireccional con las palabras clave del proyecto Microsoft Project o BASIC; La guía de proyectos mantenida documenta los objetivos y proyectos.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">como funciona</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="enterprise.project.flow1">Guarde una copia del plan de Microsoft Project como XML.</span></li><li><span data-i18n="enterprise.project.flow2">Importe el XML a la aplicación de vista previa de Project y lea las advertencias sobre duraciones y calendarios.</span></li><li><span data-i18n="enterprise.project.flow3">Compara tareas, dependencias y horas de trabajo con el plan original.</span></li><li><span data-i18n="enterprise.project.flow4">Ajuste las expectativas o el plan antes de compartirlo con un equipo de entrega.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Conectar y configurar</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="enterprise.project.setup1_t">Exportar desde Microsoft Project</h3><p data-i18n="enterprise.project.setup1_b">Abra una copia del plan y guárdela como XML. Mantenga el archivo original sin cambios para poder compararlo después de la importación.</p></li><li><h3 data-i18n="enterprise.project.setup2_t">Importar al proyecto de vista previa</h3><p data-i18n="enterprise.project.setup2_b">Utilice la aplicación de vista previa de Project para importar el XML y revisar todas las advertencias sobre duraciones, calendarios y campos no admitidos.</p></li><li><h3 data-i18n="enterprise.project.setup3_t">Compara los campos críticos</h3><p data-i18n="enterprise.project.setup3_b">Verifique las horas de las tareas, las dependencias, los calendarios laborales y los hitos con el plan fuente, especialmente las tareas del mismo día.</p></li><li><h3 data-i18n="enterprise.project.setup4_t">Revisar antes de compartir</h3><p data-i18n="enterprise.project.setup4_b">Decida si el cronograma importado es lo suficientemente preciso para el equipo o necesita ajustes, y documente cualquier diferencia de redondeo.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Cómo funciona</h2>
@@ -93,17 +122,44 @@
             <summary><span data-i18n="enterprise.explain">Ver explicación</span></summary>
             <p data-i18n="enterprise.project.answer">Las tareas suman seis horas. La vista en días redondea cada duración a un día completo. Project conserva los minutos exactos para la exportación. Revisa la secuencia antes de cambiar las fechas.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/es/hosting/"><span data-i18n="standard.partner_cta">Explora las opciones de alojamiento</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Seguridad y manejo de datos</h2>
+        <p data-i18n="enterprise.project.security">Los cronogramas de proyectos pueden revelar clientes, personal o planes de entrega. Primero importe los datos de prueba, limite el acceso al espacio de trabajo al equipo del proyecto y evite adjuntar archivos fuente confidenciales a menos que su política lo permita.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Límites y solución de problemas</h2>
+        <p data-i18n="enterprise.project.ops1">Una tarea de cuatro horas puede aparecer como un día completo en una vista de día aunque el XML contenga horas exactas. Verifique la duración de la tarea en detalle y compárela con la exportación.</p><p data-i18n="enterprise.project.ops2">Si las dependencias o los calendarios se ven mal después de la importación, compare los valores XML e importe las advertencias en lugar de editar a ciegas el plan importado.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Preguntas frecuentes</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="enterprise.project.faq1_q">¿Está disponible la sincronización de Microsoft Project?</span></summary>
+            <p><span data-i18n="enterprise.project.faq1_a">No. La ruta documentada es una importación XML de vista previa; no es una sincronización bidireccional con Microsoft Project.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.project.faq2_q">¿Por qué una tarea de cuatro horas aparece como un día?</span></summary>
+            <p><span data-i18n="enterprise.project.faq2_a">El día visualiza las duraciones redondas para su visualización, mientras que el XML almacena los minutos exactos; Verifique la duración detallada antes de concluir que se perdió el tiempo.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.project.faq3_q">¿Qué campos debo verificar después de la importación?</span></summary>
+            <p><span data-i18n="enterprise.project.faq3_a">Horas de trabajo, dependencias, calendarios laborales, hitos y cualquier advertencia que reporte el importador.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.project.faq4_q">¿Es estable la importación del proyecto?</span></summary>
+            <p><span data-i18n="enterprise.project.faq4_a">La aplicación está marcada como Vista previa. Pruebe una copia de un plan real y revise las advertencias antes de confiar en él para los compromisos de entrega.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.project.faq5_q">¿Qué pasa con las palabras clave del proyecto BÁSICO?</span></summary>
+            <p><span data-i18n="enterprise.project.faq5_a">No están registrados en el tiempo de ejecución actual; utilice las funciones documentadas de Objetivos y proyectos y esta ruta de importación.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Próximos pasos</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/05-plan/goals-projects.html"><span data-i18n="guide.common.docs">Leer la documentación</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/integrations/enterprise/"><span data-i18n="enterprise.series">Integraciones empresariales</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/apps/"><span data-i18n="standard.all_apps">Explorar el directorio de aplicaciones</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="enterprise.series">Integraciones empresariales</h2>
-        <a class="st-link" href="/intl/es/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">Importa un CSV a una lista de SharePoint</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/es/integrations/enterprise/minio/"><span data-i18n="enterprise.minio.title">Copia archivos de MinIO a Drive</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">Integración de listas de SharePoint</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/integrations/enterprise/minio/"><span data-i18n="enterprise.minio.title">Mover archivos de MinIO a Drive</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="https://features.generalbots.org/apps/project.html"><span data-i18n="apps.project.title">Project</span> <span class="st-diag" aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/es/resources/"><span data-i18n="guide.all">Todos los recursos</span> <span aria-hidden="true">→</span></a>
       </section>

@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/features/talk-to-data/", "headline": "提问统计订单数量", "name": "提问统计订单数量 | General Bots Standard", "inLanguage": "zh-cn", "description": "测试版 Talk to Data 模板将问题转换为 SQL。请说明门店和统计对象，并在分享图表前核对查询语句。", "image": "https://standard.generalbots.org/img/standard/feature-talk-to-data.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "功能", "item": "https://standard.generalbots.org/intl/zh-cn/features/"}, {"@type": "ListItem", "position": 3, "name": "提问统计订单数量", "item": "https://standard.generalbots.org/intl/zh-cn/features/talk-to-data/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Talk to Data 会写入我的数据库吗？", "acceptedAnswer": {"@type": "Answer", "text": "该模板用于分析问题；使用只读凭据并且不授予分析写入权限。"}}, {"@type": "Question", "name": "我可以信任它生成的 SQL 吗？", "acceptedAnswer": {"@type": "Answer", "text": "将生成的 SQL 视为草稿。检查过滤器、标识符、连接和限制，并在共享之前与已知结果进行比较。"}}, {"@type": "Question", "name": "支持哪些数据库？", "acceptedAnswer": {"@type": "Answer", "text": "它使用为机器人配置的数据库连接；验证测试工作区中的 SQL 方言和架构兼容性。"}}, {"@type": "Question", "name": "为什么它返回错误的计数？", "acceptedAnswer": {"@type": "Answer", "text": "该模型可能会计算行而不是不同的实体，或者会错过某个条件。与源表进行比较并完善问题或模板。"}}, {"@type": "Question", "name": "这个功能稳定吗？", "acceptedAnswer": {"@type": "Answer", "text": "该模板标记为 Beta；在生产使用之前使用测试模式验证数据访问和查询。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/talk-to-data/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/talk-to-data/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/talk-to-data/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/talk-to-data/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/talk-to-data/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
-          <h1 id="guide-title" data-i18n="features.talk-to-data.title">提问统计订单数量</h1>
-          <p data-i18n="features.talk-to-data.intro">测试版 Talk to Data 模板将问题转换为 SQL。请说明门店和统计对象，并在分享图表前核对查询语句。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/talk-to-data.md"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.talk-to-data.title">提问统计订单数量</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+            <h1 id="guide-title" data-i18n="features.talk-to-data.title">提问统计订单数量</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">贝塔</span></span></div>
+            <p data-i18n="features.talk-to-data.intro">测试版 Talk to Data 模板将问题转换为 SQL。请说明门店和统计对象，并在分享图表前核对查询语句。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/talk-to-data.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-talk-to-data.webp" srcset="/img/standard/thumbs/feature-talk-to-data.webp 448w, /img/standard/feature-talk-to-data.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="配送中心的分析师正在比较订单图表中的条形长度。" data-i18n-attr="alt:features.talk-to-data.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/feature-talk-to-data.webp" srcset="/img/standard/thumbs/feature-talk-to-data.webp 448w, /img/standard/feature-talk-to-data.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="配送中心的分析师正在比较订单图表中的条形长度。" data-i18n-attr="alt:features.talk-to-data.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="features.talk-to-data.status_detail">Beta — 将自然语言问题翻译成 SQL，并在共享之前进行检查。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="features.talk-to-data.best_for">需要从 SQL 数据库获取答案而无需编写查询的业务用户。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="features.talk-to-data.prereq">具有读取访问权限的已配置数据库连接和使用“与数据对话”模板的机器人。</span></dd></div><div><dt><span data-i18n="guide.common.related_app">相关应用</span></dt><dd><span data-i18n="features.talk-to-data.related_app">数据库、表格和聊天</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.talk-to-data.matrix_caption">需要从 SQL 数据库获取答案而无需编写查询的业务用户。</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r1_cap">自然语言问题</th><td data-i18n="features.talk-to-data.matrix_r1_val">根据配置的数据库架构将问题转换为 SQL。</td></tr><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r2_cap">查询检验</th><td data-i18n="features.talk-to-data.matrix_r2_val">用户可以在生成的 SQL 中查看过滤器、标识符、连接和限制。</td></tr><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r3_cap">数据存取</th><td data-i18n="features.talk-to-data.matrix_r3_val">使用为机器人配置的数据库连接；仅授予表和列分析需求。</td></tr><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r4_cap">到期</th><td data-i18n="features.talk-to-data.matrix_r4_val">测试版模板；在报告中使用答案之前，请将答案与源行进行比较。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.talk-to-data.flow1">连接机器人可能查询的只读数据库和架构。</span></li><li><span data-i18n="features.talk-to-data.flow2">使用自然语言提出问题，并附上表格和句号。</span></li><li><span data-i18n="features.talk-to-data.flow3">检查生成的 SQL 过滤器、连接和标识符。</span></li><li><span data-i18n="features.talk-to-data.flow4">在共享之前将结果与源行或已知总数进行比较。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.talk-to-data.setup1_t">连接只读数据库</h3><p data-i18n="features.talk-to-data.setup1_b">配置机器人将使用的数据库连接，并仅授予分析所需的表和列。</p></li><li><h3 data-i18n="features.talk-to-data.setup2_t">从模板开始</h3><p data-i18n="features.talk-to-data.setup2_b">使用 Talk to Data .gbai 模板并设置数据源和示例问题。</p></li><li><h3 data-i18n="features.talk-to-data.setup3_t">检查生成的 SQL</h3><p data-i18n="features.talk-to-data.setup3_b">提出一个您知道答案的测试问题，并检查查询中的过滤器、分组和标识符。</p></li><li><h3 data-i18n="features.talk-to-data.setup4_t">设置审核规则</h3><p data-i18n="features.talk-to-data.setup4_b">告诉用户哪些结果需要人工审核，并链接源查询或仪表板以做出重要决策。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -89,11 +116,38 @@ WHERE store_id = 7</code></pre>
             <summary><span data-i18n="features.check">核对答案</span></summary>
             <p data-i18n="features.talk-to-data.answer">两笔。COUNT(DISTINCT order_id) 只统计一次 104，而 COUNT(*) 会统计全部三行。运行查询前，请根据实际数据库结构调整表名和列名。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="features.talk-to-data.security">使用只读凭据并限制机器人可以看到的架构。生成的 SQL 可能是错误的或代价高昂；在根据生产数据运行报告之前检查过滤器、连接和限制。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="features.talk-to-data.ops1">如果计数与源不同，请检查查询是否使用 COUNT(*) 而不是 COUNT(DISTINCT ...) 或者是否缺少过滤器。</p><p data-i18n="features.talk-to-data.ops2">如果查询针对缺失的表或列，请确认配置的架构和问题术语与数据库匹配。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.talk-to-data.faq1_q">Talk to Data 会写入我的数据库吗？</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq1_a">该模板用于分析问题；使用只读凭据并且不授予分析写入权限。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq2_q">我可以信任它生成的 SQL 吗？</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq2_a">将生成的 SQL 视为草稿。检查过滤器、标识符、连接和限制，并在共享之前与已知结果进行比较。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq3_q">支持哪些数据库？</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq3_a">它使用为机器人配置的数据库连接；验证测试工作区中的 SQL 方言和架构兼容性。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq4_q">为什么它返回错误的计数？</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq4_a">该模型可能会计算行而不是不同的实体，或者会错过某个条件。与源表进行比较并完善问题或模板。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq5_q">这个功能稳定吗？</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq5_a">该模板标记为 Beta；在生产使用之前使用测试模式验证数据访问和查询。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/talk-to-data.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/features/"><span data-i18n="nav.features">功能</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/use-cases/"><span data-i18n="standard.nav_workflows">使用案例</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

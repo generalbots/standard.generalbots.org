@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.whatsapp.meta">WhatsApp pickup requests | General Bots Standard</title>
-  <meta name="description" content="Use the WhatsApp Cloud API to answer pickup questions. Verify the webhook and check the order before promising a time." data-i18n="channels.whatsapp.intro">
+  <title data-i18n="channels.whatsapp.meta">WhatsApp Cloud API integration | General Bots Standard</title>
+  <meta name="description" content="Connect a WhatsApp Business number through Meta&#x27;s Cloud API to answer customer messages, receive photos and files, and hand complex requests to your team." data-i18n="channels.whatsapp.intro">
   <link rel="canonical" href="https://standard.generalbots.org/integrations/channels/whatsapp/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="WhatsApp pickup requests | General Bots Standard" data-i18n="channels.whatsapp.meta">
-  <meta property="og:description" content="Use the WhatsApp Cloud API to answer pickup questions. Verify the webhook and check the order before promising a time." data-i18n="channels.whatsapp.intro">
+  <meta property="og:title" content="WhatsApp Cloud API integration | General Bots Standard" data-i18n="channels.whatsapp.meta">
+  <meta property="og:description" content="Connect a WhatsApp Business number through Meta&#x27;s Cloud API to answer customer messages, receive photos and files, and hand complex requests to your team." data-i18n="channels.whatsapp.intro">
   <meta property="og:url" content="https://standard.generalbots.org/integrations/channels/whatsapp/">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-whatsapp.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/integrations/channels/whatsapp/", "headline": "WhatsApp pickup requests", "name": "WhatsApp pickup requests | General Bots Standard", "inLanguage": "en", "description": "Use the WhatsApp Cloud API to answer pickup questions. Verify the webhook and check the order before promising a time.", "image": "https://standard.generalbots.org/img/standard/channel-whatsapp.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/integrations/channels/whatsapp/", "headline": "WhatsApp Cloud API integration", "name": "WhatsApp Cloud API integration | General Bots Standard", "inLanguage": "en", "description": "Connect a WhatsApp Business number through Meta's Cloud API to answer customer messages, receive photos and files, and hand complex requests to your team.", "image": "https://standard.generalbots.org/img/standard/channel-whatsapp.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://standard.generalbots.org/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Messaging channels", "item": "https://standard.generalbots.org/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "WhatsApp Cloud API integration", "item": "https://standard.generalbots.org/integrations/channels/whatsapp/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which WhatsApp API does General Bots use?", "acceptedAnswer": {"@type": "Answer", "text": "It connects directly to Meta's WhatsApp Cloud API; no business-solution provider sits in between."}}, {"@type": "Question", "name": "Can customers send photos and documents?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Inbound media is downloaded with the access token and stored in the bot's Drive inbox/ folder; the model sees a marker plus any caption."}}, {"@type": "Question", "name": "Can the bot send images or templates?", "acceptedAnswer": {"@type": "Answer", "text": "No. Outbound messages are plain text only, so start the conversation from the customer side or WhatsApp Manager when a template is required."}}, {"@type": "Question", "name": "Why do replies come from the wrong bot?", "acceptedAnswer": {"@type": "Answer", "text": "An inbound delivery is matched by Phone Number ID. Connect each number's Phone Number ID on the intended bot and pass bot_id for outbound calls in multi-number workspaces."}}, {"@type": "Question", "name": "Where are credentials stored?", "acceptedAnswer": {"@type": "Answer", "text": "Secret fields are saved in the connection's Vault entry and the router applies changes after a botserver restart."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/whatsapp/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/whatsapp/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/whatsapp/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/whatsapp/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/whatsapp/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,22 +48,48 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/integrations/channels/" data-i18n="channels.series">Messaging channels</a>
-          <h1 id="guide-title" data-i18n="channels.whatsapp.title">WhatsApp pickup requests</h1>
-          <p data-i18n="channels.whatsapp.intro">Use the WhatsApp Cloud API to answer pickup questions. Verify the webhook and check the order before promising a time.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Explore the example</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botwhatsapp/src/webhooks.rs"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/integrations/" data-i18n="nav.integrations">Integrations</a>
+          <span aria-hidden="true">/</span>
+          <a href="/integrations/channels/" data-i18n="channels.series">Messaging channels</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.whatsapp.title">WhatsApp Cloud API integration</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/integrations/channels/" data-i18n="channels.series">Messaging channels</a>
+            <h1 id="guide-title" data-i18n="channels.whatsapp.title">WhatsApp Cloud API integration</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Beta</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">Two-way</span></span></div>
+            <p data-i18n="channels.whatsapp.intro">Connect a WhatsApp Business number through Meta&#x27;s Cloud API to answer customer messages, receive photos and files, and hand complex requests to your team.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Setup steps</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/10-channels/whatsapp.html"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-whatsapp.webp"
+               srcset="/img/standard/thumbs/channel-whatsapp.webp 448w, /img/standard/channel-whatsapp.webp 944w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="944" height="531" fetchpriority="high" decoding="async"
+               alt="A warehouse supervisor reads a message on her phone beside stacks of shipping crates." data-i18n-attr="alt:channels.whatsapp.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/channel-whatsapp.webp"
-             srcset="/img/standard/thumbs/channel-whatsapp.webp 448w, /img/standard/channel-whatsapp.webp 944w"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="944" height="531" fetchpriority="high" decoding="async"
-             alt="A warehouse supervisor reads a message on her phone beside stacks of shipping crates." data-i18n-attr="alt:channels.whatsapp.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">At a glance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Provider</span></dt><dd><span data-i18n="channels.whatsapp.provider">Meta WhatsApp Cloud API</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Best for</span></dt><dd><span data-i18n="channels.whatsapp.best_for">Pickup questions, order updates and customer support where WhatsApp is the main channel.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">What you need</span></dt><dd><span data-i18n="channels.whatsapp.prereq">A Meta WhatsApp Business account, phone number ID, access token, webhook verify token and app secret.</span></dd></div><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="channels.whatsapp.status_detail">Beta — inbound messages and inbound media are supported; outbound replies are plain text.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capabilities</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.whatsapp.matrix_caption">WhatsApp Cloud API integration capabilities</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capability</th><th scope="col" data-i18n="guide.common.col_support">Status / notes</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r1_cap">Inbound text</th><td data-i18n="channels.whatsapp.matrix_r1_val">Supported — messages run through the normal bot pipeline.</td></tr><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r2_cap">Inbound media</th><td data-i18n="channels.whatsapp.matrix_r2_val">Supported — photos, audio, documents and stickers are stored in Drive inbox/ and passed as a marker plus caption.</td></tr><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r3_cap">Outbound replies</th><td data-i18n="channels.whatsapp.matrix_r3_val">Text only — replies are sent in plain-text parts of up to 4,096 bytes.</td></tr><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r4_cap">Outbound media and templates</th><td data-i18n="channels.whatsapp.matrix_r4_val">Not available yet — start conversations from the customer side or WhatsApp Manager.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">How it works</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.whatsapp.flow1">Customer sends a WhatsApp message to your business number.</span></li><li><span data-i18n="channels.whatsapp.flow2">Meta posts a signed webhook to /api/whatsapp/webhook and the app secret is verified.</span></li><li><span data-i18n="channels.whatsapp.flow3">The bot resolves the connection by Phone Number ID and runs the bot pipeline.</span></li><li><span data-i18n="channels.whatsapp.flow4">The reply is delivered as plain text through the Cloud API.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connect and configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.whatsapp.setup1_t">Create the WhatsApp Business connection</h3><p data-i18n="channels.whatsapp.setup1_b">In Integrations, open the bot&#x27;s WhatsApp Business connection and enter the Phone Number ID, access token, webhook verify token and app secret. Secrets are stored in Vault.</p></li><li><h3 data-i18n="channels.whatsapp.setup2_t">Register the webhook</h3><p data-i18n="channels.whatsapp.setup2_b">In the Meta App dashboard, point the callback URL at https://your-host/api/whatsapp/webhook and use the same verify token. Check that GET /api/whatsapp/status reports configured.</p></li><li><h3 data-i18n="channels.whatsapp.setup3_t">Bind the number to the bot</h3><p data-i18n="channels.whatsapp.setup3_b">Match the Phone Number ID on the connection that should answer. In a multi-number workspace, pass bot_id on outbound calls.</p></li><li><h3 data-i18n="channels.whatsapp.setup4_t">Send a test message</h3><p data-i18n="channels.whatsapp.setup4_b">Message the number from a customer phone, confirm the bot replies, and send a photo to verify it lands in Drive.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">How it works</h2>
@@ -94,17 +123,44 @@
             <summary><span data-i18n="channels.verify">What to verify</span></summary>
             <p data-i18n="channels.whatsapp.answer">Check the order after verifying the customer’s identity. If the status only says paid, ask the store to confirm before giving a pickup time.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Security and data handling</h2>
+        <p data-i18n="channels.whatsapp.security_body">App secrets and tokens live in the connection&#x27;s Vault entry. Every delivery is checked against X-Hub-Signature-256 and invalid or unsigned requests are refused. Media is stored in Drive inbox/; keep customer content within your policy.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limits and troubleshooting</h2>
+        <p data-i18n="channels.whatsapp.ops1">The router reads credentials at startup; restart botserver after rotating them. Outside Meta&#x27;s 24-hour customer-service window only approved templates are allowed, and this channel cannot send them yet.</p><p data-i18n="channels.whatsapp.ops2">If nothing arrives, confirm the webhook is reachable from Meta, the verify token matches and the app secret is set. If replies fail, check the phone number ID and the bot&#x27;s Vault path.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Frequently asked questions</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.whatsapp.faq1_q">Which WhatsApp API does General Bots use?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq1_a">It connects directly to Meta&#x27;s WhatsApp Cloud API; no business-solution provider sits in between.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq2_q">Can customers send photos and documents?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq2_a">Yes. Inbound media is downloaded with the access token and stored in the bot&#x27;s Drive inbox/ folder; the model sees a marker plus any caption.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq3_q">Can the bot send images or templates?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq3_a">No. Outbound messages are plain text only, so start the conversation from the customer side or WhatsApp Manager when a template is required.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq4_q">Why do replies come from the wrong bot?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq4_a">An inbound delivery is matched by Phone Number ID. Connect each number&#x27;s Phone Number ID on the intended bot and pass bot_id for outbound calls in multi-number workspaces.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq5_q">Where are credentials stored?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq5_a">Secret fields are saved in the connection&#x27;s Vault entry and the router applies changes after a botserver restart.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Next steps</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/10-channels/whatsapp.html"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/integrations/channels/"><span data-i18n="channels.series">Messaging channels</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/use-cases/whatsapp-business-assistant/"><span data-i18n="standard.case_whatsapp_business_assistant_label">WhatsApp Business assistant</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Messaging channels</h2>
-        <a class="st-link" href="/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">Web chat for product advice</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/integrations/channels/email/"><span data-i18n="channels.email.title">Email replies that stay together</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">Web chat for your website</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/channels/email/"><span data-i18n="channels.email.title">Email integration for Mail</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/use-cases/whatsapp-business-assistant/"><span data-i18n="standard.case_whatsapp_business_assistant_label">WhatsApp Business assistant</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/integrations/channels/"><span data-i18n="channels.home.title">Choose a channel for your team</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/resources/"><span data-i18n="guide.all">All resources</span> <span aria-hidden="true">→</span></a>

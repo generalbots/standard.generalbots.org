@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.web-chat.meta">Produktberatung im Webchat | General Bots Standard</title>
-  <meta name="description" content="Helfen Sie Kunden, Produkte auf Ihrer Website zu vergleichen. Der integrierte Chat sendet Antworten über die offene WebSocket-Verbindung des Browsers." data-i18n="channels.web-chat.intro">
+  <title data-i18n="channels.web-chat.meta">Web-Chat-Integration für Produktberatung und Support | Allgemeiner Bots-Standard</title>
+  <meta name="description" content="Antworten Sie Besuchern in einem Live-Chat auf Ihrer Website. Nachrichten werden über den Socket des Browsers an Ihren Bot weitergeleitet und Antworten erscheinen in derselben Konversation." data-i18n="channels.web-chat.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/de/integrations/channels/web-chat/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Produktberatung im Webchat | General Bots Standard" data-i18n="channels.web-chat.meta">
-  <meta property="og:description" content="Helfen Sie Kunden, Produkte auf Ihrer Website zu vergleichen. Der integrierte Chat sendet Antworten über die offene WebSocket-Verbindung des Browsers." data-i18n="channels.web-chat.intro">
+  <meta property="og:title" content="Web-Chat-Integration für Produktberatung und Support | Allgemeiner Bots-Standard" data-i18n="channels.web-chat.meta">
+  <meta property="og:description" content="Antworten Sie Besuchern in einem Live-Chat auf Ihrer Website. Nachrichten werden über den Socket des Browsers an Ihren Bot weitergeleitet und Antworten erscheinen in derselben Konversation." data-i18n="channels.web-chat.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/de/integrations/channels/web-chat/">
   <meta property="og:locale" content="de_DE">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-web-chat.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/de/integrations/channels/web-chat/", "headline": "Produktberatung im Webchat", "name": "Produktberatung im Webchat | General Bots Standard", "inLanguage": "de", "description": "Helfen Sie Kunden, Produkte auf Ihrer Website zu vergleichen. Der integrierte Chat sendet Antworten über die offene WebSocket-Verbindung des Browsers.", "image": "https://standard.generalbots.org/img/standard/channel-web-chat.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/de/integrations/channels/web-chat/", "headline": "Web-Chat für Ihre Website", "name": "Web-Chat-Integration für Produktberatung und Support | Allgemeiner Bots-Standard", "inLanguage": "de", "description": "Antworten Sie Besuchern in einem Live-Chat auf Ihrer Website. Nachrichten werden über den Socket des Browsers an Ihren Bot weitergeleitet und Antworten erscheinen in derselben Konversation.", "image": "https://standard.generalbots.org/img/standard/channel-web-chat.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Heim", "item": "https://standard.generalbots.org/intl/de/"}, {"@type": "ListItem", "position": 2, "name": "Integrationen", "item": "https://standard.generalbots.org/intl/de/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Nachrichtenkanäle", "item": "https://standard.generalbots.org/intl/de/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Web-Chat für Ihre Website", "item": "https://standard.generalbots.org/intl/de/integrations/channels/web-chat/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Brauchen Besucher ein Konto?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Der Web-Chat ist für Besucher Ihrer Website konzipiert. Was sie erreichen können, hängt von den konfigurierten Kenntnissen und Tools des Bots ab."}}, {"@type": "Question", "name": "Kann sich der Chat an das Gespräch erinnern?", "acceptedAnswer": {"@type": "Answer", "text": "Das Gateway führt eine Sitzung für die offene Konversation und die Sitzung kann bei Bedarf an einen Menschen übergeben werden."}}, {"@type": "Question", "name": "Unterstützt Web-Chat Dateien?", "acceptedAnswer": {"@type": "Answer", "text": "Der Webtransport kündigt Medien- und Dateiunterstützung in der Gateway-Matrix an; Bestätigen Sie die von Ihnen gewählte Oberfläche und Berechtigungen, bevor Sie Uploads versprechen."}}, {"@type": "Question", "name": "Wie übergebe ich einer Person einen Chat?", "acceptedAnswer": {"@type": "Answer", "text": "Verwenden Sie TRANSFER TO HUMAN in der Bot-Logik und lassen Sie die Handoff- und Attendant-Apps die Warteschlange verwalten."}}, {"@type": "Question", "name": "Wo soll ich Änderungen testen?", "acceptedAnswer": {"@type": "Answer", "text": "Verwenden Sie einen Testarbeitsbereich oder eine Staging-Seite und öffnen Sie nach der Aktualisierung des Bots eine neue Chat-Sitzung."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/web-chat/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/web-chat/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/web-chat/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/web-chat/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/web-chat/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Zum Inhalt springen</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menü" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/de/integrations/channels/" data-i18n="channels.series">Nachrichtenkanäle</a>
-          <h1 id="guide-title" data-i18n="channels.web-chat.title">Produktberatung im Webchat</h1>
-          <p data-i18n="channels.web-chat.intro">Helfen Sie Kunden, Produkte auf Ihrer Website zu vergleichen. Der integrierte Chat sendet Antworten über die offene WebSocket-Verbindung des Browsers.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Beispiel ansehen</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/roster.rs"><span data-i18n="features.reference">Technische Referenz</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Navigationspfad" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/de/" data-i18n="nav.home">Heim</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/de/integrations/" data-i18n="nav.integrations">Integrationen</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/de/integrations/channels/" data-i18n="channels.series">Nachrichtenkanäle</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.web-chat.title">Web-Chat für Ihre Website</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/de/integrations/channels/" data-i18n="channels.series">Nachrichtenkanäle</a>
+            <h1 id="guide-title" data-i18n="channels.web-chat.title">Web-Chat für Ihre Website</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">Unterstützt</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">Zweiseitig</span></span></div>
+            <p data-i18n="channels.web-chat.intro">Antworten Sie Besuchern in einem Live-Chat auf Ihrer Website. Nachrichten werden über den Socket des Browsers an Ihren Bot weitergeleitet und Antworten erscheinen in derselben Konversation.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Einrichtungsschritte</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/02-talk/chat.html"><span data-i18n="guide.common.docs">Lesen Sie die Dokumentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-web-chat.webp" srcset="/img/standard/thumbs/channel-web-chat.webp 448w, /img/standard/channel-web-chat.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Ein Mann nutzt den Chat neben dem Bild eines orangefarbenen E-Bikes in einem Onlineshop." data-i18n-attr="alt:channels.web-chat.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/channel-web-chat.webp" srcset="/img/standard/thumbs/channel-web-chat.webp 448w, /img/standard/channel-web-chat.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Ein Mann nutzt den Chat neben dem Bild eines orangefarbenen E-Bikes in einem Onlineshop." data-i18n-attr="alt:channels.web-chat.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">Auf einen Blick</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Anbieter</span></dt><dd><span data-i18n="channels.web-chat.provider">Integrierter Browser-Webchat</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Am besten für</span></dt><dd><span data-i18n="channels.web-chat.best_for">Produktberatung, Pre-Sales-Fragen und Support auf Ihrer eigenen Website.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Was Sie brauchen</span></dt><dd><span data-i18n="channels.web-chat.prereq">Ein Bot mit aktiviertem Web-Chat und einer Seite oder einem Arbeitsbereich, auf dem die Chat-Oberfläche bereitgestellt wird.</span></dd></div><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="channels.web-chat.status_detail">Unterstützt – vollständige Web-Chat-Oberfläche mit Suite-Socket-Transport.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Fähigkeiten</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.web-chat.matrix_caption">Web-Chat für Ihre Website-Funktionen</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Fähigkeit</th><th scope="col" data-i18n="guide.common.col_support">Status/Notizen</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.web-chat.matrix_r1_cap">Eingehende Nachrichten</th><td data-i18n="channels.web-chat.matrix_r1_val">Unterstützt – Nachrichten kommen über die Open-Socket-Sitzung des Browsers an.</td></tr><tr><th scope="row" data-i18n="channels.web-chat.matrix_r2_cap">Ausgehende Antworten</th><td data-i18n="channels.web-chat.matrix_r2_val">Unterstützt – Antworten werden über dieselbe offene Verbindung zurückgegeben.</td></tr><tr><th scope="row" data-i18n="channels.web-chat.matrix_r3_cap">Medien und Dateien</th><td data-i18n="channels.web-chat.matrix_r3_val">Die Gateway-Matrix markiert den Webtransport als unterstützende Medien und Dateien; Bestätigen Sie Ihre Oberfläche, bevor Sie Uploads versprechen.</td></tr><tr><th scope="row" data-i18n="channels.web-chat.matrix_r4_cap">Sitzungen und Übergabe</th><td data-i18n="channels.web-chat.matrix_r4_val">Unterstützt: Das Gespräch verwendet eine Gateway-Sitzung und kann an die Telefonzentrale eskaliert werden.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Wie es funktioniert</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.web-chat.flow1">Ein Besucher öffnet den Chat auf Ihrer Website.</span></li><li><span data-i18n="channels.web-chat.flow2">Der Browser verbindet sich über den offenen Socket mit dem Bot und startet eine Sitzung.</span></li><li><span data-i18n="channels.web-chat.flow3">Der Bot verarbeitet die Nachricht mit seinem konfigurierten Wissen, seinen Tools und seinem Modell.</span></li><li><span data-i18n="channels.web-chat.flow4">Die Antwort erscheint im selben Chat; Übergabe kann die Sitzung auf eine Person verschieben.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Anschließen und konfigurieren</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.web-chat.setup1_t">Wählen Sie den Bot und den Arbeitsbereich</h3><p data-i18n="channels.web-chat.setup1_b">Richten Sie den Bot, das Wissen und das Modell ein, die Webbesucher erreichen sollen, und entscheiden Sie, ob der Chat öffentlich oder auf Ihre Website beschränkt ist.</p></li><li><h3 data-i18n="channels.web-chat.setup2_t">Platzieren Sie die Web-Chat-Oberfläche</h3><p data-i18n="channels.web-chat.setup2_b">Stellen Sie den Web-Chat auf Ihrer Website oder in Ihrem Arbeitsbereich mithilfe der unterstützten Suite-Oberfläche bereit und öffnen Sie ihn dann in einer echten Browsersitzung.</p></li><li><h3 data-i18n="channels.web-chat.setup3_t">Testen Sie ein Gespräch</h3><p data-i18n="channels.web-chat.setup3_b">Stellen Sie eine Produktfrage mit einer bekannten Antwort und überprüfen Sie die Antwort, Links und Formatierung im Chat-Fenster.</p></li><li><h3 data-i18n="channels.web-chat.setup4_t">Planen Sie Übergabe und Privatsphäre</h3><p data-i18n="channels.web-chat.setup4_b">Entscheiden Sie, wann ein Besucher eine Person erreichen soll, und überprüfen Sie, auf welche Daten der Bot zugreifen kann, bevor Sie den Chat öffentlich öffnen.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">So funktioniert es</h2>
@@ -89,17 +118,44 @@
             <summary><span data-i18n="channels.verify">Was Sie prüfen sollten</span></summary>
             <p data-i18n="channels.web-chat.answer">Fragen Sie nach dem Modell, falls es in der Nachricht fehlt. Prüfen Sie den Lieferumfang. Auf dem Foto kann Sonderzubehör zu sehen sein.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/de/hosting/"><span data-i18n="standard.partner_cta">Entdecken Sie Hosting-Optionen</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/de/contact/#demo"><span data-i18n="standard.book">Demo anfragen</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Sicherheit und Datenverarbeitung</h2>
+        <p data-i18n="channels.web-chat.security_body">Web-Chat verwendet dieselbe Bot-Pipeline und dieselben Berechtigungen wie andere Kanäle. Begrenzen Sie, was der Bot lesen darf, geben Sie niemals Geheimnisse in Eingabeaufforderungen ein und teilen Sie den Besuchern mit, was der Assistent tun kann und was nicht.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Grenzen und Fehlerbehebung</h2>
+        <p data-i18n="channels.web-chat.ops1">Wenn ein Besucher keine Antwort sieht, überprüfen Sie, ob der Bot ausgeführt wird, die Chat-Oberfläche auf den richtigen Bot verweist und der CSP oder Proxy der Site die Verbindung nicht blockiert.</p><p data-i18n="channels.web-chat.ops2">Lange Antworten werden möglicherweise vom Chat-Renderer aufgeteilt. Testen Sie Formatierungen und Anhänge vor dem Start auf Desktop- und Mobilgeräten.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Häufig gestellte Fragen</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.web-chat.faq1_q">Brauchen Besucher ein Konto?</span></summary>
+            <p><span data-i18n="channels.web-chat.faq1_a">Nein. Der Web-Chat ist für Besucher Ihrer Website konzipiert. Was sie erreichen können, hängt von den konfigurierten Kenntnissen und Tools des Bots ab.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.web-chat.faq2_q">Kann sich der Chat an das Gespräch erinnern?</span></summary>
+            <p><span data-i18n="channels.web-chat.faq2_a">Das Gateway führt eine Sitzung für die offene Konversation und die Sitzung kann bei Bedarf an einen Menschen übergeben werden.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.web-chat.faq3_q">Unterstützt Web-Chat Dateien?</span></summary>
+            <p><span data-i18n="channels.web-chat.faq3_a">Der Webtransport kündigt Medien- und Dateiunterstützung in der Gateway-Matrix an; Bestätigen Sie die von Ihnen gewählte Oberfläche und Berechtigungen, bevor Sie Uploads versprechen.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.web-chat.faq4_q">Wie übergebe ich einer Person einen Chat?</span></summary>
+            <p><span data-i18n="channels.web-chat.faq4_a">Verwenden Sie TRANSFER TO HUMAN in der Bot-Logik und lassen Sie die Handoff- und Attendant-Apps die Warteschlange verwalten.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.web-chat.faq5_q">Wo soll ich Änderungen testen?</span></summary>
+            <p><span data-i18n="channels.web-chat.faq5_a">Verwenden Sie einen Testarbeitsbereich oder eine Staging-Seite und öffnen Sie nach der Aktualisierung des Bots eine neue Chat-Sitzung.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Nächste Schritte</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/02-talk/chat.html"><span data-i18n="guide.common.docs">Lesen Sie die Dokumentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/de/integrations/channels/"><span data-i18n="channels.series">Nachrichtenkanäle</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/de/contact/#demo"><span data-i18n="standard.book">Demo anfragen</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Nachrichtenkanäle</h2>
-        <a class="st-link" href="/intl/de/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">Abholung per WhatsApp vereinbaren</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/de/integrations/channels/email/"><span data-i18n="channels.email.title">E-Mails im selben Verlauf beantworten</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/de/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsApp Cloud API-Integration</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/de/integrations/channels/email/"><span data-i18n="channels.email.title">E-Mail-Integration für Mail</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/de/integrations/channels/"><span data-i18n="channels.home.title">Den passenden Kanal fürs Team wählen</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/de/resources/"><span data-i18n="guide.all">Alle Ressourcen</span> <span aria-hidden="true">→</span></a>
       </section>

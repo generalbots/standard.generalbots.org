@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.email.meta">같은 대화목록에 이메일 답장하기 | General Bots Standard</title>
-  <meta name="description" content="Mail에서 답장을 작성하고 보내기 전에 수신자를 확인하세요. IMAP으로 메일을 받고 SMTP로 답장을 보냅니다." data-i18n="channels.email.intro">
+  <title data-i18n="channels.email.meta">이메일 통합: 메일용 IMAP, SMTP 및 OAuth | 일반 봇 표준</title>
+  <meta name="description" content="Gmail, Microsoft 365, Outlook.com 또는 일반 IMAP/SMTP 사서함을 General Bots Mail에 연결하세요. 한 곳에서 대화를 유지하면서 이메일을 읽고, 답장하고, 정리하고, 자동화하세요." data-i18n="channels.email.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ko/integrations/channels/email/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="같은 대화목록에 이메일 답장하기 | General Bots Standard" data-i18n="channels.email.meta">
-  <meta property="og:description" content="Mail에서 답장을 작성하고 보내기 전에 수신자를 확인하세요. IMAP으로 메일을 받고 SMTP로 답장을 보냅니다." data-i18n="channels.email.intro">
+  <meta property="og:title" content="이메일 통합: 메일용 IMAP, SMTP 및 OAuth | 일반 봇 표준" data-i18n="channels.email.meta">
+  <meta property="og:description" content="Gmail, Microsoft 365, Outlook.com 또는 일반 IMAP/SMTP 사서함을 General Bots Mail에 연결하세요. 한 곳에서 대화를 유지하면서 이메일을 읽고, 답장하고, 정리하고, 자동화하세요." data-i18n="channels.email.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ko/integrations/channels/email/">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-email.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/integrations/channels/email/", "headline": "같은 대화목록에 이메일 답장하기", "name": "같은 대화목록에 이메일 답장하기 | General Bots Standard", "inLanguage": "ko", "description": "Mail에서 답장을 작성하고 보내기 전에 수신자를 확인하세요. IMAP으로 메일을 받고 SMTP로 답장을 보냅니다.", "image": "https://standard.generalbots.org/img/standard/channel-email.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/integrations/channels/email/", "headline": "메일용 이메일 통합", "name": "이메일 통합: 메일용 IMAP, SMTP 및 OAuth | 일반 봇 표준", "inLanguage": "ko", "description": "Gmail, Microsoft 365, Outlook.com 또는 일반 IMAP/SMTP 사서함을 General Bots Mail에 연결하세요. 한 곳에서 대화를 유지하면서 이메일을 읽고, 답장하고, 정리하고, 자동화하세요.", "image": "https://standard.generalbots.org/img/standard/channel-email.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "집", "item": "https://standard.generalbots.org/intl/ko/"}, {"@type": "ListItem", "position": 2, "name": "통합", "item": "https://standard.generalbots.org/intl/ko/integrations/"}, {"@type": "ListItem", "position": 3, "name": "메시지 채널", "item": "https://standard.generalbots.org/intl/ko/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "메일용 이메일 통합", "item": "https://standard.generalbots.org/intl/ko/integrations/channels/email/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "어떤 사서함에 연결할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "Gmail, Microsoft 365, Outlook.com 및 일반 IMAP/SMTP 사서함. Microsoft 사서함에는 공급자 로그인이 필요하며 2FA가 포함된 Gmail은 앱 비밀번호 또는 Google 로그인을 사용합니다."}}, {"@type": "Question", "name": "Microsoft 365에 공급자 로그인이 필요한 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "Microsoft는 더 이상 IMAP/SMTP를 통한 비밀번호를 허용하지 않으므로 Mail은 Microsoft OAuth 동의를 통해 연결하고 백그라운드에서 갱신되는 새로 고침 토큰을 저장합니다."}}, {"@type": "Question", "name": "답글은 같은 스레드에 보관되나요?", "acceptedAnswer": {"@type": "Answer", "text": "답장을 사용하십시오. 메일은 각 계정 내에서 정규화된 제목 대체를 사용하여 In-Reply-To 및 References 헤더별로 대화를 그룹화하고 SMTP 또는 OAuth를 통해 응답을 보냅니다."}}, {"@type": "Question", "name": "AI 톤 편집이 자동으로 이메일을 보내나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 톤 편집은 적용, 취소 및 실행 취소를 통한 전후 비교를 표시하고 인용 텍스트, 링크, 주소 및 사실 값을 가리고 민감한 초안의 경우 확인이 필요합니다."}}, {"@type": "Question", "name": "읽기 추적이 항상 켜져 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 읽기 추적은 기본적으로 꺼져 있으며 HTTPS 원본을 사용하는 관리자가 활성화해야 합니다. 이는 선택사항이며 귀하의 개인정보 보호정책을 따라야 합니다."}}, {"@type": "Question", "name": "첨부 한도는 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "메일은 최대 25MB의 첨부 파일을 지원합니다. 수신된 첨부 파일은 MIME 부분에서 구문 분석되어 메시지와 함께 저장됩니다."}}, {"@type": "Question", "name": "여러 개의 사서함을 함께 관리할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "예. Mail은 여러 계정과 통합된 받은 편지함을 지원합니다. 계정은 비밀번호 또는 공급자 로그인을 사용할 수 있으며 각 계정은 자체 동기화 상태를 유지합니다."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/email/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/email/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/email/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/email/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/email/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,52 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ko/integrations/channels/" data-i18n="channels.series">메시지 채널</a>
-          <h1 id="guide-title" data-i18n="channels.email.title">같은 대화목록에 이메일 답장하기</h1>
-          <p data-i18n="channels.email.intro">Mail에서 답장을 작성하고 보내기 전에 수신자를 확인하세요. IMAP으로 메일을 받고 SMTP로 답장을 보냅니다.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">예시 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botemail/src/handlers/messages/reply_headers.rs"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="현재 위치" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ko/" data-i18n="nav.home">집</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/integrations/" data-i18n="nav.integrations">통합</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/integrations/channels/" data-i18n="channels.series">메시지 채널</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.email.title">메일용 이메일 통합</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ko/integrations/channels/" data-i18n="channels.series">메시지 채널</a>
+            <h1 id="guide-title" data-i18n="channels.email.title">메일용 이메일 통합</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">지원됨</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">양방향</span></span></div>
+            <p data-i18n="channels.email.intro">Gmail, Microsoft 365, Outlook.com 또는 일반 IMAP/SMTP 사서함을 General Bots Mail에 연결하세요. 한 곳에서 대화를 유지하면서 이메일을 읽고, 답장하고, 정리하고, 자동화하세요.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">설정 단계</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/07-mail/mail.html"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-email.webp" srcset="/img/standard/thumbs/channel-email.webp 448w, /img/standard/channel-email.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="다채로운 원단 앞에서 섬유 전문가가 동료와 함께 노트북으로 답장을 검토하고 있습니다." data-i18n-attr="alt:channels.email.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/channel-email.webp" srcset="/img/standard/thumbs/channel-email.webp 448w, /img/standard/channel-email.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="다채로운 원단 앞에서 섬유 전문가가 동료와 함께 노트북으로 답장을 검토하고 있습니다." data-i18n-attr="alt:channels.email.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">한눈에</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">공급자</span></dt><dd><span data-i18n="channels.email.provider">IMAP/SMTP 사서함 및 공급자 OAuth(Gmail, Microsoft 365, Outlook.com)</span></dd></div><div><dt><span data-i18n="guide.common.best_for">다음에 가장 적합</span></dt><dd><span data-i18n="channels.email.best_for">공유 서비스 받은 편지함, 영업 및 운영 후속 조치, 자동 전송 없이 AI 지원을 원하는 팀.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">필요한 것</span></dt><dd><span data-i18n="channels.email.prereq">사서함 주소와 비밀번호 또는 앱 비밀번호가 있는 IMAP/SMTP 호스트 또는 관리자가 구성한 Google 또는 Microsoft용 OAuth 클라이언트 자격 증명.</span></dd></div><div><dt><span data-i18n="guide.common.status">상태</span></dt><dd><span data-i18n="channels.email.status_detail">지원됨 — 메일은 이메일 읽기, 답장 및 정리를 위해 지원되는 General Bots 앱입니다.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">기능</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.email.matrix_caption">메일 기능을 위한 이메일 통합</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">능력</th><th scope="col" data-i18n="guide.common.col_support">상태 / 메모</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.email.matrix_r1_cap">인바운드 메일</th><td data-i18n="channels.email.matrix_r1_val">IMAP 동기화는 메시지를 사서함 저장소와 통합 받은 편지함으로 가져옵니다.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r2_cap">아웃바운드 메일</th><td data-i18n="channels.email.matrix_r2_val">회신 및 새 메시지는 SMTP 또는 연결된 공급자의 OAuth 메일 범위를 통해 전송됩니다.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r3_cap">스레딩 및 구성</th><td data-i18n="channels.email.matrix_r3_val">제목 대체가 포함된 In-Reply-To 및 참조 헤더별 대화 그룹입니다. 폴더, 라벨, 규칙, 검색 및 대량 작업을 사용할 수 있습니다.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r4_cap">초안, 템플릿 및 서명</th><td data-i18n="channels.email.matrix_r4_val">초안은 받는 사람/참조/숨은 참조에 대한 수신자 칩, 서식, 템플릿 및 서명을 사용하여 로컬에 자동 저장됩니다.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r5_cap">검토 가능한 AI 글쓰기</th><td data-i18n="channels.email.matrix_r5_val">적용, 취소 및 실행 취소를 통해 톤 편집 내용이 전후에 표시되고 인용된 텍스트, 링크, 주소 및 사실 값이 마스크되며 자동으로 전송되지 않습니다.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r6_cap">스레드 도우미 및 컨텍스트</th><td data-i18n="channels.email.matrix_r6_val">질문하고, 요약하고, 약속을 찾고, 답변 초안을 작성하세요. 관련 연락처, 거래처, 기회 및 티켓 기록을 연결합니다.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r7_cap">분류 및 통합</th><td data-i18n="channels.email.matrix_r7_val">이메일 분류 카테고리, CRM 패널, 리드 제안, 캠페인 조치, 일시 중지 및 후속 조치 읽기 추적은 선택 사항이며 기본적으로 꺼져 있습니다.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="providers" aria-labelledby="providers-title">
+        <h2 id="providers-title" data-i18n="channels.email.providers_caption">사서함 연결 방법 비교</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.email.providers_caption">사서함 연결 방법 비교</caption><thead><tr><th scope="col" data-i18n="channels.email.providers_col_connection">연결</th><th scope="col" data-i18n="channels.email.providers_col_auth">입증</th><th scope="col" data-i18n="channels.email.providers_col_notes">알아야 할 사항</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.email.providers_r1_c1">비밀번호(IMAP/SMTP)</th><td data-i18n="channels.email.providers_r1_c2">사서함 주소, 비밀번호 또는 앱 비밀번호, IMAP/SMTP 호스트 및 포트</td><td data-i18n="channels.email.providers_r1_c3">저장하기 전에 서버에 대해 확인되었습니다. 연결할 수 없는 호스트는 이유와 함께 거부됩니다.</td></tr><tr><th scope="row" data-i18n="channels.email.providers_r2_c1">2단계 인증이 포함된 Gmail</th><td data-i18n="channels.email.providers_r2_c2">IMAP/SMTP를 통한 Gmail 앱 비밀번호</td><td data-i18n="channels.email.providers_r2_c3">Google 계정에 앱 비밀번호를 만드세요. 2FA에서는 일반 비밀번호가 허용되지 않습니다.</td></tr><tr><th scope="row" data-i18n="channels.email.providers_r3_c1">Microsoft 365 또는 Outlook.com</th><td data-i18n="channels.email.providers_r3_c2">Microsoft OAuth 동의를 통한 공급자 로그인</td><td data-i18n="channels.email.providers_r3_c3">Microsoft는 더 이상 암호 IMAP/SMTP를 허용하지 않습니다. 관리자는 OAuth 클라이언트 ID와 비밀 및 상태 비밀을 구성합니다.</td></tr><tr><th scope="row" data-i18n="channels.email.providers_r4_c1">지메일 OAuth</th><td data-i18n="channels.email.providers_r4_c2">Google OAuth 동의를 통한 공급자 로그인</td><td data-i18n="channels.email.providers_r4_c3">관리자는 Google OAuth 클라이언트 자격 증명을 구성합니다. 새로 고침 토큰은 백그라운드에서 갱신됩니다.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="interface" aria-labelledby="interface-title">
+        <h2 id="interface-title" data-i18n="app_page.interface">인터페이스 가이드</h2>
+        <figure class="guide-figure"><img src="/img/standard/email-mail-screen.svg" width="960" height="600" loading="lazy" decoding="async" alt="폴더, 메시지 목록 및 읽기 창을 표시하는 메일 인터페이스입니다." data-i18n-attr="alt:channels.email.screen_alt"><figcaption data-i18n="channels.email.screen_caption">메일 인터페이스: 제품군의 폴더, 라벨, 메시지 목록 및 읽기 창.</figcaption></figure>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">작동 원리</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.email.flow1">사서함 공급자는 들어오는 메시지를 보관합니다. IMAP 폴링 또는 OAuth 동기화를 통해 메일 저장소로 가져옵니다.</span></li><li><span data-i18n="channels.email.flow2">Mail은 대화를 스레드로 그룹화하고 폴더, 라벨 및 규칙을 적용하고 검색 가능하게 만듭니다.</span></li><li><span data-i18n="channels.email.flow3">팀원은 스레드를 읽고 선택적 분류 또는 AI 지원을 사용하며 초안과 수신자를 검토합니다.</span></li><li><span data-i18n="channels.email.flow4">전송에는 SMTP 또는 공급자의 OAuth 메일 범위가 사용됩니다. 예약된 전송은 이메일 대기열에서 대기하고 후속 조치는 스레드에 유지됩니다.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">연결 및 구성</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.email.setup1_t">사서함 인증 방법 선택</h3><p data-i18n="channels.email.setup1_b">일반 사서함 및 2FA가 포함된 Gmail의 경우 비밀번호 또는 앱 비밀번호와 함께 IMAP/SMTP를 사용하거나 공급자 로그인을 통해 Gmail, Microsoft 365 또는 Outlook.com을 연결하세요.</p></li><li><h3 data-i18n="channels.email.setup2_t">관리자 OAuth 설정 준비</h3><p data-i18n="channels.email.setup2_b">관리자는 Google 또는 Microsoft OAuth 클라이언트 ID 및 비밀번호 MAIL_OAUTH_STATE_SECRET를 설정하고 선택적으로 MAIL_OAUTH_REDIRECT_BASE를 설정합니다. 비밀은 서버 환경이나 Vault에 유지되며 페이지 사본에는 보관되지 않습니다.</p></li><li><h3 data-i18n="channels.email.setup3_t">Mail에 메일상자 추가</h3><p data-i18n="channels.email.setup3_b">메일 계정 설정을 열고 메일함 주소를 입력한 다음 IMAP/SMTP 호스트 및 포트 또는 공급자의 연결 버튼이 있는 비밀번호 경로를 선택하고 요청된 메일 범위를 승인하세요.</p></li><li><h3 data-i18n="channels.email.setup4_t">동기화 상태를 확인하고 테스트 메시지 보내기</h3><p data-i18n="channels.email.setup4_b">계정에 동기화 오류 배지가 없는지 확인하고, 테스트 사서함으로 메시지를 보낸 후 응답 대상 및 스레딩이 그대로 유지되는지 확인하는 답장을 보냅니다.</p></li><li><h3 data-i18n="channels.email.setup5_t">AI, 추적 및 규칙 검토</h3><p data-i18n="channels.email.setup5_b">팀에 필요한 경우에만 어조 편집 또는 읽기 추적을 활성화하십시오. 읽기 추적은 기본적으로 꺼져 있으며 관리자가 구성한 HTTPS 원본이 필요합니다. 샘플 메일과 비교하여 심사 및 규칙을 확인하세요.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">작동 방식</h2>
@@ -89,18 +126,52 @@
             <summary><span data-i18n="channels.verify">확인할 사항</span></summary>
             <p data-i18n="channels.email.answer">답장 기능을 사용하세요. 테스트 메일함에서 In-Reply-To 값이 원본 Message-ID와 일치하는지 확인하세요. 제목이 같다는 이유만으로 메시지가 연결되지는 않습니다.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">보안 및 데이터 처리</h2>
+        <p data-i18n="channels.email.security_body">계정 자격 증명과 OAuth 새로 고침 및 액세스 토큰은 Vault의 플랫폼 마스터 키 아래 AES-256-GCM으로 암호화됩니다. 읽기 추적은 선택 사항이며 기본적으로 꺼져 있습니다. 톤 편집 내용은 자동으로 전송되지 않으며 민감한 초안에는 확인이 필요합니다. Mail이 작업 공간에 저장하는 것과 메일 제공업체에 남아 있는 것을 설명하고, 공유 받은 편지함을 연결하기 전에 액세스를 검토하세요.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">제한 사항 및 문제 해결</h2>
+        <p data-i18n="channels.email.ops1">메시지가 로드되지 않으면 서버 연결 가능성, 자격 증명, IMAP 호스트 및 포트, 동기화 오류 배지 이유를 확인하세요. 공급자 스팸 필터, 로컬 규칙 또는 동기화 지연으로 인해 이메일이 누락될 수 있습니다.</p><p data-i18n="channels.email.ops2">전송에 실패한 경우 수신자 주소, SMTP 설정, 첨부 파일 크기(25MB 제한)를 확인하세요. 테스트 메일함을 사용하고 스레드 헤더를 검사하십시오. Microsoft 비밀번호 제한 및 Gmail 2FA에는 위의 인증 경로가 필요합니다.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">자주 묻는 질문</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.email.faq1_q">어떤 사서함에 연결할 수 있나요?</span></summary>
+            <p><span data-i18n="channels.email.faq1_a">Gmail, Microsoft 365, Outlook.com 및 일반 IMAP/SMTP 사서함. Microsoft 사서함에는 공급자 로그인이 필요하며 2FA가 포함된 Gmail은 앱 비밀번호 또는 Google 로그인을 사용합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq2_q">Microsoft 365에 공급자 로그인이 필요한 이유는 무엇인가요?</span></summary>
+            <p><span data-i18n="channels.email.faq2_a">Microsoft는 더 이상 IMAP/SMTP를 통한 비밀번호를 허용하지 않으므로 Mail은 Microsoft OAuth 동의를 통해 연결하고 백그라운드에서 갱신되는 새로 고침 토큰을 저장합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq3_q">답글은 같은 스레드에 보관되나요?</span></summary>
+            <p><span data-i18n="channels.email.faq3_a">답장을 사용하십시오. 메일은 각 계정 내에서 정규화된 제목 대체를 사용하여 In-Reply-To 및 References 헤더별로 대화를 그룹화하고 SMTP 또는 OAuth를 통해 응답을 보냅니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq4_q">AI 톤 편집이 자동으로 이메일을 보내나요?</span></summary>
+            <p><span data-i18n="channels.email.faq4_a">아니요. 톤 편집은 적용, 취소 및 실행 취소를 통한 전후 비교를 표시하고 인용 텍스트, 링크, 주소 및 사실 값을 가리고 민감한 초안의 경우 확인이 필요합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq5_q">읽기 추적이 항상 켜져 있나요?</span></summary>
+            <p><span data-i18n="channels.email.faq5_a">아니요. 읽기 추적은 기본적으로 꺼져 있으며 HTTPS 원본을 사용하는 관리자가 활성화해야 합니다. 이는 선택사항이며 귀하의 개인정보 보호정책을 따라야 합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq6_q">첨부 한도는 어떻게 되나요?</span></summary>
+            <p><span data-i18n="channels.email.faq6_a">메일은 최대 25MB의 첨부 파일을 지원합니다. 수신된 첨부 파일은 MIME 부분에서 구문 분석되어 메시지와 함께 저장됩니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq7_q">여러 개의 사서함을 함께 관리할 수 있나요?</span></summary>
+            <p><span data-i18n="channels.email.faq7_a">예. Mail은 여러 계정과 통합된 받은 편지함을 지원합니다. 계정은 비밀번호 또는 공급자 로그인을 사용할 수 있으며 각 계정은 자체 동기화 상태를 유지합니다.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">다음 단계</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/intl/ko/mail/"><span data-i18n="nav.apps.mail">Mail</span> <span aria-hidden="true">→</span></a><a class="st-link" href="https://docs.generalbots.org/standard/en/07-mail/mail.html"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/integrations/channels/"><span data-i18n="channels.series">메시지 채널</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">메시지 채널</h2>
-        <a class="st-link" href="/intl/ko/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsApp으로 주문 상품 수령 안내하기</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/ko/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">웹 채팅으로 상품 선택 돕기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsApp 클라우드 API 통합</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">귀하의 웹사이트를 위한 웹 채팅</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ko/integrations/channels/"><span data-i18n="channels.home.title">팀에 맞는 채널 선택하기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/mail/"><span data-i18n="nav.apps.mail">Mail</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ko/resources/"><span data-i18n="guide.all">전체 자료</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">

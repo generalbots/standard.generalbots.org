@@ -11,17 +11,20 @@
   <meta property="og:description" content="Выберите подходящий пакет .gbai. Проверьте скрипты диалога и источники знаний, прежде чем подключать клиентский канал." data-i18n="features.bot-factory.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ru/features/bot-factory/">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/chat.webp">
-  <meta property="og:image:alt" content="Инженер обсуждает испытание двигателя с помощником в чате на планшете." data-i18n="apppages.chat.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-bot-factory.webp">
+  <meta property="og:image:alt" content="Конструктор собирает модульный шаблон бота из чистых блоков." data-i18n="features.bot-factory.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/features/bot-factory/", "headline": "Как создать бота по шаблону", "name": "Как создать бота по шаблону | General Bots Standard", "inLanguage": "ru", "description": "Выберите подходящий пакет .gbai. Проверьте скрипты диалога и источники знаний, прежде чем подключать клиентский канал.", "image": "https://standard.generalbots.org/img/standard/apps/chat.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/features/bot-factory/", "headline": "Как создать бота по шаблону", "name": "Как создать бота по шаблону | General Bots Standard", "inLanguage": "ru", "description": "Выберите подходящий пакет .gbai. Проверьте скрипты диалога и источники знаний, прежде чем подключать клиентский канал.", "image": "https://standard.generalbots.org/img/standard/feature-bot-factory.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Дом", "item": "https://standard.generalbots.org/intl/ru/"}, {"@type": "ListItem", "position": 2, "name": "Возможности", "item": "https://standard.generalbots.org/intl/ru/features/"}, {"@type": "ListItem", "position": 3, "name": "Как создать бота по шаблону", "item": "https://standard.generalbots.org/intl/ru/features/bot-factory/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что такое пакет .gbai?", "acceptedAnswer": {"@type": "Answer", "text": "Упакованный шаблон бота, содержащий его диалоговое окно, сценарии, подсказки и дополнительные сведения или примеры данных."}}, {"@type": "Question", "name": "Могу ли я редактировать шаблон после его создания?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Просмотрите и адаптируйте сценарии, подсказки, инструменты и источники знаний для вашего рабочего пространства."}}, {"@type": "Question", "name": "Подключает ли Bot Factory каналы автоматически?", "acceptedAnswer": {"@type": "Answer", "text": "Нет; Настройка канала осуществляется отдельно и должна быть проверена после того, как бот заработает в чате."}}, {"@type": "Question", "name": "Куда идут учетные данные?", "acceptedAnswer": {"@type": "Answer", "text": "Используйте интеграции и Vault; не прописывайте секреты в шаблонах сценариев или подсказках."}}, {"@type": "Question", "name": "Как протестировать нового бота?", "acceptedAnswer": {"@type": "Answer", "text": "Используйте тестовое рабочее пространство и репрезентативные вопросы, включая случаи, когда ответ отсутствует или пользователь спрашивает человека."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/bot-factory/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/bot-factory/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/bot-factory/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/bot-factory/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/bot-factory/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Меню" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
-          <h1 id="guide-title" data-i18n="features.bot-factory.title">Как создать бота по шаблону</h1>
-          <p data-i18n="features.bot-factory.intro">Выберите подходящий пакет .gbai. Проверьте скрипты диалога и источники знаний, прежде чем подключать клиентский канал.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Посмотреть пример</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/02-architecture-packages/templates.md"><span data-i18n="features.reference">Техническая справка</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ru/" data-i18n="nav.home">Дом</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.bot-factory.title">Как создать бота по шаблону</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
+            <h1 id="guide-title" data-i18n="features.bot-factory.title">Как создать бота по шаблону</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">Поддерживается</span></span></div>
+            <p data-i18n="features.bot-factory.intro">Выберите подходящий пакет .gbai. Проверьте скрипты диалога и источники знаний, прежде чем подключать клиентский канал.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Шаги настройки</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/02-architecture-packages/templates.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-bot-factory.webp" srcset="/img/standard/thumbs/feature-bot-factory.webp 448w, /img/standard/feature-bot-factory.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Конструктор собирает модульный шаблон бота из чистых блоков." data-i18n-attr="alt:features.bot-factory.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/chat.webp" srcset="/img/standard/thumbs/chat.webp 448w, /img/standard/apps/chat.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="933" fetchpriority="high" decoding="async" alt="Инженер обсуждает испытание двигателя с помощником в чате на планшете." data-i18n-attr="alt:apppages.chat.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">С первого взгляда</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Статус</span></dt><dd><span data-i18n="features.bot-factory.status_detail">Поддерживаемый рабочий процесс — начните с пакета .gbai и просмотрите сценарии перед подключением каналов.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Лучшее для</span></dt><dd><span data-i18n="features.bot-factory.best_for">Команды создают нового бота на основе упакованного шаблона, не начиная с нуля.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Что вам нужно</span></dt><dd><span data-i18n="features.bot-factory.prereq">Выбранный пакет шаблонов .gbai и рабочее пространство, где вы можете просмотреть его сценарии и источники знаний.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Связанное приложение</span></dt><dd><span data-i18n="features.bot-factory.related_app">Чат, приложения и пакеты шаблонов</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Возможности</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.bot-factory.matrix_caption">Команды создают нового бота на основе упакованного шаблона, не начиная с нуля.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Возможность</th><th scope="col" data-i18n="guide.common.col_support">Статус / примечания</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.bot-factory.matrix_r1_cap">Пакеты шаблонов</th><td data-i18n="features.bot-factory.matrix_r1_val">Начните с пакета .gbai, содержащего диалоги, сценарии, подсказки и дополнительные сведения.</td></tr><tr><th scope="row" data-i18n="features.bot-factory.matrix_r2_cap">Инспекция</th><td data-i18n="features.bot-factory.matrix_r2_val">Перед запуском просмотрите файлы пакета на предмет данных-заполнителей, инструментов и предположений.</td></tr><tr><th scope="row" data-i18n="features.bot-factory.matrix_r3_cap">Тестирование</th><td data-i18n="features.bot-factory.matrix_r3_val">Протестируйте в чате, прежде чем подключать канал клиента или производственные данные.</td></tr><tr><th scope="row" data-i18n="features.bot-factory.matrix_r4_cap">Каналы</th><td data-i18n="features.bot-factory.matrix_r4_val">Настройка канала — это отдельный шаг; это руководство не включает учетные данные поставщика.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Как это работает</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.bot-factory.flow1">Выберите шаблон, соответствующий поставленной задаче.</span></li><li><span data-i18n="features.bot-factory.flow2">Изучите его диалог, сценарии BASIC и источники знаний.</span></li><li><span data-i18n="features.bot-factory.flow3">Настройте учетные данные, модели и данные для своего рабочего пространства.</span></li><li><span data-i18n="features.bot-factory.flow4">Протестируйте в чате, а затем подключите клиентский канал.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Подключите и настройте</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.bot-factory.setup1_t">Выберите шаблон</h3><p data-i18n="features.bot-factory.setup1_b">Сравните доступные пакеты .gbai и выберите тот, который наиболее близок к нужному вам рабочему процессу.</p></li><li><h3 data-i18n="features.bot-factory.setup2_t">Осмотрите пакет</h3><p data-i18n="features.bot-factory.setup2_b">Просмотрите диалоговое окно, сценарии, подсказки и источники знаний на наличие данных-заполнителей или предположений, которые не подходят.</p></li><li><h3 data-i18n="features.bot-factory.setup3_t">Настройте и протестируйте</h3><p data-i18n="features.bot-factory.setup3_b">Устанавливайте модели, инструменты и знания, проводите тестовые беседы и проверяйте пути отказа.</p></li><li><h3 data-i18n="features.bot-factory.setup4_t">Подключить канал</h3><p data-i18n="features.bot-factory.setup4_b">Добавляйте канал обмена сообщениями только после прохождения тестов, сначала используя тестовую учетную запись.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Принцип работы</h2>
@@ -89,11 +116,38 @@
             <summary><span data-i18n="features.check">Проверить ответ</span></summary>
             <p data-i18n="features.bot-factory.answer">Проверьте документы в .gbkb и коллекцию, выбранную скриптом в .gbdialog. После индексации повторите вопрос и проверьте дату источника.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ru/hosting/"><span data-i18n="standard.partner_cta">Изучите варианты хостинга</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Безопасность и обработка данных</h2>
+        <p data-i18n="features.bot-factory.security">Просмотрите содержимое пакета перед его запуском; шаблоны могут включать сценарии и инструменты с разрешениями. Не подключайте каналы производства, пока не поймете, что может читать и делать бот.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Ограничения и устранение неполадок</h2>
+        <p data-i18n="features.bot-factory.ops1">Если поведение бота отличается от примера шаблона, сравните отредактированные скрипты, модель и конфигурацию знаний с исходным пакетом.</p><p data-i18n="features.bot-factory.ops2">Если канал не отвечает, сначала протестируйте Chat, чтобы отделить логику бота от настройки канала.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Часто задаваемые вопросы</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.bot-factory.faq1_q">Что такое пакет .gbai?</span></summary>
+            <p><span data-i18n="features.bot-factory.faq1_a">Упакованный шаблон бота, содержащий его диалоговое окно, сценарии, подсказки и дополнительные сведения или примеры данных.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.bot-factory.faq2_q">Могу ли я редактировать шаблон после его создания?</span></summary>
+            <p><span data-i18n="features.bot-factory.faq2_a">Да. Просмотрите и адаптируйте сценарии, подсказки, инструменты и источники знаний для вашего рабочего пространства.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.bot-factory.faq3_q">Подключает ли Bot Factory каналы автоматически?</span></summary>
+            <p><span data-i18n="features.bot-factory.faq3_a">Нет; Настройка канала осуществляется отдельно и должна быть проверена после того, как бот заработает в чате.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.bot-factory.faq4_q">Куда идут учетные данные?</span></summary>
+            <p><span data-i18n="features.bot-factory.faq4_a">Используйте интеграции и Vault; не прописывайте секреты в шаблонах сценариев или подсказках.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.bot-factory.faq5_q">Как протестировать нового бота?</span></summary>
+            <p><span data-i18n="features.bot-factory.faq5_a">Используйте тестовое рабочее пространство и репрезентативные вопросы, включая случаи, когда ответ отсутствует или пользователь спрашивает человека.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Следующие шаги</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/02-architecture-packages/templates.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/features/"><span data-i18n="nav.features">Возможности</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/use-cases/"><span data-i18n="standard.nav_workflows">Варианты использования</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

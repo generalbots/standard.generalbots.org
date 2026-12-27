@@ -19,8 +19,11 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/resources/community/basic-course/", "headline": "Первое правило на BASIC", "name": "Курс BASIC для автоматизации диалогов | General Bots Standard", "inLanguage": "ru", "description": "С помощью IF и TALK сообщите собеседнику, есть ли места на занятии. Прежде чем применять скрипт в реальном диалоге, проверьте случай с последним свободным местом.", "image": "https://standard.generalbots.org/img/standard/guide-basic.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Дом", "item": "https://standard.generalbots.org/intl/ru/"}, {"@type": "ListItem", "position": 2, "name": "Ресурсы", "item": "https://standard.generalbots.org/intl/ru/resources/"}, {"@type": "ListItem", "position": 3, "name": "Сообщество и партнёры", "item": "https://standard.generalbots.org/intl/ru/resources/community/"}, {"@type": "ListItem", "position": 4, "name": "Первое правило на BASIC", "item": "https://standard.generalbots.org/intl/ru/resources/community/basic-course/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что делает это БАЗОВОЕ правило?", "acceptedAnswer": {"@type": "Answer", "text": "Он сравнивает забронированные места с вместимостью и использует TALK для отправки одного из двух ответов."}}, {"@type": "Question", "name": "Могу ли я просмотреть ответ без отправки?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Интерактивная панель показывает, какая ветка выбрана; он не резервирует места и не отправляет сообщения клиенту."}}, {"@type": "Question", "name": "Где действует правило?", "acceptedAnswer": {"@type": "Answer", "text": "В диалоговом окне бота, настроенном для этого разговора; протестируйте в тестовом диалоговом окне перед подключением живого канала."}}, {"@type": "Question", "name": "Чему мне следует научиться дальше?", "acceptedAnswer": {"@type": "Answer", "text": "Продолжайте изучать ключевые слова BASIC, переменные и диалоговый поток, а затем протестируйте бота на основе шаблона."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/resources/community/basic-course/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/resources/community/basic-course/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/resources/community/basic-course/">
@@ -33,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/resources/community/basic-course/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/resources/community/basic-course/">
 </head>
-<body class="standard-page workshop">
+<body class="standard-page workshop long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Меню" data-i18n-attr="aria-label:gb.nav.menu">
@@ -44,19 +47,32 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ru/resources/" data-i18n="guide.series">Практические руководства</a>
-          <h1 id="guide-title" data-i18n="guide.basic.title">Первое правило на BASIC</h1>
-          <p data-i18n="guide.basic.intro">С помощью IF и TALK сообщите собеседнику, есть ли места на занятии. Прежде чем применять скрипт в реальном диалоге, проверьте случай с последним свободным местом.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">Попробовать пример</span> <span aria-hidden="true">↓</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ru/" data-i18n="nav.home">Дом</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/resources/" data-i18n="nav.resources">Ресурсы</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/resources/community/" data-i18n="guide.community.title">Сообщество и партнёры</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="guide.basic.title">Первое правило на BASIC</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ru/resources/" data-i18n="guide.series">Практические руководства</a>
+            <h1 id="guide-title" data-i18n="guide.basic.title">Первое правило на BASIC</h1>
+            <p data-i18n="guide.basic.intro">С помощью IF и TALK сообщите собеседнику, есть ли места на занятии. Прежде чем применять скрипт в реальном диалоге, проверьте случай с последним свободным местом.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">Попробовать пример</span> <span aria-hidden="true">↓</span></a>
             <a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-talk.md"><span data-i18n="guide.basic.source">Справка по TALK</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/guide-basic.webp" srcset="/img/standard/thumbs/guide-basic.webp 448w, /img/standard/guide-basic.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Разработчица в оранжевом свитере пишет скрипт на ноутбуке." data-i18n-attr="alt:guide.basic.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/guide-basic.webp" srcset="/img/standard/thumbs/guide-basic.webp 448w, /img/standard/guide-basic.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Разработчица в оранжевом свитере пишет скрипт на ноутбуке." data-i18n-attr="alt:guide.basic.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">С первого взгляда</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Статус</span></dt><dd><span data-i18n="guide.basic.status">Поддерживаемый урок — одно БАЗОВОЕ правило с интерактивной проверкой.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Лучшее для</span></dt><dd><span data-i18n="guide.basic.best_for">Условия обучения новых строителей и ответы на разговоры на языке BASIC.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Что вам нужно</span></dt><dd><span data-i18n="guide.basic.prereq">Диалоговое окно тестового бота, куда вы можете вставить короткую ветку BASIC, не затрагивая живое общение.</span></dd></div></dl>
+      </section>
         <section id="exercise" class="st-container" aria-labelledby="question" data-guide="basic">
       <div class="st-section-head">
         <h2 id="question" data-i18n="guide.basic.question">Когда группа заполнена?</h2>
@@ -99,6 +115,34 @@ booked = <span data-workshop-booked>8</span>
         </div>
       </div>
     </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Безопасность и обработка данных</h2>
+        <p data-i18n="guide.basic.security">Тестируйте сценарии в непроизводственном диалоговом окне и не включайте секреты или реальные данные о клиентах в подсказки или примеры переменных.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Ограничения и устранение неполадок</h2>
+        <p data-i18n="guide.basic.limits">В этом уроке рассматривается одна граница IF/ELSE. Перейдите к документации BASIC, посвященной циклам, справочнику по ключевым словам и развертыванию.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Часто задаваемые вопросы</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="guide.basic.faq1_q">Что делает это БАЗОВОЕ правило?</span></summary>
+            <p><span data-i18n="guide.basic.faq1_a">Он сравнивает забронированные места с вместимостью и использует TALK для отправки одного из двух ответов.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.basic.faq2_q">Могу ли я просмотреть ответ без отправки?</span></summary>
+            <p><span data-i18n="guide.basic.faq2_a">Да. Интерактивная панель показывает, какая ветка выбрана; он не резервирует места и не отправляет сообщения клиенту.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.basic.faq3_q">Где действует правило?</span></summary>
+            <p><span data-i18n="guide.basic.faq3_a">В диалоговом окне бота, настроенном для этого разговора; протестируйте в тестовом диалоговом окне перед подключением живого канала.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.basic.faq4_q">Чему мне следует научиться дальше?</span></summary>
+            <p><span data-i18n="guide.basic.faq4_a">Продолжайте изучать ключевые слова BASIC, переменные и диалоговый поток, а затем протестируйте бота на основе шаблона.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Следующие шаги</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/intl/ru/resources/"><span data-i18n="nav.resources">Ресурсы</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/contact/"><span data-i18n="nav.contact">Контакты</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/features/bot-factory/"><span data-i18n="features.bot-factory.label">Создание ботов</span> <span aria-hidden="true">→</span></a></div>
+      </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="guide.series">Практические руководства</h2>

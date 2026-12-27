@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/features/talk-to-data/", "headline": "Как узнать число заказов с помощью вопроса", "name": "Как узнать число заказов с помощью вопроса | General Bots Standard", "inLanguage": "ru", "description": "Бета-версия шаблона Talk to Data переводит вопросы в SQL. Укажите магазин и единицу подсчёта. Проверьте запрос, прежде чем делиться диаграммой.", "image": "https://standard.generalbots.org/img/standard/feature-talk-to-data.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Дом", "item": "https://standard.generalbots.org/intl/ru/"}, {"@type": "ListItem", "position": 2, "name": "Возможности", "item": "https://standard.generalbots.org/intl/ru/features/"}, {"@type": "ListItem", "position": 3, "name": "Как узнать число заказов с помощью вопроса", "item": "https://standard.generalbots.org/intl/ru/features/talk-to-data/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Записывает ли Talk to Data запись в мою базу данных?", "acceptedAnswer": {"@type": "Answer", "text": "Шаблон предназначен для аналитических вопросов; используйте учетные данные только для чтения и не предоставляйте доступ на запись для анализа."}}, {"@type": "Question", "name": "Могу ли я доверять SQL, который он генерирует?", "acceptedAnswer": {"@type": "Answer", "text": "Считайте сгенерированный SQL черновиком. Проверяйте фильтры, идентификаторы, соединения и ограничения и сравнивайте их с известными результатами, прежде чем делиться ими."}}, {"@type": "Question", "name": "Какие базы данных поддерживаются?", "acceptedAnswer": {"@type": "Answer", "text": "Он использует подключение к базе данных, настроенное для бота; проверьте совместимость диалекта и схемы SQL в тестовой рабочей области."}}, {"@type": "Question", "name": "Почему он вернул неверный счетчик?", "acceptedAnswer": {"@type": "Answer", "text": "Модель может подсчитывать строки вместо отдельных объектов или пропускать условие. Сравните с исходной таблицей и уточните вопрос или шаблон."}}, {"@type": "Question", "name": "Эта функция стабильна?", "acceptedAnswer": {"@type": "Answer", "text": "Шаблон имеет пометку Beta; проверяйте доступ к данным и запросы с помощью тестовой схемы перед использованием в рабочей среде."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/talk-to-data/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/talk-to-data/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/talk-to-data/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/talk-to-data/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/talk-to-data/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Меню" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
-          <h1 id="guide-title" data-i18n="features.talk-to-data.title">Как узнать число заказов с помощью вопроса</h1>
-          <p data-i18n="features.talk-to-data.intro">Бета-версия шаблона Talk to Data переводит вопросы в SQL. Укажите магазин и единицу подсчёта. Проверьте запрос, прежде чем делиться диаграммой.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Посмотреть пример</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/talk-to-data.md"><span data-i18n="features.reference">Техническая справка</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ru/" data-i18n="nav.home">Дом</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.talk-to-data.title">Как узнать число заказов с помощью вопроса</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
+            <h1 id="guide-title" data-i18n="features.talk-to-data.title">Как узнать число заказов с помощью вопроса</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Бета</span></span></div>
+            <p data-i18n="features.talk-to-data.intro">Бета-версия шаблона Talk to Data переводит вопросы в SQL. Укажите магазин и единицу подсчёта. Проверьте запрос, прежде чем делиться диаграммой.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Шаги настройки</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/talk-to-data.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-talk-to-data.webp" srcset="/img/standard/thumbs/feature-talk-to-data.webp 448w, /img/standard/feature-talk-to-data.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Аналитик в распределительном центре сравнивает столбцы диаграммы заказов." data-i18n-attr="alt:features.talk-to-data.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/feature-talk-to-data.webp" srcset="/img/standard/thumbs/feature-talk-to-data.webp 448w, /img/standard/feature-talk-to-data.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Аналитик в распределительном центре сравнивает столбцы диаграммы заказов." data-i18n-attr="alt:features.talk-to-data.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">С первого взгляда</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Статус</span></dt><dd><span data-i18n="features.talk-to-data.status_detail">Бета-версия — вопросы на естественном языке, переведенные в SQL и проверенные перед публикацией.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Лучшее для</span></dt><dd><span data-i18n="features.talk-to-data.best_for">Бизнес-пользователи, которым нужны ответы из базы данных SQL без написания запросов.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Что вам нужно</span></dt><dd><span data-i18n="features.talk-to-data.prereq">Настроенное соединение с базой данных с доступом на чтение и бот, использующий шаблон Talk to Data.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Связанное приложение</span></dt><dd><span data-i18n="features.talk-to-data.related_app">База данных, таблицы и чат</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Возможности</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.talk-to-data.matrix_caption">Бизнес-пользователи, которым нужны ответы из базы данных SQL без написания запросов.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Возможность</th><th scope="col" data-i18n="guide.common.col_support">Статус / примечания</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r1_cap">Вопросы на естественном языке</th><td data-i18n="features.talk-to-data.matrix_r1_val">Преобразует вопрос в SQL в соответствии с настроенной схемой базы данных.</td></tr><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r2_cap">Проверка запроса</th><td data-i18n="features.talk-to-data.matrix_r2_val">Пользователи могут просматривать фильтры, идентификаторы, объединения и ограничения в сгенерированном SQL.</td></tr><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r3_cap">Доступ к данным</th><td data-i18n="features.talk-to-data.matrix_r3_val">Использует подключение к базе данных, настроенное для бота; предоставлять только те таблицы и столбцы, которые необходимы для анализа.</td></tr><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r4_cap">Зрелость</th><td data-i18n="features.talk-to-data.matrix_r4_val">Бета-шаблон; сравнивайте ответы со строками источника, прежде чем использовать их в отчетах.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Как это работает</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.talk-to-data.flow1">Подключите базу данных, доступную только для чтения, и схему, которую бот может запрашивать.</span></li><li><span data-i18n="features.talk-to-data.flow2">Задайте вопрос на естественном языке с таблицей и точкой.</span></li><li><span data-i18n="features.talk-to-data.flow3">Проверьте сгенерированный SQL-фильтр, соединения и идентификатор.</span></li><li><span data-i18n="features.talk-to-data.flow4">Прежде чем поделиться, сравните результат с исходными строками или известным итогом.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Подключите и настройте</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.talk-to-data.setup1_t">Подключите базу данных, доступную только для чтения</h3><p data-i18n="features.talk-to-data.setup1_b">Настройте подключение к базе данных, которое будет использовать бот, и предоставьте только те таблицы и столбцы, которые необходимы для анализа.</p></li><li><h3 data-i18n="features.talk-to-data.setup2_t">Начните с шаблона</h3><p data-i18n="features.talk-to-data.setup2_b">Используйте шаблон Talk to Data .gbai и укажите источник данных и примеры вопросов.</p></li><li><h3 data-i18n="features.talk-to-data.setup3_t">Проверьте сгенерированный SQL</h3><p data-i18n="features.talk-to-data.setup3_b">Задайте тестовый вопрос, ответ на который вы знаете, и проверьте фильтры, группировку и идентификаторы в запросе.</p></li><li><h3 data-i18n="features.talk-to-data.setup4_t">Установите правила проверки</h3><p data-i18n="features.talk-to-data.setup4_b">Сообщите пользователям, какие результаты требуют проверки человеком, и свяжите исходный запрос или панель мониторинга для принятия важных решений.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Принцип работы</h2>
@@ -89,11 +116,38 @@ WHERE store_id = 7</code></pre>
             <summary><span data-i18n="features.check">Проверить ответ</span></summary>
             <p data-i18n="features.talk-to-data.answer">Два заказа. COUNT(DISTINCT order_id) учитывает номер 104 только один раз. COUNT(*) вернул бы все три строки. Перед запуском приведите имена таблиц и полей в соответствие со схемой вашей базы данных.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ru/hosting/"><span data-i18n="standard.partner_cta">Изучите варианты хостинга</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Безопасность и обработка данных</h2>
+        <p data-i18n="features.talk-to-data.security">Используйте учетные данные только для чтения и ограничьте схемы, которые может видеть бот. Сгенерированный SQL может быть неверным или дорогостоящим; просмотрите фильтры, объединения и ограничения перед созданием отчетов на основе производственных данных.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Ограничения и устранение неполадок</h2>
+        <p data-i18n="features.talk-to-data.ops1">Если количество отличается от источника, проверьте, использует ли запрос COUNT(*) вместо COUNT(DISTINCT ...) или не пропускает ли фильтр.</p><p data-i18n="features.talk-to-data.ops2">Если запрос нацелен на отсутствующую таблицу или столбец, убедитесь, что настроенная схема и условия вопроса соответствуют базе данных.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Часто задаваемые вопросы</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.talk-to-data.faq1_q">Записывает ли Talk to Data запись в мою базу данных?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq1_a">Шаблон предназначен для аналитических вопросов; используйте учетные данные только для чтения и не предоставляйте доступ на запись для анализа.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq2_q">Могу ли я доверять SQL, который он генерирует?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq2_a">Считайте сгенерированный SQL черновиком. Проверяйте фильтры, идентификаторы, соединения и ограничения и сравнивайте их с известными результатами, прежде чем делиться ими.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq3_q">Какие базы данных поддерживаются?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq3_a">Он использует подключение к базе данных, настроенное для бота; проверьте совместимость диалекта и схемы SQL в тестовой рабочей области.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq4_q">Почему он вернул неверный счетчик?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq4_a">Модель может подсчитывать строки вместо отдельных объектов или пропускать условие. Сравните с исходной таблицей и уточните вопрос или шаблон.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq5_q">Эта функция стабильна?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq5_a">Шаблон имеет пометку Beta; проверяйте доступ к данным и запросы с помощью тестовой схемы перед использованием в рабочей среде.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Следующие шаги</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/talk-to-data.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/features/"><span data-i18n="nav.features">Возможности</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/use-cases/"><span data-i18n="standard.nav_workflows">Варианты использования</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

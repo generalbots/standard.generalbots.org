@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.slack.meta">Статус отправки в ветке Slack | General Bots Standard</title>
-  <meta name="description" content="Опубликуйте сведения о грузе в ветке Slack через chat.postMessage. Шлюз отправит уведомление. Входящие ответы требуют отдельной обработки." data-i18n="channels.slack.intro">
+  <title data-i18n="channels.slack.meta">Обновления потоков Slack через шлюз обмена сообщениями | Общий стандарт ботов</title>
+  <meta name="description" content="Публикуйте краткие обновления об отправке или операциях в канале Slack или через шлюз обмена сообщениями. Входящие разговоры Slack не обрабатываются по этому исходящему пути." data-i18n="channels.slack.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ru/integrations/channels/slack/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Статус отправки в ветке Slack | General Bots Standard" data-i18n="channels.slack.meta">
-  <meta property="og:description" content="Опубликуйте сведения о грузе в ветке Slack через chat.postMessage. Шлюз отправит уведомление. Входящие ответы требуют отдельной обработки." data-i18n="channels.slack.intro">
+  <meta property="og:title" content="Обновления потоков Slack через шлюз обмена сообщениями | Общий стандарт ботов" data-i18n="channels.slack.meta">
+  <meta property="og:description" content="Публикуйте краткие обновления об отправке или операциях в канале Slack или через шлюз обмена сообщениями. Входящие разговоры Slack не обрабатываются по этому исходящему пути." data-i18n="channels.slack.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ru/integrations/channels/slack/">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/delivery-review.webp">
-  <meta property="og:image:alt" content="Руководительница отдела логистики показывает коллеге отмеченную на экране отправку." data-i18n="apppages.automations.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-slack.webp">
+  <meta property="og:image:alt" content="Член оперативной группы обновляет поток поставок на мониторе." data-i18n="channels.slack.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/integrations/channels/slack/", "headline": "Статус отправки в ветке Slack", "name": "Статус отправки в ветке Slack | General Bots Standard", "inLanguage": "ru", "description": "Опубликуйте сведения о грузе в ветке Slack через chat.postMessage. Шлюз отправит уведомление. Входящие ответы требуют отдельной обработки.", "image": "https://standard.generalbots.org/img/standard/delivery-review.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/integrations/channels/slack/", "headline": "Обновления ветки Slack", "name": "Обновления потоков Slack через шлюз обмена сообщениями | Общий стандарт ботов", "inLanguage": "ru", "description": "Публикуйте краткие обновления об отправке или операциях в канале Slack или через шлюз обмена сообщениями. Входящие разговоры Slack не обрабатываются по этому исходящему пути.", "image": "https://standard.generalbots.org/img/standard/channel-slack.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Дом", "item": "https://standard.generalbots.org/intl/ru/"}, {"@type": "ListItem", "position": 2, "name": "Интеграции", "item": "https://standard.generalbots.org/intl/ru/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Каналы связи", "item": "https://standard.generalbots.org/intl/ru/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Обновления ветки Slack", "item": "https://standard.generalbots.org/intl/ru/integrations/channels/slack/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Может ли бот читать ответы Slack?", "acceptedAnswer": {"@type": "Answer", "text": "Не через этот исходящий шлюз. Входящие разговоры в Slack требуют отдельной интеграции."}}, {"@type": "Question", "name": "Как разместить сообщение в существующей теме?", "acceptedAnswer": {"@type": "Answer", "text": "Передайте метку времени родительского сообщения как thread_ts; если его пропустить, в канале будет создано новое сообщение."}}, {"@type": "Question", "name": "Какие учетные данные Slack необходимы?", "acceptedAnswer": {"@type": "Answer", "text": "Профиль Slack ожидает токен бота, секрет подписи и идентификатор приложения, хранящиеся в записи Vault соединения."}}, {"@type": "Question", "name": "Могу ли я отправлять файлы или сообщения Block Kit?", "acceptedAnswer": {"@type": "Answer", "text": "Прежде чем предлагать вложения или расширенные блоки, проверьте поддерживаемый контракт отправки и области действия в вашем развертывании; тест с внутренним каналом."}}, {"@type": "Question", "name": "Почему сообщение попало за пределы ветки?", "acceptedAnswer": {"@type": "Answer", "text": "Thread_ts, вероятно, отсутствовал или использовал метку времени из другого сообщения. Скопируйте временную метку родительского сообщения и повторите попытку."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/slack/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/slack/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/slack/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/slack/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/slack/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Меню" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ru/integrations/channels/" data-i18n="channels.series">Каналы связи</a>
-          <h1 id="guide-title" data-i18n="channels.slack.title">Статус отправки в ветке Slack</h1>
-          <p data-i18n="channels.slack.intro">Опубликуйте сведения о грузе в ветке Slack через chat.postMessage. Шлюз отправит уведомление. Входящие ответы требуют отдельной обработки.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Посмотреть пример</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">Техническая справка</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ru/" data-i18n="nav.home">Дом</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/integrations/" data-i18n="nav.integrations">Интеграции</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/integrations/channels/" data-i18n="channels.series">Каналы связи</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.slack.title">Обновления ветки Slack</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ru/integrations/channels/" data-i18n="channels.series">Каналы связи</a>
+            <h1 id="guide-title" data-i18n="channels.slack.title">Обновления ветки Slack</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.outbound_only">Только исходящие</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">Исходящий</span></span></div>
+            <p data-i18n="channels.slack.intro">Публикуйте краткие обновления об отправке или операциях в канале Slack или через шлюз обмена сообщениями. Входящие разговоры Slack не обрабатываются по этому исходящему пути.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Шаги настройки</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-slack.webp" srcset="/img/standard/thumbs/channel-slack.webp 448w, /img/standard/channel-slack.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Член оперативной группы обновляет поток поставок на мониторе." data-i18n-attr="alt:channels.slack.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/delivery-review.webp" srcset="/img/standard/thumbs/delivery-review.webp 448w, /img/standard/delivery-review.webp 1152w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1152" height="768" fetchpriority="high" decoding="async" alt="Руководительница отдела логистики показывает коллеге отмеченную на экране отправку." data-i18n-attr="alt:apppages.automations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">С первого взгляда</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Поставщик</span></dt><dd><span data-i18n="channels.slack.provider">Slack Web API через шлюз обмена сообщениями</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Лучшее для</span></dt><dd><span data-i18n="channels.slack.best_for">Обновления об отгрузках, оповещения об операциях и краткие уведомления для команды.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Что вам нужно</span></dt><dd><span data-i18n="channels.slack.prereq">Приложение Slack, установленное в рабочей области, с токеном бота и секретом подписи, идентификатором целевого канала и, при необходимости, меткой времени родительского сообщения.</span></dd></div><div><dt><span data-i18n="guide.common.status">Статус</span></dt><dd><span data-i18n="channels.slack.status_detail">Только исходящие сообщения — публикуйте обновления в канале или теме Slack.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Возможности</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.slack.matrix_caption">Возможности обновлений Slack Thread</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Возможность</th><th scope="col" data-i18n="guide.common.col_support">Статус / примечания</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.slack.matrix_r1_cap">Исходящее сообщение</th><td data-i18n="channels.slack.matrix_r1_val">Поддерживается —chat.postMessage через шлюз с использованием токена бота Slack.</td></tr><tr><th scope="row" data-i18n="channels.slack.matrix_r2_cap">Ответы на темы</th><td data-i18n="channels.slack.matrix_r2_val">Поддерживается — установите thread_ts в качестве временной метки родительского сообщения; опустите его, чтобы начать новое сообщение канала.</td></tr><tr><th scope="row" data-i18n="channels.slack.matrix_r3_cap">Входящие разговоры в Slack</th><td data-i18n="channels.slack.matrix_r3_val">Не обрабатывается этим исходящим путем; используйте отдельную интеграцию для двусторонней поддержки Slack.</td></tr><tr><th scope="row" data-i18n="channels.slack.matrix_r4_cap">Файлы и расширенные блоки</th><td data-i18n="channels.slack.matrix_r4_val">Прежде чем обещать вложения или рендеринг Block Kit, подтвердите поддерживаемый контракт на поставку.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Как это работает</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.slack.flow1">Бот готовит краткое сообщение об операциях или отгрузке.</span></li><li><span data-i18n="channels.slack.flow2">Шлюз разрешает учетные данные рабочей области Slack из Vault.</span></li><li><span data-i18n="channels.slack.flow3">Он вызываетchat.postMessage с идентификатором канала и необязательным thread_ts.</span></li><li><span data-i18n="channels.slack.flow4">Обновление появится в выбранном канале или теме.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Подключите и настройте</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.slack.setup1_t">Создайте и установите приложение Slack.</h3><p data-i18n="channels.slack.setup1_b">Добавьте приложение Slack в рабочую область, предоставьте боту области, необходимые для публикации сообщений, и скопируйте токен бота, секрет подписи и идентификатор приложения в соединение Slack.</p></li><li><h3 data-i18n="channels.slack.setup2_t">Выберите пункт назначения</h3><p data-i18n="channels.slack.setup2_b">Запишите идентификатор канала для пункта назначения. Для существующего обсуждения получите метку времени родительского сообщения и передайте ее как thread_ts.</p></li><li><h3 data-i18n="channels.slack.setup3_t">Отправить тестовое обновление</h3><p data-i18n="channels.slack.setup3_b">Опубликуйте тестовое сообщение во внутреннем канале, затем ответьте в теме и подтвердите родительские отношения.</p></li><li><h3 data-i18n="channels.slack.setup4_t">Решите, как обрабатывать входящие ответы</h3><p data-i18n="channels.slack.setup4_b">Входящие ответы Slack требуют отдельной обработки; согласовать с командой, будет ли Slack использоваться только для уведомлений или подключен через другую интеграцию.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Принцип работы</h2>
@@ -89,16 +118,43 @@
             <summary><span data-i18n="channels.verify">Что проверить</span></summary>
             <p data-i18n="channels.slack.answer">Откройте исходное сообщение о грузе и проверьте ответы. Без thread_ts уведомление появится как новое сообщение в канале.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ru/hosting/"><span data-i18n="standard.partner_cta">Изучите варианты хостинга</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Безопасность и обработка данных</h2>
+        <p data-i18n="channels.slack.security_body">Сохраните токен бота Slack и секрет подписи в Vault и предоставьте только те области, которые необходимы для публикации. Не пересылайте персональные данные клиентов в общие каналы без четкой политики.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Ограничения и устранение неполадок</h2>
+        <p data-i18n="channels.slack.ops1">Если Slack отклоняет вызов, убедитесь, что приложение установлено в предполагаемой рабочей области, идентификатор канала правильный и бот является участником канала.</p><p data-i18n="channels.slack.ops2">Публикация без thread_ts создает новое сообщение верхнего уровня. Подтвердите родительскую временную метку перед обновлением активного инцидента или цепочки поставок.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Часто задаваемые вопросы</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.slack.faq1_q">Может ли бот читать ответы Slack?</span></summary>
+            <p><span data-i18n="channels.slack.faq1_a">Не через этот исходящий шлюз. Входящие разговоры в Slack требуют отдельной интеграции.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq2_q">Как разместить сообщение в существующей теме?</span></summary>
+            <p><span data-i18n="channels.slack.faq2_a">Передайте метку времени родительского сообщения как thread_ts; если его пропустить, в канале будет создано новое сообщение.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq3_q">Какие учетные данные Slack необходимы?</span></summary>
+            <p><span data-i18n="channels.slack.faq3_a">Профиль Slack ожидает токен бота, секрет подписи и идентификатор приложения, хранящиеся в записи Vault соединения.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq4_q">Могу ли я отправлять файлы или сообщения Block Kit?</span></summary>
+            <p><span data-i18n="channels.slack.faq4_a">Прежде чем предлагать вложения или расширенные блоки, проверьте поддерживаемый контракт отправки и области действия в вашем развертывании; тест с внутренним каналом.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq5_q">Почему сообщение попало за пределы ветки?</span></summary>
+            <p><span data-i18n="channels.slack.faq5_a">Thread_ts, вероятно, отсутствовал или использовал метку времени из другого сообщения. Скопируйте временную метку родительского сообщения и повторите попытку.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Следующие шаги</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/integrations/channels/"><span data-i18n="channels.series">Каналы связи</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Каналы связи</h2>
-        <a class="st-link" href="/intl/ru/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Запросы в поддержку в Microsoft Teams</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Интеграция с Microsoft Teams</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/integrations/channels/google-chat/"><span data-i18n="channels.google-chat.title">Уведомления в группах Google Chat</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/integrations/channels/"><span data-i18n="channels.home.title">Выберите канал для команды</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/resources/"><span data-i18n="guide.all">Все материалы</span> <span aria-hidden="true">→</span></a>

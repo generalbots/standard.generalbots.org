@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.microsoft-teams.meta">Запросы в поддержку в Microsoft Teams | General Bots Standard</title>
-  <meta name="description" content="Направляйте обращения через адаптер Teams. Перед пробной беседой с коллегами проверьте настройки приложения и клиента Microsoft." data-i18n="channels.microsoft-teams.intro">
+  <title data-i18n="channels.microsoft-teams.meta">Интеграция ботов Microsoft Teams | Общий стандарт ботов</title>
+  <meta name="description" content="Подключите бота Microsoft Teams через регистрацию бота Azure, чтобы направлять разговоры со службой поддержки через общих ботов и отправлять ответы обратно в Teams." data-i18n="channels.microsoft-teams.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ru/integrations/channels/microsoft-teams/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Запросы в поддержку в Microsoft Teams | General Bots Standard" data-i18n="channels.microsoft-teams.meta">
-  <meta property="og:description" content="Направляйте обращения через адаптер Teams. Перед пробной беседой с коллегами проверьте настройки приложения и клиента Microsoft." data-i18n="channels.microsoft-teams.intro">
+  <meta property="og:title" content="Интеграция ботов Microsoft Teams | Общий стандарт ботов" data-i18n="channels.microsoft-teams.meta">
+  <meta property="og:description" content="Подключите бота Microsoft Teams через регистрацию бота Azure, чтобы направлять разговоры со службой поддержки через общих ботов и отправлять ответы обратно в Teams." data-i18n="channels.microsoft-teams.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ru/integrations/channels/microsoft-teams/">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/meet.webp">
-  <meta property="og:image:alt" content="Коллеги присоединяются к гибридной встрече с удаленным коллегой на экране." data-i18n="apppages.meet.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-microsoft-teams.webp">
+  <meta property="og:image:alt" content="Менеджер по обслуживанию консультирует механика в светлой мастерской." data-i18n="channels.microsoft-teams.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/integrations/channels/microsoft-teams/", "headline": "Запросы в поддержку в Microsoft Teams", "name": "Запросы в поддержку в Microsoft Teams | General Bots Standard", "inLanguage": "ru", "description": "Направляйте обращения через адаптер Teams. Перед пробной беседой с коллегами проверьте настройки приложения и клиента Microsoft.", "image": "https://standard.generalbots.org/img/standard/apps/meet.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/integrations/channels/microsoft-teams/", "headline": "Интеграция с Microsoft Teams", "name": "Интеграция ботов Microsoft Teams | Общий стандарт ботов", "inLanguage": "ru", "description": "Подключите бота Microsoft Teams через регистрацию бота Azure, чтобы направлять разговоры со службой поддержки через общих ботов и отправлять ответы обратно в Teams.", "image": "https://standard.generalbots.org/img/standard/channel-microsoft-teams.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Дом", "item": "https://standard.generalbots.org/intl/ru/"}, {"@type": "ListItem", "position": 2, "name": "Интеграции", "item": "https://standard.generalbots.org/intl/ru/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Каналы связи", "item": "https://standard.generalbots.org/intl/ru/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Интеграция с Microsoft Teams", "item": "https://standard.generalbots.org/intl/ru/integrations/channels/microsoft-teams/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Требуется ли для Teams регистрация Azure Bot?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Создайте ресурс Azure Bot, укажите его конечную точку обмена сообщениями в /api/msteams/messages и установите упакованное приложение в Teams."}}, {"@type": "Question", "name": "Как аутентифицируются входящие сообщения Teams?", "acceptedAnswer": {"@type": "Answer", "text": "Обработчик проверяет JWT Bot Framework на соответствие набору ключей OpenID, используя идентификатор приложения в качестве аудитории; исходящие веб-перехватчики могут использовать HMAC с токеном безопасности."}}, {"@type": "Question", "name": "Почему мои ответы не отправляются?", "acceptedAnswer": {"@type": "Answer", "text": "Адаптеру требуется идентификатор приложения и секрет клиента. Если какой-либо из них отсутствует, он регистрирует, что адаптер Teams не настроен, и отклоняет отправку без проверки подлинности."}}, {"@type": "Question", "name": "Могу ли я использовать одноклиентские команды?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Установите идентификатор арендатора для соединения; оставьте это поле пустым для регистрации нескольких арендаторов."}}, {"@type": "Question", "name": "Microsoft Teams стабилен?", "acceptedAnswer": {"@type": "Answer", "text": "Интеграция Teams помечена как бета-версия; протестируйте свой клиент и пакет приложения, прежде чем развертывать его в большой команде."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/microsoft-teams/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/microsoft-teams/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/microsoft-teams/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/microsoft-teams/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/microsoft-teams/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Меню" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ru/integrations/channels/" data-i18n="channels.series">Каналы связи</a>
-          <h1 id="guide-title" data-i18n="channels.microsoft-teams.title">Запросы в поддержку в Microsoft Teams</h1>
-          <p data-i18n="channels.microsoft-teams.intro">Направляйте обращения через адаптер Teams. Перед пробной беседой с коллегами проверьте настройки приложения и клиента Microsoft.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Посмотреть пример</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botmsteams/src/webhook.rs"><span data-i18n="features.reference">Техническая справка</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ru/" data-i18n="nav.home">Дом</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/integrations/" data-i18n="nav.integrations">Интеграции</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/integrations/channels/" data-i18n="channels.series">Каналы связи</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.microsoft-teams.title">Интеграция с Microsoft Teams</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ru/integrations/channels/" data-i18n="channels.series">Каналы связи</a>
+            <h1 id="guide-title" data-i18n="channels.microsoft-teams.title">Интеграция с Microsoft Teams</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Бета</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">двусторонний</span></span></div>
+            <p data-i18n="channels.microsoft-teams.intro">Подключите бота Microsoft Teams через регистрацию бота Azure, чтобы направлять разговоры со службой поддержки через общих ботов и отправлять ответы обратно в Teams.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Шаги настройки</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/10-channels/microsoft-teams.html"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-microsoft-teams.webp" srcset="/img/standard/thumbs/channel-microsoft-teams.webp 448w, /img/standard/channel-microsoft-teams.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Менеджер по обслуживанию консультирует механика в светлой мастерской." data-i18n-attr="alt:channels.microsoft-teams.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/meet.webp" srcset="/img/standard/thumbs/meet.webp 448w, /img/standard/apps/meet.webp 1536w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1536" height="1024" fetchpriority="high" decoding="async" alt="Коллеги присоединяются к гибридной встрече с удаленным коллегой на экране." data-i18n-attr="alt:apppages.meet.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">С первого взгляда</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Поставщик</span></dt><dd><span data-i18n="channels.microsoft-teams.provider">Служба Azure Bot и Microsoft Teams (Bot Framework)</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Лучшее для</span></dt><dd><span data-i18n="channels.microsoft-teams.best_for">Запросы на поддержку команды, передача и внутренняя помощь внутри Microsoft Teams.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Что вам нужно</span></dt><dd><span data-i18n="channels.microsoft-teams.prereq">Регистрация бота Azure с идентификатором приложения и секретом клиента, полями подключения Teams, конечной точкой обмена сообщениями и пакетом приложения Teams, установленным в вашем клиенте.</span></dd></div><div><dt><span data-i18n="guide.common.status">Статус</span></dt><dd><span data-i18n="channels.microsoft-teams.status_detail">Бета-версия — действия Bot Framework с подписанными входящим веб-перехватчиками и ответами Teams.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Возможности</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.microsoft-teams.matrix_caption">Возможности интеграции Microsoft Teams</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Возможность</th><th scope="col" data-i18n="guide.common.col_support">Статус / примечания</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.microsoft-teams.matrix_r1_cap">Входящие сообщения</th><td data-i18n="channels.microsoft-teams.matrix_r1_val">Поддерживается — действия Bot Framework публикуются в /api/msteams/messages и попадают в конвейер бота.</td></tr><tr><th scope="row" data-i18n="channels.microsoft-teams.matrix_r2_cap">Исходящие ответы</th><td data-i18n="channels.microsoft-teams.matrix_r2_val">Поддерживается — ответы публикуются как действия по URL-адресу службы при настройке адаптера.</td></tr><tr><th scope="row" data-i18n="channels.microsoft-teams.matrix_r3_cap">Вложения и богатый чат</th><td data-i18n="channels.microsoft-teams.matrix_r3_val">Богатая матрица платформы чата охватывает медиа, файлы и потоки; проверьте возможности и возможности вашего приложения Teams.</td></tr><tr><th scope="row" data-i18n="channels.microsoft-teams.matrix_r4_cap">Аутентификация</th><td data-i18n="channels.microsoft-teams.matrix_r4_val">Bot Framework JWT проверяется на входящие действия; исходящие веб-перехватчики используют HMAC, если они настроены.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Как это работает</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.microsoft-teams.flow1">Товарищ по команде отправляет сообщение или вызывает бота в Teams.</span></li><li><span data-i18n="channels.microsoft-teams.flow2">Служба Azure Bot публикует действие в /api/msteams/messages.</span></li><li><span data-i18n="channels.microsoft-teams.flow3">Обработчик проверяет JWT Bot Framework или HMAC исходящего веб-перехватчика и разрешает диалог.</span></li><li><span data-i18n="channels.microsoft-teams.flow4">Бот запускает обычный конвейер и отправляет ответ обратно на URL-адрес службы Teams.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Подключите и настройте</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.microsoft-teams.setup1_t">Зарегистрируйте бота Azure</h3><p data-i18n="channels.microsoft-teams.setup1_b">Создайте ресурс Azure Bot, запишите идентификатор приложения Microsoft и секрет клиента и установите конечную точку обмена сообщениями https://your-host/api/msteams/messages.</p></li><li><h3 data-i18n="channels.microsoft-teams.setup2_t">Заполните соединение Teams</h3><p data-i18n="channels.microsoft-teams.setup2_b">Введите идентификатор приложения, секрет клиента, необязательный идентификатор клиента, необязательный идентификатор бота и URL-адрес службы в соединении бота с Teams; держите клиента в секрете в Vault.</p></li><li><h3 data-i18n="channels.microsoft-teams.setup3_t">Установите пакет приложения Teams</h3><p data-i18n="channels.microsoft-teams.setup3_b">Упакуйте манифест с тем же идентификатором приложения, областями личного/командного/группового чата и узлом конечной точки в validDomains, а затем загрузите или опубликуйте его в своем клиенте.</p></li><li><h3 data-i18n="channels.microsoft-teams.setup4_t">Тестирование в командах</h3><p data-i18n="channels.microsoft-teams.setup4_b">Отправьте сообщение боту, назначьте тестовый разговор, если вы используете передачу обслуживания, и подтвердите, что ответ получен без второго ответа бота.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Принцип работы</h2>
@@ -90,16 +119,43 @@
             <summary><span data-i18n="channels.verify">Что проверить</span></summary>
             <p data-i18n="channels.microsoft-teams.answer">Назначьте оператора для тестового диалога и отправьте ещё одно сообщение. Убедитесь, что его получил оператор и бот не ответил повторно.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ru/hosting/"><span data-i18n="standard.partner_cta">Изучите варианты хостинга</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Безопасность и обработка данных</h2>
+        <p data-i18n="channels.microsoft-teams.security_body">Входящие действия проверяются с помощью JWT Bot Framework (эмитент, аудитория и ключи подписи) перед созданием сеанса; запросы без веских доказательств отклоняются. Секрет клиента остается в записи хранилища подключений, и адаптер отказывается отправлять данные, если идентификатор приложения или секрет отсутствуют.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Ограничения и устранение неполадок</h2>
+        <p data-i18n="channels.microsoft-teams.ops1">Если никаких действий не происходит, подтвердите конечную точку обмена сообщениями Azure, регистрацию и то, что бот установлен в клиенте. Проверьте идентификатор клиента для однопользовательских приложений.</p><p data-i18n="channels.microsoft-teams.ops2">Если журналы показывают, что адаптер Teams не настроен, задайте идентификатор приложения для подключения Teams и секрет клиента в записи хранилища. Убедитесь, что URL-адрес службы доступен из Azure.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Часто задаваемые вопросы</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.microsoft-teams.faq1_q">Требуется ли для Teams регистрация Azure Bot?</span></summary>
+            <p><span data-i18n="channels.microsoft-teams.faq1_a">Да. Создайте ресурс Azure Bot, укажите его конечную точку обмена сообщениями в /api/msteams/messages и установите упакованное приложение в Teams.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.microsoft-teams.faq2_q">Как аутентифицируются входящие сообщения Teams?</span></summary>
+            <p><span data-i18n="channels.microsoft-teams.faq2_a">Обработчик проверяет JWT Bot Framework на соответствие набору ключей OpenID, используя идентификатор приложения в качестве аудитории; исходящие веб-перехватчики могут использовать HMAC с токеном безопасности.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.microsoft-teams.faq3_q">Почему мои ответы не отправляются?</span></summary>
+            <p><span data-i18n="channels.microsoft-teams.faq3_a">Адаптеру требуется идентификатор приложения и секрет клиента. Если какой-либо из них отсутствует, он регистрирует, что адаптер Teams не настроен, и отклоняет отправку без проверки подлинности.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.microsoft-teams.faq4_q">Могу ли я использовать одноклиентские команды?</span></summary>
+            <p><span data-i18n="channels.microsoft-teams.faq4_a">Да. Установите идентификатор арендатора для соединения; оставьте это поле пустым для регистрации нескольких арендаторов.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.microsoft-teams.faq5_q">Microsoft Teams стабилен?</span></summary>
+            <p><span data-i18n="channels.microsoft-teams.faq5_a">Интеграция Teams помечена как бета-версия; протестируйте свой клиент и пакет приложения, прежде чем развертывать его в большой команде.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Следующие шаги</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/10-channels/microsoft-teams.html"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/integrations/channels/"><span data-i18n="channels.series">Каналы связи</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Каналы связи</h2>
-        <a class="st-link" href="/intl/ru/integrations/channels/slack/"><span data-i18n="channels.slack.title">Статус отправки в ветке Slack</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/integrations/channels/slack/"><span data-i18n="channels.slack.title">Обновления ветки Slack</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/integrations/channels/google-chat/"><span data-i18n="channels.google-chat.title">Уведомления в группах Google Chat</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/integrations/channels/"><span data-i18n="channels.home.title">Выберите канал для команды</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/resources/"><span data-i18n="guide.all">Все материалы</span> <span aria-hidden="true">→</span></a>

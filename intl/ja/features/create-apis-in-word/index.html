@@ -11,17 +11,20 @@
   <meta property="og:description" content="BASIC スクリプトで受信用 HTTP エンドポイントに名前を付けます。自動化に使う前に、注文システムが送る項目を確認します。" data-i18n="features.create-apis-in-word.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ja/features/create-apis-in-word/">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/service-sync.webp">
-  <meta property="og:image:alt" content="エンジニアがノートパソコンで 2 つのサービス間の同期を確認しています。" data-i18n="apppages.integrations.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-create-apis-in-word.webp">
+  <meta property="og:image:alt" content="開発者はラップトップで注文 Webhook エンドポイントに接続します。" data-i18n="features.create-apis-in-word.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/features/create-apis-in-word/", "headline": "ウェブフックで注文を受け取る", "name": "ウェブフックで注文を受け取る | General Bots Standard", "inLanguage": "ja", "description": "BASIC スクリプトで受信用 HTTP エンドポイントに名前を付けます。自動化に使う前に、注文システムが送る項目を確認します。", "image": "https://standard.generalbots.org/img/standard/service-sync.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/features/create-apis-in-word/", "headline": "ウェブフックで注文を受け取る", "name": "ウェブフックで注文を受け取る | General Bots Standard", "inLanguage": "ja", "description": "BASIC スクリプトで受信用 HTTP エンドポイントに名前を付けます。自動化に使う前に、注文システムが送る項目を確認します。", "image": "https://standard.generalbots.org/img/standard/feature-create-apis-in-word.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "機能", "item": "https://standard.generalbots.org/intl/ja/features/"}, {"@type": "ListItem", "position": 3, "name": "ウェブフックで注文を受け取る", "item": "https://standard.generalbots.org/intl/ja/features/create-apis-in-word/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ウェブフックは何をするのですか?", "acceptedAnswer": {"@type": "Answer", "text": "リクエストの到着時に現在の BASIC スクリプトを実行する HTTP エンドポイントに名前を付けます。"}}, {"@type": "Question", "name": "どのペイロード形式を使用すればよいですか?", "acceptedAnswer": {"@type": "Answer", "text": "文書化された注文フィールドまたはパートナーフィールドを統合に使用します。サンプル JSON ペイロードを使用してテストし、必須フィールドを検証します。"}}, {"@type": "Question", "name": "エンドポイントを保護するにはどうすればよいですか?", "acceptedAnswer": {"@type": "Answer", "text": "アクセスを制限し、スクリプト内のリクエストを検証します。隠蔽性に依存せず、資格情報をログに記録しないでください。"}}, {"@type": "Question", "name": "スクリプトから他のシステムを呼び出すことはできますか?", "acceptedAnswer": {"@type": "Answer", "text": "はい、ボット用に構成されたツールとアクションを通じて可能です。書き込みを有効にする前に、リスクと最小権限を確認してください。"}}, {"@type": "Question", "name": "WEBHOOKは安定していますか？", "acceptedAnswer": {"@type": "Answer", "text": "キーワードはベータとしてマークされています。製造オーダー システムに接続する前に、エラー処理と重複をテストしてください。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/create-apis-in-word/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/create-apis-in-word/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/create-apis-in-word/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/create-apis-in-word/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/create-apis-in-word/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ja/features/" data-i18n="nav.features">機能</a>
-          <h1 id="guide-title" data-i18n="features.create-apis-in-word.title">ウェブフックで注文を受け取る</h1>
-          <p data-i18n="features.create-apis-in-word.intro">BASIC スクリプトで受信用 HTTP エンドポイントに名前を付けます。自動化に使う前に、注文システムが送る項目を確認します。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">例を見る</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-webhook.md"><span data-i18n="features.reference">技術資料</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ja/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/features/" data-i18n="nav.features">機能</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.create-apis-in-word.title">ウェブフックで注文を受け取る</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ja/features/" data-i18n="nav.features">機能</a>
+            <h1 id="guide-title" data-i18n="features.create-apis-in-word.title">ウェブフックで注文を受け取る</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">ベータ</span></span></div>
+            <p data-i18n="features.create-apis-in-word.intro">BASIC スクリプトで受信用 HTTP エンドポイントに名前を付けます。自動化に使う前に、注文システムが送る項目を確認します。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">セットアップ手順</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-webhook.md"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-create-apis-in-word.webp" srcset="/img/standard/thumbs/feature-create-apis-in-word.webp 448w, /img/standard/feature-create-apis-in-word.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="開発者はラップトップで注文 Webhook エンドポイントに接続します。" data-i18n-attr="alt:features.create-apis-in-word.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/service-sync.webp" srcset="/img/standard/thumbs/service-sync.webp 448w, /img/standard/service-sync.webp 760w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="760" height="506" fetchpriority="high" decoding="async" alt="エンジニアがノートパソコンで 2 つのサービス間の同期を確認しています。" data-i18n-attr="alt:apppages.integrations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目でわかる</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">状態</span></dt><dd><span data-i18n="features.create-apis-in-word.status_detail">ベータ — WEBHOOK は、現在のスクリプトを実行する HTTP エンドポイントに名前を付けます。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">こんな方に最適</span></dt><dd><span data-i18n="features.create-apis-in-word.best_for">HTTP エンドポイントを介して注文システムまたはパートナー システムから構造化リクエストを受信します。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">必要なもの</span></dt><dd><span data-i18n="features.create-apis-in-word.prereq">WEBHOOK、到達可能なサーバー エンドポイント、および文書化されたリクエスト ペイロードを使用する BASIC スクリプト。</span></dd></div><div><dt><span data-i18n="guide.common.related_app">関連アプリ</span></dt><dd><span data-i18n="features.create-apis-in-word.related_app">自動化、統合、および BASIC</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.create-apis-in-word.matrix_caption">HTTP エンドポイントを介して注文システムまたはパートナー システムから構造化リクエストを受信します。</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">ステータス・注意事項</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r1_cap">HTTPエンドポイント</th><td data-i18n="features.create-apis-in-word.matrix_r1_val">WEBHOOK は、リクエストの到着時に現在の BASIC スクリプトを実行するエンドポイントに名前を付けます。</td></tr><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r2_cap">リクエストフィールド</th><td data-i18n="features.create-apis-in-word.matrix_r2_val">注文またはパートナー システムが送信する JSON フィールドを読み取り、検証します。</td></tr><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r3_cap">検証</th><td data-i18n="features.create-apis-in-word.matrix_r3_val">レコードを作成したり返信を送信したりする前に、必須フィールド、タイプ、重複を確認してください。</td></tr><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r4_cap">成熟</th><td data-i18n="features.create-apis-in-word.matrix_r4_val">ベータキーワード。運用システムに接続する前に、不正なペイロードや重複したペイロードをテストします。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">仕組み</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.create-apis-in-word.flow1">BASIC でエンドポイント名とリクエスト フィールドを定義します。</span></li><li><span data-i18n="features.create-apis-in-word.flow2">サンプル JSON を使用してテスト POST を送信します。</span></li><li><span data-i18n="features.create-apis-in-word.flow3">スクリプト内のフィールドを読んで検証します。</span></li><li><span data-i18n="features.create-apis-in-word.flow4">送信側を接続する前に、応答と副作用を確認してください。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">接続して設定する</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.create-apis-in-word.setup1_t">エンドポイントに名前を付けます</h3><p data-i18n="features.create-apis-in-word.setup1_b">BASIC スクリプトに WEBHOOK キーワードを追加し、パスと予期されるフィールドを文書化します。</p></li><li><h3 data-i18n="features.create-apis-in-word.setup2_t">テストペイロードを送信する</h3><p data-i18n="features.create-apis-in-word.setup2_b">サンプルの注文ペイロードを使用して、スクリプトが期待したフィールドを受け取ることを確認します。</p></li><li><h3 data-i18n="features.create-apis-in-word.setup3_t">行動する前に検証する</h3><p data-i18n="features.create-apis-in-word.setup3_b">レコードを作成したり返信を送信したりする前に、必須フィールド、タイプ、重複を確認してください。</p></li><li><h3 data-i18n="features.create-apis-in-word.setup4_t">送信者の安全を確保する</h3><p data-i18n="features.create-apis-in-word.setup4_b">エンドポイントを認証または制限する方法を決定し、シークレットなしでリクエストをログに記録します。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">仕組み</h2>
@@ -88,11 +115,38 @@ order = body</code></pre>
             <summary><span data-i18n="features.check">答えを確認する</span></summary>
             <p data-i18n="features.create-apis-in-word.answer">この指令はエンドポイントを登録します。データの検証はスクリプトで行います。レコードを更新する前に処理を止め、IDの欠落に対処します。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ja/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">セキュリティとデータの取り扱い</h2>
+        <p data-i18n="features.create-apis-in-word.security">検証せずに未認証の書き込みを受け入れるエンドポイントを公開しないでください。フィールドを制限し、不正なリクエストを拒否し、ログ内の秘密を回避し、ライブ注文システムに接続する前にサンプル データを使用してテストします。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">制限とトラブルシューティング</h2>
+        <p data-i18n="features.create-apis-in-word.ops1">フィールドが欠落している場合は、送信者の JSON とそれを読み取るスクリプトを比較し、機密値を含まないリクエストの形状をログに記録します。</p><p data-i18n="features.create-apis-in-word.ops2">重複した注文が表示される場合は、レコードを作成する前に外部注文 ID などの冪等性チェックを追加します。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">よくある質問</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq1_q">ウェブフックは何をするのですか?</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq1_a">リクエストの到着時に現在の BASIC スクリプトを実行する HTTP エンドポイントに名前を付けます。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq2_q">どのペイロード形式を使用すればよいですか?</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq2_a">文書化された注文フィールドまたはパートナーフィールドを統合に使用します。サンプル JSON ペイロードを使用してテストし、必須フィールドを検証します。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq3_q">エンドポイントを保護するにはどうすればよいですか?</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq3_a">アクセスを制限し、スクリプト内のリクエストを検証します。隠蔽性に依存せず、資格情報をログに記録しないでください。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq4_q">スクリプトから他のシステムを呼び出すことはできますか?</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq4_a">はい、ボット用に構成されたツールとアクションを通じて可能です。書き込みを有効にする前に、リスクと最小権限を確認してください。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq5_q">WEBHOOKは安定していますか？</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq5_a">キーワードはベータとしてマークされています。製造オーダー システムに接続する前に、エラー処理と重複をテストしてください。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">次のステップ</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-webhook.md"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/features/"><span data-i18n="nav.features">機能</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/use-cases/"><span data-i18n="standard.nav_workflows">ユースケース</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

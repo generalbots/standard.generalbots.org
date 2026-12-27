@@ -11,17 +11,20 @@
   <meta property="og:description" content="选择适合任务的 .gbai 包。接入客服渠道之前，先检查对话脚本和知识来源。" data-i18n="features.bot-factory.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/features/bot-factory/">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/chat.webp">
-  <meta property="og:image:alt" content="工程师在平板电脑聊天线程中与助手讨论电机测试。" data-i18n="apppages.chat.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-bot-factory.webp">
+  <meta property="og:image:alt" content="构建者用干净的块组装模块化机器人模板。" data-i18n="features.bot-factory.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/features/bot-factory/", "headline": "从模板创建机器人", "name": "从模板创建机器人 | General Bots Standard", "inLanguage": "zh-cn", "description": "选择适合任务的 .gbai 包。接入客服渠道之前，先检查对话脚本和知识来源。", "image": "https://standard.generalbots.org/img/standard/apps/chat.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/features/bot-factory/", "headline": "从模板创建机器人", "name": "从模板创建机器人 | General Bots Standard", "inLanguage": "zh-cn", "description": "选择适合任务的 .gbai 包。接入客服渠道之前，先检查对话脚本和知识来源。", "image": "https://standard.generalbots.org/img/standard/feature-bot-factory.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "功能", "item": "https://standard.generalbots.org/intl/zh-cn/features/"}, {"@type": "ListItem", "position": 3, "name": "从模板创建机器人", "item": "https://standard.generalbots.org/intl/zh-cn/features/bot-factory/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么是 .gbai 包？", "acceptedAnswer": {"@type": "Answer", "text": "打包的机器人模板，包含其对话框、脚本、提示和可选知识或示例数据。"}}, {"@type": "Question", "name": "创建模板后可以编辑模板吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的。查看并调整适合您工作空间的脚本、提示、工具和知识源。"}}, {"@type": "Question", "name": "Bot Factory 会自动连接通道吗？", "acceptedAnswer": {"@type": "Answer", "text": "不;频道设置是单独的，应在机器人在聊天中工作后进行测试。"}}, {"@type": "Question", "name": "凭证去哪里？", "acceptedAnswer": {"@type": "Answer", "text": "使用集成和 Vault；不要在模板脚本或提示中硬编码机密。"}}, {"@type": "Question", "name": "如何测试新机器人？", "acceptedAnswer": {"@type": "Answer", "text": "使用测试工作区和代表性问题，包括缺少答案或用户询问人员的情况。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/bot-factory/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/bot-factory/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/bot-factory/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/bot-factory/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/bot-factory/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
-          <h1 id="guide-title" data-i18n="features.bot-factory.title">从模板创建机器人</h1>
-          <p data-i18n="features.bot-factory.intro">选择适合任务的 .gbai 包。接入客服渠道之前，先检查对话脚本和知识来源。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/02-architecture-packages/templates.md"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.bot-factory.title">从模板创建机器人</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+            <h1 id="guide-title" data-i18n="features.bot-factory.title">从模板创建机器人</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">支持</span></span></div>
+            <p data-i18n="features.bot-factory.intro">选择适合任务的 .gbai 包。接入客服渠道之前，先检查对话脚本和知识来源。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/02-architecture-packages/templates.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-bot-factory.webp" srcset="/img/standard/thumbs/feature-bot-factory.webp 448w, /img/standard/feature-bot-factory.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="构建者用干净的块组装模块化机器人模板。" data-i18n-attr="alt:features.bot-factory.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/chat.webp" srcset="/img/standard/thumbs/chat.webp 448w, /img/standard/apps/chat.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="933" fetchpriority="high" decoding="async" alt="工程师在平板电脑聊天线程中与助手讨论电机测试。" data-i18n-attr="alt:apppages.chat.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="features.bot-factory.status_detail">支持的工作流程 — 从 .gbai 包开始并在连接通道之前检查脚本。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="features.bot-factory.best_for">团队从打包模板创建新机器人，而无需从头开始。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="features.bot-factory.prereq">选定的 .gbai 模板包和工作区，您可以在其中查看其脚本和知识源。</span></dd></div><div><dt><span data-i18n="guide.common.related_app">相关应用</span></dt><dd><span data-i18n="features.bot-factory.related_app">聊天、应用程序和模板包</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.bot-factory.matrix_caption">团队从打包模板创建新机器人，而无需从头开始。</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.bot-factory.matrix_r1_cap">模板包</th><td data-i18n="features.bot-factory.matrix_r1_val">从包含对话框、脚本、提示和可选知识的 .gbai 包开始。</td></tr><tr><th scope="row" data-i18n="features.bot-factory.matrix_r2_cap">检查</th><td data-i18n="features.bot-factory.matrix_r2_val">在运行之前检查包文件中的占位符数据、工具和假设。</td></tr><tr><th scope="row" data-i18n="features.bot-factory.matrix_r3_cap">测试</th><td data-i18n="features.bot-factory.matrix_r3_val">连接客户渠道或生产数据之前，在聊天中进行测试。</td></tr><tr><th scope="row" data-i18n="features.bot-factory.matrix_r4_cap">渠道</th><td data-i18n="features.bot-factory.matrix_r4_val">频道设置是一个单独的步骤；本指南不捆绑提供商凭据。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.bot-factory.flow1">选择与任务匹配的模板。</span></li><li><span data-i18n="features.bot-factory.flow2">检查其对话框、BASIC 脚本和知识源。</span></li><li><span data-i18n="features.bot-factory.flow3">为您的工作区配置凭证、模型和数据。</span></li><li><span data-i18n="features.bot-factory.flow4">在 Chat 中进行测试，然后连接客户渠道。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.bot-factory.setup1_t">选择模板</h3><p data-i18n="features.bot-factory.setup1_b">比较可用的 .gbai 软件包并选择一个最接近您所需工作流程的软件包。</p></li><li><h3 data-i18n="features.bot-factory.setup2_t">检查包装</h3><p data-i18n="features.bot-factory.setup2_b">检查对话框、脚本、提示和知识源中是否有不适合的占位符数据或假设。</p></li><li><h3 data-i18n="features.bot-factory.setup3_t">配置和测试</h3><p data-i18n="features.bot-factory.setup3_b">设置模型、工具和知识，运行测试对话并检查故障路径。</p></li><li><h3 data-i18n="features.bot-factory.setup4_t">连接通道</h3><p data-i18n="features.bot-factory.setup4_b">仅在测试通过后添加消息通道，首先使用测试帐户。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -89,11 +116,38 @@
             <summary><span data-i18n="features.check">核对答案</span></summary>
             <p data-i18n="features.bot-factory.answer">检查 .gbkb 中的文档以及 .gbdialog 中脚本选用的集合。索引完成后，再问一次并核对来源日期。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="features.bot-factory.security">运行前检查包内容；模板可以包含具有权限的脚本和工具。在了解机器人可以读取和执行哪些操作之前，请勿连接生产通道。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="features.bot-factory.ops1">如果机器人的行为与模板示例不同，请将您编辑的脚本、模型和知识配置与原始包进行比较。</p><p data-i18n="features.bot-factory.ops2">如果频道没有响应，请先测试聊天，将机器人逻辑与频道设置分开。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.bot-factory.faq1_q">什么是 .gbai 包？</span></summary>
+            <p><span data-i18n="features.bot-factory.faq1_a">打包的机器人模板，包含其对话框、脚本、提示和可选知识或示例数据。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.bot-factory.faq2_q">创建模板后可以编辑模板吗？</span></summary>
+            <p><span data-i18n="features.bot-factory.faq2_a">是的。查看并调整适合您工作空间的脚本、提示、工具和知识源。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.bot-factory.faq3_q">Bot Factory 会自动连接通道吗？</span></summary>
+            <p><span data-i18n="features.bot-factory.faq3_a">不;频道设置是单独的，应在机器人在聊天中工作后进行测试。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.bot-factory.faq4_q">凭证去哪里？</span></summary>
+            <p><span data-i18n="features.bot-factory.faq4_a">使用集成和 Vault；不要在模板脚本或提示中硬编码机密。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.bot-factory.faq5_q">如何测试新机器人？</span></summary>
+            <p><span data-i18n="features.bot-factory.faq5_a">使用测试工作区和代表性问题，包括缺少答案或用户询问人员的情况。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/02-architecture-packages/templates.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/features/"><span data-i18n="nav.features">功能</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/use-cases/"><span data-i18n="standard.nav_workflows">使用案例</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

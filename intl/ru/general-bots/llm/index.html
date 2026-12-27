@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="general-bots.llm.meta">Как выбрать языковую модель | General Bots Standard</title>
-  <meta name="description" content="Задайте один вопрос клиента двум моделям с разными профилями. Сравните ответы, оцените стоимость токенов и проверьте, куда попадёт запрос при отказе первого профиля." data-i18n="general-bots.llm.intro">
+  <title data-i18n="general-bots.llm.meta">Конфигурация языковой модели и статус маршрутизации | Общий стандарт ботов</title>
+  <meta name="description" content="Настройте провайдера, совместимого с OpenAI, который отвечает на запросы в чате, поймите, где находятся ключи, и посмотрите, какие функции многопрофильной маршрутизации по-прежнему доступны только в библиотеке." data-i18n="general-bots.llm.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ru/general-bots/llm/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Как выбрать языковую модель | General Bots Standard" data-i18n="general-bots.llm.meta">
-  <meta property="og:description" content="Задайте один вопрос клиента двум моделям с разными профилями. Сравните ответы, оцените стоимость токенов и проверьте, куда попадёт запрос при отказе первого профиля." data-i18n="general-bots.llm.intro">
+  <meta property="og:title" content="Конфигурация языковой модели и статус маршрутизации | Общий стандарт ботов" data-i18n="general-bots.llm.meta">
+  <meta property="og:description" content="Настройте провайдера, совместимого с OpenAI, который отвечает на запросы в чате, поймите, где находятся ключи, и посмотрите, какие функции многопрофильной маршрутизации по-прежнему доступны только в библиотеке." data-i18n="general-bots.llm.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ru/general-bots/llm/">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/sheet.webp">
-  <meta property="og:image:alt" content="Двое коллег сравнивают столбцы таблицы и столбчатую диаграмму на большом экране." data-i18n="apppages.sheet.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/general-bots-llm.webp">
+  <meta property="og:image:alt" content="Администратор проверяет настройки поставщика моделей в светлом офисе." data-i18n="general-bots.llm.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/general-bots/llm/", "headline": "Как выбрать языковую модель", "name": "Как выбрать языковую модель | General Bots Standard", "inLanguage": "ru", "description": "Задайте один вопрос клиента двум моделям с разными профилями. Сравните ответы, оцените стоимость токенов и проверьте, куда попадёт запрос при отказе первого профиля.", "image": "https://standard.generalbots.org/img/standard/apps/sheet.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/general-bots/llm/", "headline": "Настройка языковых моделей", "name": "Конфигурация языковой модели и статус маршрутизации | Общий стандарт ботов", "inLanguage": "ru", "description": "Настройте провайдера, совместимого с OpenAI, который отвечает на запросы в чате, поймите, где находятся ключи, и посмотрите, какие функции многопрофильной маршрутизации по-прежнему доступны только в библиотеке.", "image": "https://standard.generalbots.org/img/standard/general-bots-llm.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Дом", "item": "https://standard.generalbots.org/intl/ru/"}, {"@type": "ListItem", "position": 2, "name": "Возможности", "item": "https://standard.generalbots.org/intl/ru/features/"}, {"@type": "ListItem", "position": 3, "name": "Настройка языковых моделей", "item": "https://standard.generalbots.org/intl/ru/general-bots/llm/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какой провайдер отвечает в чате?", "acceptedAnswer": {"@type": "Answer", "text": "Один поставщик, созданный при запуске из Vault, или резервные переменные LLM_URL, LLM_MODEL и LLM_KEY, если в Vault нет записи."}}, {"@type": "Question", "name": "Работает ли резервный вариант нескольких профилей в чате?", "acceptedAnswer": {"@type": "Answer", "text": "Не сегодня. Маршрутизатор и автоматический выключатель botllm — это библиотечный API, в котором нет вызывающего абонента производственного чата для model-routing.md."}}, {"@type": "Question", "name": "Где хранятся ключи?", "acceptedAnswer": {"@type": "Answer", "text": "В Vault в secret/gbo/{org}/{branch}/{bot} с глобальным резервным значением secret/gbo/llm или в переменных среды развертывания."}}, {"@type": "Question", "name": "Могут ли разные боты использовать разные модели?", "acceptedAnswer": {"@type": "Answer", "text": "Да, настройка каждого бота происходит, когда бот-сервер запускается путем разрешения записи Vault этого бота."}}, {"@type": "Question", "name": "Является ли таблица затрат реальной ценой?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Это гипотетический рабочий пример, в котором используются вымышленные затраты на 1000 токенов; это не цены поставщика."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/general-bots/llm/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/general-bots/llm/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/general-bots/llm/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/general-bots/llm/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/general-bots/llm/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Меню" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ru/resources/" data-i18n="guide.series">Практические руководства</a>
-          <h1 id="guide-title" data-i18n="general-bots.llm.title">Как выбрать языковую модель</h1>
-          <p data-i18n="general-bots.llm.intro">Задайте один вопрос клиента двум моделям с разными профилями. Сравните ответы, оцените стоимость токенов и проверьте, куда попадёт запрос при отказе первого профиля.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Посмотреть пример</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botllm/src/router.rs"><span data-i18n="features.reference">Техническая справка</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ru/" data-i18n="nav.home">Дом</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="general-bots.llm.title">Настройка языковых моделей</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ru/resources/" data-i18n="guide.series">Практические руководства</a>
+            <h1 id="guide-title" data-i18n="general-bots.llm.title">Настройка языковых моделей</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="general-bots.llm.status">руководство.common.поддерживается</span></span></div>
+            <p data-i18n="general-bots.llm.intro">Настройте провайдера, совместимого с OpenAI, который отвечает на запросы в чате, поймите, где находятся ключи, и посмотрите, какие функции многопрофильной маршрутизации по-прежнему доступны только в библиотеке.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Шаги настройки</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/13-ai-os/model-routing.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/general-bots-llm.webp" srcset="/img/standard/thumbs/general-bots-llm.webp 448w, /img/standard/general-bots-llm.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Администратор проверяет настройки поставщика моделей в светлом офисе." data-i18n-attr="alt:general-bots.llm.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/sheet.webp" srcset="/img/standard/thumbs/sheet.webp 448w, /img/standard/apps/sheet.webp 1152w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1152" height="768" fetchpriority="high" decoding="async" alt="Двое коллег сравнивают столбцы таблицы и столбчатую диаграмму на большом экране." data-i18n-attr="alt:apppages.sheet.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">С первого взгляда</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Статус</span></dt><dd><span data-i18n="general-bots.llm.status_detail">Поддерживаемая конфигурация — один провайдер во время загрузки отвечает на вопросы в чате.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Лучшее для</span></dt><dd><span data-i18n="general-bots.llm.best_for">Администраторы выбирают и настраивают поставщика модели чата.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Что вам нужно</span></dt><dd><span data-i18n="general-bots.llm.prereq">Доступный URL-адрес поставщика, совместимого с OpenAI, название модели и ключ API, хранящиеся в Vault или среде развертывания.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Связанное приложение</span></dt><dd><span data-i18n="general-bots.llm.related_app">Чат, интеграция и хранилище</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Возможности</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="general-bots.llm.matrix_caption">Как конфигурация модели работает сегодня</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Возможность</th><th scope="col" data-i18n="guide.common.col_support">Статус / примечания</th></tr></thead><tbody><tr><th scope="row" data-i18n="general-bots.llm.matrix_r1_cap">Поставщик времени загрузки</th><td data-i18n="general-bots.llm.matrix_r1_val">При запуске бот-сервер создает одного поставщика LLM из Vault или LLM_URL, LLM_MODEL и LLM_KEY или OPENAI_API_KEY.</td></tr><tr><th scope="row" data-i18n="general-bots.llm.matrix_r2_cap">Тип провайдера</th><td data-i18n="general-bots.llm.matrix_r2_val">Получено из настроенного шаблона URL-адреса; каждый ход чата использует этого провайдера.</td></tr><tr><th scope="row" data-i18n="general-bots.llm.matrix_r3_cap">Многопрофильный маршрутизатор</th><td data-i18n="general-bots.llm.matrix_r3_val">Только API библиотеки — botbook/src/13-ai-os/model-routing.md указывает, что маршрутизатор и резервный вариант не имеют вызывающего абонента производственного чата.</td></tr><tr><th scope="row" data-i18n="general-bots.llm.matrix_r4_cap">Ключевые слова маршрутизации BASIC</th><td data-i18n="general-bots.llm.matrix_r4_val">USE MODEL и SET MODEL ROUTING сохраняют предпочтение сеанса, которое конвейер чата сегодня не считывает.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Как это работает</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="general-bots.llm.flow1">Разрешите URL-адрес модели, имя модели и ключ из Vault или среды.</span></li><li><span data-i18n="general-bots.llm.flow2">Создайте единого провайдера, используемого при запуске чата.</span></li><li><span data-i18n="general-bots.llm.flow3">Отправляйте запросы через конвейер бота и фиксируйте использование.</span></li><li><span data-i18n="general-bots.llm.flow4">Обновите конфигурацию намеренно и перезапустите, чтобы применить изменения поставщика.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Подключите и настройте</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="general-bots.llm.setup1_t">Выберите провайдера и модель</h3><p data-i18n="general-bots.llm.setup1_b">Убедитесь, что конечная точка совместима с OpenAI и поддерживает инструменты и размер контекста, необходимые вашему боту.</p></li><li><h3 data-i18n="general-bots.llm.setup2_t">Храните секреты безопасно</h3><p data-i18n="general-bots.llm.setup2_b">Поместите URL-адрес, модель и ключ в Vault по адресу secret/gbo/{org}/{branch}/{bot} с резервным значением secret/gbo/llm или установите LLM_URL, LLM_MODEL и LLM_KEY.</p></li><li><h3 data-i18n="general-bots.llm.setup3_t">Испытайте настоящий поворот</h3><p data-i18n="general-bots.llm.setup3_b">Перезапустите бот-сервер, задайте вопрос службе поддержки в чате и подтвердите, что ответ использует настроенного провайдера.</p></li><li><h3 data-i18n="general-bots.llm.setup4_t">Резервная реальность документа</h3><p data-i18n="general-bots.llm.setup4_b">Не полагайтесь на резервную маршрутизацию только для библиотеки; Вместо этого определите Runbook восстановления на уровне развертывания для сбоев поставщика.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Принцип работы</h2>
@@ -64,26 +91,26 @@
             <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
               <use href="/img/standard/channel-flow.svg#reply"></use>
             </svg>
-            <span data-i18n="general-bots.llm.step1">Дайте обеим моделям одни и те же данные заказа и попросите ответить на вопрос о самовывозе.</span>
+            <span data-i18n="general-bots.llm.step1">Задайте URL-адрес поставщика, модель и ключ в Vault или среде развертывания.</span>
           </li>
           <li>
             <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
               <use href="/img/standard/channel-flow.svg#review"></use>
             </svg>
-            <span data-i18n="general-bots.llm.step2">Проверьте, различают ли модели оплату и готовность заказа к выдаче.</span>
+            <span data-i18n="general-bots.llm.step2">Отправьте тестовый вопрос в службу поддержки через Чат и сравните ответ с исходными данными.</span>
           </li>
           <li>
             <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
               <use href="/img/standard/channel-flow.svg#route"></use>
             </svg>
-            <span data-i18n="general-bots.llm.step3">В тестовой среде отключите основной профиль. Убедитесь, что запрос получает только одобренный резервный профиль.</span>
+            <span data-i18n="general-bots.llm.step3">Просмотрите журналы и использование токенов для настроенного поставщика и задокументируйте Runbook восстановления на предмет сбоев.</span>
           </li></ol>
         </div>
         <div class="lesson">
-          <h2 id="question" data-i18n="general-bots.llm.question">Какой профиль дешевле?</h2>
-          <p data-i18n="general-bots.llm.context">На каждый ответ уходит 2 000 входных и 1 000 выходных токенов. Дополнительных сборов нет.</p>
+          <h2 id="question" data-i18n="general-bots.llm.question">Какой профиль стоит дешевле в этой гипотетической ситуации?</h2>
+          <p data-i18n="general-bots.llm.context">В этом арифметическом примере используются 2000 входных жетонов и 1000 выходных жетонов с вымышленными затратами. Это не цены поставщика и не описывается автоматический переход на резервный вариант.</p>
           <table>
-            <caption data-i18n="general-bots.llm.caption">Условные цены за 1 000 токенов</caption>
+            <caption data-i18n="general-bots.llm.caption">Гипотетический проработанный пример — вымышленные затраты на 1000 токенов.</caption>
             <thead><tr><th scope="col" data-i18n="general-bots.llm.profile">Профиль</th><th scope="col" data-i18n="general-bots.llm.input">Ввод</th><th scope="col" data-i18n="general-bots.llm.output">Вывод</th></tr></thead>
             <tbody>
               <tr><th scope="row">A</th><td>1</td><td>4</td></tr>
@@ -92,20 +119,47 @@
           </table>
           <details>
             <summary><span data-i18n="features.check">Проверить ответ</span></summary>
-            <p data-i18n="general-bots.llm.answer">B стоит 5 единиц, а A стоит 6. Повторите сравнение с коротким ответом. При 500 выходных токенах A стоит 4 единицы, а B стоит 4,5.</p>
+            <p data-i18n="general-bots.llm.answer">В этой гипотетической таблице B стоит 5 единиц, а A — 6 для набора из 1000 выходных токенов. Арифметика не является ценовым утверждением. Путь живого чата использует одного поставщика времени загрузки; многопрофильная маршрутизация — это библиотечный API, который сегодня не поддерживает чат.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ru/hosting/"><span data-i18n="standard.partner_cta">Изучите варианты хостинга</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Безопасность и обработка данных</h2>
+        <p data-i18n="general-bots.llm.security">Ключи API принадлежат переменным среды Vault или сервера, а не запросам или исходным файлам. Подсказки оставляют вашу инфраструктуру настроенному провайдеру; просмотрите обработку данных и контракты перед отправкой конфиденциального контента.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Ограничения и устранение неполадок</h2>
+        <p data-i18n="general-bots.llm.ops1">Если чат не отвечает, проверьте работоспособность службы, URL-адрес поставщика, модель и ключ, а также статус поставщика, прежде чем изменять логику бота.</p><p data-i18n="general-bots.llm.ops2">Не включайте GB_LLM_PROFILES, ожидая резервного варианта; model-routing.md документирует, что многопрофильный маршрутизатор не подключен к чату.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Часто задаваемые вопросы</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="general-bots.llm.faq1_q">Какой провайдер отвечает в чате?</span></summary>
+            <p><span data-i18n="general-bots.llm.faq1_a">Один поставщик, созданный при запуске из Vault, или резервные переменные LLM_URL, LLM_MODEL и LLM_KEY, если в Vault нет записи.</span></p>
+          </details><details>
+            <summary><span data-i18n="general-bots.llm.faq2_q">Работает ли резервный вариант нескольких профилей в чате?</span></summary>
+            <p><span data-i18n="general-bots.llm.faq2_a">Не сегодня. Маршрутизатор и автоматический выключатель botllm — это библиотечный API, в котором нет вызывающего абонента производственного чата для model-routing.md.</span></p>
+          </details><details>
+            <summary><span data-i18n="general-bots.llm.faq3_q">Где хранятся ключи?</span></summary>
+            <p><span data-i18n="general-bots.llm.faq3_a">В Vault в secret/gbo/{org}/{branch}/{bot} с глобальным резервным значением secret/gbo/llm или в переменных среды развертывания.</span></p>
+          </details><details>
+            <summary><span data-i18n="general-bots.llm.faq4_q">Могут ли разные боты использовать разные модели?</span></summary>
+            <p><span data-i18n="general-bots.llm.faq4_a">Да, настройка каждого бота происходит, когда бот-сервер запускается путем разрешения записи Vault этого бота.</span></p>
+          </details><details>
+            <summary><span data-i18n="general-bots.llm.faq5_q">Является ли таблица затрат реальной ценой?</span></summary>
+            <p><span data-i18n="general-bots.llm.faq5_a">Нет. Это гипотетический рабочий пример, в котором используются вымышленные затраты на 1000 токенов; это не цены поставщика.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Следующие шаги</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/13-ai-os/model-routing.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/features/"><span data-i18n="nav.features">Возможности</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/use-cases/"><span data-i18n="standard.nav_workflows">Варианты использования</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="guide.series">Практические руководства</h2>
-        <a class="st-link" href="/intl/ru/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">Самовывоз заказов через WhatsApp</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/ru/features/llm-tools/"><span data-i18n="features.llm-tools.title">Как проверить цену в Chat</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botllm/src/observability/from_config.rs"><span data-i18n="standard.source">Исходный код</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/features/llm-tools/"><span data-i18n="features.llm-tools.label">Инструменты для языковых моделей</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/technical/"><span data-i18n="standard.docs">Техническое руководство</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/integrations/"><span data-i18n="nav.integrations">Интеграции</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/resources/"><span data-i18n="guide.all">Все материалы</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">

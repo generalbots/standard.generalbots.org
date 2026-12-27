@@ -11,17 +11,20 @@
   <meta property="og:description" content="연락처 목록을 CSV로 준비하세요. 수신에 동의한 사람에게 연락하기 전에 일괄 발송 템플릿의 필터를 시험하세요." data-i18n="features.broadcast.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ko/features/broadcast/">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/mail.webp">
-  <meta property="og:image:alt" content="디자이너가 노트북으로 원단 샘플 배송에 관한 답장을 작성하고 있습니다." data-i18n="apppages.mail.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-broadcast.webp">
+  <meta property="og:image:alt" content="운영 책임자는 공지 사항을 보내기 전에 연락처 목록을 확인합니다." data-i18n="features.broadcast.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/features/broadcast/", "headline": "메시지 수신자 확인하기", "name": "메시지 수신자 확인하기 | General Bots Standard", "inLanguage": "ko", "description": "연락처 목록을 CSV로 준비하세요. 수신에 동의한 사람에게 연락하기 전에 일괄 발송 템플릿의 필터를 시험하세요.", "image": "https://standard.generalbots.org/img/standard/apps/mail.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/features/broadcast/", "headline": "메시지 수신자 확인하기", "name": "메시지 수신자 확인하기 | General Bots Standard", "inLanguage": "ko", "description": "연락처 목록을 CSV로 준비하세요. 수신에 동의한 사람에게 연락하기 전에 일괄 발송 템플릿의 필터를 시험하세요.", "image": "https://standard.generalbots.org/img/standard/feature-broadcast.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "집", "item": "https://standard.generalbots.org/intl/ko/"}, {"@type": "ListItem", "position": 2, "name": "기능", "item": "https://standard.generalbots.org/intl/ko/features/"}, {"@type": "ListItem", "position": 3, "name": "메시지 수신자 확인하기", "item": "https://standard.generalbots.org/intl/ko/features/broadcast/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "방송은 연락처가 동의했음을 증명합니까?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 연락처 목록에는 동의 및 거부 상태가 있어야 합니다. 활성 플래그만으로는 권한이 설정되지 않습니다."}}, {"@type": "Question", "name": "방송을 수신할 수 있는 채널은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "봇용으로 구성된 메시징 채널과 공급자를 사용합니다. 캠페인을 계획하기 전에 지원 및 제한 사항을 확인하세요."}}, {"@type": "Question", "name": "청중을 미리 볼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "예. 보내기 전에 목록을 필터링하고 일치하는 연락처를 검토하세요. 미리보기는 전송이 아닌 확인입니다."}}, {"@type": "Question", "name": "방송 제작이 준비됐나요?", "acceptedAnswer": {"@type": "Answer", "text": "템플릿은 베타로 표시되어 있습니다. 제어된 테스트를 실행하고 대량 전송 전에 승인 단계를 유지합니다."}}, {"@type": "Question", "name": "수신 거부를 어떻게 처리하나요?", "acceptedAnswer": {"@type": "Answer", "text": "보내기 전에 수신 거부된 연락처를 제외하고 누군가 메시지 수신 중단을 요청할 때마다 목록을 업데이트하세요."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/broadcast/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/broadcast/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/broadcast/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/broadcast/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/broadcast/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ko/features/" data-i18n="nav.features">기능</a>
-          <h1 id="guide-title" data-i18n="features.broadcast.title">메시지 수신자 확인하기</h1>
-          <p data-i18n="features.broadcast.intro">연락처 목록을 CSV로 준비하세요. 수신에 동의한 사람에게 연락하기 전에 일괄 발송 템플릿의 필터를 시험하세요.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">예시 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/bottemplates/bots/communications/broadcast.gbai/broadcast.gbdialog/broadcast.bas"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="현재 위치" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ko/" data-i18n="nav.home">집</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/features/" data-i18n="nav.features">기능</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.broadcast.title">메시지 수신자 확인하기</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ko/features/" data-i18n="nav.features">기능</a>
+            <h1 id="guide-title" data-i18n="features.broadcast.title">메시지 수신자 확인하기</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">베타</span></span></div>
+            <p data-i18n="features.broadcast.intro">연락처 목록을 CSV로 준비하세요. 수신에 동의한 사람에게 연락하기 전에 일괄 발송 템플릿의 필터를 시험하세요.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">설정 단계</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/broadcast.md"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-broadcast.webp" srcset="/img/standard/thumbs/feature-broadcast.webp 448w, /img/standard/feature-broadcast.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="운영 책임자는 공지 사항을 보내기 전에 연락처 목록을 확인합니다." data-i18n-attr="alt:features.broadcast.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/mail.webp" srcset="/img/standard/thumbs/mail.webp 448w, /img/standard/apps/mail.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="700" fetchpriority="high" decoding="async" alt="디자이너가 노트북으로 원단 샘플 배송에 관한 답장을 작성하고 있습니다." data-i18n-attr="alt:apppages.mail.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">한눈에</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">상태</span></dt><dd><span data-i18n="features.broadcast.status_detail">베타 — 방송 템플릿은 전송하기 전에 청중을 미리 봅니다.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">다음에 가장 적합</span></dt><dd><span data-i18n="features.broadcast.best_for">지원되는 채널을 통해 사전 동의된 공지 사항을 준비하고 보냅니다.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">필요한 것</span></dt><dd><span data-i18n="features.broadcast.prereq">선택한 연락처 목록, 구성된 메시징 채널 또는 공급자 및 테스트 대상.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">관련 앱</span></dt><dd><span data-i18n="features.broadcast.related_app">캠페인, 메일 및 메시징 채널</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">기능</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.broadcast.matrix_caption">지원되는 채널을 통해 사전 동의된 공지 사항을 준비하고 보냅니다.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">능력</th><th scope="col" data-i18n="guide.common.col_support">상태 / 메모</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.broadcast.matrix_r1_cap">청중 필터링</th><td data-i18n="features.broadcast.matrix_r1_val">상태=활성과 같은 필터를 연락처 목록에 적용하고 일치하는 연락처를 미리 봅니다.</td></tr><tr><th scope="row" data-i18n="features.broadcast.matrix_r2_cap">채널</th><td data-i18n="features.broadcast.matrix_r2_val">봇에 대해 구성된 메시징 채널 및 공급자를 사용합니다. 지원 및 제한을 확인합니다.</td></tr><tr><th scope="row" data-i18n="features.broadcast.matrix_r3_cap">동의</th><td data-i18n="features.broadcast.matrix_r3_val">옵트인 및 옵트아웃 상태는 목록에서 추적되고 전송 전에 확인되어야 합니다.</td></tr><tr><th scope="row" data-i18n="features.broadcast.matrix_r4_cap">성숙함</th><td data-i18n="features.broadcast.matrix_r4_val">베타 템플릿; 제어된 테스트를 실행하고 대량 전송 전에 승인 단계를 유지합니다.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">작동 원리</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.broadcast.flow1">동의 상태의 연락처 목록을 가져오거나 준비합니다.</span></li><li><span data-i18n="features.broadcast.flow2">필터를 적용하고 일치하는 잠재고객을 미리 봅니다.</span></li><li><span data-i18n="features.broadcast.flow3">메시지 사본, 채널 및 수신 거부를 검토하세요.</span></li><li><span data-i18n="features.broadcast.flow4">테스트를 보낸 다음 승인된 대상에게 전달하고 결과를 추적하세요.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">연결 및 구성</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.broadcast.setup1_t">동의한 연락처 준비</h3><p data-i18n="features.broadcast.setup1_b">명시적인 옵트인 및 옵트아웃 필드를 유지하고 메시지 수신에 동의하지 않은 연락처를 제외합니다.</p></li><li><h3 data-i18n="features.broadcast.setup2_t">대상 채널 구성</h3><p data-i18n="features.broadcast.setup2_b">발신 공급자 또는 채널을 연결하고 한도 및 발신자 신원을 확인합니다.</p></li><li><h3 data-i18n="features.broadcast.setup3_t">필터링된 잠재고객 미리보기</h3><p data-i18n="features.broadcast.setup3_b">상태=활성과 같은 템플릿 필터를 사용하고 보내기 전에 일치하는 연락처를 확인하세요.</p></li><li><h3 data-i18n="features.broadcast.setup4_t">테스트하고 보내기</h3><p data-i18n="features.broadcast.setup4_b">내부 테스트 목록으로 보내고 메시지를 검토한 다음 승인된 청중에게 보내고 캠페인을 기록합니다.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">작동 방식</h2>
@@ -89,11 +116,38 @@ Sam,+12025550102,paused</code></pre>
             <summary><span data-i18n="features.check">정답 확인</span></summary>
             <p data-i18n="features.broadcast.answer">Lee만 조건에 맞습니다. 계정이 활성 상태라는 사실만으로 수신 동의를 확인할 수 없습니다. 수신 거부 내역을 확인하고 내부 목록으로 먼저 시험하세요.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">보안 및 데이터 처리</h2>
+        <p data-i18n="features.broadcast.security">동의 및 탈퇴는 필수입니다. 합법적인 근거 없이 목록을 업로드하지 말고, 방송 채널을 통해 민감한 데이터를 전송하지 마세요. 고객에게 연락하기 전에 내부 목록으로 테스트하세요.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">제한 사항 및 문제 해결</h2>
+        <p data-i18n="features.broadcast.ops1">개수가 잘못된 것 같으면 보내기 전에 필터와 동의 필드를 확인하세요. 미리보기에는 제외해야 할 연락처가 포함될 수 있습니다.</p><p data-i18n="features.broadcast.ops2">전송에 실패하면 구성된 채널 인증, 발신자 및 속도 제한을 확인하세요.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">자주 묻는 질문</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.broadcast.faq1_q">방송은 연락처가 동의했음을 증명합니까?</span></summary>
+            <p><span data-i18n="features.broadcast.faq1_a">아니요. 연락처 목록에는 동의 및 거부 상태가 있어야 합니다. 활성 플래그만으로는 권한이 설정되지 않습니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq2_q">방송을 수신할 수 있는 채널은 무엇인가요?</span></summary>
+            <p><span data-i18n="features.broadcast.faq2_a">봇용으로 구성된 메시징 채널과 공급자를 사용합니다. 캠페인을 계획하기 전에 지원 및 제한 사항을 확인하세요.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq3_q">청중을 미리 볼 수 있나요?</span></summary>
+            <p><span data-i18n="features.broadcast.faq3_a">예. 보내기 전에 목록을 필터링하고 일치하는 연락처를 검토하세요. 미리보기는 전송이 아닌 확인입니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq4_q">방송 제작이 준비됐나요?</span></summary>
+            <p><span data-i18n="features.broadcast.faq4_a">템플릿은 베타로 표시되어 있습니다. 제어된 테스트를 실행하고 대량 전송 전에 승인 단계를 유지합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq5_q">수신 거부를 어떻게 처리하나요?</span></summary>
+            <p><span data-i18n="features.broadcast.faq5_a">보내기 전에 수신 거부된 연락처를 제외하고 누군가 메시지 수신 중단을 요청할 때마다 목록을 업데이트하세요.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">다음 단계</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/broadcast.md"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/features/"><span data-i18n="nav.features">기능</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/use-cases/"><span data-i18n="standard.nav_workflows">사용 사례</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

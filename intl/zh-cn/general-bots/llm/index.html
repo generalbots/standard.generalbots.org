@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="general-bots.llm.meta">如何选择语言模型 | General Bots Standard</title>
-  <meta name="description" content="用两种模型配置测试同一个客服问题。对比回答，估算词元成本，并检查首选配置不可用时请求会发往哪里。" data-i18n="general-bots.llm.intro">
+  <title data-i18n="general-bots.llm.meta">语言模型配置及路由状态|通用机器人标准</title>
+  <meta name="description" content="配置与 OpenAI 兼容的提供程序来回答聊天轮流、了解密钥的位置，并查看哪些多配置文件路由功能仍然仅限于库。" data-i18n="general-bots.llm.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/general-bots/llm/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="如何选择语言模型 | General Bots Standard" data-i18n="general-bots.llm.meta">
-  <meta property="og:description" content="用两种模型配置测试同一个客服问题。对比回答，估算词元成本，并检查首选配置不可用时请求会发往哪里。" data-i18n="general-bots.llm.intro">
+  <meta property="og:title" content="语言模型配置及路由状态|通用机器人标准" data-i18n="general-bots.llm.meta">
+  <meta property="og:description" content="配置与 OpenAI 兼容的提供程序来回答聊天轮流、了解密钥的位置，并查看哪些多配置文件路由功能仍然仅限于库。" data-i18n="general-bots.llm.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/general-bots/llm/">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/sheet.webp">
-  <meta property="og:image:alt" content="两名同事在大屏幕上对比电子表格的数据列和柱状图" data-i18n="apppages.sheet.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/general-bots-llm.webp">
+  <meta property="og:image:alt" content="管理员在明亮的办公室中检查模型提供程序设置。" data-i18n="general-bots.llm.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/general-bots/llm/", "headline": "如何选择语言模型", "name": "如何选择语言模型 | General Bots Standard", "inLanguage": "zh-cn", "description": "用两种模型配置测试同一个客服问题。对比回答，估算词元成本，并检查首选配置不可用时请求会发往哪里。", "image": "https://standard.generalbots.org/img/standard/apps/sheet.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/general-bots/llm/", "headline": "配置语言模型", "name": "语言模型配置及路由状态|通用机器人标准", "inLanguage": "zh-cn", "description": "配置与 OpenAI 兼容的提供程序来回答聊天轮流、了解密钥的位置，并查看哪些多配置文件路由功能仍然仅限于库。", "image": "https://standard.generalbots.org/img/standard/general-bots-llm.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "功能", "item": "https://standard.generalbots.org/intl/zh-cn/features/"}, {"@type": "ListItem", "position": 3, "name": "配置语言模型", "item": "https://standard.generalbots.org/intl/zh-cn/general-bots/llm/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "哪个提供商应答聊天？", "acceptedAnswer": {"@type": "Answer", "text": "启动时从 Vault 构建的单个提供程序，或者如果 Vault 没有条目，则为 LLM_URL、LLM_MODEL 和 LLM_KEY 后备变量。"}}, {"@type": "Question", "name": "多配置文件后备功能在聊天中是否有效？", "acceptedAnswer": {"@type": "Answer", "text": "不是今天。 botllm 路由器和断路器是一个库 API，每个 model-routing.md 没有生产聊天调用程序。"}}, {"@type": "Question", "name": "密钥存储在哪里？", "acceptedAnswer": {"@type": "Answer", "text": "在带有全局 Secret/gbo/llm 回退的 Secret/gbo/{org}/{branch}/{bot} 下的 Vault 中，或在部署环境变量中。"}}, {"@type": "Question", "name": "不同的机器人可以使用不同的模型吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的，当机器人服务器通过解析该机器人的 Vault 条目启动时，会发生每个机器人的配置。"}}, {"@type": "Question", "name": "成本表是真实定价吗？", "acceptedAnswer": {"@type": "Answer", "text": "不。这是一个假设的工作示例，使用每 1,000 个代币的虚构成本；这不是供应商定价。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/general-bots/llm/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/general-bots/llm/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/general-bots/llm/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/general-bots/llm/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/general-bots/llm/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/resources/" data-i18n="guide.series">实践指南</a>
-          <h1 id="guide-title" data-i18n="general-bots.llm.title">如何选择语言模型</h1>
-          <p data-i18n="general-bots.llm.intro">用两种模型配置测试同一个客服问题。对比回答，估算词元成本，并检查首选配置不可用时请求会发往哪里。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botllm/src/router.rs"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="general-bots.llm.title">配置语言模型</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/resources/" data-i18n="guide.series">实践指南</a>
+            <h1 id="guide-title" data-i18n="general-bots.llm.title">配置语言模型</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="general-bots.llm.status">指南.com.supported</span></span></div>
+            <p data-i18n="general-bots.llm.intro">配置与 OpenAI 兼容的提供程序来回答聊天轮流、了解密钥的位置，并查看哪些多配置文件路由功能仍然仅限于库。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/13-ai-os/model-routing.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/general-bots-llm.webp" srcset="/img/standard/thumbs/general-bots-llm.webp 448w, /img/standard/general-bots-llm.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="管理员在明亮的办公室中检查模型提供程序设置。" data-i18n-attr="alt:general-bots.llm.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/sheet.webp" srcset="/img/standard/thumbs/sheet.webp 448w, /img/standard/apps/sheet.webp 1152w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1152" height="768" fetchpriority="high" decoding="async" alt="两名同事在大屏幕上对比电子表格的数据列和柱状图" data-i18n-attr="alt:apppages.sheet.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="general-bots.llm.status_detail">支持的配置——一个启动时提供程序回答聊天轮流。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="general-bots.llm.best_for">管理员选择和配置聊天模型提供商。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="general-bots.llm.prereq">存储在 Vault 或部署环境中的可访问的 OpenAI 兼容提供商 URL、模型名称和 API 密钥。</span></dd></div><div><dt><span data-i18n="guide.common.related_app">相关应用</span></dt><dd><span data-i18n="general-bots.llm.related_app">聊天、集成和 Vault</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="general-bots.llm.matrix_caption">目前模型配置的工作原理</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="general-bots.llm.matrix_r1_cap">启动时提供程序</th><td data-i18n="general-bots.llm.matrix_r1_val">启动时，botserver 会从 Vault 或 LLM_URL、LLM_MODEL 和 LLM_KEY 或 OPENAI_API_KEY 构建一个 LLM 提供程序。</td></tr><tr><th scope="row" data-i18n="general-bots.llm.matrix_r2_cap">提供商类型</th><td data-i18n="general-bots.llm.matrix_r2_val">源自配置的 URL 模式；每次聊天都使用该提供商。</td></tr><tr><th scope="row" data-i18n="general-bots.llm.matrix_r3_cap">多配置路由器</th><td data-i18n="general-bots.llm.matrix_r3_val">仅库 API — botbook/src/13-ai-os/model-routing.md 声明路由器和后备没有生产聊天调用程序。</td></tr><tr><th scope="row" data-i18n="general-bots.llm.matrix_r4_cap">BASIC 路由关键字</th><td data-i18n="general-bots.llm.matrix_r4_val">USE MODEL 和 SET MODEL ROUTING 保留聊天管道今天不读取的会话首选项。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="general-bots.llm.flow1">解析 Vault 或环境中的模型 URL、模型名称和密钥。</span></li><li><span data-i18n="general-bots.llm.flow2">构建启动时聊天轮流使用的单一提供程序。</span></li><li><span data-i18n="general-bots.llm.flow3">通过机器人管道发送提示并记录使用情况。</span></li><li><span data-i18n="general-bots.llm.flow4">有意更新配置并重新启动以应用提供程序更改。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="general-bots.llm.setup1_t">选择提供商和型号</h3><p data-i18n="general-bots.llm.setup1_b">确认端点与 OpenAI 兼容并支持您的机器人所需的工具和上下文大小。</p></li><li><h3 data-i18n="general-bots.llm.setup2_t">安全地存储秘密</h3><p data-i18n="general-bots.llm.setup2_b">将 URL、模型和密钥放入 Vault 中的 Secret/gbo/{org}/{branch}/{bot} 并使用 Secret/gbo/llm 回退，或设置 LLM_URL、LLM_MODEL 和 LLM_KEY。</p></li><li><h3 data-i18n="general-bots.llm.setup3_t">测试真实转弯</h3><p data-i18n="general-bots.llm.setup3_b">重新启动机器人服务器，在聊天中提出支持问题并确认答案使用配置的提供商。</p></li><li><h3 data-i18n="general-bots.llm.setup4_t">记录后备现实</h3><p data-i18n="general-bots.llm.setup4_b">不要依赖仅库的后备路由；相反，为提供商中断定义部署级恢复操作手册。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -64,26 +91,26 @@
             <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
               <use href="/img/standard/channel-flow.svg#reply"></use>
             </svg>
-            <span data-i18n="general-bots.llm.step1">提供相同的订单信息，让两个模型起草自提问题的回复。</span>
+            <span data-i18n="general-bots.llm.step1">在 Vault 或部署环境中设置提供程序 URL、模型和密钥。</span>
           </li>
           <li>
             <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
               <use href="/img/standard/channel-flow.svg#review"></use>
             </svg>
-            <span data-i18n="general-bots.llm.step2">检查回答是否区分了已付款和已备好货。</span>
+            <span data-i18n="general-bots.llm.step2">通过聊天发送测试支持问题，并将答案与源数据进行比较。</span>
           </li>
           <li>
             <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
               <use href="/img/standard/channel-flow.svg#route"></use>
             </svg>
-            <span data-i18n="general-bots.llm.step3">在测试环境中停用首选配置，确认只有经过批准的备用配置收到请求。</span>
+            <span data-i18n="general-bots.llm.step3">查看已配置的提供程序的日志和令牌使用情况，并记录中断的恢复操作手册。</span>
           </li></ol>
         </div>
         <div class="lesson">
-          <h2 id="question" data-i18n="general-bots.llm.question">哪种配置的成本更低？</h2>
-          <p data-i18n="general-bots.llm.context">每次回答使用 2,000 个输入词元和 1,000 个输出词元。假设没有其他费用。</p>
+          <h2 id="question" data-i18n="general-bots.llm.question">在这个假设中，哪种配置文件成本更低？</h2>
+          <p data-i18n="general-bots.llm.context">此算术示例使用 2,000 个输入令牌和 1,000 个输出令牌以及虚构的成本。它不是供应商定价，也不描述自动回退。</p>
           <table>
-            <caption data-i18n="general-bots.llm.caption">每 1,000 个词元的假设费用</caption>
+            <caption data-i18n="general-bots.llm.caption">假设的工作示例——每 1,000 个代币的虚构成本</caption>
             <thead><tr><th scope="col" data-i18n="general-bots.llm.profile">配置</th><th scope="col" data-i18n="general-bots.llm.input">输入</th><th scope="col" data-i18n="general-bots.llm.output">输出</th></tr></thead>
             <tbody>
               <tr><th scope="row">A</th><td>1</td><td>4</td></tr>
@@ -92,20 +119,47 @@
           </table>
           <details>
             <summary><span data-i18n="features.check">核对答案</span></summary>
-            <p data-i18n="general-bots.llm.answer">B 的费用为 5 个单位，A 为 6 个单位。换成较短的回复再比较一次。如果只输出 500 个词元，A 的费用为 4 个单位，B 为 4.5 个单位。</p>
+            <p data-i18n="general-bots.llm.answer">在这个假设的表中，对于 1,000 个输出代币组合，B 花费 5 个单位，A 花费 6 个单位。该算术不是定价主张。实时聊天路径使用一个启动时提供程序；多配置文件路由是一个库 API，目前不支持聊天。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="general-bots.llm.security">API 密钥属于 Vault 或服务器环境变量，而不是提示或源文件。提示将您的基础设施留给已配置的提供商；在发送机密内容之前查看数据处理和合同。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="general-bots.llm.ops1">如果聊天无法应答，请在更改机器人逻辑之前检查服务运行状况、提供商 URL、模型和密钥以及提供商状态。</p><p data-i18n="general-bots.llm.ops2">不要启用期望实时回退的 GB_LLM_PROFILES； model-routing.md 记录了多配置文件路由器未连接到聊天。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="general-bots.llm.faq1_q">哪个提供商应答聊天？</span></summary>
+            <p><span data-i18n="general-bots.llm.faq1_a">启动时从 Vault 构建的单个提供程序，或者如果 Vault 没有条目，则为 LLM_URL、LLM_MODEL 和 LLM_KEY 后备变量。</span></p>
+          </details><details>
+            <summary><span data-i18n="general-bots.llm.faq2_q">多配置文件后备功能在聊天中是否有效？</span></summary>
+            <p><span data-i18n="general-bots.llm.faq2_a">不是今天。 botllm 路由器和断路器是一个库 API，每个 model-routing.md 没有生产聊天调用程序。</span></p>
+          </details><details>
+            <summary><span data-i18n="general-bots.llm.faq3_q">密钥存储在哪里？</span></summary>
+            <p><span data-i18n="general-bots.llm.faq3_a">在带有全局 Secret/gbo/llm 回退的 Secret/gbo/{org}/{branch}/{bot} 下的 Vault 中，或在部署环境变量中。</span></p>
+          </details><details>
+            <summary><span data-i18n="general-bots.llm.faq4_q">不同的机器人可以使用不同的模型吗？</span></summary>
+            <p><span data-i18n="general-bots.llm.faq4_a">是的，当机器人服务器通过解析该机器人的 Vault 条目启动时，会发生每个机器人的配置。</span></p>
+          </details><details>
+            <summary><span data-i18n="general-bots.llm.faq5_q">成本表是真实定价吗？</span></summary>
+            <p><span data-i18n="general-bots.llm.faq5_a">不。这是一个假设的工作示例，使用每 1,000 个代币的虚构成本；这不是供应商定价。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/13-ai-os/model-routing.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/features/"><span data-i18n="nav.features">功能</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/use-cases/"><span data-i18n="standard.nav_workflows">使用案例</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="guide.series">实践指南</h2>
-        <a class="st-link" href="/intl/zh-cn/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">通过 WhatsApp 解答自提问题</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/zh-cn/features/llm-tools/"><span data-i18n="features.llm-tools.title">在 Chat 中查询商品价格</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botllm/src/observability/from_config.rs"><span data-i18n="standard.source">源代码</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/features/llm-tools/"><span data-i18n="features.llm-tools.label">大模型工具</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/technical/"><span data-i18n="standard.docs">技术指南</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/"><span data-i18n="nav.integrations">集成</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/zh-cn/resources/"><span data-i18n="guide.all">全部资源</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">

@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/features/talk-to-data/", "headline": "질문으로 주문 건수 집계하기", "name": "질문으로 주문 건수 집계하기 | General Bots Standard", "inLanguage": "ko", "description": "Talk to Data 베타 템플릿은 질문을 SQL로 변환합니다. 매장과 집계 대상을 명시하고 차트를 공유하기 전에 쿼리를 확인하세요.", "image": "https://standard.generalbots.org/img/standard/feature-talk-to-data.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "집", "item": "https://standard.generalbots.org/intl/ko/"}, {"@type": "ListItem", "position": 2, "name": "기능", "item": "https://standard.generalbots.org/intl/ko/features/"}, {"@type": "ListItem", "position": 3, "name": "질문으로 주문 건수 집계하기", "item": "https://standard.generalbots.org/intl/ko/features/talk-to-data/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Talk to Data가 내 데이터베이스에 기록되나요?", "acceptedAnswer": {"@type": "Answer", "text": "템플릿은 분석적인 질문을 위한 것입니다. 읽기 전용 자격 증명을 사용하고 분석을 위한 쓰기 액세스 권한을 부여하지 마세요."}}, {"@type": "Question", "name": "생성된 SQL을 신뢰할 수 있습니까?", "acceptedAnswer": {"@type": "Answer", "text": "생성된 SQL을 초안으로 처리합니다. 공유하기 전에 필터, 식별자, 조인 및 제한을 검사하고 알려진 결과와 비교하세요."}}, {"@type": "Question", "name": "어떤 데이터베이스가 지원되나요?", "acceptedAnswer": {"@type": "Answer", "text": "봇에 대해 구성된 데이터베이스 연결을 사용합니다. 테스트 작업 영역에서 SQL 언어 및 스키마 호환성을 확인하세요."}}, {"@type": "Question", "name": "왜 잘못된 개수를 반환했나요?", "acceptedAnswer": {"@type": "Answer", "text": "모델은 고유 엔터티 대신 행을 계산하거나 조건을 놓칠 수 있습니다. 원본 테이블과 비교하고 질문이나 템플릿을 구체화합니다."}}, {"@type": "Question", "name": "이 기능은 안정적인가요?", "acceptedAnswer": {"@type": "Answer", "text": "템플릿은 베타로 표시되어 있습니다. 프로덕션에 사용하기 전에 테스트 스키마를 사용하여 데이터 액세스 및 쿼리를 검증합니다."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/talk-to-data/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/talk-to-data/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/talk-to-data/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/talk-to-data/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/talk-to-data/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ko/features/" data-i18n="nav.features">기능</a>
-          <h1 id="guide-title" data-i18n="features.talk-to-data.title">질문으로 주문 건수 집계하기</h1>
-          <p data-i18n="features.talk-to-data.intro">Talk to Data 베타 템플릿은 질문을 SQL로 변환합니다. 매장과 집계 대상을 명시하고 차트를 공유하기 전에 쿼리를 확인하세요.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">예시 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/talk-to-data.md"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="현재 위치" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ko/" data-i18n="nav.home">집</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/features/" data-i18n="nav.features">기능</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.talk-to-data.title">질문으로 주문 건수 집계하기</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ko/features/" data-i18n="nav.features">기능</a>
+            <h1 id="guide-title" data-i18n="features.talk-to-data.title">질문으로 주문 건수 집계하기</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">베타</span></span></div>
+            <p data-i18n="features.talk-to-data.intro">Talk to Data 베타 템플릿은 질문을 SQL로 변환합니다. 매장과 집계 대상을 명시하고 차트를 공유하기 전에 쿼리를 확인하세요.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">설정 단계</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/talk-to-data.md"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-talk-to-data.webp" srcset="/img/standard/thumbs/feature-talk-to-data.webp 448w, /img/standard/feature-talk-to-data.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="물류 센터에서 분석가가 주문 차트의 막대를 비교합니다." data-i18n-attr="alt:features.talk-to-data.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/feature-talk-to-data.webp" srcset="/img/standard/thumbs/feature-talk-to-data.webp 448w, /img/standard/feature-talk-to-data.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="물류 센터에서 분석가가 주문 차트의 막대를 비교합니다." data-i18n-attr="alt:features.talk-to-data.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">한눈에</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">상태</span></dt><dd><span data-i18n="features.talk-to-data.status_detail">베타 — 자연어 질문이 SQL로 변환되어 공유 전에 확인됩니다.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">다음에 가장 적합</span></dt><dd><span data-i18n="features.talk-to-data.best_for">쿼리를 작성하지 않고 SQL 데이터베이스의 답변이 필요한 비즈니스 사용자.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">필요한 것</span></dt><dd><span data-i18n="features.talk-to-data.prereq">읽기 액세스 권한이 있는 구성된 데이터베이스 연결 및 데이터와 대화(Talk to Data) 템플릿을 사용하는 봇.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">관련 앱</span></dt><dd><span data-i18n="features.talk-to-data.related_app">데이터베이스, 스프레드시트, 채팅</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">기능</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.talk-to-data.matrix_caption">쿼리를 작성하지 않고 SQL 데이터베이스의 답변이 필요한 비즈니스 사용자.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">능력</th><th scope="col" data-i18n="guide.common.col_support">상태 / 메모</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r1_cap">자연어 질문</th><td data-i18n="features.talk-to-data.matrix_r1_val">구성된 데이터베이스 스키마에 대해 질문을 SQL로 변환합니다.</td></tr><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r2_cap">쿼리 검사</th><td data-i18n="features.talk-to-data.matrix_r2_val">사용자는 생성된 SQL에서 필터, 식별자, 조인 및 제한을 검토할 수 있습니다.</td></tr><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r3_cap">데이터 액세스</th><td data-i18n="features.talk-to-data.matrix_r3_val">봇에 대해 구성된 데이터베이스 연결을 사용합니다. 테이블 및 열 분석 요구 사항만 부여합니다.</td></tr><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r4_cap">성숙함</th><td data-i18n="features.talk-to-data.matrix_r4_val">베타 템플릿; 답변을 보고서에 사용하기 전에 소스 행과 비교하세요.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">작동 원리</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.talk-to-data.flow1">봇이 쿼리할 수 있는 읽기 전용 데이터베이스와 스키마를 연결합니다.</span></li><li><span data-i18n="features.talk-to-data.flow2">표와 마침표를 사용하여 자연어로 질문하세요.</span></li><li><span data-i18n="features.talk-to-data.flow3">생성된 SQL 필터, 조인 및 식별자를 검사합니다.</span></li><li><span data-i18n="features.talk-to-data.flow4">공유하기 전에 결과를 소스 행 또는 알려진 총계와 비교하세요.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">연결 및 구성</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.talk-to-data.setup1_t">읽기 전용 데이터베이스 연결</h3><p data-i18n="features.talk-to-data.setup1_b">봇이 사용할 데이터베이스 연결을 구성하고 분석에 필요한 테이블과 열만 부여합니다.</p></li><li><h3 data-i18n="features.talk-to-data.setup2_t">템플릿에서 시작</h3><p data-i18n="features.talk-to-data.setup2_b">Talk to Data .gbai 템플릿을 사용하고 데이터 소스와 예제 질문을 설정하세요.</p></li><li><h3 data-i18n="features.talk-to-data.setup3_t">생성된 SQL 검사</h3><p data-i18n="features.talk-to-data.setup3_b">답을 알고 있는 테스트 질문을 질문하고 쿼리의 필터, 그룹화 및 식별자를 확인하세요.</p></li><li><h3 data-i18n="features.talk-to-data.setup4_t">검토 규칙 설정</h3><p data-i18n="features.talk-to-data.setup4_b">사용자에게 사람의 검토가 필요한 결과를 알려주고 중요한 결정을 위해 소스 쿼리나 대시보드를 연결하세요.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">작동 방식</h2>
@@ -89,11 +116,38 @@ WHERE store_id = 7</code></pre>
             <summary><span data-i18n="features.check">정답 확인</span></summary>
             <p data-i18n="features.talk-to-data.answer">두 건입니다. COUNT(DISTINCT order_id)는 104를 한 번만 셉니다. COUNT(*)는 세 행을 모두 셉니다. 실행 전에 예시의 이름을 실제 데이터베이스 스키마에 맞추세요.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">보안 및 데이터 처리</h2>
+        <p data-i18n="features.talk-to-data.security">읽기 전용 자격 증명을 사용하고 봇이 볼 수 있는 스키마를 제한하세요. 생성된 SQL은 잘못되었거나 비용이 많이 들 수 있습니다. 프로덕션 데이터에 대한 보고서를 실행하기 전에 필터, 조인 및 제한을 검토하세요.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">제한 사항 및 문제 해결</h2>
+        <p data-i18n="features.talk-to-data.ops1">개수가 소스와 다른 경우 쿼리에서 COUNT(DISTINCT ...) 대신 COUNT(*)를 사용하는지 아니면 필터가 누락되는지 확인하세요.</p><p data-i18n="features.talk-to-data.ops2">쿼리가 누락된 테이블이나 열을 대상으로 하는 경우 구성된 스키마와 질문 용어가 데이터베이스와 일치하는지 확인하세요.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">자주 묻는 질문</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.talk-to-data.faq1_q">Talk to Data가 내 데이터베이스에 기록되나요?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq1_a">템플릿은 분석적인 질문을 위한 것입니다. 읽기 전용 자격 증명을 사용하고 분석을 위한 쓰기 액세스 권한을 부여하지 마세요.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq2_q">생성된 SQL을 신뢰할 수 있습니까?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq2_a">생성된 SQL을 초안으로 처리합니다. 공유하기 전에 필터, 식별자, 조인 및 제한을 검사하고 알려진 결과와 비교하세요.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq3_q">어떤 데이터베이스가 지원되나요?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq3_a">봇에 대해 구성된 데이터베이스 연결을 사용합니다. 테스트 작업 영역에서 SQL 언어 및 스키마 호환성을 확인하세요.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq4_q">왜 잘못된 개수를 반환했나요?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq4_a">모델은 고유 엔터티 대신 행을 계산하거나 조건을 놓칠 수 있습니다. 원본 테이블과 비교하고 질문이나 템플릿을 구체화합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq5_q">이 기능은 안정적인가요?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq5_a">템플릿은 베타로 표시되어 있습니다. 프로덕션에 사용하기 전에 테스트 스키마를 사용하여 데이터 액세스 및 쿼리를 검증합니다.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">다음 단계</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/talk-to-data.md"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/features/"><span data-i18n="nav.features">기능</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/use-cases/"><span data-i18n="standard.nav_workflows">사용 사례</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.microsoft-teams.meta">Richieste di assistenza in Microsoft Teams | General Bots Standard</title>
-  <meta name="description" content="Instrada le richieste tramite l’adattatore Teams. Controlla la configurazione dell’app e del tenant prima di provare una conversazione con il team." data-i18n="channels.microsoft-teams.intro">
+  <title data-i18n="channels.microsoft-teams.meta">Integrazione bot Microsoft Teams | Standard generale dei robot</title>
+  <meta name="description" content="Connetti un bot di Microsoft Teams tramite la registrazione di Azure Bot per instradare le conversazioni di supporto tramite bot generali e pubblicare le risposte in Teams." data-i18n="channels.microsoft-teams.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/it/integrations/channels/microsoft-teams/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Richieste di assistenza in Microsoft Teams | General Bots Standard" data-i18n="channels.microsoft-teams.meta">
-  <meta property="og:description" content="Instrada le richieste tramite l’adattatore Teams. Controlla la configurazione dell’app e del tenant prima di provare una conversazione con il team." data-i18n="channels.microsoft-teams.intro">
+  <meta property="og:title" content="Integrazione bot Microsoft Teams | Standard generale dei robot" data-i18n="channels.microsoft-teams.meta">
+  <meta property="og:description" content="Connetti un bot di Microsoft Teams tramite la registrazione di Azure Bot per instradare le conversazioni di supporto tramite bot generali e pubblicare le risposte in Teams." data-i18n="channels.microsoft-teams.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/it/integrations/channels/microsoft-teams/">
   <meta property="og:locale" content="it_IT">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/meet.webp">
-  <meta property="og:image:alt" content="I colleghi partecipano a una riunione ibrida con un compagno di squadra remoto sullo schermo." data-i18n="apppages.meet.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-microsoft-teams.webp">
+  <meta property="og:image:alt" content="Un responsabile dell'assistenza consulta un meccanico in un'officina luminosa." data-i18n="channels.microsoft-teams.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/it/integrations/channels/microsoft-teams/", "headline": "Richieste di assistenza in Microsoft Teams", "name": "Richieste di assistenza in Microsoft Teams | General Bots Standard", "inLanguage": "it", "description": "Instrada le richieste tramite l’adattatore Teams. Controlla la configurazione dell’app e del tenant prima di provare una conversazione con il team.", "image": "https://standard.generalbots.org/img/standard/apps/meet.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/it/integrations/channels/microsoft-teams/", "headline": "Integrazione con Microsoft Teams", "name": "Integrazione bot Microsoft Teams | Standard generale dei robot", "inLanguage": "it", "description": "Connetti un bot di Microsoft Teams tramite la registrazione di Azure Bot per instradare le conversazioni di supporto tramite bot generali e pubblicare le risposte in Teams.", "image": "https://standard.generalbots.org/img/standard/channel-microsoft-teams.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Casa", "item": "https://standard.generalbots.org/intl/it/"}, {"@type": "ListItem", "position": 2, "name": "Integrazioni", "item": "https://standard.generalbots.org/intl/it/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Canali di comunicazione", "item": "https://standard.generalbots.org/intl/it/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Integrazione con Microsoft Teams", "item": "https://standard.generalbots.org/intl/it/integrations/channels/microsoft-teams/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Teams richiede la registrazione di Azure Bot?", "acceptedAnswer": {"@type": "Answer", "text": "SÌ. Crea una risorsa Azure Bot, punta il relativo endpoint di messaggistica su /api/msteams/messages e installa l'app in pacchetto in Teams."}}, {"@type": "Question", "name": "Come vengono autenticati i messaggi di Teams in entrata?", "acceptedAnswer": {"@type": "Answer", "text": "Il gestore convalida un JWT Bot Framework rispetto alla chiave OpenID impostata utilizzando l'ID app come destinatario; i webhook in uscita possono utilizzare HMAC con un token di sicurezza."}}, {"@type": "Question", "name": "Perché le mie risposte non vengono inviate?", "acceptedAnswer": {"@type": "Answer", "text": "L'adattatore necessita dell'ID app e del segreto client. Se uno dei due manca, registra l'adattatore Teams non configurato e rifiuta gli invii non autenticati."}}, {"@type": "Question", "name": "Posso usare team a tenant singolo?", "acceptedAnswer": {"@type": "Answer", "text": "SÌ. Impostare l'ID Tenant sulla connessione; lasciarlo vuoto per le registrazioni multi-tenant."}}, {"@type": "Question", "name": "Microsoft Teams è stabile?", "acceptedAnswer": {"@type": "Answer", "text": "L'integrazione di Teams è contrassegnata come Beta; testalo con il tuo tenant e il pacchetto dell'app prima di distribuirlo a un team numeroso."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/microsoft-teams/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/microsoft-teams/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/microsoft-teams/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/microsoft-teams/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/microsoft-teams/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Vai al contenuto</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/it/integrations/channels/" data-i18n="channels.series">Canali di comunicazione</a>
-          <h1 id="guide-title" data-i18n="channels.microsoft-teams.title">Richieste di assistenza in Microsoft Teams</h1>
-          <p data-i18n="channels.microsoft-teams.intro">Instrada le richieste tramite l’adattatore Teams. Controlla la configurazione dell’app e del tenant prima di provare una conversazione con il team.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Vedi l’esempio</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botmsteams/src/webhook.rs"><span data-i18n="features.reference">Riferimento tecnico</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Percorso di navigazione" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/it/" data-i18n="nav.home">Casa</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/it/integrations/" data-i18n="nav.integrations">Integrazioni</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/it/integrations/channels/" data-i18n="channels.series">Canali di comunicazione</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.microsoft-teams.title">Integrazione con Microsoft Teams</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/it/integrations/channels/" data-i18n="channels.series">Canali di comunicazione</a>
+            <h1 id="guide-title" data-i18n="channels.microsoft-teams.title">Integrazione con Microsoft Teams</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Beta</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">A due vie</span></span></div>
+            <p data-i18n="channels.microsoft-teams.intro">Connetti un bot di Microsoft Teams tramite la registrazione di Azure Bot per instradare le conversazioni di supporto tramite bot generali e pubblicare le risposte in Teams.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Passaggi di configurazione</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/10-channels/microsoft-teams.html"><span data-i18n="guide.common.docs">Leggi la documentazione</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-microsoft-teams.webp" srcset="/img/standard/thumbs/channel-microsoft-teams.webp 448w, /img/standard/channel-microsoft-teams.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Un responsabile dell'assistenza consulta un meccanico in un'officina luminosa." data-i18n-attr="alt:channels.microsoft-teams.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/meet.webp" srcset="/img/standard/thumbs/meet.webp 448w, /img/standard/apps/meet.webp 1536w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1536" height="1024" fetchpriority="high" decoding="async" alt="I colleghi partecipano a una riunione ibrida con un compagno di squadra remoto sullo schermo." data-i18n-attr="alt:apppages.meet.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">A colpo d'occhio</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Fornitore</span></dt><dd><span data-i18n="channels.microsoft-teams.provider">Servizio Azure Bot e Microsoft Teams (Bot Framework)</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Meglio per</span></dt><dd><span data-i18n="channels.microsoft-teams.best_for">Richieste di supporto del team, handoff e assistenza interna all'interno di Microsoft Teams.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Di cosa hai bisogno</span></dt><dd><span data-i18n="channels.microsoft-teams.prereq">Una registrazione di Azure Bot con ID app e segreto client, i campi di connessione di Teams, un endpoint di messaggistica e il pacchetto dell'app Teams installato nel tenant.</span></dd></div><div><dt><span data-i18n="guide.common.status">Stato</span></dt><dd><span data-i18n="channels.microsoft-teams.status_detail">Beta: attività Bot Framework con webhook in entrata firmati e risposte Teams.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacità</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.microsoft-teams.matrix_caption">Funzionalità di integrazione di Microsoft Teams</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacità</th><th scope="col" data-i18n="guide.common.col_support">Stato/note</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.microsoft-teams.matrix_r1_cap">Messaggi in entrata</th><td data-i18n="channels.microsoft-teams.matrix_r1_val">Supportato: le attività di Bot Framework vengono pubblicate su /api/msteams/messages ed entrano nella pipeline del bot.</td></tr><tr><th scope="row" data-i18n="channels.microsoft-teams.matrix_r2_cap">Risposte in uscita</th><td data-i18n="channels.microsoft-teams.matrix_r2_val">Supportato: le risposte vengono pubblicate come attività nell'URL del servizio quando l'adattatore è configurato.</td></tr><tr><th scope="row" data-i18n="channels.microsoft-teams.matrix_r3_cap">Allegati e chat ricca</th><td data-i18n="channels.microsoft-teams.matrix_r3_val">La ricca matrice della piattaforma di chat copre media, file e thread; verificare le funzionalità e gli ambiti dell'app Teams.</td></tr><tr><th scope="row" data-i18n="channels.microsoft-teams.matrix_r4_cap">Autenticazione</th><td data-i18n="channels.microsoft-teams.matrix_r4_val">Bot Framework JWT è validato per le attività inbound; i webhook in uscita utilizzano HMAC se configurato.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Come funziona</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.microsoft-teams.flow1">Un compagno di squadra invia un messaggio o richiama il bot in Teams.</span></li><li><span data-i18n="channels.microsoft-teams.flow2">Il servizio Azure Bot pubblica l'attività in /api/msteams/messages.</span></li><li><span data-i18n="channels.microsoft-teams.flow3">Il gestore convalida il JWT del Bot Framework o l'HMAC del webhook in uscita e risolve la conversazione.</span></li><li><span data-i18n="channels.microsoft-teams.flow4">Il bot esegue la pipeline normale e pubblica la risposta all'URL del servizio Teams.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connetti e configura</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.microsoft-teams.setup1_t">Registrare il Bot di Azure</h3><p data-i18n="channels.microsoft-teams.setup1_b">Creare una risorsa Azure Bot, annotare l'ID dell'app Microsoft e il segreto client e impostare l'endpoint di messaggistica su https://your-host/api/msteams/messages.</p></li><li><h3 data-i18n="channels.microsoft-teams.setup2_t">Compila la connessione Teams</h3><p data-i18n="channels.microsoft-teams.setup2_b">Immettere l'ID app, il segreto client, l'ID tenant facoltativo, l'ID bot facoltativo e l'URL del servizio nella connessione Teams del bot; mantenere segreto il client in Vault.</p></li><li><h3 data-i18n="channels.microsoft-teams.setup3_t">Installa il pacchetto dell'app Teams</h3><p data-i18n="channels.microsoft-teams.setup3_b">Crea un pacchetto di un manifest con lo stesso ID app, ambiti personale/team/chat di gruppo e host endpoint in validDomains, quindi trasferiscilo o pubblicalo nel tuo tenant.</p></li><li><h3 data-i18n="channels.microsoft-teams.setup4_t">Prova in Team</h3><p data-i18n="channels.microsoft-teams.setup4_b">Invia un messaggio al bot, assegna una conversazione di prova se utilizzi l'handoff e verifica che la risposta arrivi senza una seconda risposta da parte del bot.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Come funziona</h2>
@@ -90,16 +119,43 @@
             <summary><span data-i18n="channels.verify">Cosa verificare</span></summary>
             <p data-i18n="channels.microsoft-teams.answer">Assegna la conversazione di prova a un operatore e invia un altro messaggio. Verifica che arrivi all’operatore senza una seconda risposta dal bot.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/it/hosting/"><span data-i18n="standard.partner_cta">Esplora le opzioni di hosting</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/it/contact/#demo"><span data-i18n="standard.book">Richiedi una demo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Sicurezza e gestione dei dati</h2>
+        <p data-i18n="channels.microsoft-teams.security_body">Le attività in entrata vengono controllate con il JWT Bot Framework (emittente, audience e chiavi di firma) prima della creazione di una sessione; le richieste prive di prove valide vengono respinte. Il segreto client rimane nella voce del vault di connessione e l'adattatore rifiuta di inviare quando manca l'ID app o il segreto.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limiti e risoluzione dei problemi</h2>
+        <p data-i18n="channels.microsoft-teams.ops1">Se non arrivano attività, verificare l'endpoint di messaggistica di Azure, la registrazione e che il bot sia installato nel tenant. Controllare l'ID tenant per le app a tenant singolo.</p><p data-i18n="channels.microsoft-teams.ops2">Se i log mostrano che l'adattatore Teams non è configurato, imposta l'ID app sulla connessione Teams e il segreto client nella relativa voce del Vault. Confermare che l'URL del servizio sia raggiungibile da Azure.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Domande frequenti</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.microsoft-teams.faq1_q">Teams richiede la registrazione di Azure Bot?</span></summary>
+            <p><span data-i18n="channels.microsoft-teams.faq1_a">SÌ. Crea una risorsa Azure Bot, punta il relativo endpoint di messaggistica su /api/msteams/messages e installa l'app in pacchetto in Teams.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.microsoft-teams.faq2_q">Come vengono autenticati i messaggi di Teams in entrata?</span></summary>
+            <p><span data-i18n="channels.microsoft-teams.faq2_a">Il gestore convalida un JWT Bot Framework rispetto alla chiave OpenID impostata utilizzando l'ID app come destinatario; i webhook in uscita possono utilizzare HMAC con un token di sicurezza.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.microsoft-teams.faq3_q">Perché le mie risposte non vengono inviate?</span></summary>
+            <p><span data-i18n="channels.microsoft-teams.faq3_a">L'adattatore necessita dell'ID app e del segreto client. Se uno dei due manca, registra l'adattatore Teams non configurato e rifiuta gli invii non autenticati.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.microsoft-teams.faq4_q">Posso usare team a tenant singolo?</span></summary>
+            <p><span data-i18n="channels.microsoft-teams.faq4_a">SÌ. Impostare l'ID Tenant sulla connessione; lasciarlo vuoto per le registrazioni multi-tenant.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.microsoft-teams.faq5_q">Microsoft Teams è stabile?</span></summary>
+            <p><span data-i18n="channels.microsoft-teams.faq5_a">L'integrazione di Teams è contrassegnata come Beta; testalo con il tuo tenant e il pacchetto dell'app prima di distribuirlo a un team numeroso.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Prossimi passi</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/10-channels/microsoft-teams.html"><span data-i18n="guide.common.docs">Leggi la documentazione</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/it/integrations/channels/"><span data-i18n="channels.series">Canali di comunicazione</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/it/contact/#demo"><span data-i18n="standard.book">Richiedi una demo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Canali di comunicazione</h2>
-        <a class="st-link" href="/intl/it/integrations/channels/slack/"><span data-i18n="channels.slack.title">Aggiornamenti in un thread di Slack</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/integrations/channels/slack/"><span data-i18n="channels.slack.title">Aggiornamenti del thread lento</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/it/integrations/channels/google-chat/"><span data-i18n="channels.google-chat.title">Avvisi negli spazi di Google Chat</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/it/integrations/channels/"><span data-i18n="channels.home.title">Scegli un canale per il tuo team</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/it/resources/"><span data-i18n="guide.all">Tutte le risorse</span> <span aria-hidden="true">→</span></a>

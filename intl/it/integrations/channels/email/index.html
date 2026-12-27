@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.email.meta">Risposte email nella stessa conversazione | General Bots Standard</title>
-  <meta name="description" content="Rispondi da Mail e controlla i destinatari prima dell’invio. IMAP recupera i messaggi e SMTP invia la risposta." data-i18n="channels.email.intro">
+  <title data-i18n="channels.email.meta">Integrazione e-mail: IMAP, SMTP e OAuth per posta | Standard generale dei robot</title>
+  <meta name="description" content="Connetti Gmail, Microsoft 365, Outlook.com o una casella di posta IMAP/SMTP generica a General Bots Mail. Leggi, rispondi, organizza e automatizza la posta elettronica mantenendo le conversazioni in un unico posto." data-i18n="channels.email.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/it/integrations/channels/email/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Risposte email nella stessa conversazione | General Bots Standard" data-i18n="channels.email.meta">
-  <meta property="og:description" content="Rispondi da Mail e controlla i destinatari prima dell’invio. IMAP recupera i messaggi e SMTP invia la risposta." data-i18n="channels.email.intro">
+  <meta property="og:title" content="Integrazione e-mail: IMAP, SMTP e OAuth per posta | Standard generale dei robot" data-i18n="channels.email.meta">
+  <meta property="og:description" content="Connetti Gmail, Microsoft 365, Outlook.com o una casella di posta IMAP/SMTP generica a General Bots Mail. Leggi, rispondi, organizza e automatizza la posta elettronica mantenendo le conversazioni in un unico posto." data-i18n="channels.email.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/it/integrations/channels/email/">
   <meta property="og:locale" content="it_IT">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-email.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/it/integrations/channels/email/", "headline": "Risposte email nella stessa conversazione", "name": "Risposte email nella stessa conversazione | General Bots Standard", "inLanguage": "it", "description": "Rispondi da Mail e controlla i destinatari prima dell’invio. IMAP recupera i messaggi e SMTP invia la risposta.", "image": "https://standard.generalbots.org/img/standard/channel-email.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/it/integrations/channels/email/", "headline": "Integrazione e-mail per Mail", "name": "Integrazione e-mail: IMAP, SMTP e OAuth per posta | Standard generale dei robot", "inLanguage": "it", "description": "Connetti Gmail, Microsoft 365, Outlook.com o una casella di posta IMAP/SMTP generica a General Bots Mail. Leggi, rispondi, organizza e automatizza la posta elettronica mantenendo le conversazioni in un unico posto.", "image": "https://standard.generalbots.org/img/standard/channel-email.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Casa", "item": "https://standard.generalbots.org/intl/it/"}, {"@type": "ListItem", "position": 2, "name": "Integrazioni", "item": "https://standard.generalbots.org/intl/it/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Canali di comunicazione", "item": "https://standard.generalbots.org/intl/it/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Integrazione e-mail per Mail", "item": "https://standard.generalbots.org/intl/it/integrations/channels/email/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quali caselle di posta posso connettere?", "acceptedAnswer": {"@type": "Answer", "text": "Gmail, Microsoft 365, Outlook.com e caselle di posta IMAP/SMTP generiche. Le caselle di posta Microsoft richiedono l'accesso del provider e Gmail con 2FA utilizza una password dell'app o l'accesso di Google."}}, {"@type": "Question", "name": "Perché Microsoft 365 richiede l'accesso del provider?", "acceptedAnswer": {"@type": "Answer", "text": "Microsoft non accetta più password su IMAP/SMTP, quindi Mail si connette tramite il consenso Microsoft OAuth e archivia un token di aggiornamento che si rinnova in background."}}, {"@type": "Question", "name": "Le risposte vengono conservate nello stesso thread?", "acceptedAnswer": {"@type": "Answer", "text": "Usa Rispondi; La posta raggruppa le conversazioni in base alle intestazioni In-Reply-To e References con un fallback di oggetto normalizzato all'interno di ciascun account e invia la risposta tramite SMTP o OAuth."}}, {"@type": "Question", "name": "Le modifiche del tono AI inviano automaticamente le e-mail?", "acceptedAnswer": {"@type": "Answer", "text": "No. Le modifiche dei toni mostrano un confronto prima e dopo con Applica, Elimina e Annulla, mascherano testo citato, collegamenti, indirizzi e valori reali e richiedono la conferma per le bozze sensibili."}}, {"@type": "Question", "name": "Il monitoraggio delle letture è sempre attivo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Il monitoraggio delle letture è disattivato per impostazione predefinita e deve essere abilitato da un amministratore con un'origine HTTPS; è facoltativo e dovrebbe seguire la tua politica sulla privacy."}}, {"@type": "Question", "name": "Qual è il limite per gli allegati?", "acceptedAnswer": {"@type": "Answer", "text": "Mail supporta allegati fino a 25 MB; gli allegati ricevuti vengono analizzati dalle parti MIME e archiviati con il messaggio."}}, {"@type": "Question", "name": "Posso gestire più caselle di posta insieme?", "acceptedAnswer": {"@type": "Answer", "text": "SÌ. Mail supporta più account e una casella di posta unificata; gli account possono utilizzare la password o l'accesso del provider e ogni account mantiene il proprio stato di sincronizzazione."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/email/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/email/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/email/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/email/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/email/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Vai al contenuto</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,52 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/it/integrations/channels/" data-i18n="channels.series">Canali di comunicazione</a>
-          <h1 id="guide-title" data-i18n="channels.email.title">Risposte email nella stessa conversazione</h1>
-          <p data-i18n="channels.email.intro">Rispondi da Mail e controlla i destinatari prima dell’invio. IMAP recupera i messaggi e SMTP invia la risposta.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Vedi l’esempio</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botemail/src/handlers/messages/reply_headers.rs"><span data-i18n="features.reference">Riferimento tecnico</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Percorso di navigazione" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/it/" data-i18n="nav.home">Casa</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/it/integrations/" data-i18n="nav.integrations">Integrazioni</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/it/integrations/channels/" data-i18n="channels.series">Canali di comunicazione</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.email.title">Integrazione e-mail per Mail</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/it/integrations/channels/" data-i18n="channels.series">Canali di comunicazione</a>
+            <h1 id="guide-title" data-i18n="channels.email.title">Integrazione e-mail per Mail</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">Supportato</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">A due vie</span></span></div>
+            <p data-i18n="channels.email.intro">Connetti Gmail, Microsoft 365, Outlook.com o una casella di posta IMAP/SMTP generica a General Bots Mail. Leggi, rispondi, organizza e automatizza la posta elettronica mantenendo le conversazioni in un unico posto.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Passaggi di configurazione</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/07-mail/mail.html"><span data-i18n="guide.common.docs">Leggi la documentazione</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-email.webp" srcset="/img/standard/thumbs/channel-email.webp 448w, /img/standard/channel-email.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Una specialista tessile rilegge una risposta sul portatile con un collega davanti a rotoli di stoffa colorata." data-i18n-attr="alt:channels.email.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/channel-email.webp" srcset="/img/standard/thumbs/channel-email.webp 448w, /img/standard/channel-email.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Una specialista tessile rilegge una risposta sul portatile con un collega davanti a rotoli di stoffa colorata." data-i18n-attr="alt:channels.email.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">A colpo d'occhio</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Fornitore</span></dt><dd><span data-i18n="channels.email.provider">Caselle di posta IMAP/SMTP e provider OAuth (Gmail, Microsoft 365, Outlook.com)</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Meglio per</span></dt><dd><span data-i18n="channels.email.best_for">Caselle di posta di servizi condivisi, follow-up delle vendite e delle operazioni e team che desiderano l'aiuto dell'intelligenza artificiale senza inviare automaticamente.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Di cosa hai bisogno</span></dt><dd><span data-i18n="channels.email.prereq">Un indirizzo di cassetta postale e host IMAP/SMTP con una password o una password dell'app oppure credenziali client OAuth configurate dall'amministratore per Google o Microsoft.</span></dd></div><div><dt><span data-i18n="guide.common.status">Stato</span></dt><dd><span data-i18n="channels.email.status_detail">Supportato: Mail è un'app General Bots supportata per leggere, rispondere e organizzare la posta elettronica.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacità</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.email.matrix_caption">Integrazione della posta elettronica per le funzionalità di posta</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacità</th><th scope="col" data-i18n="guide.common.col_support">Stato/note</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.email.matrix_r1_cap">Posta in entrata</th><td data-i18n="channels.email.matrix_r1_val">La sincronizzazione IMAP porta i messaggi nell'archivio delle cassette postali e nella casella di posta unificata.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r2_cap">Posta in uscita</th><td data-i18n="channels.email.matrix_r2_val">Le risposte e i nuovi messaggi vengono inviati tramite SMTP o gli ambiti di posta OAuth del provider connesso.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r3_cap">Threading e organizzazione</th><td data-i18n="channels.email.matrix_r3_val">Raggruppamento delle conversazioni in base alle intestazioni In-Reply-To e Riferimenti con oggetto fallback; sono disponibili cartelle, etichette, regole, ricerca e azioni collettive.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r4_cap">Bozze, modelli e firme</th><td data-i18n="channels.email.matrix_r4_val">Le bozze vengono salvate automaticamente localmente, con chip destinatario per A/Cc/Bcc, formattazione, modelli e firme.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r5_cap">Scrittura AI revisionabile</th><td data-i18n="channels.email.matrix_r5_val">Le modifiche dei toni vengono visualizzate prima e dopo con Applica, Elimina e Annulla, mascherano testo citato, collegamenti, indirizzi e valori fattuali e non vengono mai inviate automaticamente.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r6_cap">Assistente thread e contesto</th><td data-i18n="channels.email.matrix_r6_val">Chiedere, riassumere, trovare impegni e abbozzare risposte; collegare record di contatti, account, opportunità e ticket relativi.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r7_cap">Triage e integrazioni</th><td data-i18n="channels.email.matrix_r7_val">Categorie di triage e-mail, pannello CRM, suggerimenti per i lead, azioni della campagna, posticipazione e follow-up; il tracciamento della lettura è facoltativo e disattivato per impostazione predefinita.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="providers" aria-labelledby="providers-title">
+        <h2 id="providers-title" data-i18n="channels.email.providers_caption">Confronta i metodi di connessione della casella di posta</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.email.providers_caption">Confronta i metodi di connessione della casella di posta</caption><thead><tr><th scope="col" data-i18n="channels.email.providers_col_connection">Connessione</th><th scope="col" data-i18n="channels.email.providers_col_auth">Autenticazione</th><th scope="col" data-i18n="channels.email.providers_col_notes">Cosa sapere</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.email.providers_r1_c1">Password (IMAP/SMTP)</th><td data-i18n="channels.email.providers_r1_c2">Indirizzo della casella di posta, password o password dell'app, host e porte IMAP/SMTP</td><td data-i18n="channels.email.providers_r1_c3">Verificato rispetto al server prima del salvataggio; gli host irraggiungibili vengono rifiutati con il motivo.</td></tr><tr><th scope="row" data-i18n="channels.email.providers_r2_c1">Gmail con verifica in due passaggi</th><td data-i18n="channels.email.providers_r2_c2">Password dell'app Gmail su IMAP/SMTP</td><td data-i18n="channels.email.providers_r2_c3">Crea una password per l'app nell'account Google; le password normali non sono accettate con 2FA.</td></tr><tr><th scope="row" data-i18n="channels.email.providers_r3_c1">Microsoft 365 o Outlook.com</th><td data-i18n="channels.email.providers_r3_c2">Accesso del provider tramite il consenso Microsoft OAuth</td><td data-i18n="channels.email.providers_r3_c3">Microsoft non accetta più password IMAP/SMTP. Un amministratore configura l'ID client OAuth e il segreto oltre al segreto di stato.</td></tr><tr><th scope="row" data-i18n="channels.email.providers_r4_c1">Gmail OAuth</th><td data-i18n="channels.email.providers_r4_c2">Accesso del provider tramite il consenso OAuth di Google</td><td data-i18n="channels.email.providers_r4_c3">Un amministratore configura le credenziali del client Google OAuth; il token di aggiornamento viene rinnovato in background.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="interface" aria-labelledby="interface-title">
+        <h2 id="interface-title" data-i18n="app_page.interface">Guida all'interfaccia</h2>
+        <figure class="guide-figure"><img src="/img/standard/email-mail-screen.svg" width="960" height="600" loading="lazy" decoding="async" alt="Interfaccia di posta che mostra le cartelle, l'elenco dei messaggi e il riquadro di lettura." data-i18n-attr="alt:channels.email.screen_alt"><figcaption data-i18n="channels.email.screen_caption">Interfaccia di posta: cartelle, etichette, elenco messaggi e riquadro di lettura dalla suite.</figcaption></figure>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Come funziona</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.email.flow1">Il provider della casella di posta conserva i messaggi in arrivo; Il polling IMAP o la sincronizzazione OAuth li inserisce nell'archivio di posta.</span></li><li><span data-i18n="channels.email.flow2">Mail raggruppa le conversazioni in thread, applica cartelle, etichette e regole e le rende ricercabili.</span></li><li><span data-i18n="channels.email.flow3">Un compagno di squadra legge un thread, utilizza il triage opzionale o l'assistenza dell'intelligenza artificiale ed esamina la bozza e i destinatari.</span></li><li><span data-i18n="channels.email.flow4">L'invio utilizza SMTP o gli ambiti di posta OAuth del provider; gli invii pianificati attendono nella coda della posta elettronica e il follow-up rimane nel thread.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connetti e configura</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.email.setup1_t">Scegli la modalità di autenticazione della casella di posta</h3><p data-i18n="channels.email.setup1_b">Utilizza IMAP/SMTP con una password o una password dell'app per caselle di posta generiche e Gmail con 2FA oppure connetti Gmail, Microsoft 365 o Outlook.com tramite l'accesso del provider.</p></li><li><h3 data-i18n="channels.email.setup2_t">Preparare le impostazioni OAuth dell'amministratore</h3><p data-i18n="channels.email.setup2_b">Un amministratore imposta l'ID client e il segreto Google o Microsoft OAuth, MAIL_OAUTH_STATE_SECRET e facoltativamente MAIL_OAUTH_REDIRECT_BASE. I segreti rimangono nell'ambiente del server o nel Vault, mai nella copia della pagina.</p></li><li><h3 data-i18n="channels.email.setup3_t">Aggiungi la casella di posta in Mail</h3><p data-i18n="channels.email.setup3_b">Apri le impostazioni dell'account di posta, inserisci l'indirizzo della casella di posta, quindi scegli il percorso della password con host e porte IMAP/SMTP o il pulsante Connetti del provider e approva gli ambiti di posta richiesti.</p></li><li><h3 data-i18n="channels.email.setup4_t">Verifica l'integrità della sincronizzazione e invia un messaggio di prova</h3><p data-i18n="channels.email.setup4_b">Verifica che l'account non abbia alcun badge di errore di sincronizzazione, invia un messaggio a una casella di posta di prova e rispondi per confermare In-Reply-To e il threading rimane intatto.</p></li><li><h3 data-i18n="channels.email.setup5_t">Rivedi l'intelligenza artificiale, il monitoraggio e le regole</h3><p data-i18n="channels.email.setup5_b">Abilita le modifiche dei toni o il monitoraggio della lettura solo se il tuo team ne ha bisogno; il monitoraggio della lettura è disattivato per impostazione predefinita e richiede un'origine HTTPS configurata dall'amministratore. Controlla la classificazione e le regole rispetto alla posta campione.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Come funziona</h2>
@@ -89,18 +126,52 @@
             <summary><span data-i18n="channels.verify">Cosa verificare</span></summary>
             <p data-i18n="channels.email.answer">Usa Rispondi. Nella casella di prova verifica che In-Reply-To corrisponda al Message-ID originale. Ripetere l’oggetto non basta a collegare i messaggi.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/it/hosting/"><span data-i18n="standard.partner_cta">Esplora le opzioni di hosting</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/it/contact/#demo"><span data-i18n="standard.book">Richiedi una demo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Sicurezza e gestione dei dati</h2>
+        <p data-i18n="channels.email.security_body">Le credenziali dell'account, i token di accesso e di aggiornamento OAuth sono crittografati con AES-256-GCM nella chiave master della piattaforma in Vault. Il monitoraggio della lettura è facoltativo e disattivato per impostazione predefinita; le modifiche ai toni non vengono mai inviate automaticamente e le bozze sensibili richiedono conferma. Spiega cosa Mail archivia nell'area di lavoro rispetto a cosa rimane presso il provider di posta e controlla l'accesso prima di connettere le caselle di posta condivise.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limiti e risoluzione dei problemi</h2>
+        <p data-i18n="channels.email.ops1">Se i messaggi non vengono caricati, controlla la raggiungibilità del server, le credenziali, l'host e la porta IMAP e il motivo del badge di errore di sincronizzazione. Le email possono mancare a causa dei filtri antispam del provider, delle regole locali o del ritardo della sincronizzazione.</p><p data-i18n="channels.email.ops2">Se l'invio fallisce, controlla gli indirizzi dei destinatari, le impostazioni SMTP e la dimensione degli allegati (limite di 25 MB). Utilizza una casella di posta di prova e controlla le intestazioni dei thread. Le restrizioni sulle password Microsoft e Gmail 2FA richiedono i percorsi di autenticazione sopra indicati.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Domande frequenti</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.email.faq1_q">Quali caselle di posta posso connettere?</span></summary>
+            <p><span data-i18n="channels.email.faq1_a">Gmail, Microsoft 365, Outlook.com e caselle di posta IMAP/SMTP generiche. Le caselle di posta Microsoft richiedono l'accesso del provider e Gmail con 2FA utilizza una password dell'app o l'accesso di Google.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq2_q">Perché Microsoft 365 richiede l'accesso del provider?</span></summary>
+            <p><span data-i18n="channels.email.faq2_a">Microsoft non accetta più password su IMAP/SMTP, quindi Mail si connette tramite il consenso Microsoft OAuth e archivia un token di aggiornamento che si rinnova in background.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq3_q">Le risposte vengono conservate nello stesso thread?</span></summary>
+            <p><span data-i18n="channels.email.faq3_a">Usa Rispondi; La posta raggruppa le conversazioni in base alle intestazioni In-Reply-To e References con un fallback di oggetto normalizzato all'interno di ciascun account e invia la risposta tramite SMTP o OAuth.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq4_q">Le modifiche del tono AI inviano automaticamente le e-mail?</span></summary>
+            <p><span data-i18n="channels.email.faq4_a">No. Le modifiche dei toni mostrano un confronto prima e dopo con Applica, Elimina e Annulla, mascherano testo citato, collegamenti, indirizzi e valori reali e richiedono la conferma per le bozze sensibili.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq5_q">Il monitoraggio delle letture è sempre attivo?</span></summary>
+            <p><span data-i18n="channels.email.faq5_a">No. Il monitoraggio delle letture è disattivato per impostazione predefinita e deve essere abilitato da un amministratore con un'origine HTTPS; è facoltativo e dovrebbe seguire la tua politica sulla privacy.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq6_q">Qual è il limite per gli allegati?</span></summary>
+            <p><span data-i18n="channels.email.faq6_a">Mail supporta allegati fino a 25 MB; gli allegati ricevuti vengono analizzati dalle parti MIME e archiviati con il messaggio.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq7_q">Posso gestire più caselle di posta insieme?</span></summary>
+            <p><span data-i18n="channels.email.faq7_a">SÌ. Mail supporta più account e una casella di posta unificata; gli account possono utilizzare la password o l'accesso del provider e ogni account mantiene il proprio stato di sincronizzazione.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Prossimi passi</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/intl/it/mail/"><span data-i18n="nav.apps.mail">Mail</span> <span aria-hidden="true">→</span></a><a class="st-link" href="https://docs.generalbots.org/standard/en/07-mail/mail.html"><span data-i18n="guide.common.docs">Leggi la documentazione</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/it/integrations/channels/"><span data-i18n="channels.series">Canali di comunicazione</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/it/contact/#demo"><span data-i18n="standard.book">Richiedi una demo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Canali di comunicazione</h2>
-        <a class="st-link" href="/intl/it/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">Ritiro degli ordini via WhatsApp</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/it/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">Consigli sui prodotti nella chat del sito</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">Integrazione dell'API WhatsApp Cloud</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">Chat web per il tuo sito web</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/it/integrations/channels/"><span data-i18n="channels.home.title">Scegli un canale per il tuo team</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/mail/"><span data-i18n="nav.apps.mail">Mail</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/it/resources/"><span data-i18n="guide.all">Tutte le risorse</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">

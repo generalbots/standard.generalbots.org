@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/it/features/advanced-rag/", "headline": "Come il RAG ibrido ordina i passaggi", "name": "Come il RAG ibrido ordina i passaggi | General Bots Standard", "inLanguage": "it", "description": "In modalità ibrida, General Bots combina la ricerca vettoriale con quella per parole chiave. La posizione in entrambi gli elenchi influisce sui passaggi che riceve il modello.", "image": "https://standard.generalbots.org/img/standard/feature-advanced-rag.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Casa", "item": "https://standard.generalbots.org/intl/it/"}, {"@type": "ListItem", "position": 2, "name": "Funzionalità", "item": "https://standard.generalbots.org/intl/it/features/"}, {"@type": "ListItem", "position": 3, "name": "Come il RAG ibrido ordina i passaggi", "item": "https://standard.generalbots.org/intl/it/features/advanced-rag/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Cos'è il RAG ibrido?", "acceptedAnswer": {"@type": "Answer", "text": "Combina la ricerca per similarità vettoriale con la ricerca per parole chiave in modo che sia le corrispondenze semantiche che i termini esatti possano raggiungere il modello."}}, {"@type": "Question", "name": "Cos’è la fusione reciproca dei ranghi?", "acceptedAnswer": {"@type": "Answer", "text": "Unisce gli elenchi dei candidati classificati aggiungendo punteggi reciproci in base alla posizione di ciascun passaggio in ciascun elenco."}}, {"@type": "Question", "name": "Posso utilizzare solo la ricerca vettoriale?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, la modalità di recupero è configurabile; la modalità ibrida è intesa quando gli identificatori esatti e le domande parafrasate contano entrambi."}}, {"@type": "Question", "name": "Perché non è apparso un documento rilevante?", "acceptedAnswer": {"@type": "Answer", "text": "Controlla lo stato dell'indicizzazione, l'appartenenza alla raccolta e se i termini della domanda compaiono nella fonte; testare separatamente il recupero di parole chiave e vettori."}}, {"@type": "Question", "name": "RAG garantisce risposte corrette?", "acceptedAnswer": {"@type": "Answer", "text": "No. Fornisce il contesto; il modello può ancora interpretarlo erroneamente, quindi gli utenti dovrebbero rivedere i passaggi originali per prendere decisioni importanti."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/advanced-rag/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/advanced-rag/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/advanced-rag/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/advanced-rag/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/advanced-rag/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Vai al contenuto</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/it/features/" data-i18n="nav.features">Funzionalità</a>
-          <h1 id="guide-title" data-i18n="features.advanced-rag.title">Come il RAG ibrido ordina i passaggi</h1>
-          <p data-i18n="features.advanced-rag.intro">In modalità ibrida, General Bots combina la ricerca vettoriale con quella per parole chiave. La posizione in entrambi gli elenchi influisce sui passaggi che riceve il modello.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Vedi l’esempio</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/kb_context/rag_modes/reciprocal_rank_fusion.rs"><span data-i18n="features.reference">Riferimento tecnico</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Percorso di navigazione" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/it/" data-i18n="nav.home">Casa</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/it/features/" data-i18n="nav.features">Funzionalità</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.advanced-rag.title">Come il RAG ibrido ordina i passaggi</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/it/features/" data-i18n="nav.features">Funzionalità</a>
+            <h1 id="guide-title" data-i18n="features.advanced-rag.title">Come il RAG ibrido ordina i passaggi</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">Supportato</span></span></div>
+            <p data-i18n="features.advanced-rag.intro">In modalità ibrida, General Bots combina la ricerca vettoriale con quella per parole chiave. La posizione in entrambi gli elenchi influisce sui passaggi che riceve il modello.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Passaggi di configurazione</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/03-knowledge-ai/hybrid-search.md"><span data-i18n="guide.common.docs">Leggi la documentazione</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-advanced-rag.webp" srcset="/img/standard/thumbs/feature-advanced-rag.webp 448w, /img/standard/feature-advanced-rag.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Due ingegneri verificano una fonte su un tablet con una penna digitale." data-i18n-attr="alt:features.advanced-rag.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/feature-advanced-rag.webp" srcset="/img/standard/thumbs/feature-advanced-rag.webp 448w, /img/standard/feature-advanced-rag.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Due ingegneri verificano una fonte su un tablet con una penna digitale." data-i18n-attr="alt:features.advanced-rag.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">A colpo d'occhio</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Stato</span></dt><dd><span data-i18n="features.advanced-rag.status_detail">Approccio di recupero supportato: spiegazione della classificazione ibrida; la configurazione dipende dalla distribuzione.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Meglio per</span></dt><dd><span data-i18n="features.advanced-rag.best_for">Team che ottimizzano il recupero ibrido per assistenti ad alto contenuto di conoscenza.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Di cosa hai bisogno</span></dt><dd><span data-i18n="features.advanced-rag.prereq">Una raccolta della knowledge base e una distribuzione che utilizza il recupero ibrido.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Applicazione correlata</span></dt><dd><span data-i18n="features.advanced-rag.related_app">Chat, raccolte di conoscenze e ricerca AI</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacità</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.advanced-rag.matrix_caption">Team che ottimizzano il recupero ibrido per assistenti ad alto contenuto di conoscenza.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacità</th><th scope="col" data-i18n="guide.common.col_support">Stato/note</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.advanced-rag.matrix_r1_cap">Recupero ibrido</th><td data-i18n="features.advanced-rag.matrix_r1_val">Combina la ricerca per parole chiave e la somiglianza dei vettori in modo che sia i termini esatti che le domande parafrasate trovino candidati.</td></tr><tr><th scope="row" data-i18n="features.advanced-rag.matrix_r2_cap">Fusione di rango</th><td data-i18n="features.advanced-rag.matrix_r2_val">Unisce elenchi classificati con fusione reciproca dei ranghi prima di selezionare i passaggi per il modello.</td></tr><tr><th scope="row" data-i18n="features.advanced-rag.matrix_r3_cap">Rivedibilità</th><td data-i18n="features.advanced-rag.matrix_r3_val">Puoi verificare quali passaggi hanno raggiunto il modello e confrontare le modalità di recupero sulle domande del test.</td></tr><tr><th scope="row" data-i18n="features.advanced-rag.matrix_r4_cap">Dipendenze</th><td data-i18n="features.advanced-rag.matrix_r4_val">Richiede raccolte di conoscenze indicizzate e la modalità di recupero configurata nella distribuzione.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Come funziona</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.advanced-rag.flow1">Suddividi una domanda in candidati per il recupero di parole chiave e vettori.</span></li><li><span data-i18n="features.advanced-rag.flow2">Classifica ciascuna lista di candidati in base alla sua posizione.</span></li><li><span data-i18n="features.advanced-rag.flow3">Combina entrambi i ranghi con la fusione reciproca dei ranghi.</span></li><li><span data-i18n="features.advanced-rag.flow4">Invia i passaggi principali al modello e rivedi il set di origini.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connetti e configura</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.advanced-rag.setup1_t">Utilizzare il recupero ibrido</h3><p data-i18n="features.advanced-rag.setup1_b">Conferma che la distribuzione esegua la ricerca ibrida di parole chiave e vettori per la raccolta; controllare la configurazione della knowledge base.</p></li><li><h3 data-i18n="features.advanced-rag.setup2_t">Preparare domande rappresentative</h3><p data-i18n="features.advanced-rag.setup2_b">Costruisci un set di test con termini esatti, parafrasi e domande senza risposta nella raccolta.</p></li><li><h3 data-i18n="features.advanced-rag.setup3_t">Rivedi i passaggi selezionati</h3><p data-i18n="features.advanced-rag.setup3_b">Controllare quali passaggi raggiungono il modello e se compaiono sia identificatori esatti che corrispondenze semantiche.</p></li><li><h3 data-i18n="features.advanced-rag.setup4_t">Sintonizzati con cautela</h3><p data-i18n="features.advanced-rag.setup4_b">Modificare i pesi o le impostazioni di raccolta solo con i test prima e dopo e mantenere un riferimento.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Come funziona</h2>
@@ -96,11 +123,38 @@
             <summary><span data-i18n="features.check">Verifica la risposta</span></summary>
             <p data-i18n="features.advanced-rag.answer">B arriva primo. I due secondi posti valgono 2/61, più di 1/60 per A e per C. Se un elenco è vuoto, il sistema usa l’altro. Leggi il passaggio prima di fidarti della risposta.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/it/hosting/"><span data-i18n="standard.partner_cta">Esplora le opzioni di hosting</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/it/contact/#demo"><span data-i18n="standard.book">Richiedi una demo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Sicurezza e gestione dei dati</h2>
+        <p data-i18n="features.advanced-rag.security">Il recupero vede solo le raccolte e i documenti configurati per il bot. Controlla le autorizzazioni dei documenti ed evita di indicizzare materiale riservato in raccolte condivise.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limiti e risoluzione dei problemi</h2>
+        <p data-i18n="features.advanced-rag.ops1">Se mancano i nomi esatti, controlla che la ricerca per parola chiave sia abilitata e che il termine esista nel testo indicizzato.</p><p data-i18n="features.advanced-rag.ops2">Se prevalgono passaggi irrilevanti, prova con una query più pulita e rivedi la suddivisione della raccolta prima di modificare le impostazioni di classificazione.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Domande frequenti</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.advanced-rag.faq1_q">Cos'è il RAG ibrido?</span></summary>
+            <p><span data-i18n="features.advanced-rag.faq1_a">Combina la ricerca per similarità vettoriale con la ricerca per parole chiave in modo che sia le corrispondenze semantiche che i termini esatti possano raggiungere il modello.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.advanced-rag.faq2_q">Cos’è la fusione reciproca dei ranghi?</span></summary>
+            <p><span data-i18n="features.advanced-rag.faq2_a">Unisce gli elenchi dei candidati classificati aggiungendo punteggi reciproci in base alla posizione di ciascun passaggio in ciascun elenco.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.advanced-rag.faq3_q">Posso utilizzare solo la ricerca vettoriale?</span></summary>
+            <p><span data-i18n="features.advanced-rag.faq3_a">Sì, la modalità di recupero è configurabile; la modalità ibrida è intesa quando gli identificatori esatti e le domande parafrasate contano entrambi.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.advanced-rag.faq4_q">Perché non è apparso un documento rilevante?</span></summary>
+            <p><span data-i18n="features.advanced-rag.faq4_a">Controlla lo stato dell'indicizzazione, l'appartenenza alla raccolta e se i termini della domanda compaiono nella fonte; testare separatamente il recupero di parole chiave e vettori.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.advanced-rag.faq5_q">RAG garantisce risposte corrette?</span></summary>
+            <p><span data-i18n="features.advanced-rag.faq5_a">No. Fornisce il contesto; il modello può ancora interpretarlo erroneamente, quindi gli utenti dovrebbero rivedere i passaggi originali per prendere decisioni importanti.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Prossimi passi</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/03-knowledge-ai/hybrid-search.md"><span data-i18n="guide.common.docs">Leggi la documentazione</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/it/features/"><span data-i18n="nav.features">Funzionalità</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/it/use-cases/"><span data-i18n="standard.nav_workflows">Casi d'uso</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/it/contact/#demo"><span data-i18n="standard.book">Richiedi una demo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/features/advanced-rag/", "headline": "混合 RAG 如何为文本片段排序", "name": "混合 RAG 如何为文本片段排序 | General Bots Standard", "inLanguage": "zh-cn", "description": "在混合模式下，General Bots 会结合向量搜索和关键词搜索。片段在两个列表中的排名会影响模型最终收到的内容。", "image": "https://standard.generalbots.org/img/standard/feature-advanced-rag.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "功能", "item": "https://standard.generalbots.org/intl/zh-cn/features/"}, {"@type": "ListItem", "position": 3, "name": "混合 RAG 如何为文本片段排序", "item": "https://standard.generalbots.org/intl/zh-cn/features/advanced-rag/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么是混合 RAG？", "acceptedAnswer": {"@type": "Answer", "text": "它将向量相似度搜索与关键字搜索相结合，因此语义匹配和精确术语都可以到达模型。"}}, {"@type": "Question", "name": "什么是倒数等级融合？", "acceptedAnswer": {"@type": "Answer", "text": "它通过根据每个列表中每个段落的位置添加倒数分数来合并排名的候选列表。"}}, {"@type": "Question", "name": "我可以只使用矢量搜索吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的，检索模式是可配置的；当确切的标识符和解释的问题都很重要时，可以使用混合模式。"}}, {"@type": "Question", "name": "为什么没有出现相关文件？", "acceptedAnswer": {"@type": "Answer", "text": "检查索引状态、集合成员资格以及问题的术语是否出现在源中；分别测试关键词和向量检索。"}}, {"@type": "Question", "name": "RAG 能保证正确答案吗？", "acceptedAnswer": {"@type": "Answer", "text": "不。它提供了上下文；该模型仍然可能会误读，因此用户应该查看源段落以做出重要决策。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/advanced-rag/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/advanced-rag/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/advanced-rag/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/advanced-rag/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/advanced-rag/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
-          <h1 id="guide-title" data-i18n="features.advanced-rag.title">混合 RAG 如何为文本片段排序</h1>
-          <p data-i18n="features.advanced-rag.intro">在混合模式下，General Bots 会结合向量搜索和关键词搜索。片段在两个列表中的排名会影响模型最终收到的内容。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/kb_context/rag_modes/reciprocal_rank_fusion.rs"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.advanced-rag.title">混合 RAG 如何为文本片段排序</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+            <h1 id="guide-title" data-i18n="features.advanced-rag.title">混合 RAG 如何为文本片段排序</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">支持</span></span></div>
+            <p data-i18n="features.advanced-rag.intro">在混合模式下，General Bots 会结合向量搜索和关键词搜索。片段在两个列表中的排名会影响模型最终收到的内容。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/03-knowledge-ai/hybrid-search.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-advanced-rag.webp" srcset="/img/standard/thumbs/feature-advanced-rag.webp 448w, /img/standard/feature-advanced-rag.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="两名工程师用触控笔在平板电脑上核对资料来源。" data-i18n-attr="alt:features.advanced-rag.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/feature-advanced-rag.webp" srcset="/img/standard/thumbs/feature-advanced-rag.webp 448w, /img/standard/feature-advanced-rag.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="两名工程师用触控笔在平板电脑上核对资料来源。" data-i18n-attr="alt:features.advanced-rag.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="features.advanced-rag.status_detail">支持的检索方法——混合排序的解释；配置取决于部署。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="features.advanced-rag.best_for">团队为知识丰富的助理调整混合检索。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="features.advanced-rag.prereq">使用混合检索的知识库集合和部署。</span></dd></div><div><dt><span data-i18n="guide.common.related_app">相关应用</span></dt><dd><span data-i18n="features.advanced-rag.related_app">聊天、知识收集和AI搜索</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.advanced-rag.matrix_caption">团队为知识丰富的助理调整混合检索。</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.advanced-rag.matrix_r1_cap">混合检索</th><td data-i18n="features.advanced-rag.matrix_r1_val">结合关键词搜索和向量相似度，因此精确术语和释义问题都能找到候选者。</td></tr><tr><th scope="row" data-i18n="features.advanced-rag.matrix_r2_cap">等级融合</th><td data-i18n="features.advanced-rag.matrix_r2_val">在为模型选择段落之前，将排名列表与倒数排名融合合并。</td></tr><tr><th scope="row" data-i18n="features.advanced-rag.matrix_r3_cap">可审查性</th><td data-i18n="features.advanced-rag.matrix_r3_val">您可以检查哪些段落达到了模型并比较测试问题的检索模式。</td></tr><tr><th scope="row" data-i18n="features.advanced-rag.matrix_r4_cap">依赖关系</th><td data-i18n="features.advanced-rag.matrix_r4_val">需要在部署中建立索引的知识集合和配置的检索模式。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.advanced-rag.flow1">将问题分为关键字和向量检索候选。</span></li><li><span data-i18n="features.advanced-rag.flow2">按位置对每个候选列表进行排名。</span></li><li><span data-i18n="features.advanced-rag.flow3">通过相互等级融合将两个等级结合起来。</span></li><li><span data-i18n="features.advanced-rag.flow4">将最重要的段落发送到模型并查看源集。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.advanced-rag.setup1_t">使用混合检索</h3><p data-i18n="features.advanced-rag.setup1_b">确认您的部署对集合运行混合关键字和矢量搜索；检查知识库配置。</p></li><li><h3 data-i18n="features.advanced-rag.setup2_t">准备代表性查询</h3><p data-i18n="features.advanced-rag.setup2_b">使用精确的术语、释义和问题构建一个测试集，但集合中没有答案。</p></li><li><h3 data-i18n="features.advanced-rag.setup3_t">回顾选定的段落</h3><p data-i18n="features.advanced-rag.setup3_b">检查哪些段落到达模型以及是否出现了精确的标识符和语义匹配。</p></li><li><h3 data-i18n="features.advanced-rag.setup4_t">谨慎调整</h3><p data-i18n="features.advanced-rag.setup4_b">仅通过前后测试更改权重或收集设置并保持基线。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -96,11 +123,38 @@
             <summary><span data-i18n="features.check">核对答案</span></summary>
             <p data-i18n="features.advanced-rag.answer">B 排名第一。两次第二名合计得分为 2/61，高于 A 和 C 各自的 1/60。如果一个列表为空，系统会使用另一个列表。采纳答案前请核对原文。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="features.advanced-rag.security">检索只能看到为机器人配置的集合和文档。检查文档权限并避免将机密材料索引到共享集合中。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="features.advanced-rag.ops1">如果缺少确切名称，请检查是否启用了关键字搜索以及索引文本中是否存在该术语。</p><p data-i18n="features.advanced-rag.ops2">如果不相关的段落占主导地位，请使用更清晰的查询进行测试，并在更改排名设置之前检查集合分块。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.advanced-rag.faq1_q">什么是混合 RAG？</span></summary>
+            <p><span data-i18n="features.advanced-rag.faq1_a">它将向量相似度搜索与关键字搜索相结合，因此语义匹配和精确术语都可以到达模型。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.advanced-rag.faq2_q">什么是倒数等级融合？</span></summary>
+            <p><span data-i18n="features.advanced-rag.faq2_a">它通过根据每个列表中每个段落的位置添加倒数分数来合并排名的候选列表。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.advanced-rag.faq3_q">我可以只使用矢量搜索吗？</span></summary>
+            <p><span data-i18n="features.advanced-rag.faq3_a">是的，检索模式是可配置的；当确切的标识符和解释的问题都很重要时，可以使用混合模式。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.advanced-rag.faq4_q">为什么没有出现相关文件？</span></summary>
+            <p><span data-i18n="features.advanced-rag.faq4_a">检查索引状态、集合成员资格以及问题的术语是否出现在源中；分别测试关键词和向量检索。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.advanced-rag.faq5_q">RAG 能保证正确答案吗？</span></summary>
+            <p><span data-i18n="features.advanced-rag.faq5_a">不。它提供了上下文；该模型仍然可能会误读，因此用户应该查看源段落以做出重要决策。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/03-knowledge-ai/hybrid-search.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/features/"><span data-i18n="nav.features">功能</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/use-cases/"><span data-i18n="standard.nav_workflows">使用案例</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

@@ -3,25 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="teamwork.home.meta">From WhatsApp to a team update | General Bots Standard</title>
-  <meta name="description" content="Turn a private question into a short note for Microsoft Teams or Google Chat. Compare what each audience needs and plan a replacement for Workplace from Meta." data-i18n="teamwork.home.intro">
+  <title data-i18n="teamwork.home.meta">Team messaging workflows for internal updates | General Bots Standard</title>
+  <meta name="description" content="Move a customer request from WhatsApp into a concise internal note for Microsoft Teams or Google Chat, while keeping private customer details out of the team channel." data-i18n="teamwork.home.intro">
   <link rel="canonical" href="https://standard.generalbots.org/integrations/team-work/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="From WhatsApp to a team update | General Bots Standard" data-i18n="teamwork.home.meta">
-  <meta property="og:description" content="Turn a private question into a short note for Microsoft Teams or Google Chat. Compare what each audience needs and plan a replacement for Workplace from Meta." data-i18n="teamwork.home.intro">
+  <meta property="og:title" content="Team messaging workflows for internal updates | General Bots Standard" data-i18n="teamwork.home.meta">
+  <meta property="og:description" content="Move a customer request from WhatsApp into a concise internal note for Microsoft Teams or Google Chat, while keeping private customer details out of the team channel." data-i18n="teamwork.home.intro">
   <meta property="og:url" content="https://standard.generalbots.org/integrations/team-work/">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/delivery-review.webp">
-  <meta property="og:image:alt" content="A logistics manager shows a colleague a flagged shipment on the screen." data-i18n="apppages.automations.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/team-discussion.webp">
+  <meta property="og:image:alt" content="Colleagues discussing a service update around a laptop in a bright workshop." data-i18n="teamwork.home.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/integrations/team-work/", "headline": "From WhatsApp to a team update", "name": "From WhatsApp to a team update | General Bots Standard", "inLanguage": "en", "description": "Turn a private question into a short note for Microsoft Teams or Google Chat. Compare what each audience needs and plan a replacement for Workplace from Meta.", "image": "https://standard.generalbots.org/img/standard/delivery-review.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/integrations/team-work/", "headline": "Team messaging workflows", "name": "Team messaging workflows for internal updates | General Bots Standard", "inLanguage": "en", "description": "Move a customer request from WhatsApp into a concise internal note for Microsoft Teams or Google Chat, while keeping private customer details out of the team channel.", "image": "https://standard.generalbots.org/img/standard/team-discussion.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://standard.generalbots.org/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Team messaging", "item": "https://standard.generalbots.org/integrations/team-work/"}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/team-work/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/team-work/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/team-work/">
@@ -34,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/team-work/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/team-work/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,41 +47,52 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/integrations/team-work/" data-i18n="teamwork.series">Team messaging</a>
-          <h1 id="guide-title" data-i18n="teamwork.home.title">From WhatsApp to a team update</h1>
-          <p data-i18n="teamwork.home.intro">Turn a private question into a short note for Microsoft Teams or Google Chat. Compare what each audience needs and plan a replacement for Workplace from Meta.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#examples"><span data-i18n="features.browse">Browse examples</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/session.rs"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/integrations/" data-i18n="nav.integrations">Integrations</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="teamwork.series">Team messaging</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/integrations/team-work/" data-i18n="teamwork.series">Team messaging</a>
+            <h1 id="guide-title" data-i18n="teamwork.home.title">Team messaging workflows</h1>
+            <p data-i18n="teamwork.home.intro">Move a customer request from WhatsApp into a concise internal note for Microsoft Teams or Google Chat, while keeping private customer details out of the team channel.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#compare"><span data-i18n="guide.common.compare_cta">Compare channels</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="/integrations/channels/"><span data-i18n="channels.series">Messaging channels</span> <span aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/team-discussion.webp"
+               srcset="/img/standard/thumbs/team-discussion.webp 448w, /img/standard/team-discussion.webp 944w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="944" height="531" fetchpriority="high" decoding="async"
+               alt="Colleagues discussing a service update around a laptop in a bright workshop." data-i18n-attr="alt:teamwork.home.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/delivery-review.webp"
-             srcset="/img/standard/thumbs/delivery-review.webp 448w, /img/standard/delivery-review.webp 1152w"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="1152" height="768" fetchpriority="high" decoding="async"
-             alt="A logistics manager shows a colleague a flagged shipment on the screen." data-i18n-attr="alt:apppages.automations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="compare" aria-labelledby="compare-title">
+        <h2 id="compare-title" data-i18n="teamwork.home.compare_caption">Compare team messaging workflows</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="teamwork.home.compare_caption">Compare team messaging workflows</caption><thead><tr><th scope="col" data-i18n="guide.common.col_channel">Channel</th><th scope="col" data-i18n="guide.common.col_status">Status</th><th scope="col" data-i18n="guide.common.col_direction">Direction</th><th scope="col" data-i18n="guide.common.col_best_for">Best for</th></tr></thead><tbody><tr><th scope="row" data-i18n="teamwork.teams.title">WhatsApp and Microsoft Teams repair updates</th><td data-i18n="guide.common.beta">Beta</td><td data-i18n="guide.common.two_way">Two-way</td><td data-i18n="teamwork.teams.best_for">Service teams that coordinate a customer question in Teams without leaving the customer conversation on WhatsApp.</td></tr><tr><th scope="row" data-i18n="teamwork.workspace.title">WhatsApp alerts in Google Chat</th><td data-i18n="guide.common.supported">Supported</td><td data-i18n="guide.common.two_way">Two-way</td><td data-i18n="teamwork.workspace.best_for">Operations and dispatch teams that share concise schedule changes in a Google Chat space.</td></tr><tr><th scope="row" data-i18n="teamwork.workplace.title">Workplace retirement and shift alerts</th><td data-i18n="guide.common.retired">Retired</td><td data-i18n="guide.common.outbound_only">Outbound only</td><td data-i18n="teamwork.workplace.best_for">Teams leaving Workplace that need a safe, tested replacement for shift handover notices.</td></tr></tbody></table></div>
+      </section>
     <section class="st-container feature-group" id="examples">
         <h2 data-i18n="teamwork.choose">Choose a scenario</h2>
         <div class="topics"><a class="topic" href="/integrations/team-work/whatsapp-microsoft-teams/">
             <img src="/img/standard/thumbs/team-repair.webp" width="448" height="252"
                  loading="lazy" decoding="async" alt="">
-            <h3 data-i18n="teamwork.teams.title">Repair updates in WhatsApp and Microsoft Teams</h3>
-            <p data-i18n="teamwork.teams.intro">A customer wants a repair update. Ask the mechanic in Teams, then reply in the original WhatsApp chat. The two conversations stay separate.</p>
+            <h3 data-i18n="teamwork.teams.title">WhatsApp and Microsoft Teams repair updates</h3>
+            <p data-i18n="teamwork.teams.intro">A customer asks about a repair on WhatsApp. Verify the repair number, ask the workshop in Microsoft Teams, and reply to the customer on WhatsApp once the mechanic confirms.</p>
             <span aria-hidden="true">→</span>
           </a><a class="topic" href="/integrations/team-work/whatsapp-google-workspace/">
             <img src="/img/standard/thumbs/team-shuttle.webp" width="448" height="252"
                  loading="lazy" decoding="async" alt="">
-            <h3 data-i18n="teamwork.workspace.title">WhatsApp alerts in Google Workspace</h3>
-            <p data-i18n="teamwork.workspace.intro">A shuttle driver reports a delay on WhatsApp. Share the revised departure in the dispatch team’s Google Chat space without forwarding passenger details.</p>
+            <h3 data-i18n="teamwork.workspace.title">WhatsApp alerts in Google Chat</h3>
+            <p data-i18n="teamwork.workspace.intro">A shuttle driver reports a delay on WhatsApp. Share the revised departure in the dispatch team&#x27;s Google Chat space without forwarding passenger lists or private details.</p>
             <span aria-hidden="true">→</span>
           </a><a class="topic" href="/integrations/team-work/whatsapp-facebook-workplace/">
             <img src="/img/standard/thumbs/team-shift.webp" width="448" height="252"
                  loading="lazy" decoding="async" alt="">
-            <h3 data-i18n="teamwork.workplace.title">Shift alerts after Workplace from Meta</h3>
-            <p data-i18n="teamwork.workplace.intro">Meta closed Workplace in May 2026. Replace old group links with a tested team channel and agree when to use WhatsApp for individual follow-up.</p>
+            <h3 data-i18n="teamwork.workplace.title">Workplace retirement and shift alerts</h3>
+            <p data-i18n="teamwork.workplace.intro">Meta closed Workplace from Meta in May 2026. Use this retirement guide to replace old group links with a tested team channel and agree when to use WhatsApp for individual follow-up.</p>
             <span aria-hidden="true">→</span>
           </a></div>
       </section>

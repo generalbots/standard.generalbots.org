@@ -11,17 +11,20 @@
   <meta property="og:description" content="将 BASIC 工具接入对话，让模型查询商品目录。提前确定查不到商品时该如何处理。" data-i18n="features.llm-tools.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/features/llm-tools/">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/products.webp">
-  <meta property="og:image:alt" content="两位同事将陶瓷马克杯与平板电脑上的商品图片进行对比。" data-i18n="apppages.products.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-llm-tools.webp">
+  <meta property="og:image:alt" content="支持专家在笔记本电脑上检查产品查找工具结果。" data-i18n="features.llm-tools.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/features/llm-tools/", "headline": "在 Chat 中查询商品价格", "name": "在 Chat 中查询商品价格 | General Bots Standard", "inLanguage": "zh-cn", "description": "将 BASIC 工具接入对话，让模型查询商品目录。提前确定查不到商品时该如何处理。", "image": "https://standard.generalbots.org/img/standard/apps/products.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/features/llm-tools/", "headline": "在 Chat 中查询商品价格", "name": "在 Chat 中查询商品价格 | General Bots Standard", "inLanguage": "zh-cn", "description": "将 BASIC 工具接入对话，让模型查询商品目录。提前确定查不到商品时该如何处理。", "image": "https://standard.generalbots.org/img/standard/feature-llm-tools.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "功能", "item": "https://standard.generalbots.org/intl/zh-cn/features/"}, {"@type": "ListItem", "position": 3, "name": "在 Chat 中查询商品价格", "item": "https://standard.generalbots.org/intl/zh-cn/features/llm-tools/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么是LLM工具？", "acceptedAnswer": {"@type": "Answer", "text": "机器人注册的基本功能，以便模型可以在对话期间调用它来查找数据或执行批准的操作。"}}, {"@type": "Question", "name": "如何启用工具？", "acceptedAnswer": {"@type": "Answer", "text": "在机器人模板中注册它，并为应该使用它的会话或机器人启用它。"}}, {"@type": "Question", "name": "当产品丢失时会发生什么？", "acceptedAnswer": {"@type": "Answer", "text": "该工具应返回明确的未找到值或错误；指示模型要求澄清而不是提供虚假价格。"}}, {"@type": "Question", "name": "工具可以改变数据吗？", "acceptedAnswer": {"@type": "Answer", "text": "如果您的 BASIC 脚本执行写入操作，他们就可以；使此类工具的范围缩小并需要确认或审查。"}}, {"@type": "Question", "name": "LLM工具稳定吗？", "acceptedAnswer": {"@type": "Answer", "text": "该模板标记为 Beta；在连接实时操作之前测试工具调用和错误路径。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/llm-tools/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/llm-tools/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/llm-tools/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/llm-tools/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/llm-tools/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
-          <h1 id="guide-title" data-i18n="features.llm-tools.title">在 Chat 中查询商品价格</h1>
-          <p data-i18n="features.llm-tools.intro">将 BASIC 工具接入对话，让模型查询商品目录。提前确定查不到商品时该如何处理。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/bottemplates/bots/ai/llm-tools.gbai/llm-tools.gbdialog/get-price.bas"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.llm-tools.title">在 Chat 中查询商品价格</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+            <h1 id="guide-title" data-i18n="features.llm-tools.title">在 Chat 中查询商品价格</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">贝塔</span></span></div>
+            <p data-i18n="features.llm-tools.intro">将 BASIC 工具接入对话，让模型查询商品目录。提前确定查不到商品时该如何处理。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/02-architecture-packages/template-llm-tools.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-llm-tools.webp" srcset="/img/standard/thumbs/feature-llm-tools.webp 448w, /img/standard/feature-llm-tools.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="支持专家在笔记本电脑上检查产品查找工具结果。" data-i18n-attr="alt:features.llm-tools.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/products.webp" srcset="/img/standard/thumbs/products.webp 448w, /img/standard/apps/products.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="933" fetchpriority="high" decoding="async" alt="两位同事将陶瓷马克杯与平板电脑上的商品图片进行对比。" data-i18n-attr="alt:apppages.products.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="features.llm-tools.status_detail">Beta - 每个会话启用工具并向对话返回值。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="features.llm-tools.best_for">让模型调用经批准的 BASIC 工具来进行目录、查找和操作操作。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="features.llm-tools.prereq">机器人模板中的 BASIC 工具脚本、其输入和输出的架构以及测试会话。</span></dd></div><div><dt><span data-i18n="guide.common.related_app">相关应用</span></dt><dd><span data-i18n="features.llm-tools.related_app">聊天、产品和 BASIC 机器人模板</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.llm-tools.matrix_caption">让模型调用经批准的 BASIC 工具来进行目录、查找和操作操作。</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.llm-tools.matrix_r1_cap">工具调用</th><td data-i18n="features.llm-tools.matrix_r1_val">该模型可以在对话期间调用已注册的 BASIC 函数。</td></tr><tr><th scope="row" data-i18n="features.llm-tools.matrix_r2_cap">查找模式</th><td data-i18n="features.llm-tools.matrix_r2_val">工具可以查询产品目录（例如 products.csv）并返回价格或缺失值信号。</td></tr><tr><th scope="row" data-i18n="features.llm-tools.matrix_r3_cap">错误</th><td data-i18n="features.llm-tools.matrix_r3_val">脚本应返回明确的错误或哨兵值，以便机器人要求澄清。</td></tr><tr><th scope="row" data-i18n="features.llm-tools.matrix_r4_cap">到期</th><td data-i18n="features.llm-tools.matrix_r4_val">测试版模板；在连接实时操作之前测试输入、权限和错误路径。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.llm-tools.flow1">定义具有狭窄输入和返回值的 BASIC 工具。</span></li><li><span data-i18n="features.llm-tools.flow2">为会话或机器人启用该工具。</span></li><li><span data-i18n="features.llm-tools.flow3">模型决定调用它并接收结构化结果。</span></li><li><span data-i18n="features.llm-tools.flow4">在给出答案之前检查错误和缺失值。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.llm-tools.setup1_t">创建工具</h3><p data-i18n="features.llm-tools.setup1_b">编写一个 BASIC 工具来验证其输入并返回明确的结果或错误代码。</p></li><li><h3 data-i18n="features.llm-tools.setup2_t">注册并启用它</h3><p data-i18n="features.llm-tools.setup2_b">将该工具添加到机器人模板中，并在模型应使用它的会话中启用它。</p></li><li><h3 data-i18n="features.llm-tools.setup3_t">处理缺失数据</h3><p data-i18n="features.llm-tools.setup3_b">定义当记录丢失（例如 -1 或错误）时工具返回的内容，以便机器人要求澄清。</p></li><li><h3 data-i18n="features.llm-tools.setup4_t">测试工具调用</h3><p data-i18n="features.llm-tools.setup4_b">提出需要该工具的问题，检查返回的值并确认机器人不会暴露原始错误。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -87,11 +114,38 @@
             <summary><span data-i18n="features.check">核对答案</span></summary>
             <p data-i18n="features.llm-tools.answer">在这个示例中，−1 表示未找到商品。请询问完整名称后重新查询，切勿将该值当作价格告知客户。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="features.llm-tools.security">工具在机器人的权限下运行。验证每个输入，避免返回机密，并在明确的审查和最低权限凭据后面保留写入操作。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="features.llm-tools.ops1">如果模型从不调用该工具，请检查是否为会话启用了该工具，以及工具说明是否清楚说明了何时使用它。</p><p data-i18n="features.llm-tools.ops2">如果该工具返回标记（例如 -1），请让机器人询问完整的产品名称，而不是引用价格。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.llm-tools.faq1_q">什么是LLM工具？</span></summary>
+            <p><span data-i18n="features.llm-tools.faq1_a">机器人注册的基本功能，以便模型可以在对话期间调用它来查找数据或执行批准的操作。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.llm-tools.faq2_q">如何启用工具？</span></summary>
+            <p><span data-i18n="features.llm-tools.faq2_a">在机器人模板中注册它，并为应该使用它的会话或机器人启用它。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.llm-tools.faq3_q">当产品丢失时会发生什么？</span></summary>
+            <p><span data-i18n="features.llm-tools.faq3_a">该工具应返回明确的未找到值或错误；指示模型要求澄清而不是提供虚假价格。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.llm-tools.faq4_q">工具可以改变数据吗？</span></summary>
+            <p><span data-i18n="features.llm-tools.faq4_a">如果您的 BASIC 脚本执行写入操作，他们就可以；使此类工具的范围缩小并需要确认或审查。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.llm-tools.faq5_q">LLM工具稳定吗？</span></summary>
+            <p><span data-i18n="features.llm-tools.faq5_a">该模板标记为 Beta；在连接实时操作之前测试工具调用和错误路径。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/02-architecture-packages/template-llm-tools.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/features/"><span data-i18n="nav.features">功能</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/use-cases/"><span data-i18n="standard.nav_workflows">使用案例</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

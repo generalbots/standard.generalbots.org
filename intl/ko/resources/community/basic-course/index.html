@@ -19,8 +19,11 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/resources/community/basic-course/", "headline": "BASIC으로 첫 규칙 작성하기", "name": "대화 자동화를 위한 BASIC 강좌 | General Bots Standard", "inLanguage": "ko", "description": "IF와 TALK로 워크숍에 자리가 남았는지 알려 주세요. 실제 대화에 스크립트를 사용하기 전에 한 자리만 남았을 때의 동작을 테스트하세요.", "image": "https://standard.generalbots.org/img/standard/guide-basic.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "집", "item": "https://standard.generalbots.org/intl/ko/"}, {"@type": "ListItem", "position": 2, "name": "자원", "item": "https://standard.generalbots.org/intl/ko/resources/"}, {"@type": "ListItem", "position": 3, "name": "커뮤니티와 파트너", "item": "https://standard.generalbots.org/intl/ko/resources/community/"}, {"@type": "ListItem", "position": 4, "name": "BASIC으로 첫 규칙 작성하기", "item": "https://standard.generalbots.org/intl/ko/resources/community/basic-course/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "이 BASIC 규칙은 무엇을 합니까?", "acceptedAnswer": {"@type": "Answer", "text": "예약된 좌석과 정원을 비교하고 TALK를 사용하여 두 가지 응답 중 하나를 보냅니다."}}, {"@type": "Question", "name": "답장을 보내지 않고 미리 볼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "예. 대화형 패널에는 선택된 분기가 표시됩니다. 좌석을 예약하거나 고객에게 메시지를 보내지 않습니다."}}, {"@type": "Question", "name": "규칙은 어디에서 실행되나요?", "acceptedAnswer": {"@type": "Answer", "text": "해당 대화에 대해 구성된 봇 대화 상자에서 라이브 채널을 연결하기 전에 테스트 대화 상자에서 테스트하세요."}}, {"@type": "Question", "name": "다음에는 무엇을 배워야 할까요?", "acceptedAnswer": {"@type": "Answer", "text": "BASIC 키워드 참조, 변수 및 대화 흐름을 계속 진행한 다음 템플릿에서 봇을 테스트하세요."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/resources/community/basic-course/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/resources/community/basic-course/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/resources/community/basic-course/">
@@ -33,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/resources/community/basic-course/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/resources/community/basic-course/">
 </head>
-<body class="standard-page workshop">
+<body class="standard-page workshop long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
@@ -44,19 +47,32 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ko/resources/" data-i18n="guide.series">실습 가이드</a>
-          <h1 id="guide-title" data-i18n="guide.basic.title">BASIC으로 첫 규칙 작성하기</h1>
-          <p data-i18n="guide.basic.intro">IF와 TALK로 워크숍에 자리가 남았는지 알려 주세요. 실제 대화에 스크립트를 사용하기 전에 한 자리만 남았을 때의 동작을 테스트하세요.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">예시 체험하기</span> <span aria-hidden="true">↓</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="현재 위치" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ko/" data-i18n="nav.home">집</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/resources/" data-i18n="nav.resources">자원</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/resources/community/" data-i18n="guide.community.title">커뮤니티와 파트너</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="guide.basic.title">BASIC으로 첫 규칙 작성하기</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ko/resources/" data-i18n="guide.series">실습 가이드</a>
+            <h1 id="guide-title" data-i18n="guide.basic.title">BASIC으로 첫 규칙 작성하기</h1>
+            <p data-i18n="guide.basic.intro">IF와 TALK로 워크숍에 자리가 남았는지 알려 주세요. 실제 대화에 스크립트를 사용하기 전에 한 자리만 남았을 때의 동작을 테스트하세요.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">예시 체험하기</span> <span aria-hidden="true">↓</span></a>
             <a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-talk.md"><span data-i18n="guide.basic.source">TALK 사용법</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/guide-basic.webp" srcset="/img/standard/thumbs/guide-basic.webp 448w, /img/standard/guide-basic.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="주황색 스웨터를 입은 개발자가 노트북에서 스크립트를 작성하는 모습입니다." data-i18n-attr="alt:guide.basic.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/guide-basic.webp" srcset="/img/standard/thumbs/guide-basic.webp 448w, /img/standard/guide-basic.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="주황색 스웨터를 입은 개발자가 노트북에서 스크립트를 작성하는 모습입니다." data-i18n-attr="alt:guide.basic.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">한눈에</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">상태</span></dt><dd><span data-i18n="guide.basic.status">지원되는 강의 — 대화형 검사가 포함된 기본 규칙 1개.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">다음에 가장 적합</span></dt><dd><span data-i18n="guide.basic.best_for">신규 빌더는 BASIC에서 조건과 대화 답변을 학습합니다.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">필요한 것</span></dt><dd><span data-i18n="guide.basic.prereq">실시간 대화에 영향을 주지 않고 짧은 BASIC 분기를 붙여넣을 수 있는 테스트 봇 대화 상자입니다.</span></dd></div></dl>
+      </section>
         <section id="exercise" class="st-container" aria-labelledby="question" data-guide="basic">
       <div class="st-section-head">
         <h2 id="question" data-i18n="guide.basic.question">언제 정원이 차나요?</h2>
@@ -99,6 +115,34 @@ booked = <span data-workshop-booked>8</span>
         </div>
       </div>
     </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">보안 및 데이터 처리</h2>
+        <p data-i18n="guide.basic.security">비프로덕션 대화 상자에서 스크립트를 테스트하고 프롬프트나 샘플 변수에 비밀이나 실제 고객 데이터를 포함하지 마세요.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">제한 사항 및 문제 해결</h2>
+        <p data-i18n="guide.basic.limits">이 강의에서는 하나의 IF/ELSE 경계를 다룹니다. 루프, 키워드 참조 및 배포에 대한 기본 문서를 계속 진행하세요.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">자주 묻는 질문</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="guide.basic.faq1_q">이 BASIC 규칙은 무엇을 합니까?</span></summary>
+            <p><span data-i18n="guide.basic.faq1_a">예약된 좌석과 정원을 비교하고 TALK를 사용하여 두 가지 응답 중 하나를 보냅니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.basic.faq2_q">답장을 보내지 않고 미리 볼 수 있나요?</span></summary>
+            <p><span data-i18n="guide.basic.faq2_a">예. 대화형 패널에는 선택된 분기가 표시됩니다. 좌석을 예약하거나 고객에게 메시지를 보내지 않습니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.basic.faq3_q">규칙은 어디에서 실행되나요?</span></summary>
+            <p><span data-i18n="guide.basic.faq3_a">해당 대화에 대해 구성된 봇 대화 상자에서 라이브 채널을 연결하기 전에 테스트 대화 상자에서 테스트하세요.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.basic.faq4_q">다음에는 무엇을 배워야 할까요?</span></summary>
+            <p><span data-i18n="guide.basic.faq4_a">BASIC 키워드 참조, 변수 및 대화 흐름을 계속 진행한 다음 템플릿에서 봇을 테스트하세요.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">다음 단계</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/intl/ko/resources/"><span data-i18n="nav.resources">자원</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/contact/"><span data-i18n="nav.contact">문의</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/features/bot-factory/"><span data-i18n="features.bot-factory.label">봇 만들기</span> <span aria-hidden="true">→</span></a></div>
+      </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="guide.series">실습 가이드</h2>

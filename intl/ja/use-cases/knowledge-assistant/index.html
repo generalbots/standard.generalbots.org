@@ -17,8 +17,10 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "General Bots Standard", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "ユースケース", "item": "https://standard.generalbots.org/intl/ja/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "社内向け AI アシスタント", "item": "https://standard.generalbots.org/intl/ja/use-cases/knowledge-assistant/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ナレッジ アシスタントにはどのアプリが必要ですか?", "acceptedAnswer": {"@type": "Answer", "text": "ドライブで参照ドキュメントを取得し、AI 検索で検索し、チャットを会話の表面として使用します。"}}, {"@type": "Question", "name": "どの文書からでも答えられるのでしょうか？", "acceptedAnswer": {"@type": "Answer", "text": "ボット用に構成されたコレクションからのみ。ユーザーを招待する前に、インデックス作成と権限を確認してください。"}}, {"@type": "Question", "name": "アシスタントをテストするにはどうすればよいですか?", "acceptedAnswer": {"@type": "Answer", "text": "文書に答えがある質問をし、引用された文章を開いて、明確な答えがない質問をテストします。"}}, {"@type": "Question", "name": "AI検索は最終版ですか?", "acceptedAnswer": {"@type": "Answer", "text": "AI Search テンプレートはベータ版です。検索と回答を現在のドキュメントに依存する前に検証してください。"}}, {"@type": "Question", "name": "保険契約の所有者を置き換えることはできますか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、資料を見つけて要約するのに役立ちます。人々はポリシーの解釈と例外に対して引き続き責任を負います。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/use-cases/knowledge-assistant/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/use-cases/knowledge-assistant/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/use-cases/knowledge-assistant/">
@@ -31,7 +33,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/use-cases/knowledge-assistant/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/use-cases/knowledge-assistant/">
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -43,7 +45,7 @@
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
-        <nav class="st-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb">
           <a href="/intl/ja/">General Bots Standard</a><span aria-hidden="true">/</span>
           <a href="/intl/ja/use-cases/" data-i18n="standard.nav_workflows">ユースケース</a><span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="standard.case_knowledge_assistant_label">社内向け AI アシスタント</span>
@@ -98,6 +100,41 @@
           <p data-i18n="standard.case_knowledge_assistant_example_body">新入社員が、出張費のうち事前承認が必要なものを質問します。アシスタントは規程の要点をまとめ、該当箇所を示します。人事担当者はその記載を確認し、例外を認めるか判断できます。</p>
         </div>
       </section>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目でわかる</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">状態</dt><dd data-i18n="standard.case_knowledge_assistant_status">サポートされているパターン — ドライブ、AI 検索 (ベータ テンプレート)、チャット。索引付けと引用を確認します。</dd></div>
+        <div><dt data-i18n="guide.common.team">チーム</dt><dd data-i18n="standard.case_knowledge_assistant_team">ITとナレッジマネジメント</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">使用したアプリ</dt><dd><span class="guide-inline-links"><a href="/intl/ja/drive/">Drive</a> <a href="/intl/ja/features/ai-search/" data-i18n="feature.ai-search">AI検索</a> <a href="/intl/ja/chat/">Chat</a></span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">必要なもの</dt><dd data-i18n="standard.case_knowledge_assistant_setup">構成されたモデル、適切なドキュメント コレクションを備えたナレッジ ベース、および適切な権限。どのチームが各コレクションにアクセスできるか、またローカル モデルとホスト モデルのどちらを使用するかを決定します。</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">セキュリティとデータの取り扱い</h2>
+      <p data-i18n="standard.case_knowledge_assistant_security">対象のチームが読む可能性のあるドキュメントのみにインデックスを付けます。ポリシーの質問に答える前に、ソースの文章と権限を確認してください。 AI Search は所有者の決定に代わるものではありません。</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">制限とトラブルシューティング</h2>
+      <p data-i18n="standard.case_knowledge_assistant_limits">回答に新しいポリシーが含まれていない場合は、ドキュメントにインデックスが付けられ、正しいコレクションが添付されていることを確認してください。更新の前後に作成された質問で再テストします。</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">よくある質問</h2>
+      <div data-faq-list>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_0_q">ナレッジ アシスタントにはどのアプリが必要ですか?</summary><p data-i18n="standard.case_knowledge_assistant_faq_0_a">ドライブで参照ドキュメントを取得し、AI 検索で検索し、チャットを会話の表面として使用します。</p></details>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_1_q">どの文書からでも答えられるのでしょうか？</summary><p data-i18n="standard.case_knowledge_assistant_faq_1_a">ボット用に構成されたコレクションからのみ。ユーザーを招待する前に、インデックス作成と権限を確認してください。</p></details>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_2_q">アシスタントをテストするにはどうすればよいですか?</summary><p data-i18n="standard.case_knowledge_assistant_faq_2_a">文書に答えがある質問をし、引用された文章を開いて、明確な答えがない質問をテストします。</p></details>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_3_q">AI検索は最終版ですか?</summary><p data-i18n="standard.case_knowledge_assistant_faq_3_a">AI Search テンプレートはベータ版です。検索と回答を現在のドキュメントに依存する前に検証してください。</p></details>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_4_q">保険契約の所有者を置き換えることはできますか?</summary><p data-i18n="standard.case_knowledge_assistant_faq_4_a">いいえ、資料を見つけて要約するのに役立ちます。人々はポリシーの解釈と例外に対して引き続き責任を負います。</p></details>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">次のステップ</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="https://docs.generalbots.org/standard/en/02-talk/chat.html" hreflang="en"><span data-i18n="standard.case_knowledge_assistant_guide">Chat ガイド（英語）</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/apps/"><span data-i18n="standard.all_apps">アプリディレクトリを参照する</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="st-case-related" aria-label="その他の使用例" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">

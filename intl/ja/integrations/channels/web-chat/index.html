@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.web-chat.meta">ウェブチャットで商品選びをサポート | General Bots Standard</title>
-  <meta name="description" content="サイト上で商品の比較を手伝います。組み込みのチャットでは、ブラウザーが開いた WebSocket 接続を通じて返信します。" data-i18n="channels.web-chat.intro">
+  <title data-i18n="channels.web-chat.meta">製品のアドバイスとサポートのための Web チャットの統合 |一般的なボット標準</title>
+  <meta name="description" content="Web サイト上のライブチャットで訪問者に応答します。メッセージはブラウザーのソケットを介してボットに送信され、応答は同じ会話に表示されます。" data-i18n="channels.web-chat.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ja/integrations/channels/web-chat/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="ウェブチャットで商品選びをサポート | General Bots Standard" data-i18n="channels.web-chat.meta">
-  <meta property="og:description" content="サイト上で商品の比較を手伝います。組み込みのチャットでは、ブラウザーが開いた WebSocket 接続を通じて返信します。" data-i18n="channels.web-chat.intro">
+  <meta property="og:title" content="製品のアドバイスとサポートのための Web チャットの統合 |一般的なボット標準" data-i18n="channels.web-chat.meta">
+  <meta property="og:description" content="Web サイト上のライブチャットで訪問者に応答します。メッセージはブラウザーのソケットを介してボットに送信され、応答は同じ会話に表示されます。" data-i18n="channels.web-chat.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ja/integrations/channels/web-chat/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-web-chat.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/channels/web-chat/", "headline": "ウェブチャットで商品選びをサポート", "name": "ウェブチャットで商品選びをサポート | General Bots Standard", "inLanguage": "ja", "description": "サイト上で商品の比較を手伝います。組み込みのチャットでは、ブラウザーが開いた WebSocket 接続を通じて返信します。", "image": "https://standard.generalbots.org/img/standard/channel-web-chat.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/channels/web-chat/", "headline": "Web サイトの Web チャット", "name": "製品のアドバイスとサポートのための Web チャットの統合 |一般的なボット標準", "inLanguage": "ja", "description": "Web サイト上のライブチャットで訪問者に応答します。メッセージはブラウザーのソケットを介してボットに送信され、応答は同じ会話に表示されます。", "image": "https://standard.generalbots.org/img/standard/channel-web-chat.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "統合", "item": "https://standard.generalbots.org/intl/ja/integrations/"}, {"@type": "ListItem", "position": 3, "name": "メッセージチャネル", "item": "https://standard.generalbots.org/intl/ja/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Web サイトの Web チャット", "item": "https://standard.generalbots.org/intl/ja/integrations/channels/web-chat/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "訪問者にはアカウントが必要ですか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、Web チャットはサイトの訪問者向けに設計されています。どこまで到達できるかは、ボットの構成された知識とツールによって異なります。"}}, {"@type": "Question", "name": "チャットは会話を覚えていますか?", "acceptedAnswer": {"@type": "Answer", "text": "ゲートウェイはオープンな会話のセッションを保持し、必要に応じてセッションを人間に渡すことができます。"}}, {"@type": "Question", "name": "Web チャットはファイルをサポートしていますか?", "acceptedAnswer": {"@type": "Answer", "text": "Web トランスポートは、ゲートウェイ マトリックス内のメディアとファイルのサポートをアドバタイズします。アップロードを約束する前に、選択したサーフェスと権限を確認してください。"}}, {"@type": "Question", "name": "チャットを人に渡すにはどうすればよいですか?", "acceptedAnswer": {"@type": "Answer", "text": "ボット ロジックで TRANSFER TO HUMAN を使用し、Handoff アプリとアテンダント アプリにキューを管理させます。"}}, {"@type": "Question", "name": "変更をどこでテストすればよいですか?", "acceptedAnswer": {"@type": "Answer", "text": "ボットを更新した後、テスト ワークスペースまたはステージング ページを使用して、新しいチャット セッションを開きます。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/web-chat/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/web-chat/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/web-chat/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/web-chat/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/web-chat/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ja/integrations/channels/" data-i18n="channels.series">メッセージチャネル</a>
-          <h1 id="guide-title" data-i18n="channels.web-chat.title">ウェブチャットで商品選びをサポート</h1>
-          <p data-i18n="channels.web-chat.intro">サイト上で商品の比較を手伝います。組み込みのチャットでは、ブラウザーが開いた WebSocket 接続を通じて返信します。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">例を見る</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/roster.rs"><span data-i18n="features.reference">技術資料</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ja/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/integrations/" data-i18n="nav.integrations">統合</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/integrations/channels/" data-i18n="channels.series">メッセージチャネル</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.web-chat.title">Web サイトの Web チャット</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ja/integrations/channels/" data-i18n="channels.series">メッセージチャネル</a>
+            <h1 id="guide-title" data-i18n="channels.web-chat.title">Web サイトの Web チャット</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">サポートされています</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">双方向</span></span></div>
+            <p data-i18n="channels.web-chat.intro">Web サイト上のライブチャットで訪問者に応答します。メッセージはブラウザーのソケットを介してボットに送信され、応答は同じ会話に表示されます。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">セットアップ手順</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/02-talk/chat.html"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-web-chat.webp" srcset="/img/standard/thumbs/channel-web-chat.webp 448w, /img/standard/channel-web-chat.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="男性が通販サイトのオレンジ色の電動自転車の横にあるチャットを使っています。" data-i18n-attr="alt:channels.web-chat.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/channel-web-chat.webp" srcset="/img/standard/thumbs/channel-web-chat.webp 448w, /img/standard/channel-web-chat.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="男性が通販サイトのオレンジ色の電動自転車の横にあるチャットを使っています。" data-i18n-attr="alt:channels.web-chat.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目でわかる</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">プロバイダー</span></dt><dd><span data-i18n="channels.web-chat.provider">内蔵ブラウザー Web チャット</span></dd></div><div><dt><span data-i18n="guide.common.best_for">こんな方に最適</span></dt><dd><span data-i18n="channels.web-chat.best_for">製品に関するアドバイス、販売前の質問、およびサポートは貴社の Web サイトで行います。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">必要なもの</span></dt><dd><span data-i18n="channels.web-chat.prereq">Web チャットが有効になっているボットと、チャット サーフェスが提供されるページまたはワークスペース。</span></dd></div><div><dt><span data-i18n="guide.common.status">状態</span></dt><dd><span data-i18n="channels.web-chat.status_detail">サポートされています — スイート ソケット トランスポートを使用した完全な Web チャット サーフェス。</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.web-chat.matrix_caption">Web サイトの機能に関する Web チャット</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">ステータス・注意事項</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.web-chat.matrix_r1_cap">受信メッセージ</th><td data-i18n="channels.web-chat.matrix_r1_val">サポートされています - メッセージはブラウザのオープン ソケット セッション経由で到着します。</td></tr><tr><th scope="row" data-i18n="channels.web-chat.matrix_r2_cap">アウトバウンド返信</th><td data-i18n="channels.web-chat.matrix_r2_val">サポートされています — 応答は同じ開いた接続を介して返されます。</td></tr><tr><th scope="row" data-i18n="channels.web-chat.matrix_r3_cap">メディアとファイル</th><td data-i18n="channels.web-chat.matrix_r3_val">ゲートウェイ マトリックスは、Web トランスポートをサポートするメディアおよびファイルとしてマークします。アップロードを約束する前に、サーフェスを確認してください。</td></tr><tr><th scope="row" data-i18n="channels.web-chat.matrix_r4_cap">セッションとハンドオフ</th><td data-i18n="channels.web-chat.matrix_r4_val">サポートされている - 会話はゲートウェイ セッションを使用し、出席者にエスカレーションできます。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">仕組み</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.web-chat.flow1">訪問者が Web サイトでチャットを開きます。</span></li><li><span data-i18n="channels.web-chat.flow2">ブラウザーはオープンソケット経由でボットに接続し、セッションを開始します。</span></li><li><span data-i18n="channels.web-chat.flow3">ボットは、構成された知識、ツール、モデルを使用してメッセージを処理します。</span></li><li><span data-i18n="channels.web-chat.flow4">返信は同じチャットに表示されます。ハンドオフによりセッションを人に移すことができます。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">接続して設定する</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.web-chat.setup1_t">ボットとワークスペースを選択してください</h3><p data-i18n="channels.web-chat.setup1_b">Web 訪問者が到達すべきボット、ナレッジ、モデルを設定し、チャットを公開するかサイトに限定するかを決定します。</p></li><li><h3 data-i18n="channels.web-chat.setup2_t">Web チャット サーフェスを配置する</h3><p data-i18n="channels.web-chat.setup2_b">サポートされているスイート サーフェスを使用してサイトまたはワークスペース上で Web チャットを公開し、実際のブラウザ セッションから開きます。</p></li><li><h3 data-i18n="channels.web-chat.setup3_t">会話をテストする</h3><p data-i18n="channels.web-chat.setup3_b">既知の回答を含む製品の質問をし、チャット ウィンドウで返信、リンク、書式を確認します。</p></li><li><h3 data-i18n="channels.web-chat.setup4_t">引き継ぎとプライバシーを計画する</h3><p data-i18n="channels.web-chat.setup4_b">訪問者がその人に連絡するタイミングを決定し、チャットを公開する前にボットがアクセスできるデータを確認します。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">仕組み</h2>
@@ -89,17 +118,44 @@
             <summary><span data-i18n="channels.verify">確認のポイント</span></summary>
             <p data-i18n="channels.web-chat.answer">メッセージに型番がなければ尋ねます。写真にはオプション品が写っている場合があるため、付属品の一覧を確認してから答えます。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ja/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">セキュリティとデータの取り扱い</h2>
+        <p data-i18n="channels.web-chat.security_body">Web チャットは、他のチャネルと同じボット パイプラインと権限を使用します。ボットが読み取る内容を制限し、プロンプトにシークレットを決して置かず、アシスタントができることとできないことを訪問者に伝えます。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">制限とトラブルシューティング</h2>
+        <p data-i18n="channels.web-chat.ops1">訪問者に応答がない場合は、ボットが実行中であること、チャット サーフェスが適切なボットを指していること、サイトの CSP またはプロキシが接続をブロックしていないことを確認してください。</p><p data-i18n="channels.web-chat.ops2">長い回答はチャット レンダラーによって分割される場合があります。起動前にデスクトップとモバイルでフォーマットと添付ファイルをテストします。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">よくある質問</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.web-chat.faq1_q">訪問者にはアカウントが必要ですか?</span></summary>
+            <p><span data-i18n="channels.web-chat.faq1_a">いいえ、Web チャットはサイトの訪問者向けに設計されています。どこまで到達できるかは、ボットの構成された知識とツールによって異なります。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.web-chat.faq2_q">チャットは会話を覚えていますか?</span></summary>
+            <p><span data-i18n="channels.web-chat.faq2_a">ゲートウェイはオープンな会話のセッションを保持し、必要に応じてセッションを人間に渡すことができます。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.web-chat.faq3_q">Web チャットはファイルをサポートしていますか?</span></summary>
+            <p><span data-i18n="channels.web-chat.faq3_a">Web トランスポートは、ゲートウェイ マトリックス内のメディアとファイルのサポートをアドバタイズします。アップロードを約束する前に、選択したサーフェスと権限を確認してください。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.web-chat.faq4_q">チャットを人に渡すにはどうすればよいですか?</span></summary>
+            <p><span data-i18n="channels.web-chat.faq4_a">ボット ロジックで TRANSFER TO HUMAN を使用し、Handoff アプリとアテンダント アプリにキューを管理させます。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.web-chat.faq5_q">変更をどこでテストすればよいですか?</span></summary>
+            <p><span data-i18n="channels.web-chat.faq5_a">ボットを更新した後、テスト ワークスペースまたはステージング ページを使用して、新しいチャット セッションを開きます。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">次のステップ</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/02-talk/chat.html"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/integrations/channels/"><span data-i18n="channels.series">メッセージチャネル</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">メッセージチャネル</h2>
-        <a class="st-link" href="/intl/ja/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsAppで注文品の受け取りを案内</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/ja/integrations/channels/email/"><span data-i18n="channels.email.title">メールを同じスレッドに返信する</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsAppクラウドAPI統合</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/channels/email/"><span data-i18n="channels.email.title">Mail の電子メール統合</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ja/integrations/channels/"><span data-i18n="channels.home.title">チームに合うチャネルを選ぶ</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ja/resources/"><span data-i18n="guide.all">資料一覧</span> <span aria-hidden="true">→</span></a>
       </section>

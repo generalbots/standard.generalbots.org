@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="teamwork.workspace.meta">WhatsApp の連絡を Google Workspace で共有 | General Bots Standard</title>
-  <meta name="description" content="運転手から WhatsApp で遅延の連絡が届きました。乗客の個人情報を伏せて、新しい出発時刻を配車担当の Google Chat スペースに投稿します。" data-i18n="teamwork.workspace.intro">
+  <title data-i18n="teamwork.workspace.meta">派遣チーム向けの Google Chat での WhatsApp アラート |一般的なボット標準</title>
+  <meta name="description" content="シャトルの運転手がWhatsAppで遅延を報告。乗客リストや個人情報を転送することなく、修正された出発情報を配車チームの Google チャット スペースで共有します。" data-i18n="teamwork.workspace.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ja/integrations/team-work/whatsapp-google-workspace/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="WhatsApp の連絡を Google Workspace で共有 | General Bots Standard" data-i18n="teamwork.workspace.meta">
-  <meta property="og:description" content="運転手から WhatsApp で遅延の連絡が届きました。乗客の個人情報を伏せて、新しい出発時刻を配車担当の Google Chat スペースに投稿します。" data-i18n="teamwork.workspace.intro">
+  <meta property="og:title" content="派遣チーム向けの Google Chat での WhatsApp アラート |一般的なボット標準" data-i18n="teamwork.workspace.meta">
+  <meta property="og:description" content="シャトルの運転手がWhatsAppで遅延を報告。乗客リストや個人情報を転送することなく、修正された出発情報を配車チームの Google チャット スペースで共有します。" data-i18n="teamwork.workspace.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ja/integrations/team-work/whatsapp-google-workspace/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/team-shuttle.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/team-work/whatsapp-google-workspace/", "headline": "WhatsApp の連絡を Google Workspace で共有", "name": "WhatsApp の連絡を Google Workspace で共有 | General Bots Standard", "inLanguage": "ja", "description": "運転手から WhatsApp で遅延の連絡が届きました。乗客の個人情報を伏せて、新しい出発時刻を配車担当の Google Chat スペースに投稿します。", "image": "https://standard.generalbots.org/img/standard/team-shuttle.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/team-work/whatsapp-google-workspace/", "headline": "Google Chat での WhatsApp アラート", "name": "派遣チーム向けの Google Chat での WhatsApp アラート |一般的なボット標準", "inLanguage": "ja", "description": "シャトルの運転手がWhatsAppで遅延を報告。乗客リストや個人情報を転送することなく、修正された出発情報を配車チームの Google チャット スペースで共有します。", "image": "https://standard.generalbots.org/img/standard/team-shuttle.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "統合", "item": "https://standard.generalbots.org/intl/ja/integrations/"}, {"@type": "ListItem", "position": 3, "name": "チーム内の連絡", "item": "https://standard.generalbots.org/intl/ja/integrations/team-work/"}, {"@type": "ListItem", "position": 4, "name": "Google Chat での WhatsApp アラート", "item": "https://standard.generalbots.org/intl/ja/integrations/team-work/whatsapp-google-workspace/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ボットは Google Chat の返信を読み取ることができますか?", "acceptedAnswer": {"@type": "Answer", "text": "この往路を経由しません。確認には元の WhatsApp 会話または別のインバウンド統合を使用します。"}}, {"@type": "Question", "name": "ページが Google Workspace ではなく Google Chat と呼ばれるのはなぜですか?", "acceptedAnswer": {"@type": "Answer", "text": "文書化された宛先は Google Chat スペースです。 Google Workspace の管理設定や他の Workspace アプリは管理されません。"}}, {"@type": "Question", "name": "発送ポストにはどのような情報を含める必要がありますか?", "acceptedAnswer": {"@type": "Answer", "text": "ルート、遅延、修正された出発時刻。乗客の名前、電話番号、リストはスペースに残さないでください。"}}, {"@type": "Question", "name": "宛先スペースはどのように選択すればよいですか?", "acceptedAnswer": {"@type": "Answer", "text": "Google Chat からスペース識別子をコピーして接続に保存し、ライブディスパッチに使用する前にテスト投稿で検証します。"}}, {"@type": "Question", "name": "このワークフローはベータ版ですか?", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp と Google Chat チャネル プロファイルに依存します。ライブ操作に依存する前に、現在のステータスを確認し、内部ユーザーでテストしてください。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/team-work/whatsapp-google-workspace/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/team-work/whatsapp-google-workspace/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/team-work/whatsapp-google-workspace/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/team-work/whatsapp-google-workspace/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/team-work/whatsapp-google-workspace/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ja/integrations/team-work/" data-i18n="teamwork.series">チーム内の連絡</a>
-          <h1 id="guide-title" data-i18n="teamwork.workspace.title">WhatsApp の連絡を Google Workspace で共有</h1>
-          <p data-i18n="teamwork.workspace.intro">運転手から WhatsApp で遅延の連絡が届きました。乗客の個人情報を伏せて、新しい出発時刻を配車担当の Google Chat スペースに投稿します。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">例を見る</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">技術資料</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ja/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/integrations/" data-i18n="nav.integrations">統合</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/integrations/team-work/" data-i18n="teamwork.series">チーム内の連絡</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="teamwork.workspace.title">Google Chat での WhatsApp アラート</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ja/integrations/team-work/" data-i18n="teamwork.series">チーム内の連絡</a>
+            <h1 id="guide-title" data-i18n="teamwork.workspace.title">Google Chat での WhatsApp アラート</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">サポートされています</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">双方向</span></span></div>
+            <p data-i18n="teamwork.workspace.intro">シャトルの運転手がWhatsAppで遅延を報告。乗客リストや個人情報を転送することなく、修正された出発情報を配車チームの Google チャット スペースで共有します。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">セットアップ手順</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/team-shuttle.webp" srcset="/img/standard/thumbs/team-shuttle.webp 448w, /img/standard/team-shuttle.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="空港に並ぶ紫色のシャトルバスのそばで、配車担当者がスマートフォンを確認している。" data-i18n-attr="alt:teamwork.workspace.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/team-shuttle.webp" srcset="/img/standard/thumbs/team-shuttle.webp 448w, /img/standard/team-shuttle.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="空港に並ぶ紫色のシャトルバスのそばで、配車担当者がスマートフォンを確認している。" data-i18n-attr="alt:teamwork.workspace.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目でわかる</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">プロバイダー</span></dt><dd><span data-i18n="teamwork.workspace.provider">WhatsApp クラウド API と Google Chat API</span></dd></div><div><dt><span data-i18n="guide.common.best_for">こんな方に最適</span></dt><dd><span data-i18n="teamwork.workspace.best_for">Google Chat スペースで簡潔なスケジュール変更を共有する運用チームと派遣チーム。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">必要なもの</span></dt><dd><span data-i18n="teamwork.workspace.prereq">WhatsApp Cloud API 接続、ターゲット スペースにアクセスできる Google Chat 接続、および内部で共有できる情報の合意されたリスト。</span></dd></div><div><dt><span data-i18n="guide.common.status">状態</span></dt><dd><span data-i18n="teamwork.workspace.status_detail">サポートされているワークフロー - Google Chat の投稿は送信のみです。 Google Chat の返信を読み取るには、別の統合が必要です。</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="teamwork.workspace.matrix_caption">Google Chat 機能の WhatsApp アラート</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">ステータス・注意事項</th></tr></thead><tbody><tr><th scope="row" data-i18n="teamwork.workspace.matrix_r1_cap">ドライバーからの受信メッセージ</th><td data-i18n="teamwork.workspace.matrix_r1_val">WhatsApp Cloud API は、署名された Webhook を通じてドライバーのメッセージを受信します。</td></tr><tr><th scope="row" data-i18n="teamwork.workspace.matrix_r2_cap">Google チャットの内部投稿</th><td data-i18n="teamwork.workspace.matrix_r2_val">ゲートウェイは、特定の Google Chat スペース識別子に簡潔な更新を投稿します。</td></tr><tr><th scope="row" data-i18n="teamwork.workspace.matrix_r3_cap">受信した Google Chat の返信</th><td data-i18n="teamwork.workspace.matrix_r3_val">この送信ポスト パスでは処理されません。チームは、合意されたチャネルまたは別の統合で確認する必要があります。</td></tr><tr><th scope="row" data-i18n="teamwork.workspace.matrix_r4_cap">個人乗客データ</th><td data-i18n="teamwork.workspace.matrix_r4_val">乗客の名前やリストをスペースに投稿しないでください。ルート、遅延、新しい出発時刻のみを共有します。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">仕組み</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="teamwork.workspace.flow1">ドライバーはWhatsAppで遅延を報告しています。</span></li><li><span data-i18n="teamwork.workspace.flow2">ボットはドライバーにルートと出発時刻を確認します。</span></li><li><span data-i18n="teamwork.workspace.flow3">ゲートウェイは、更新された出発を Google Chat ディスパッチ スペースにポストします。</span></li><li><span data-i18n="teamwork.workspace.flow4">チームはアップデートに従っています。影響を受けた乗客には、会話の中で個人的に連絡されます。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">接続して設定する</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="teamwork.workspace.setup1_t">WhatsApp に接続する</h3><p data-i18n="teamwork.workspace.setup1_b">WhatsApp Business 接続と署名付き Webhook を構成して、ドライバー メッセージがボットに確実に届くようにします。</p></li><li><h3 data-i18n="teamwork.workspace.setup2_t">Googleチャットスペースを準備する</h3><p data-i18n="teamwork.workspace.setup2_b">Google Chat アクセス トークンまたはサービス アカウントを接続に保存し、テスト スペースからのターゲット スペース識別子を記録します。</p></li><li><h3 data-i18n="teamwork.workspace.setup3_t">アップデート形式に同意する</h3><p data-i18n="teamwork.workspace.setup3_b">ルートや出発時刻など、配車ポストにどのフィールドを含めるかを決定し、乗客の詳細を明示的に除外します。</p></li><li><h3 data-i18n="teamwork.workspace.setup4_t">エンドツーエンドでテストする</h3><p data-i18n="teamwork.workspace.setup4_b">テスト ドライバー メッセージを送信し、Google チャットの投稿が適切なスペースに表示されることを確認し、乗客が引き続き非公開の返信のみを受信することを確認します。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">仕組み</h2>
@@ -93,19 +122,45 @@
           </figure>
             <p data-i18n="teamwork.workspace.answer">必要なのは路線と新しい時刻です。乗客名簿は共有しません。ゲートウェイは指定のスペースに送信します。返信を読み取るには別途連携が必要です。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ja/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">セキュリティとデータの取り扱い</h2>
+        <p data-i18n="teamwork.workspace.security">WhatsApp と Google Chat の認証情報を Vault に保存します。 WhatsApp の署名を検証し、目的のスペースにのみ投稿権限を付与します。ポリシーで明示的に許可されていない限り、乗客リストと個人データはチームの共有チャネルに含まれないようにします。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">制限とトラブルシューティング</h2>
+        <p data-i18n="teamwork.workspace.ops1">投稿が間違ったスペースに表示される場合は、保存されているスペース識別子と目的のスペースを比較します。名前はチームスペース全体で繰り返すことができます。</p><p data-i18n="teamwork.workspace.ops2">Google Chat の投稿が成功しても誰も返信しない場合、このパスは送信のみであることに注意してください。返信を読むには、別の統合が必要です。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">よくある質問</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="teamwork.workspace.faq1_q">ボットは Google Chat の返信を読み取ることができますか?</span></summary>
+            <p><span data-i18n="teamwork.workspace.faq1_a">この往路を経由しません。確認には元の WhatsApp 会話または別のインバウンド統合を使用します。</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.workspace.faq2_q">ページが Google Workspace ではなく Google Chat と呼ばれるのはなぜですか?</span></summary>
+            <p><span data-i18n="teamwork.workspace.faq2_a">文書化された宛先は Google Chat スペースです。 Google Workspace の管理設定や他の Workspace アプリは管理されません。</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.workspace.faq3_q">発送ポストにはどのような情報を含める必要がありますか?</span></summary>
+            <p><span data-i18n="teamwork.workspace.faq3_a">ルート、遅延、修正された出発時刻。乗客の名前、電話番号、リストはスペースに残さないでください。</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.workspace.faq4_q">宛先スペースはどのように選択すればよいですか?</span></summary>
+            <p><span data-i18n="teamwork.workspace.faq4_a">Google Chat からスペース識別子をコピーして接続に保存し、ライブディスパッチに使用する前にテスト投稿で検証します。</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.workspace.faq5_q">このワークフローはベータ版ですか?</span></summary>
+            <p><span data-i18n="teamwork.workspace.faq5_a">WhatsApp と Google Chat チャネル プロファイルに依存します。ライブ操作に依存する前に、現在のステータスを確認し、内部ユーザーでテストしてください。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">次のステップ</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/integrations/team-work/"><span data-i18n="teamwork.series">チーム内の連絡</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/integrations/channels/"><span data-i18n="channels.series">メッセージチャネル</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="teamwork.series">チーム内の連絡</h2>
-        <a class="st-link" href="/intl/ja/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsAppで注文品の受け取りを案内</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsAppクラウドAPI統合</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ja/integrations/channels/google-chat/"><span data-i18n="channels.google-chat.title">Google Chatのスペースに通知</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/ja/integrations/team-work/whatsapp-microsoft-teams/"><span data-i18n="teamwork.teams.title">WhatsApp と Microsoft Teams で修理状況を確認</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/ja/integrations/team-work/whatsapp-facebook-workplace/"><span data-i18n="teamwork.workplace.title">Workplace 終了後のシフト連絡</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/team-work/whatsapp-microsoft-teams/"><span data-i18n="teamwork.teams.title">WhatsApp と Microsoft Teams の修復アップデート</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ja/resources/"><span data-i18n="guide.all">資料一覧</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">

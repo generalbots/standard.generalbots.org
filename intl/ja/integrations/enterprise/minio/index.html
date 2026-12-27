@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="enterprise.minio.meta">MinIO から Drive にファイルをコピーする | General Bots Standard</title>
-  <meta name="description" content="移行前にファイルを一つコピーして確認します。Drive の既定のストレージは OtterIO で、設定に MinIO 専用の選択肢はありません。" data-i18n="enterprise.minio.intro">
+  <title data-i18n="enterprise.minio.meta">ファイルを MinIO からドライブに安全に移動 |一般的なボット標準</title>
+  <meta name="description" content="MinIO データの正直なパスを理解する: Drive は、デフォルトとして OtterIO を使用して S3 互換ストレージ上で実行されます。このガイドでは、検証を伴うプライベート Drive フォルダーへのファイルの制御された移行について説明します。" data-i18n="enterprise.minio.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ja/integrations/enterprise/minio/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="MinIO から Drive にファイルをコピーする | General Bots Standard" data-i18n="enterprise.minio.meta">
-  <meta property="og:description" content="移行前にファイルを一つコピーして確認します。Drive の既定のストレージは OtterIO で、設定に MinIO 専用の選択肢はありません。" data-i18n="enterprise.minio.intro">
+  <meta property="og:title" content="ファイルを MinIO からドライブに安全に移動 |一般的なボット標準" data-i18n="enterprise.minio.meta">
+  <meta property="og:description" content="MinIO データの正直なパスを理解する: Drive は、デフォルトとして OtterIO を使用して S3 互換ストレージ上で実行されます。このガイドでは、検証を伴うプライベート Drive フォルダーへのファイルの制御された移行について説明します。" data-i18n="enterprise.minio.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ja/integrations/enterprise/minio/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/enterprise-minio.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/enterprise/minio/", "headline": "MinIO から Drive にファイルをコピーする", "name": "MinIO から Drive にファイルをコピーする | General Bots Standard", "inLanguage": "ja", "description": "移行前にファイルを一つコピーして確認します。Drive の既定のストレージは OtterIO で、設定に MinIO 専用の選択肢はありません。", "image": "https://standard.generalbots.org/img/standard/enterprise-minio.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/enterprise/minio/", "headline": "ファイルを MinIO からドライブに移動する", "name": "ファイルを MinIO からドライブに安全に移動 |一般的なボット標準", "inLanguage": "ja", "description": "MinIO データの正直なパスを理解する: Drive は、デフォルトとして OtterIO を使用して S3 互換ストレージ上で実行されます。このガイドでは、検証を伴うプライベート Drive フォルダーへのファイルの制御された移行について説明します。", "image": "https://standard.generalbots.org/img/standard/enterprise-minio.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "統合", "item": "https://standard.generalbots.org/intl/ja/integrations/"}, {"@type": "ListItem", "position": 3, "name": "企業向け連携", "item": "https://standard.generalbots.org/intl/ja/integrations/enterprise/"}, {"@type": "ListItem", "position": 4, "name": "ファイルを MinIO からドライブに移動する", "item": "https://standard.generalbots.org/intl/ja/integrations/enterprise/minio/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "MinIOコネクタは内蔵されていますか?", "acceptedAnswer": {"@type": "Answer", "text": "専用コネクタとしては文書化されていません。 Drive はデフォルトで OtterIO を使用し、他の S3 互換バックエンドをサポートしますが、このページでは MinIO 移行を手動の検証済み転送として扱います。"}}, {"@type": "Question", "name": "Drive をバックエンドとして MinIO に指定できますか?", "acceptedAnswer": {"@type": "Answer", "text": "デプロイメントの BotBook でストレージ バックエンド構成を確認してください。 MinIO は S3 と互換性がありますが、ライブ Drive バックエンドを変更する前に管理者に確認してください。"}}, {"@type": "Question", "name": "チェックサムを比較する理由", "acceptedAnswer": {"@type": "Answer", "text": "バイトが異なっていてもサイズは一致する可能性があり、行末やメタデータの変更によりサイズが変更される場合があります。チェックサムは、コピーされたコンテンツが一致することを証明します。"}}, {"@type": "Question", "name": "オリジナルの MinIO をすぐに廃止できますか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。コピーが検証され、ドライブ フォルダーが期待どおりに機能することをユーザーが確認するまで、保存しておいてください。"}}, {"@type": "Question", "name": "バッチで移行できますか?", "acceptedAnswer": {"@type": "Answer", "text": "はい。小さなテスト セットから始めて、チェックサムとアクセス許可を検証し、その後、より大きなバッチに対して同じプロセスを繰り返します。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/minio/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/minio/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/minio/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/minio/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/minio/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ja/integrations/enterprise/" data-i18n="enterprise.series">企業向け連携</a>
-          <h1 id="guide-title" data-i18n="enterprise.minio.title">MinIO から Drive にファイルをコピーする</h1>
-          <p data-i18n="enterprise.minio.intro">移行前にファイルを一つコピーして確認します。Drive の既定のストレージは OtterIO で、設定に MinIO 専用の選択肢はありません。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">例を見る</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botdrive/src/storage_backends.rs"><span data-i18n="features.reference">技術資料</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ja/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/integrations/" data-i18n="nav.integrations">統合</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/integrations/enterprise/" data-i18n="enterprise.series">企業向け連携</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="enterprise.minio.title">ファイルを MinIO からドライブに移動する</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ja/integrations/enterprise/" data-i18n="enterprise.series">企業向け連携</a>
+            <h1 id="guide-title" data-i18n="enterprise.minio.title">ファイルを MinIO からドライブに移動する</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.manual">手動移行</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">アウトバウンド</span></span></div>
+            <p data-i18n="enterprise.minio.intro">MinIO データの正直なパスを理解する: Drive は、デフォルトとして OtterIO を使用して S3 互換ストレージ上で実行されます。このガイドでは、検証を伴うプライベート Drive フォルダーへのファイルの制御された移行について説明します。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">セットアップ手順</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/otterio.md"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/enterprise-minio.webp" srcset="/img/standard/thumbs/enterprise-minio.webp 448w, /img/standard/enterprise-minio.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="青いシャツを着たエンジニアがサーバーラックの間でタブレットを確認している。" data-i18n-attr="alt:enterprise.minio.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/enterprise-minio.webp" srcset="/img/standard/thumbs/enterprise-minio.webp 448w, /img/standard/enterprise-minio.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="青いシャツを着たエンジニアがサーバーラックの間でタブレットを確認している。" data-i18n-attr="alt:enterprise.minio.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目でわかる</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">プロバイダー</span></dt><dd><span data-i18n="enterprise.minio.provider">ファイルを MinIO からドライブに移動する</span></dd></div><div><dt><span data-i18n="guide.common.best_for">こんな方に最適</span></dt><dd><span data-i18n="enterprise.minio.best_for">検証済みのコピーが必要な場合は、MinIO から Drive への 1 回限りの移行または段階的な移行。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">必要なもの</span></dt><dd><span data-i18n="enterprise.minio.prereq">ソース MinIO バケットまたはオブジェクト リスト、プライベート宛先フォルダーを持つドライブ アカウントへのアクセス、およびチェックサムを計算する方法。</span></dd></div><div><dt><span data-i18n="guide.common.status">状態</span></dt><dd><span data-i18n="enterprise.minio.status_detail">手動移行 - 専用の MinIO コネクタ ボタンは文書化されていません。ファイルを意図的に転送して検証します。</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="enterprise.minio.matrix_caption">MinIO から Drive 機能へのファイルの移動</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">ステータス・注意事項</th></tr></thead><tbody><tr><th scope="row" data-i18n="enterprise.minio.matrix_r1_cap">ドライブ ストレージ バックエンド</th><td data-i18n="enterprise.minio.matrix_r1_val">Drive はデフォルトで OtterIO に対して実行されます。 BotBook には、Backblaze B2 および Cloudflare R2 のバックエンドについても文書化されています。専用の MinIO UI コネクタは文書化されていません。</td></tr><tr><th scope="row" data-i18n="enterprise.minio.matrix_r2_cap">手動コピーパス</th><td data-i18n="enterprise.minio.matrix_r2_val">MinIO からオブジェクトをダウンロードしてプライベート ドライブ フォルダーにアップロードするか、同じ転送に承認されたストレージ ツールを使用します。</td></tr><tr><th scope="row" data-i18n="enterprise.minio.matrix_r3_cap">検証</th><td data-i18n="enterprise.minio.matrix_r3_val">転送前後のレコードのサイズとチェックサム。サイズが等しいだけでは、バイトが一致していることは証明されません。</td></tr><tr><th scope="row" data-i18n="enterprise.minio.matrix_r4_cap">カットオーバー</th><td data-i18n="enterprise.minio.matrix_r4_val">コピーが検証され、ユーザーが新しい場所が機能することを確認するまで、MinIO のオリジナルを保管してください。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">仕組み</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="enterprise.minio.flow1">オブジェクトをリストし、小さなテスト セットのサイズとチェックサムを記録します。</span></li><li><span data-i18n="enterprise.minio.flow2">MinIO からテスト ファイルをダウンロードし、コピーをプライベート ドライブ フォルダーにアップロードします。</span></li><li><span data-i18n="enterprise.minio.flow3">承認されたアカウントでドライブのコピーをダウンロードし、チェックサムとバイトを比較します。</span></li><li><span data-i18n="enterprise.minio.flow4">バッチに対して繰り返し、サインオフ後にのみ元のバッチを破棄します。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">接続して設定する</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="enterprise.minio.setup1_t">ソースのインベントリを作成する</h3><p data-i18n="enterprise.minio.setup1_b">移動するバケットとオブジェクトをリストし、サイズとチェックサムを記録し、小さな代表的なテスト ファイルを選択します。</p></li><li><h3 data-i18n="enterprise.minio.setup2_t">プライベートドライブフォルダーを準備する</h3><p data-i18n="enterprise.minio.setup2_b">ドライブに保存先フォルダーを作成し、目的のチームのみがそのフォルダーを開けられることを確認します。フォルダーのアクセス許可をどのようにマッピングするかを決定します。</p></li><li><h3 data-i18n="enterprise.minio.setup3_t">サンプルを転送する</h3><p data-i18n="enterprise.minio.setup3_b">MinIO からテスト ファイルをダウンロードし、ドライブにアップロードして転送を繰り返し、プロセスが再現可能であることを確認します。</p></li><li><h3 data-i18n="enterprise.minio.setup4_t">確認してサインオフする</h3><p data-i18n="enterprise.minio.setup4_b">チェックサム、サイズ、権限を承認されたアカウントと比較します。次のバッチに移行する前に、相違点を文書化してください。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">仕組み</h2>
@@ -93,17 +122,44 @@
             <summary><span data-i18n="enterprise.explain">解説を見る</span></summary>
             <p data-i18n="enterprise.minio.answer">元のファイルは残してください。コピーは 72 バイト小さくなっています。もう一度転送し、サイズが一致してもチェックサムを比較します。誰がコピーを開けるかも確認してください。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ja/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">セキュリティとデータの取り扱い</h2>
+        <p data-i18n="enterprise.minio.security">ソースへの読み取りアクセスのみを持つ専用の MinIO 資格情報を使用し、スクリプトではなくシークレット マネージャーまたは Vault に保存します。移行先のドライブ フォルダを非公開にし、カットオーバー前に共有を確認してください。検証が完了するまで原本を保管してください。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">制限とトラブルシューティング</h2>
+        <p data-i18n="enterprise.minio.ops1">行末やメタデータが変更される可能性があるため、サイズの違いが必ずしも破損を意味するわけではありません。サイズが同じに見える場合でもチェックサムを比較します。</p><p data-i18n="enterprise.minio.ops2">コピーしたファイルを開けない場合は、承認されたアカウントでドライブ フォルダーのアクセス許可を確認し、ソース オブジェクトから再試行してください。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">よくある質問</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="enterprise.minio.faq1_q">MinIOコネクタは内蔵されていますか?</span></summary>
+            <p><span data-i18n="enterprise.minio.faq1_a">専用コネクタとしては文書化されていません。 Drive はデフォルトで OtterIO を使用し、他の S3 互換バックエンドをサポートしますが、このページでは MinIO 移行を手動の検証済み転送として扱います。</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq2_q">Drive をバックエンドとして MinIO に指定できますか?</span></summary>
+            <p><span data-i18n="enterprise.minio.faq2_a">デプロイメントの BotBook でストレージ バックエンド構成を確認してください。 MinIO は S3 と互換性がありますが、ライブ Drive バックエンドを変更する前に管理者に確認してください。</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq3_q">チェックサムを比較する理由</span></summary>
+            <p><span data-i18n="enterprise.minio.faq3_a">バイトが異なっていてもサイズは一致する可能性があり、行末やメタデータの変更によりサイズが変更される場合があります。チェックサムは、コピーされたコンテンツが一致することを証明します。</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq4_q">オリジナルの MinIO をすぐに廃止できますか?</span></summary>
+            <p><span data-i18n="enterprise.minio.faq4_a">いいえ。コピーが検証され、ドライブ フォルダーが期待どおりに機能することをユーザーが確認するまで、保存しておいてください。</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq5_q">バッチで移行できますか?</span></summary>
+            <p><span data-i18n="enterprise.minio.faq5_a">はい。小さなテスト セットから始めて、チェックサムとアクセス許可を検証し、その後、より大きなバッチに対して同じプロセスを繰り返します。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">次のステップ</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/otterio.md"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/integrations/enterprise/"><span data-i18n="enterprise.series">企業向け連携</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/drive/"><span data-i18n="nav.apps.drive">Explorer</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="enterprise.series">企業向け連携</h2>
-        <a class="st-link" href="/intl/ja/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">SharePoint リストに CSV を取り込む</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/ja/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">Microsoft Project の予定を取り込む</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">SharePointリストの統合</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">Microsoft Project スケジュールのインポート</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ja/drive/"><span data-i18n="apps.drive.title">Drive</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ja/resources/"><span data-i18n="guide.all">資料一覧</span> <span aria-hidden="true">→</span></a>
       </section>

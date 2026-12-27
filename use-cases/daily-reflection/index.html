@@ -17,8 +17,10 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"General Bots Standard","item":"https://standard.generalbots.org/"},{"@type":"ListItem","position":2,"name":"Use cases","item":"https://standard.generalbots.org/use-cases/"},{"@type":"ListItem","position":3,"name":"Mindful daily reflection","item":"https://standard.generalbots.org/use-cases/daily-reflection/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is daily reflection an enterprise integration?","acceptedAnswer":{"@type":"Answer","text":"No. It is an optional personal workflow using Chat, Paper and Calendar, not a connector."}},{"@type":"Question","name":"Where are reflection notes stored?","acceptedAnswer":{"@type":"Answer","text":"In Paper, wherever your workspace stores data; review workspace and model data handling before writing personal notes."}},{"@type":"Question","name":"Do I need a specific model?","acceptedAnswer":{"@type":"Answer","text":"No. Use the model configured for your Chat workspace; a local model is an option if you control the deployment."}},{"@type":"Question","name":"Can I schedule a reminder?","acceptedAnswer":{"@type":"Answer","text":"Yes, add a short recurring Calendar event if you want a regular check-in."}},{"@type":"Question","name":"Is this a substitute for professional advice?","acceptedAnswer":{"@type":"Answer","text":"No. It is a light journaling and prompting pattern, not medical or therapeutic care."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/use-cases/daily-reflection/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/use-cases/daily-reflection/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/use-cases/daily-reflection/">
@@ -31,7 +33,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/use-cases/daily-reflection/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/use-cases/daily-reflection/">
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -43,7 +45,7 @@
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
-        <nav class="st-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb">
           <a href="/">General Bots Standard</a><span aria-hidden="true">/</span>
           <a href="/use-cases/" data-i18n="standard.nav_workflows">Use cases</a><span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="standard.case_daily_reflection_label">Mindful daily reflection</span>
@@ -101,6 +103,41 @@
           <p data-i18n="standard.case_daily_reflection_example_body">Two partners make a few minutes for reflection after a busy day. They choose a prompt together, write separately, and share only the parts they want to discuss.</p>
         </div>
       </section>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">At a glance</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">Status</dt><dd data-i18n="standard.case_daily_reflection_status">Optional personal workflow — not an enterprise connector; uses Chat, Paper and Calendar.</dd></div>
+        <div><dt data-i18n="guide.common.team">Team</dt><dd data-i18n="standard.case_daily_reflection_team">Personal practice</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">Apps used</dt><dd><span class="guide-inline-links"><a href="/chat/">Chat</a> <a href="/paper/">Paper</a> <a href="/calendar/">Calendar</a></span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">What you need</dt><dd data-i18n="standard.case_daily_reflection_setup">Access to Chat and a configured model. A local model is an option if you want to keep the prompts on infrastructure you control.</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">Security and data handling</h2>
+      <p data-i18n="standard.case_daily_reflection_security">Reflection notes can be personal. Use a workspace and model whose data handling you accept, avoid entering sensitive third-party details, and keep notes private.</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">Limits and troubleshooting</h2>
+      <p data-i18n="standard.case_daily_reflection_limits">This is a personal prompt-and-notes pattern, not a monitored service. Chat availability depends on your configured model, and Paper notes stay wherever your workspace stores them.</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">Frequently asked questions</h2>
+      <div data-faq-list>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_0_q">Is daily reflection an enterprise integration?</summary><p data-i18n="standard.case_daily_reflection_faq_0_a">No. It is an optional personal workflow using Chat, Paper and Calendar, not a connector.</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_1_q">Where are reflection notes stored?</summary><p data-i18n="standard.case_daily_reflection_faq_1_a">In Paper, wherever your workspace stores data; review workspace and model data handling before writing personal notes.</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_2_q">Do I need a specific model?</summary><p data-i18n="standard.case_daily_reflection_faq_2_a">No. Use the model configured for your Chat workspace; a local model is an option if you control the deployment.</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_3_q">Can I schedule a reminder?</summary><p data-i18n="standard.case_daily_reflection_faq_3_a">Yes, add a short recurring Calendar event if you want a regular check-in.</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_4_q">Is this a substitute for professional advice?</summary><p data-i18n="standard.case_daily_reflection_faq_4_a">No. It is a light journaling and prompting pattern, not medical or therapeutic care.</p></details>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Next steps</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="https://docs.generalbots.org/standard/en/03-write/paper.html" hreflang="en"><span data-i18n="standard.case_daily_reflection_guide">Read the Paper guide</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/apps/"><span data-i18n="standard.all_apps">Browse the app directory</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="st-case-related" aria-label="Other use cases" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">

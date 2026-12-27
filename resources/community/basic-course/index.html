@@ -19,8 +19,11 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/resources/community/basic-course/", "headline": "Write your first BASIC rule", "name": "BASIC course for chat automations | General Bots Standard", "inLanguage": "en", "description": "Use IF and TALK to tell someone whether a workshop has room. Test the last available seat before you connect the script to a live conversation.", "image": "https://standard.generalbots.org/img/standard/guide-basic.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://standard.generalbots.org/resources/"}, {"@type": "ListItem", "position": 3, "name": "Community and partners", "item": "https://standard.generalbots.org/resources/community/"}, {"@type": "ListItem", "position": 4, "name": "Write your first BASIC rule", "item": "https://standard.generalbots.org/resources/community/basic-course/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does this BASIC rule do?", "acceptedAnswer": {"@type": "Answer", "text": "It compares booked seats with capacity and uses TALK to send one of two replies."}}, {"@type": "Question", "name": "Can I preview the reply without sending?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The interactive panel shows which branch is selected; it does not reserve a seat or message a customer."}}, {"@type": "Question", "name": "Where does the rule run?", "acceptedAnswer": {"@type": "Answer", "text": "In a bot dialog configured for that conversation; test in a test dialog before connecting a live channel."}}, {"@type": "Question", "name": "What should I learn next?", "acceptedAnswer": {"@type": "Answer", "text": "Continue with the BASIC keyword reference, variables and dialog flow, then test a bot from a template."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/resources/community/basic-course/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/resources/community/basic-course/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/resources/community/basic-course/">
@@ -33,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/resources/community/basic-course/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/resources/community/basic-course/">
 </head>
-<body class="standard-page workshop">
+<body class="standard-page workshop long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -44,23 +47,36 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/resources/" data-i18n="guide.series">Practical guides</a>
-          <h1 id="guide-title" data-i18n="guide.basic.title">Write your first BASIC rule</h1>
-          <p data-i18n="guide.basic.intro">Use IF and TALK to tell someone whether a workshop has room. Test the last available seat before you connect the script to a live conversation.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">Try the example</span> <span aria-hidden="true">↓</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/resources/" data-i18n="nav.resources">Resources</a>
+          <span aria-hidden="true">/</span>
+          <a href="/resources/community/" data-i18n="guide.community.title">Community and partners</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="guide.basic.title">Write your first BASIC rule</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/resources/" data-i18n="guide.series">Practical guides</a>
+            <h1 id="guide-title" data-i18n="guide.basic.title">Write your first BASIC rule</h1>
+            <p data-i18n="guide.basic.intro">Use IF and TALK to tell someone whether a workshop has room. Test the last available seat before you connect the script to a live conversation.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">Try the example</span> <span aria-hidden="true">↓</span></a>
             <a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-talk.md"><span data-i18n="guide.basic.source">TALK reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/guide-basic.webp"
+               srcset="/img/standard/thumbs/guide-basic.webp 448w, /img/standard/guide-basic.webp 944w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="944" height="531" fetchpriority="high" decoding="async"
+               alt="A developer in an orange sweater types a script on her laptop." data-i18n-attr="alt:guide.basic.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/guide-basic.webp"
-             srcset="/img/standard/thumbs/guide-basic.webp 448w, /img/standard/guide-basic.webp 944w"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="944" height="531" fetchpriority="high" decoding="async"
-             alt="A developer in an orange sweater types a script on her laptop." data-i18n-attr="alt:guide.basic.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">At a glance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="guide.basic.status">Supported lesson — one BASIC rule with an interactive check.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Best for</span></dt><dd><span data-i18n="guide.basic.best_for">New builders learning conditions and conversation replies in BASIC.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">What you need</span></dt><dd><span data-i18n="guide.basic.prereq">A test bot dialog where you can paste a short BASIC branch without affecting live conversations.</span></dd></div></dl>
+      </section>
         <section id="exercise" class="st-container" aria-labelledby="question" data-guide="basic">
       <div class="st-section-head">
         <h2 id="question" data-i18n="guide.basic.question">When is a group full?</h2>
@@ -103,6 +119,34 @@ booked = <span data-workshop-booked>8</span>
         </div>
       </div>
     </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Security and data handling</h2>
+        <p data-i18n="guide.basic.security">Test scripts in a non-production dialog and do not include secrets or real customer data in prompts or sample variables.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limits and troubleshooting</h2>
+        <p data-i18n="guide.basic.limits">This lesson covers one IF/ELSE boundary. Continue to the BASIC documentation for loops, keyword reference and deployment.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Frequently asked questions</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="guide.basic.faq1_q">What does this BASIC rule do?</span></summary>
+            <p><span data-i18n="guide.basic.faq1_a">It compares booked seats with capacity and uses TALK to send one of two replies.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.basic.faq2_q">Can I preview the reply without sending?</span></summary>
+            <p><span data-i18n="guide.basic.faq2_a">Yes. The interactive panel shows which branch is selected; it does not reserve a seat or message a customer.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.basic.faq3_q">Where does the rule run?</span></summary>
+            <p><span data-i18n="guide.basic.faq3_a">In a bot dialog configured for that conversation; test in a test dialog before connecting a live channel.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.basic.faq4_q">What should I learn next?</span></summary>
+            <p><span data-i18n="guide.basic.faq4_a">Continue with the BASIC keyword reference, variables and dialog flow, then test a bot from a template.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Next steps</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/resources/"><span data-i18n="nav.resources">Resources</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/contact/"><span data-i18n="nav.contact">Contact</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/features/bot-factory/"><span data-i18n="features.bot-factory.label">Bot Factory</span> <span aria-hidden="true">→</span></a></div>
+      </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="guide.series">Practical guides</h2>

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.whatsapp.meta">WhatsAppで注文品の受け取りを案内 | General Bots Standard</title>
-  <meta name="description" content="WhatsApp Cloud API を使って店舗受け取りの質問に答えます。受取時間を案内する前に、Webhook の検証と注文状況の確認を行います。" data-i18n="channels.whatsapp.intro">
+  <title data-i18n="channels.whatsapp.meta">WhatsApp クラウド API 統合 |一般的なボット標準</title>
+  <meta name="description" content="Meta のクラウド API を介して WhatsApp Business 番号に接続すると、顧客のメッセージに応答し、写真やファイルを受信し、複雑なリクエストをチームに渡すことができます。" data-i18n="channels.whatsapp.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ja/integrations/channels/whatsapp/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="WhatsAppで注文品の受け取りを案内 | General Bots Standard" data-i18n="channels.whatsapp.meta">
-  <meta property="og:description" content="WhatsApp Cloud API を使って店舗受け取りの質問に答えます。受取時間を案内する前に、Webhook の検証と注文状況の確認を行います。" data-i18n="channels.whatsapp.intro">
+  <meta property="og:title" content="WhatsApp クラウド API 統合 |一般的なボット標準" data-i18n="channels.whatsapp.meta">
+  <meta property="og:description" content="Meta のクラウド API を介して WhatsApp Business 番号に接続すると、顧客のメッセージに応答し、写真やファイルを受信し、複雑なリクエストをチームに渡すことができます。" data-i18n="channels.whatsapp.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ja/integrations/channels/whatsapp/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-whatsapp.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/channels/whatsapp/", "headline": "WhatsAppで注文品の受け取りを案内", "name": "WhatsAppで注文品の受け取りを案内 | General Bots Standard", "inLanguage": "ja", "description": "WhatsApp Cloud API を使って店舗受け取りの質問に答えます。受取時間を案内する前に、Webhook の検証と注文状況の確認を行います。", "image": "https://standard.generalbots.org/img/standard/channel-whatsapp.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/channels/whatsapp/", "headline": "WhatsAppクラウドAPI統合", "name": "WhatsApp クラウド API 統合 |一般的なボット標準", "inLanguage": "ja", "description": "Meta のクラウド API を介して WhatsApp Business 番号に接続すると、顧客のメッセージに応答し、写真やファイルを受信し、複雑なリクエストをチームに渡すことができます。", "image": "https://standard.generalbots.org/img/standard/channel-whatsapp.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "統合", "item": "https://standard.generalbots.org/intl/ja/integrations/"}, {"@type": "ListItem", "position": 3, "name": "メッセージチャネル", "item": "https://standard.generalbots.org/intl/ja/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "WhatsAppクラウドAPI統合", "item": "https://standard.generalbots.org/intl/ja/integrations/channels/whatsapp/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "一般ボットはどの WhatsApp API を使用しますか?", "acceptedAnswer": {"@type": "Answer", "text": "Meta の WhatsApp Cloud API に直接接続します。間に入るビジネス ソリューション プロバイダーは存在しません。"}}, {"@type": "Question", "name": "顧客は写真や文書を送信できますか?", "acceptedAnswer": {"@type": "Answer", "text": "はい。受信メディアはアクセス トークンとともにダウンロードされ、ボットのドライブの受信箱/フォルダーに保存されます。モデルにはマーカーとキャプションが表示されます。"}}, {"@type": "Question", "name": "ボットは画像やテンプレートを送信できますか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。アウトバウンドメッセージはプレーンテキストのみであるため、テンプレートが必要な場合は顧客側または WhatsApp マネージャーから会話を開始してください。"}}, {"@type": "Question", "name": "なぜ間違ったボットから返信が来るのでしょうか?", "acceptedAnswer": {"@type": "Answer", "text": "受信配信は電話番号 ID によって照合されます。対象のボットで各番号の電話番号 ID を接続し、複数番号ワークスペースでの発信通話に bot_id を渡します。"}}, {"@type": "Question", "name": "認証情報はどこに保存されますか?", "acceptedAnswer": {"@type": "Answer", "text": "シークレット フィールドは接続の Vault エントリに保存され、ルーターはボットサーバーの再起動後に変更を適用します。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/whatsapp/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/whatsapp/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/whatsapp/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/whatsapp/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/whatsapp/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ja/integrations/channels/" data-i18n="channels.series">メッセージチャネル</a>
-          <h1 id="guide-title" data-i18n="channels.whatsapp.title">WhatsAppで注文品の受け取りを案内</h1>
-          <p data-i18n="channels.whatsapp.intro">WhatsApp Cloud API を使って店舗受け取りの質問に答えます。受取時間を案内する前に、Webhook の検証と注文状況の確認を行います。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">例を見る</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botwhatsapp/src/webhooks.rs"><span data-i18n="features.reference">技術資料</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ja/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/integrations/" data-i18n="nav.integrations">統合</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/integrations/channels/" data-i18n="channels.series">メッセージチャネル</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.whatsapp.title">WhatsAppクラウドAPI統合</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ja/integrations/channels/" data-i18n="channels.series">メッセージチャネル</a>
+            <h1 id="guide-title" data-i18n="channels.whatsapp.title">WhatsAppクラウドAPI統合</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">ベータ</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">双方向</span></span></div>
+            <p data-i18n="channels.whatsapp.intro">Meta のクラウド API を介して WhatsApp Business 番号に接続すると、顧客のメッセージに応答し、写真やファイルを受信し、複雑なリクエストをチームに渡すことができます。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">セットアップ手順</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/10-channels/whatsapp.html"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-whatsapp.webp" srcset="/img/standard/thumbs/channel-whatsapp.webp 448w, /img/standard/channel-whatsapp.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="倉庫の責任者が積み重ねた配送用ケースの横でスマートフォンのメッセージを読んでいます。" data-i18n-attr="alt:channels.whatsapp.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/channel-whatsapp.webp" srcset="/img/standard/thumbs/channel-whatsapp.webp 448w, /img/standard/channel-whatsapp.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="倉庫の責任者が積み重ねた配送用ケースの横でスマートフォンのメッセージを読んでいます。" data-i18n-attr="alt:channels.whatsapp.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目でわかる</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">プロバイダー</span></dt><dd><span data-i18n="channels.whatsapp.provider">メタ WhatsApp クラウド API</span></dd></div><div><dt><span data-i18n="guide.common.best_for">こんな方に最適</span></dt><dd><span data-i18n="channels.whatsapp.best_for">WhatsApp がメイン チャネルである質問、注文の最新情報、カスタマー サポートをピックアップします。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">必要なもの</span></dt><dd><span data-i18n="channels.whatsapp.prereq">Meta WhatsApp Business アカウント、電話番号 ID、アクセス トークン、Webhook 検証トークン、アプリ シークレット。</span></dd></div><div><dt><span data-i18n="guide.common.status">状態</span></dt><dd><span data-i18n="channels.whatsapp.status_detail">ベータ — 受信メッセージと受信メディアがサポートされています。アウトバウンド返信はプレーンテキストです。</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.whatsapp.matrix_caption">WhatsAppクラウドAPI統合機能</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">ステータス・注意事項</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r1_cap">受信テキスト</th><td data-i18n="channels.whatsapp.matrix_r1_val">サポートされています - メッセージは通常のボット パイプラインを通じて実行されます。</td></tr><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r2_cap">インバウンドメディア</th><td data-i18n="channels.whatsapp.matrix_r2_val">サポートされています - 写真、オーディオ、ドキュメント、ステッカーはドライブの受信トレイに保存され、マーカーとキャプションとして渡されます。</td></tr><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r3_cap">アウトバウンド返信</th><td data-i18n="channels.whatsapp.matrix_r3_val">テキストのみ — 返信は最大 4,096 バイトのプレーンテキスト部分で送信されます。</td></tr><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r4_cap">アウトバウンドメディアとテンプレート</th><td data-i18n="channels.whatsapp.matrix_r4_val">まだ利用できません — 顧客側または WhatsApp マネージャーから会話を開始してください。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">仕組み</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.whatsapp.flow1">顧客が WhatsApp メッセージをあなたのビジネス番号に送信します。</span></li><li><span data-i18n="channels.whatsapp.flow2">Meta は署名済み Webhook を /api/whatsapp/webhook に投稿し、アプリのシークレットが検証されます。</span></li><li><span data-i18n="channels.whatsapp.flow3">ボットは電話番号 ID によって接続を解決し、ボット パイプラインを実行します。</span></li><li><span data-i18n="channels.whatsapp.flow4">返信はクラウド API を通じてプレーン テキストとして配信されます。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">接続して設定する</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.whatsapp.setup1_t">WhatsApp ビジネス接続を作成する</h3><p data-i18n="channels.whatsapp.setup1_b">[統合] で、ボットの WhatsApp Business 接続を開き、電話番号 ID、アクセス トークン、Webhook 検証トークン、アプリ シークレットを入力します。シークレットは Vault に保存されます。</p></li><li><h3 data-i18n="channels.whatsapp.setup2_t">Webhook を登録する</h3><p data-i18n="channels.whatsapp.setup2_b">メタ アプリ ダッシュボードで、コールバック URL を https://your-host/api/whatsapp/webhook に指定し、同じ検証トークンを使用します。 GET /api/whatsapp/status レポートが構成されていることを確認します。</p></li><li><h3 data-i18n="channels.whatsapp.setup3_t">番号をボットにバインドする</h3><p data-i18n="channels.whatsapp.setup3_b">応答する接続上の電話番号 ID と一致します。複数番号のワークスペースでは、アウトバウンド呼び出しで bot_id を渡します。</p></li><li><h3 data-i18n="channels.whatsapp.setup4_t">テストメッセージを送信する</h3><p data-i18n="channels.whatsapp.setup4_b">お客様の電話から番号をメッセージし、ボットの応答を確認し、写真を送信してドライブに到達したことを確認します。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">仕組み</h2>
@@ -90,17 +119,44 @@
             <summary><span data-i18n="channels.verify">確認のポイント</span></summary>
             <p data-i18n="channels.whatsapp.answer">本人確認を済ませてから注文を調べます。支払い済みとしか表示されない場合は、時間を伝える前に店舗に準備状況を確認します。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ja/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">セキュリティとデータの取り扱い</h2>
+        <p data-i18n="channels.whatsapp.security_body">アプリのシークレットとトークンは、接続の Vault エントリに存在します。すべての配信は X-Hub-Signature-256 と照合してチェックされ、無効なリクエストや署名のないリクエストは拒否されます。メディアはドライブの受信箱/に保存されます。顧客のコンテンツをポリシーの範囲内に保ちます。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">制限とトラブルシューティング</h2>
+        <p data-i18n="channels.whatsapp.ops1">ルーターは起動時に資格情報を読み取ります。ローテーション後にボットサーバーを再起動します。 Meta の 24 時間カスタマー サービス枠外では、承認されたテンプレートのみが許可されており、このチャネルではまだテンプレートを送信できません。</p><p data-i18n="channels.whatsapp.ops2">何も到着しない場合は、Webhook が Meta から到達可能であること、検証トークンが一致していること、アプリのシークレットが設定されていることを確認します。応答が失敗した場合は、電話番号 ID とボットの Vault パスを確認してください。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">よくある質問</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.whatsapp.faq1_q">一般ボットはどの WhatsApp API を使用しますか?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq1_a">Meta の WhatsApp Cloud API に直接接続します。間に入るビジネス ソリューション プロバイダーは存在しません。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq2_q">顧客は写真や文書を送信できますか?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq2_a">はい。受信メディアはアクセス トークンとともにダウンロードされ、ボットのドライブの受信箱/フォルダーに保存されます。モデルにはマーカーとキャプションが表示されます。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq3_q">ボットは画像やテンプレートを送信できますか?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq3_a">いいえ。アウトバウンドメッセージはプレーンテキストのみであるため、テンプレートが必要な場合は顧客側または WhatsApp マネージャーから会話を開始してください。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq4_q">なぜ間違ったボットから返信が来るのでしょうか?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq4_a">受信配信は電話番号 ID によって照合されます。対象のボットで各番号の電話番号 ID を接続し、複数番号ワークスペースでの発信通話に bot_id を渡します。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq5_q">認証情報はどこに保存されますか?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq5_a">シークレット フィールドは接続の Vault エントリに保存され、ルーターはボットサーバーの再起動後に変更を適用します。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">次のステップ</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/10-channels/whatsapp.html"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/integrations/channels/"><span data-i18n="channels.series">メッセージチャネル</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/use-cases/whatsapp-business-assistant/"><span data-i18n="standard.case_whatsapp_business_assistant_label">WhatsApp Business アシスタント</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">メッセージチャネル</h2>
-        <a class="st-link" href="/intl/ja/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">ウェブチャットで商品選びをサポート</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/ja/integrations/channels/email/"><span data-i18n="channels.email.title">メールを同じスレッドに返信する</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">Web サイトの Web チャット</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/channels/email/"><span data-i18n="channels.email.title">Mail の電子メール統合</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ja/use-cases/whatsapp-business-assistant/"><span data-i18n="standard.case_whatsapp_business_assistant_label">WhatsApp Business アシスタント</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ja/integrations/channels/"><span data-i18n="channels.home.title">チームに合うチャネルを選ぶ</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ja/resources/"><span data-i18n="guide.all">資料一覧</span> <span aria-hidden="true">→</span></a>

@@ -17,8 +17,10 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "General Bots Standard", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "ユースケース", "item": "https://standard.generalbots.org/intl/ja/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "一日の振り返り", "item": "https://standard.generalbots.org/intl/ja/use-cases/daily-reflection/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "日々の振り返りは企業統合ですか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。これは、コネクタではなく、チャット、ペーパー、カレンダーを使用するオプションの個人ワークフローです。"}}, {"@type": "Question", "name": "反省ノートはどこに保存されますか?", "acceptedAnswer": {"@type": "Answer", "text": "Paper では、ワークスペースにデータが保存されている場所ならどこでも。個人的なメモを書く前に、ワークスペースとモデルのデータ処理を確認してください。"}}, {"@type": "Question", "name": "特定のモデルが必要ですか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。チャット ワークスペース用に構成されたモデルを使用します。デプロイメントを制御する場合、ローカル モデルはオプションです。"}}, {"@type": "Question", "name": "リマインダーをスケジュールできますか?", "acceptedAnswer": {"@type": "Answer", "text": "はい、定期的にチェックインしたい場合は、短い定期的なカレンダー イベントを追加します。"}}, {"@type": "Question", "name": "これは専門家のアドバイスに代わるものですか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、これは軽い日記や催促のパターンであり、医療や治療的ケアではありません。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/use-cases/daily-reflection/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/use-cases/daily-reflection/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/use-cases/daily-reflection/">
@@ -31,7 +33,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/use-cases/daily-reflection/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/use-cases/daily-reflection/">
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -43,7 +45,7 @@
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
-        <nav class="st-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb">
           <a href="/intl/ja/">General Bots Standard</a><span aria-hidden="true">/</span>
           <a href="/intl/ja/use-cases/" data-i18n="standard.nav_workflows">ユースケース</a><span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="standard.case_daily_reflection_label">一日の振り返り</span>
@@ -98,6 +100,41 @@
           <p data-i18n="standard.case_daily_reflection_example_body">忙しい一日の終わりに、二人で一つの問いを選びます。それぞれ自分の考えを書き留め、相手と話したいことだけを共有します。</p>
         </div>
       </section>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目でわかる</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">状態</dt><dd data-i18n="standard.case_daily_reflection_status">オプションの個人ワークフロー — エンタープライズ コネクタではありません。チャット、ペーパー、カレンダーを使用します。</dd></div>
+        <div><dt data-i18n="guide.common.team">チーム</dt><dd data-i18n="standard.case_daily_reflection_team">個人練習</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">使用したアプリ</dt><dd><span class="guide-inline-links"><a href="/intl/ja/chat/">Chat</a> <a href="/intl/ja/paper/">Paper</a> <a href="/intl/ja/calendar/">Calendar</a></span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">必要なもの</dt><dd data-i18n="standard.case_daily_reflection_setup">Chat と設定されたモデルにアクセスします。ローカル モデルは、制御するインフラストラクチャ上でプロンプトを保持したい場合のオプションです。</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">セキュリティとデータの取り扱い</h2>
+      <p data-i18n="standard.case_daily_reflection_security">反省ノートは個人的なものにすることができます。データ処理を受け入れるワークスペースとモデルを使用し、サードパーティの機密情報の入力を避け、メモを非公開に保ちます。</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">制限とトラブルシューティング</h2>
+      <p data-i18n="standard.case_daily_reflection_limits">これは個人的なプロンプトとメモのパターンであり、監視対象のサービスではありません。チャットが利用できるかどうかは構成されたモデルによって異なり、紙のメモはワークスペースに保存されている場所に保存されます。</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">よくある質問</h2>
+      <div data-faq-list>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_0_q">日々の振り返りは企業統合ですか?</summary><p data-i18n="standard.case_daily_reflection_faq_0_a">いいえ。これは、コネクタではなく、チャット、ペーパー、カレンダーを使用するオプションの個人ワークフローです。</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_1_q">反省ノートはどこに保存されますか?</summary><p data-i18n="standard.case_daily_reflection_faq_1_a">Paper では、ワークスペースにデータが保存されている場所ならどこでも。個人的なメモを書く前に、ワークスペースとモデルのデータ処理を確認してください。</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_2_q">特定のモデルが必要ですか?</summary><p data-i18n="standard.case_daily_reflection_faq_2_a">いいえ。チャット ワークスペース用に構成されたモデルを使用します。デプロイメントを制御する場合、ローカル モデルはオプションです。</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_3_q">リマインダーをスケジュールできますか?</summary><p data-i18n="standard.case_daily_reflection_faq_3_a">はい、定期的にチェックインしたい場合は、短い定期的なカレンダー イベントを追加します。</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_4_q">これは専門家のアドバイスに代わるものですか?</summary><p data-i18n="standard.case_daily_reflection_faq_4_a">いいえ、これは軽い日記や催促のパターンであり、医療や治療的ケアではありません。</p></details>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">次のステップ</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="https://docs.generalbots.org/standard/en/03-write/paper.html" hreflang="en"><span data-i18n="standard.case_daily_reflection_guide">Paper ガイド（英語）</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/apps/"><span data-i18n="standard.all_apps">アプリディレクトリを参照する</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="st-case-related" aria-label="その他の使用例" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">

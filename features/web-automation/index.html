@@ -11,17 +11,20 @@
   <meta property="og:description" content="Use the beta USE WEBSITE directive to schedule a crawl of an approved documentation site and associate its collection with a session." data-i18n="features.web-automation.intro">
   <meta property="og:url" content="https://standard.generalbots.org/features/web-automation/">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/delivery-review.webp">
-  <meta property="og:image:alt" content="A logistics manager shows a colleague a flagged shipment on the screen." data-i18n="apppages.automations.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-web-automation.webp">
+  <meta property="og:image:alt" content="A documentation website is refreshed as a knowledge source on a laptop screen." data-i18n="features.web-automation.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/features/web-automation/", "headline": "Refresh a website as a source", "name": "Refresh a website as a source | General Bots Standard", "inLanguage": "en", "description": "Use the beta USE WEBSITE directive to schedule a crawl of an approved documentation site and associate its collection with a session.", "image": "https://standard.generalbots.org/img/standard/delivery-review.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/features/web-automation/", "headline": "Refresh a website as a source", "name": "Refresh a website as a source | General Bots Standard", "inLanguage": "en", "description": "Use the beta USE WEBSITE directive to schedule a crawl of an approved documentation site and associate its collection with a session.", "image": "https://standard.generalbots.org/img/standard/feature-web-automation.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://standard.generalbots.org/features/"}, {"@type": "ListItem", "position": 3, "name": "Refresh a website as a source", "item": "https://standard.generalbots.org/features/web-automation/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does USE WEBSITE do?", "acceptedAnswer": {"@type": "Answer", "text": "It registers a website for crawling and links its indexed pages to a knowledge collection."}}, {"@type": "Question", "name": "How often can it refresh?", "acceptedAnswer": {"@type": "Answer", "text": "Set a REFRESH interval when registering the site, such as 1d; verify the schedule and indexing in your deployment."}}, {"@type": "Question", "name": "Can it crawl any site?", "acceptedAnswer": {"@type": "Answer", "text": "Only sites you are authorised to use; restrict scope and review robots and terms before crawling."}}, {"@type": "Question", "name": "Does it need a collection?", "acceptedAnswer": {"@type": "Answer", "text": "Yes; attach the collection to the bot or session so questions search the indexed pages."}}, {"@type": "Question", "name": "Is web automation stable?", "acceptedAnswer": {"@type": "Answer", "text": "USE WEBSITE is marked Beta; test crawl scope and freshness before relying on it for live answers."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/web-automation/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/web-automation/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/web-automation/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/web-automation/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/web-automation/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,22 +48,46 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/features/" data-i18n="nav.features">Features</a>
-          <h1 id="guide-title" data-i18n="features.web-automation.title">Refresh a website as a source</h1>
-          <p data-i18n="features.web-automation.intro">Use the beta USE WEBSITE directive to schedule a crawl of an approved documentation site and associate its collection with a session.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Explore the example</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-website.md"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/features/" data-i18n="nav.features">Features</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.web-automation.title">Refresh a website as a source</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/features/" data-i18n="nav.features">Features</a>
+            <h1 id="guide-title" data-i18n="features.web-automation.title">Refresh a website as a source</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Beta</span></span></div>
+            <p data-i18n="features.web-automation.intro">Use the beta USE WEBSITE directive to schedule a crawl of an approved documentation site and associate its collection with a session.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Setup steps</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-website.md"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-web-automation.webp"
+               srcset="/img/standard/thumbs/feature-web-automation.webp 448w, /img/standard/feature-web-automation.webp 944w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="944" height="531" fetchpriority="high" decoding="async"
+               alt="A documentation website is refreshed as a knowledge source on a laptop screen." data-i18n-attr="alt:features.web-automation.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/delivery-review.webp"
-             srcset="/img/standard/thumbs/delivery-review.webp 448w, /img/standard/delivery-review.webp 1152w"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="1152" height="768" fetchpriority="high" decoding="async"
-             alt="A logistics manager shows a colleague a flagged shipment on the screen." data-i18n-attr="alt:apppages.automations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">At a glance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="features.web-automation.status_detail">Beta — USE WEBSITE registers a site for crawling and refresh.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Best for</span></dt><dd><span data-i18n="features.web-automation.best_for">Scheduling refreshes of an approved documentation website as a knowledge source.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">What you need</span></dt><dd><span data-i18n="features.web-automation.prereq">An approved public documentation URL, a bot with web crawling enabled and a collection for indexed pages.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Related app</span></dt><dd><span data-i18n="features.web-automation.related_app">Drive, knowledge collections and Chat</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capabilities</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.web-automation.matrix_caption">Scheduling refreshes of an approved documentation website as a knowledge source.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capability</th><th scope="col" data-i18n="guide.common.col_support">Status / notes</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.web-automation.matrix_r1_cap">Site registration</th><td data-i18n="features.web-automation.matrix_r1_val">USE WEBSITE registers an approved website for crawling and refresh.</td></tr><tr><th scope="row" data-i18n="features.web-automation.matrix_r2_cap">Refresh schedule</th><td data-i18n="features.web-automation.matrix_r2_val">A REFRESH interval controls how often the site is revisited.</td></tr><tr><th scope="row" data-i18n="features.web-automation.matrix_r3_cap">Collection scope</th><td data-i18n="features.web-automation.matrix_r3_val">Crawled pages are indexed into a collection attached to the bot or session.</td></tr><tr><th scope="row" data-i18n="features.web-automation.matrix_r4_cap">Maturity</th><td data-i18n="features.web-automation.matrix_r4_val">Beta directive; test crawl scope, freshness and permissions before relying on live answers.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">How it works</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.web-automation.flow1">Choose an approved documentation site and scope.</span></li><li><span data-i18n="features.web-automation.flow2">Register it with USE WEBSITE and a refresh interval.</span></li><li><span data-i18n="features.web-automation.flow3">Crawl and index allowed pages into a collection.</span></li><li><span data-i18n="features.web-automation.flow4">Ask questions and check that answers cite current content.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connect and configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.web-automation.setup1_t">Approve the site and scope</h3><p data-i18n="features.web-automation.setup1_b">Confirm the site belongs to your organisation or is allowed to be crawled and limit the paths you need.</p></li><li><h3 data-i18n="features.web-automation.setup2_t">Register the website</h3><p data-i18n="features.web-automation.setup2_b">Use USE WEBSITE with the URL and REFRESH interval; review which pages are indexed.</p></li><li><h3 data-i18n="features.web-automation.setup3_t">Attach the collection</h3><p data-i18n="features.web-automation.setup3_b">Select the collection for the bot or session that should answer from the site.</p></li><li><h3 data-i18n="features.web-automation.setup4_t">Test freshness</h3><p data-i18n="features.web-automation.setup4_b">Update a test page or wait for refresh and confirm the bot answers from the latest indexed content.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">How it works</h2>
@@ -91,11 +118,38 @@
             <summary><span data-i18n="features.check">Check your answer</span></summary>
             <p data-i18n="features.web-automation.answer">A daily interval is a schedule. The previous text may still be available until the next successful crawl. Check the live page before confirming the new window.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Security and data handling</h2>
+        <p data-i18n="features.web-automation.security">Only crawl sites you are authorised to use and respect robots and terms policies. Do not index authenticated or private pages unless the crawler is configured with safe access, and review what content reaches users.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limits and troubleshooting</h2>
+        <p data-i18n="features.web-automation.ops1">If content is stale, check the refresh schedule, crawl logs and whether the page was skipped.</p><p data-i18n="features.web-automation.ops2">If the bot cites the wrong page, review the crawl scope and collection membership and test a question against a known page.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Frequently asked questions</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.web-automation.faq1_q">What does USE WEBSITE do?</span></summary>
+            <p><span data-i18n="features.web-automation.faq1_a">It registers a website for crawling and links its indexed pages to a knowledge collection.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq2_q">How often can it refresh?</span></summary>
+            <p><span data-i18n="features.web-automation.faq2_a">Set a REFRESH interval when registering the site, such as 1d; verify the schedule and indexing in your deployment.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq3_q">Can it crawl any site?</span></summary>
+            <p><span data-i18n="features.web-automation.faq3_a">Only sites you are authorised to use; restrict scope and review robots and terms before crawling.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq4_q">Does it need a collection?</span></summary>
+            <p><span data-i18n="features.web-automation.faq4_a">Yes; attach the collection to the bot or session so questions search the indexed pages.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq5_q">Is web automation stable?</span></summary>
+            <p><span data-i18n="features.web-automation.faq5_a">USE WEBSITE is marked Beta; test crawl scope and freshness before relying on it for live answers.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Next steps</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-website.md"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/features/"><span data-i18n="nav.features">Features</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/use-cases/"><span data-i18n="standard.nav_workflows">Use cases</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

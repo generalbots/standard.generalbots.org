@@ -11,17 +11,20 @@
   <meta property="og:description" content="用测试版 USE WEBSITE 指令安排抓取已获授权的文档网站，并将集合关联到会话。" data-i18n="features.web-automation.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/features/web-automation/">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/delivery-review.webp">
-  <meta property="og:image:alt" content="物流经理向同事指出屏幕上标有提醒的一票货物。" data-i18n="apppages.automations.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-web-automation.webp">
+  <meta property="og:image:alt" content="文档网站作为笔记本电脑屏幕上的知识源进行刷新。" data-i18n="features.web-automation.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/features/web-automation/", "headline": "定期更新网站资料", "name": "定期更新网站资料 | General Bots Standard", "inLanguage": "zh-cn", "description": "用测试版 USE WEBSITE 指令安排抓取已获授权的文档网站，并将集合关联到会话。", "image": "https://standard.generalbots.org/img/standard/delivery-review.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/features/web-automation/", "headline": "定期更新网站资料", "name": "定期更新网站资料 | General Bots Standard", "inLanguage": "zh-cn", "description": "用测试版 USE WEBSITE 指令安排抓取已获授权的文档网站，并将集合关联到会话。", "image": "https://standard.generalbots.org/img/standard/feature-web-automation.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "功能", "item": "https://standard.generalbots.org/intl/zh-cn/features/"}, {"@type": "ListItem", "position": 3, "name": "定期更新网站资料", "item": "https://standard.generalbots.org/intl/zh-cn/features/web-automation/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "使用网站有什么作用？", "acceptedAnswer": {"@type": "Answer", "text": "它注册一个用于爬行的网站，并将其索引页面链接到知识集合。"}}, {"@type": "Question", "name": "多久可以刷新一次？", "acceptedAnswer": {"@type": "Answer", "text": "注册站点时设置一个REFRESH间隔，例如1d；验证部署中的计划和索引。"}}, {"@type": "Question", "name": "它可以抓取任何网站吗？", "acceptedAnswer": {"@type": "Answer", "text": "仅您有权使用的网站；在抓取之前限制范围并检查机器人和术语。"}}, {"@type": "Question", "name": "需要收藏吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的;将集合附加到机器人或会话，以便问题搜索索引页面。"}}, {"@type": "Question", "name": "网络自动化稳定吗？", "acceptedAnswer": {"@type": "Answer", "text": "使用网站标记为 Beta；在依赖它获取实时答案之前测试爬行范围和新鲜度。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/web-automation/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/web-automation/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/web-automation/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/web-automation/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/web-automation/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
-          <h1 id="guide-title" data-i18n="features.web-automation.title">定期更新网站资料</h1>
-          <p data-i18n="features.web-automation.intro">用测试版 USE WEBSITE 指令安排抓取已获授权的文档网站，并将集合关联到会话。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-website.md"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.web-automation.title">定期更新网站资料</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+            <h1 id="guide-title" data-i18n="features.web-automation.title">定期更新网站资料</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">贝塔</span></span></div>
+            <p data-i18n="features.web-automation.intro">用测试版 USE WEBSITE 指令安排抓取已获授权的文档网站，并将集合关联到会话。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-website.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-web-automation.webp" srcset="/img/standard/thumbs/feature-web-automation.webp 448w, /img/standard/feature-web-automation.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="文档网站作为笔记本电脑屏幕上的知识源进行刷新。" data-i18n-attr="alt:features.web-automation.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/delivery-review.webp" srcset="/img/standard/thumbs/delivery-review.webp 448w, /img/standard/delivery-review.webp 1152w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1152" height="768" fetchpriority="high" decoding="async" alt="物流经理向同事指出屏幕上标有提醒的一票货物。" data-i18n-attr="alt:apppages.automations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="features.web-automation.status_detail">Beta — USE WEBSITE 注册一个用于爬行和刷新的网站。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="features.web-automation.best_for">安排更新已批准的文档网站作为知识源。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="features.web-automation.prereq">已批准的公共文档 URL、启用网络爬行的机器人以及索引页面的集合。</span></dd></div><div><dt><span data-i18n="guide.common.related_app">相关应用</span></dt><dd><span data-i18n="features.web-automation.related_app">驾驶、知识收集和聊天</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.web-automation.matrix_caption">安排更新已批准的文档网站作为知识源。</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.web-automation.matrix_r1_cap">现场注册</th><td data-i18n="features.web-automation.matrix_r1_val">USE WEBSITE 注册一个经批准的网站以进行爬行和刷新。</td></tr><tr><th scope="row" data-i18n="features.web-automation.matrix_r2_cap">刷新时间表</th><td data-i18n="features.web-automation.matrix_r2_val">刷新间隔控制重新访问站点的频率。</td></tr><tr><th scope="row" data-i18n="features.web-automation.matrix_r3_cap">征集范围</th><td data-i18n="features.web-automation.matrix_r3_val">爬网页面会被索引到附加到机器人或会话的集合中。</td></tr><tr><th scope="row" data-i18n="features.web-automation.matrix_r4_cap">到期</th><td data-i18n="features.web-automation.matrix_r4_val">贝塔指令；在依赖实时答案之前测试抓取范围、新鲜度和权限。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.web-automation.flow1">选择经批准的文档站点和范围。</span></li><li><span data-i18n="features.web-automation.flow2">使用 USE WEBSITE 注册它并设置刷新间隔。</span></li><li><span data-i18n="features.web-automation.flow3">将允许的页面爬网并索引到集合中。</span></li><li><span data-i18n="features.web-automation.flow4">提出问题并检查答案是否引用当前内容。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.web-automation.setup1_t">批准场地和范围</h3><p data-i18n="features.web-automation.setup1_b">确认该网站属于您的组织或允许对其进行爬网并限制您所需的路径。</p></li><li><h3 data-i18n="features.web-automation.setup2_t">注册网站</h3><p data-i18n="features.web-automation.setup2_b">使用 USE WEBSITE 以及 URL 和 REFRESH 间隔；查看哪些页面被索引。</p></li><li><h3 data-i18n="features.web-automation.setup3_t">附上合集</h3><p data-i18n="features.web-automation.setup3_b">选择应从站点应答的机器人或会话的集合。</p></li><li><h3 data-i18n="features.web-automation.setup4_t">测试新鲜度</h3><p data-i18n="features.web-automation.setup4_b">更新测试页面或等待刷新并根据最新索引内容确认机器人答案。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -87,11 +114,38 @@
             <summary><span data-i18n="features.check">核对答案</span></summary>
             <p data-i18n="features.web-automation.answer">在下次成功抓取前，旧文本可能仍然可用。确认新时限之前，请先查看原网页。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="features.web-automation.security">仅抓取您有权使用的网站并遵守机器人和条款政策。除非爬网程序配置了安全访问权限，否则不要对经过身份验证的页面或私有页面建立索引，并检查哪些内容到达了用户。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="features.web-automation.ops1">如果内容过时，请检查刷新计划、爬网日志以及页面是否被跳过。</p><p data-i18n="features.web-automation.ops2">如果机器人引用了错误的页面，请检查爬网范围和集合成员资格，并针对已知页面测试问题。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.web-automation.faq1_q">使用网站有什么作用？</span></summary>
+            <p><span data-i18n="features.web-automation.faq1_a">它注册一个用于爬行的网站，并将其索引页面链接到知识集合。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq2_q">多久可以刷新一次？</span></summary>
+            <p><span data-i18n="features.web-automation.faq2_a">注册站点时设置一个REFRESH间隔，例如1d；验证部署中的计划和索引。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq3_q">它可以抓取任何网站吗？</span></summary>
+            <p><span data-i18n="features.web-automation.faq3_a">仅您有权使用的网站；在抓取之前限制范围并检查机器人和术语。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq4_q">需要收藏吗？</span></summary>
+            <p><span data-i18n="features.web-automation.faq4_a">是的;将集合附加到机器人或会话，以便问题搜索索引页面。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq5_q">网络自动化稳定吗？</span></summary>
+            <p><span data-i18n="features.web-automation.faq5_a">使用网站标记为 Beta；在依赖它获取实时答案之前测试爬行范围和新鲜度。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-website.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/features/"><span data-i18n="nav.features">功能</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/use-cases/"><span data-i18n="standard.nav_workflows">使用案例</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

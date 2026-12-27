@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="general-bots.llm.meta">Ein Sprachmodell auswählen | General Bots Standard</title>
-  <meta name="description" content="Testen Sie dieselbe Kundenfrage mit zwei Modellprofilen. Vergleichen Sie Antworten und Tokenkosten und prüfen Sie, wohin die Anfrage beim Ausfall des ersten Profils gelangt." data-i18n="general-bots.llm.intro">
+  <title data-i18n="general-bots.llm.meta">Sprachmodellkonfiguration und Routingstatus | Allgemeiner Bots-Standard</title>
+  <meta name="description" content="Konfigurieren Sie den OpenAI-kompatiblen Anbieter, der Chat-Runden beantwortet, verstehen Sie, wo sich Schlüssel befinden, und sehen Sie, welche Multi-Profil-Routing-Funktionen immer noch nur der Bibliothek vorbehalten sind." data-i18n="general-bots.llm.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/de/general-bots/llm/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Ein Sprachmodell auswählen | General Bots Standard" data-i18n="general-bots.llm.meta">
-  <meta property="og:description" content="Testen Sie dieselbe Kundenfrage mit zwei Modellprofilen. Vergleichen Sie Antworten und Tokenkosten und prüfen Sie, wohin die Anfrage beim Ausfall des ersten Profils gelangt." data-i18n="general-bots.llm.intro">
+  <meta property="og:title" content="Sprachmodellkonfiguration und Routingstatus | Allgemeiner Bots-Standard" data-i18n="general-bots.llm.meta">
+  <meta property="og:description" content="Konfigurieren Sie den OpenAI-kompatiblen Anbieter, der Chat-Runden beantwortet, verstehen Sie, wo sich Schlüssel befinden, und sehen Sie, welche Multi-Profil-Routing-Funktionen immer noch nur der Bibliothek vorbehalten sind." data-i18n="general-bots.llm.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/de/general-bots/llm/">
   <meta property="og:locale" content="de_DE">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/sheet.webp">
-  <meta property="og:image:alt" content="Zwei Teammitglieder vergleichen Tabellenspalten und ein Balkendiagramm auf einem großen Bildschirm." data-i18n="apppages.sheet.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/general-bots-llm.webp">
+  <meta property="og:image:alt" content="Ein Administrator überprüft die Einstellungen des Modellanbieters in einem hellen Büro." data-i18n="general-bots.llm.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/de/general-bots/llm/", "headline": "Ein Sprachmodell auswählen", "name": "Ein Sprachmodell auswählen | General Bots Standard", "inLanguage": "de", "description": "Testen Sie dieselbe Kundenfrage mit zwei Modellprofilen. Vergleichen Sie Antworten und Tokenkosten und prüfen Sie, wohin die Anfrage beim Ausfall des ersten Profils gelangt.", "image": "https://standard.generalbots.org/img/standard/apps/sheet.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/de/general-bots/llm/", "headline": "Sprachmodelle konfigurieren", "name": "Sprachmodellkonfiguration und Routingstatus | Allgemeiner Bots-Standard", "inLanguage": "de", "description": "Konfigurieren Sie den OpenAI-kompatiblen Anbieter, der Chat-Runden beantwortet, verstehen Sie, wo sich Schlüssel befinden, und sehen Sie, welche Multi-Profil-Routing-Funktionen immer noch nur der Bibliothek vorbehalten sind.", "image": "https://standard.generalbots.org/img/standard/general-bots-llm.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Heim", "item": "https://standard.generalbots.org/intl/de/"}, {"@type": "ListItem", "position": 2, "name": "Funktionen", "item": "https://standard.generalbots.org/intl/de/features/"}, {"@type": "ListItem", "position": 3, "name": "Sprachmodelle konfigurieren", "item": "https://standard.generalbots.org/intl/de/general-bots/llm/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Welcher Anbieter beantwortet den Chat?", "acceptedAnswer": {"@type": "Answer", "text": "Der einzelne Anbieter, der beim Start von Vault erstellt wird, oder die Fallback-Variablen LLM_URL, LLM_MODEL und LLM_KEY, wenn Vault keinen Eintrag hat."}}, {"@type": "Question", "name": "Funktioniert der Multi-Profil-Fallback im Chat?", "acceptedAnswer": {"@type": "Answer", "text": "Nicht heute. Der Botllm-Router und der Leistungsschalter sind eine Bibliotheks-API ohne Produktions-Chat-Aufrufer gemäß model-routing.md."}}, {"@type": "Question", "name": "Wo werden Schlüssel aufbewahrt?", "acceptedAnswer": {"@type": "Answer", "text": "In Vault unter Secret/gbo/{org}/{branch}/{bot} mit dem globalen Secret/gbo/llm-Fallback oder in Bereitstellungsumgebungsvariablen."}}, {"@type": "Question", "name": "Können verschiedene Bots unterschiedliche Modelle verwenden?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, die Pro-Bot-Konfiguration erfolgt, wenn der Botserver startet, indem der Vault-Eintrag dieses Bots aufgelöst wird."}}, {"@type": "Question", "name": "Ist die Kostentabelle ein echter Preis?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Es handelt sich um ein hypothetisch ausgearbeitetes Beispiel mit fiktiven Kosten pro 1.000 Token. Es handelt sich nicht um die Preisgestaltung des Anbieters."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/general-bots/llm/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/general-bots/llm/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/general-bots/llm/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/general-bots/llm/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/general-bots/llm/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Zum Inhalt springen</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menü" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/de/resources/" data-i18n="guide.series">Praxisleitfäden</a>
-          <h1 id="guide-title" data-i18n="general-bots.llm.title">Ein Sprachmodell auswählen</h1>
-          <p data-i18n="general-bots.llm.intro">Testen Sie dieselbe Kundenfrage mit zwei Modellprofilen. Vergleichen Sie Antworten und Tokenkosten und prüfen Sie, wohin die Anfrage beim Ausfall des ersten Profils gelangt.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Beispiel ansehen</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botllm/src/router.rs"><span data-i18n="features.reference">Technische Referenz</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Navigationspfad" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/de/" data-i18n="nav.home">Heim</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/de/features/" data-i18n="nav.features">Funktionen</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="general-bots.llm.title">Sprachmodelle konfigurieren</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/de/resources/" data-i18n="guide.series">Praxisleitfäden</a>
+            <h1 id="guide-title" data-i18n="general-bots.llm.title">Sprachmodelle konfigurieren</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="general-bots.llm.status">guide.common.unterstützt</span></span></div>
+            <p data-i18n="general-bots.llm.intro">Konfigurieren Sie den OpenAI-kompatiblen Anbieter, der Chat-Runden beantwortet, verstehen Sie, wo sich Schlüssel befinden, und sehen Sie, welche Multi-Profil-Routing-Funktionen immer noch nur der Bibliothek vorbehalten sind.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Einrichtungsschritte</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/13-ai-os/model-routing.md"><span data-i18n="guide.common.docs">Lesen Sie die Dokumentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/general-bots-llm.webp" srcset="/img/standard/thumbs/general-bots-llm.webp 448w, /img/standard/general-bots-llm.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Ein Administrator überprüft die Einstellungen des Modellanbieters in einem hellen Büro." data-i18n-attr="alt:general-bots.llm.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/sheet.webp" srcset="/img/standard/thumbs/sheet.webp 448w, /img/standard/apps/sheet.webp 1152w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1152" height="768" fetchpriority="high" decoding="async" alt="Zwei Teammitglieder vergleichen Tabellenspalten und ein Balkendiagramm auf einem großen Bildschirm." data-i18n-attr="alt:apppages.sheet.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">Auf einen Blick</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="general-bots.llm.status_detail">Unterstützte Konfiguration – ein Boot-Time-Anbieter beantwortet Chat-Runden.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Am besten für</span></dt><dd><span data-i18n="general-bots.llm.best_for">Administratoren wählen und konfigurieren den Chat-Modellanbieter.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Was Sie brauchen</span></dt><dd><span data-i18n="general-bots.llm.prereq">Eine erreichbare OpenAI-kompatible Anbieter-URL, ein Modellname und ein API-Schlüssel, die in Vault oder der Bereitstellungsumgebung gespeichert sind.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Verwandte App</span></dt><dd><span data-i18n="general-bots.llm.related_app">Chat, Integrationen und Vault</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Fähigkeiten</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="general-bots.llm.matrix_caption">So funktioniert die Modellkonfiguration heute</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Fähigkeit</th><th scope="col" data-i18n="guide.common.col_support">Status/Notizen</th></tr></thead><tbody><tr><th scope="row" data-i18n="general-bots.llm.matrix_r1_cap">Bootzeitanbieter</th><td data-i18n="general-bots.llm.matrix_r1_val">Beim Start erstellt Botserver einen LLM-Anbieter aus Vault oder LLM_URL, LLM_MODEL und LLM_KEY oder OPENAI_API_KEY.</td></tr><tr><th scope="row" data-i18n="general-bots.llm.matrix_r2_cap">Anbietertyp</th><td data-i18n="general-bots.llm.matrix_r2_val">Abgeleitet vom konfigurierten URL-Muster; Jede Chat-Runde nutzt diesen Anbieter.</td></tr><tr><th scope="row" data-i18n="general-bots.llm.matrix_r3_cap">Multiprofil-Router</th><td data-i18n="general-bots.llm.matrix_r3_val">Nur Bibliotheks-API – botbook/src/13-ai-os/model-routing.md gibt an, dass der Router und das Fallback keinen Produktions-Chat-Aufrufer haben.</td></tr><tr><th scope="row" data-i18n="general-bots.llm.matrix_r4_cap">BASIC-Routing-Schlüsselwörter</th><td data-i18n="general-bots.llm.matrix_r4_val">USE MODEL und SET MODEL ROUTING behalten eine Sitzungspräferenz bei, die die Chat-Pipeline heute nicht liest.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Wie es funktioniert</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="general-bots.llm.flow1">Lösen Sie die Modell-URL, den Modellnamen und den Schlüssel aus Vault oder Umgebung auf.</span></li><li><span data-i18n="general-bots.llm.flow2">Erstellen Sie den einzigen Anbieter, der beim Start von Chat-Runden verwendet wird.</span></li><li><span data-i18n="general-bots.llm.flow3">Senden Sie Eingabeaufforderungen über die Bot-Pipeline und zeichnen Sie die Nutzung auf.</span></li><li><span data-i18n="general-bots.llm.flow4">Aktualisieren Sie die Konfiguration bewusst und starten Sie neu, um die Anbieteränderungen zu übernehmen.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Anschließen und konfigurieren</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="general-bots.llm.setup1_t">Wählen Sie Anbieter und Modell</h3><p data-i18n="general-bots.llm.setup1_b">Stellen Sie sicher, dass der Endpunkt OpenAI-kompatibel ist und die Tools und Kontextgröße unterstützt, die Ihr Bot benötigt.</p></li><li><h3 data-i18n="general-bots.llm.setup2_t">Bewahren Sie Geheimnisse sicher auf</h3><p data-i18n="general-bots.llm.setup2_b">Geben Sie die URL, das Modell und den Schlüssel in Vault unter Secret/gbo/{org}/{branch}/{bot} mit dem Secret/gbo/llm-Fallback ein oder legen Sie LLM_URL, LLM_MODEL und LLM_KEY fest.</p></li><li><h3 data-i18n="general-bots.llm.setup3_t">Testen Sie eine echte Kurve</h3><p data-i18n="general-bots.llm.setup3_b">Starten Sie den Botserver neu, stellen Sie im Chat eine Supportfrage und bestätigen Sie, dass die Antwort den konfigurierten Anbieter verwendet.</p></li><li><h3 data-i18n="general-bots.llm.setup4_t">Dokumentieren Sie die Fallback-Realität</h3><p data-i18n="general-bots.llm.setup4_b">Verlassen Sie sich nicht auf ein reines Bibliotheks-Fallback-Routing; Definieren Sie stattdessen ein Wiederherstellungs-Runbook auf Bereitstellungsebene für Anbieterausfälle.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">So funktioniert es</h2>
@@ -64,26 +91,26 @@
             <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
               <use href="/img/standard/channel-flow.svg#reply"></use>
             </svg>
-            <span data-i18n="general-bots.llm.step1">Lassen Sie beide Modelle die Frage zur Abholung mit denselben Bestelldaten beantworten.</span>
+            <span data-i18n="general-bots.llm.step1">Legen Sie die Anbieter-URL, das Modell und den Schlüssel in Vault oder der Bereitstellungsumgebung fest.</span>
           </li>
           <li>
             <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
               <use href="/img/standard/channel-flow.svg#review"></use>
             </svg>
-            <span data-i18n="general-bots.llm.step2">Prüfen Sie, ob beide Antworten zwischen bezahlt und abholbereit unterscheiden.</span>
+            <span data-i18n="general-bots.llm.step2">Senden Sie eine Test-Supportfrage über den Chat und vergleichen Sie die Antwort mit den Quelldaten.</span>
           </li>
           <li>
             <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
               <use href="/img/standard/channel-flow.svg#route"></use>
             </svg>
-            <span data-i18n="general-bots.llm.step3">Deaktivieren Sie das Hauptprofil in einer Testumgebung. Prüfen Sie, ob nur ein genehmigtes Ersatzprofil die Anfrage erhält.</span>
+            <span data-i18n="general-bots.llm.step3">Überprüfen Sie Protokolle und Token-Nutzung für den konfigurierten Anbieter und dokumentieren Sie ein Wiederherstellungs-Runbook für Ausfälle.</span>
           </li></ol>
         </div>
         <div class="lesson">
-          <h2 id="question" data-i18n="general-bots.llm.question">Welches Profil kostet weniger?</h2>
-          <p data-i18n="general-bots.llm.context">Jede Antwort erfordert 2.000 Eingabe- und 1.000 Ausgabetoken. Nehmen Sie an, dass keine weiteren Gebühren anfallen.</p>
+          <h2 id="question" data-i18n="general-bots.llm.question">Welches Profil kostet in dieser Hypothese weniger?</h2>
+          <p data-i18n="general-bots.llm.context">In diesem Rechenbeispiel werden 2.000 Input-Tokens und 1.000 Output-Tokens mit fiktiven Kosten verwendet. Es handelt sich hierbei nicht um einen Anbieterpreis und es handelt sich nicht um einen automatischen Fallback.</p>
           <table>
-            <caption data-i18n="general-bots.llm.caption">Fiktive Kosten pro 1.000 Token</caption>
+            <caption data-i18n="general-bots.llm.caption">Hypothetisch ausgearbeitetes Beispiel – fiktive Kosten pro 1.000 Token</caption>
             <thead><tr><th scope="col" data-i18n="general-bots.llm.profile">Profil</th><th scope="col" data-i18n="general-bots.llm.input">Eingabe</th><th scope="col" data-i18n="general-bots.llm.output">Ausgabe</th></tr></thead>
             <tbody>
               <tr><th scope="row">A</th><td>1</td><td>4</td></tr>
@@ -92,20 +119,47 @@
           </table>
           <details>
             <summary><span data-i18n="features.check">Antwort prüfen</span></summary>
-            <p data-i18n="general-bots.llm.answer">B kostet 5 Einheiten, A kostet 6. Wiederholen Sie den Vergleich mit einer kürzeren Antwort. Bei 500 Ausgabetoken kostet A nur 4 und B 4,5 Einheiten.</p>
+            <p data-i18n="general-bots.llm.answer">In dieser hypothetischen Tabelle kostet B 5 Einheiten und A 6 für den 1.000-Output-Token-Mix. Die Rechnung ist kein Preisanspruch. Der Live-Chat-Pfad verwendet einen Boot-Zeitanbieter; Multi-Profile-Routing ist eine Bibliotheks-API, die heute nicht mit dem Chat verbunden ist.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/de/hosting/"><span data-i18n="standard.partner_cta">Entdecken Sie Hosting-Optionen</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/de/contact/#demo"><span data-i18n="standard.book">Demo anfragen</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Sicherheit und Datenverarbeitung</h2>
+        <p data-i18n="general-bots.llm.security">API-Schlüssel gehören in Vault- oder Serverumgebungsvariablen, niemals in Eingabeaufforderungen oder Quelldateien. Eingabeaufforderungen verlassen Ihre Infrastruktur für den konfigurierten Anbieter. Überprüfen Sie den Umgang mit Daten und Verträgen, bevor Sie vertrauliche Inhalte versenden.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Grenzen und Fehlerbehebung</h2>
+        <p data-i18n="general-bots.llm.ops1">Wenn der Chat nicht antwortet, überprüfen Sie den Dienstzustand, die Anbieter-URL, das Modell und den Schlüssel sowie den Anbieterstatus, bevor Sie die Bot-Logik ändern.</p><p data-i18n="general-bots.llm.ops2">Aktivieren Sie GB_LLM_PROFILES nicht, da Sie einen Live-Fallback erwarten. model-routing.md dokumentiert, dass der Multiprofil-Router nicht für den Chat verkabelt ist.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Häufig gestellte Fragen</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="general-bots.llm.faq1_q">Welcher Anbieter beantwortet den Chat?</span></summary>
+            <p><span data-i18n="general-bots.llm.faq1_a">Der einzelne Anbieter, der beim Start von Vault erstellt wird, oder die Fallback-Variablen LLM_URL, LLM_MODEL und LLM_KEY, wenn Vault keinen Eintrag hat.</span></p>
+          </details><details>
+            <summary><span data-i18n="general-bots.llm.faq2_q">Funktioniert der Multi-Profil-Fallback im Chat?</span></summary>
+            <p><span data-i18n="general-bots.llm.faq2_a">Nicht heute. Der Botllm-Router und der Leistungsschalter sind eine Bibliotheks-API ohne Produktions-Chat-Aufrufer gemäß model-routing.md.</span></p>
+          </details><details>
+            <summary><span data-i18n="general-bots.llm.faq3_q">Wo werden Schlüssel aufbewahrt?</span></summary>
+            <p><span data-i18n="general-bots.llm.faq3_a">In Vault unter Secret/gbo/{org}/{branch}/{bot} mit dem globalen Secret/gbo/llm-Fallback oder in Bereitstellungsumgebungsvariablen.</span></p>
+          </details><details>
+            <summary><span data-i18n="general-bots.llm.faq4_q">Können verschiedene Bots unterschiedliche Modelle verwenden?</span></summary>
+            <p><span data-i18n="general-bots.llm.faq4_a">Ja, die Pro-Bot-Konfiguration erfolgt, wenn der Botserver startet, indem der Vault-Eintrag dieses Bots aufgelöst wird.</span></p>
+          </details><details>
+            <summary><span data-i18n="general-bots.llm.faq5_q">Ist die Kostentabelle ein echter Preis?</span></summary>
+            <p><span data-i18n="general-bots.llm.faq5_a">Nein. Es handelt sich um ein hypothetisch ausgearbeitetes Beispiel mit fiktiven Kosten pro 1.000 Token. Es handelt sich nicht um die Preisgestaltung des Anbieters.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Nächste Schritte</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/13-ai-os/model-routing.md"><span data-i18n="guide.common.docs">Lesen Sie die Dokumentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/de/features/"><span data-i18n="nav.features">Funktionen</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/de/use-cases/"><span data-i18n="standard.nav_workflows">Anwendungsfälle</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/de/contact/#demo"><span data-i18n="standard.book">Demo anfragen</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="guide.series">Praxisleitfäden</h2>
-        <a class="st-link" href="/intl/de/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">Abholung per WhatsApp vereinbaren</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/de/features/llm-tools/"><span data-i18n="features.llm-tools.title">Preise in Chat nachschlagen</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botllm/src/observability/from_config.rs"><span data-i18n="standard.source">Quellcode</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/de/features/llm-tools/"><span data-i18n="features.llm-tools.label">LLM-Werkzeuge</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/de/technical/"><span data-i18n="standard.docs">Technischer Leitfaden</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/de/integrations/"><span data-i18n="nav.integrations">Integrationen</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/de/resources/"><span data-i18n="guide.all">Alle Ressourcen</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">

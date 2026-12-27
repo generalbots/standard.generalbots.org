@@ -17,8 +17,10 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "General Bots Standard", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "使用案例", "item": "https://standard.generalbots.org/intl/zh-cn/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "WhatsApp Business 助手", "item": "https://standard.generalbots.org/intl/zh-cn/use-cases/whatsapp-business-assistant/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "WhatsApp 集成稳定吗？", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp Cloud API 通道处于 Beta 阶段；首先测试webhook、电话号码绑定和内部账户回复。"}}, {"@type": "Question", "name": "机器人可以发送图像或模板吗？", "acceptedAnswer": {"@type": "Answer", "text": "当前 WhatsApp 指南中的出站回复仅是文本；从客户端或 WhatsApp Manager 中启动对话以获取模板。"}}, {"@type": "Question", "name": "门票有什么用？", "acceptedAnswer": {"@type": "Answer", "text": "Tickets 是一款预览应用程序，用于在助理识别后续请求后记录和分配后续请求。"}}, {"@type": "Question", "name": "我如何将客户交给一个人？", "acceptedAnswer": {"@type": "Answer", "text": "在机器人逻辑中使用 TRANSFER TO HUMAN，并通过 Handoff 和 attendant 管理队列。"}}, {"@type": "Question", "name": "我应该避免什么承诺？", "acceptedAnswer": {"@type": "Answer", "text": "在配置的工具或团队成员确认订单之前，请勿承诺提货时间、退款或库存。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/use-cases/whatsapp-business-assistant/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/use-cases/whatsapp-business-assistant/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/use-cases/whatsapp-business-assistant/">
@@ -31,7 +33,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/use-cases/whatsapp-business-assistant/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/use-cases/whatsapp-business-assistant/">
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -43,7 +45,7 @@
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
-        <nav class="st-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb">
           <a href="/intl/zh-cn/">General Bots Standard</a><span aria-hidden="true">/</span>
           <a href="/intl/zh-cn/use-cases/" data-i18n="standard.nav_workflows">使用案例</a><span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="standard.case_whatsapp_business_assistant_label">WhatsApp Business 助手</span>
@@ -98,6 +100,41 @@
           <p data-i18n="standard.case_whatsapp_business_assistant_example_body">客户询问取货地点，助手通过 WhatsApp 告知地址和营业时间。如果客户希望更换商品，工作人员会先核对库存，再确认能否更换。</p>
         </div>
       </section>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">地位</dt><dd data-i18n="standard.case_whatsapp_business_assistant_status">Beta 模式 — WhatsApp Cloud API 和 AI 搜索模板处于 Beta 状态；门票为预览版。首先使用内部帐户进行测试。</dd></div>
+        <div><dt data-i18n="guide.common.team">团队</dt><dd data-i18n="standard.case_whatsapp_business_assistant_team">客户服务</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">使用的应用程序</dt><dd><span class="guide-inline-links"><a href="/intl/zh-cn/integrations/channels/whatsapp/">WhatsApp Business</a> <a href="/intl/zh-cn/features/ai-search/" data-i18n="feature.ai-search">AI 搜索</a> <a href="/intl/zh-cn/tickets/">Tickets</a></span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">你需要什么</dt><dd data-i18n="standard.case_whatsapp_business_assistant_setup">WhatsApp频道处于测试阶段，需要Meta WhatsApp Business帐户。此工作流程使用入站消息和文本回复。 Tickets 是一个预览应用程序。</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">安全和数据处理</h2>
+      <p data-i18n="standard.case_whatsapp_business_assistant_security">保护 WhatsApp 令牌和客户对话，仅收集必要的数据，并将敏感请求交给某人。在未检查订单的情况下，请勿承诺取货或退款。</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+      <p data-i18n="standard.case_whatsapp_business_assistant_limits">在当前频道指南中，WhatsApp Cloud API 回复为纯文本出站；模板和媒体回复尚不可用。首先测试 webhook 验证和电话号码绑定。</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+      <div data-faq-list>
+        <details><summary data-i18n="standard.case_whatsapp_business_assistant_faq_0_q">WhatsApp 集成稳定吗？</summary><p data-i18n="standard.case_whatsapp_business_assistant_faq_0_a">WhatsApp Cloud API 通道处于 Beta 阶段；首先测试webhook、电话号码绑定和内部账户回复。</p></details>
+        <details><summary data-i18n="standard.case_whatsapp_business_assistant_faq_1_q">机器人可以发送图像或模板吗？</summary><p data-i18n="standard.case_whatsapp_business_assistant_faq_1_a">当前 WhatsApp 指南中的出站回复仅是文本；从客户端或 WhatsApp Manager 中启动对话以获取模板。</p></details>
+        <details><summary data-i18n="standard.case_whatsapp_business_assistant_faq_2_q">门票有什么用？</summary><p data-i18n="standard.case_whatsapp_business_assistant_faq_2_a">Tickets 是一款预览应用程序，用于在助理识别后续请求后记录和分配后续请求。</p></details>
+        <details><summary data-i18n="standard.case_whatsapp_business_assistant_faq_3_q">我如何将客户交给一个人？</summary><p data-i18n="standard.case_whatsapp_business_assistant_faq_3_a">在机器人逻辑中使用 TRANSFER TO HUMAN，并通过 Handoff 和 attendant 管理队列。</p></details>
+        <details><summary data-i18n="standard.case_whatsapp_business_assistant_faq_4_q">我应该避免什么承诺？</summary><p data-i18n="standard.case_whatsapp_business_assistant_faq_4_a">在配置的工具或团队成员确认订单之前，请勿承诺提货时间、退款或库存。</p></details>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="https://docs.generalbots.org/standard/en/10-channels/whatsapp.html" hreflang="en"><span data-i18n="standard.case_whatsapp_business_assistant_guide">WhatsApp 使用指南（英文）</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/apps/"><span data-i18n="standard.all_apps">浏览应用程序目录</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="st-case-related" aria-label="其他用例" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">

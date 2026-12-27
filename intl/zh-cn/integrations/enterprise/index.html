@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="enterprise.home.meta">企业集成 | General Bots Standard</title>
-  <meta name="description" content="通过小规模示例了解在传输 SharePoint 列表、从 MinIO 复制文件或导入 Microsoft Project 计划之前需要检查哪些内容。" data-i18n="enterprise.home.intro">
+  <title data-i18n="enterprise.home.meta">SharePoint、文件迁移和项目计划的企业集成通用机器人标准</title>
+  <meta name="description" content="查看用于将列表、文件和计划移动到常规机器人的源支持路径。每个指南都说明了哪些是自动化的，哪些是手动的以及在生产转移之前需要验证的内容。" data-i18n="enterprise.home.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="企业集成 | General Bots Standard" data-i18n="enterprise.home.meta">
-  <meta property="og:description" content="通过小规模示例了解在传输 SharePoint 列表、从 MinIO 复制文件或导入 Microsoft Project 计划之前需要检查哪些内容。" data-i18n="enterprise.home.intro">
+  <meta property="og:title" content="SharePoint、文件迁移和项目计划的企业集成通用机器人标准" data-i18n="enterprise.home.meta">
+  <meta property="og:description" content="查看用于将列表、文件和计划移动到常规机器人的源支持路径。每个指南都说明了哪些是自动化的，哪些是手动的以及在生产转移之前需要验证的内容。" data-i18n="enterprise.home.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/service-sync.webp">
@@ -19,9 +19,11 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/", "headline": "测试数据传输", "name": "企业集成 | General Bots Standard", "inLanguage": "zh-cn", "description": "通过小规模示例了解在传输 SharePoint 列表、从 MinIO 复制文件或导入 Microsoft Project 计划之前需要检查哪些内容。", "image": "https://standard.generalbots.org/img/standard/service-sync.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/", "headline": "企业集成", "name": "SharePoint、文件迁移和项目计划的企业集成通用机器人标准", "inLanguage": "zh-cn", "description": "查看用于将列表、文件和计划移动到常规机器人的源支持路径。每个指南都说明了哪些是自动化的，哪些是手动的以及在生产转移之前需要验证的内容。", "image": "https://standard.generalbots.org/img/standard/service-sync.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "集成", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/"}, {"@type": "ListItem", "position": 3, "name": "企业集成", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/"}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/">
@@ -34,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,36 +47,51 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/integrations/enterprise/" data-i18n="enterprise.series">企业集成</a>
-          <h1 id="guide-title" data-i18n="enterprise.home.title">测试数据传输</h1>
-          <p data-i18n="enterprise.home.intro">通过小规模示例了解在传输 SharePoint 列表、从 MinIO 复制文件或导入 Microsoft Project 计划之前需要检查哪些内容。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#examples"><span data-i18n="features.browse">浏览示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://features.generalbots.org/apps/integrations.html"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/" data-i18n="nav.integrations">集成</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="enterprise.series">企业集成</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/integrations/enterprise/" data-i18n="enterprise.series">企业集成</a>
+            <h1 id="guide-title" data-i18n="enterprise.home.title">企业集成</h1>
+            <p data-i18n="enterprise.home.intro">查看用于将列表、文件和计划移动到常规机器人的源支持路径。每个指南都说明了哪些是自动化的，哪些是手动的以及在生产转移之前需要验证的内容。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#compare"><span data-i18n="guide.common.compare_cta">比较频道</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="/intl/zh-cn/integrations/"><span data-i18n="nav.integrations">集成</span> <span aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/service-sync.webp" srcset="/img/standard/thumbs/service-sync.webp 448w, /img/standard/service-sync.webp 760w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="760" height="506" fetchpriority="high" decoding="async" alt="工程师在笔记本电脑上检查两个服务之间的同步情况。" data-i18n-attr="alt:apppages.integrations.photo_alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/service-sync.webp" srcset="/img/standard/thumbs/service-sync.webp 448w, /img/standard/service-sync.webp 760w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="760" height="506" fetchpriority="high" decoding="async" alt="工程师在笔记本电脑上检查两个服务之间的同步情况。" data-i18n-attr="alt:apppages.integrations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="compare" aria-labelledby="compare-title">
+        <h2 id="compare-title" data-i18n="enterprise.home.compare_caption">比较企业集成路径</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="enterprise.home.compare_caption">比较企业集成路径</caption><thead><tr><th scope="col" data-i18n="guide.common.col_channel">渠道</th><th scope="col" data-i18n="guide.common.col_status">地位</th><th scope="col" data-i18n="guide.common.col_direction">方向</th><th scope="col" data-i18n="guide.common.col_best_for">最适合</th></tr></thead><tbody><tr><th scope="row" data-i18n="enterprise.sharepoint.title">SharePoint 列表集成</th><td data-i18n="guide.common.partial">部分的</td><td data-i18n="guide.common.outbound">出境</td><td data-i18n="enterprise.sharepoint.best_for">将清单、联系人或查找单向导入到 SharePoint 列表中。</td></tr><tr><th scope="row" data-i18n="enterprise.minio.title">将文件从 MinIO 移动到云端硬盘</th><td data-i18n="guide.common.manual">手动迁移</td><td data-i18n="guide.common.outbound">出境</td><td data-i18n="enterprise.minio.best_for">当您需要经过验证的副本时，可以一次性或分阶段从 MinIO 迁移到 Drive。</td></tr><tr><th scope="row" data-i18n="enterprise.project.title">Microsoft Project 计划导入</th><td data-i18n="guide.common.preview">预览</td><td data-i18n="guide.common.inbound">入境</td><td data-i18n="enterprise.project.best_for">将现有的 Microsoft Project XML 计划引入预览版 Project 应用程序中以供审核。</td></tr></tbody></table></div>
+      </section>
     <section class="st-container feature-group" id="examples">
         <h2 data-i18n="enterprise.choose">选择测试</h2>
         <div class="topics"><a class="topic" href="/intl/zh-cn/integrations/enterprise/sharepoint/">
             <img src="/img/standard/thumbs/enterprise-sharepoint.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
-            <h3 data-i18n="enterprise.sharepoint.title">将 CSV 导入 SharePoint 列表</h3>
-            <p data-i18n="enterprise.sharepoint.intro">将库存数据映射到 SharePoint 列，找出无法通过验证的数量。每次传输只按所选方向执行一次。</p>
+            <h3 data-i18n="enterprise.sharepoint.title">SharePoint 列表集成</h3>
+            <p data-i18n="enterprise.sharepoint.intro">将 CSV 行映射到 Microsoft Graph SharePoint 列，捕获验证错误（例如带有单位的数量），并在写入实时列表之前检查每个单向导入。</p>
             <span aria-hidden="true">→</span>
           </a><a class="topic" href="/intl/zh-cn/integrations/enterprise/minio/">
             <img src="/img/standard/thumbs/enterprise-minio.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
-            <h3 data-i18n="enterprise.minio.title">从 MinIO 复制文件到 Drive</h3>
-            <p data-i18n="enterprise.minio.intro">迁移前先用一个文件测试。Drive 默认使用 OtterIO，存储设置中没有专门的 MinIO 选项。</p>
+            <h3 data-i18n="enterprise.minio.title">将文件从 MinIO 移动到云端硬盘</h3>
+            <p data-i18n="enterprise.minio.intro">了解 MinIO 数据的诚实路径：Drive 在 S3 兼容存储上运行，默认使用 OtterIO，本指南介绍了通过验证将文件受控迁移到私有 Drive 文件夹中。</p>
             <span aria-hidden="true">→</span>
           </a><a class="topic" href="/intl/zh-cn/integrations/enterprise/project/">
             <img src="/img/standard/thumbs/enterprise-project.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
-            <h3 data-i18n="enterprise.project.title">导入 Microsoft Project 计划</h3>
-            <p data-i18n="enterprise.project.intro">在 Project 预览版中测试 XML 计划，了解为什么一项耗时四小时的任务在导入后可能显示为一整天。</p>
+            <h3 data-i18n="enterprise.project.title">Microsoft Project 计划导入</h3>
+            <p data-i18n="enterprise.project.intro">在预览版 Project 应用程序中测试 Microsoft Project XML 计划，并了解为什么四小时的任务在导入后会显示为一整天。根据源计划验证持续时间、日历和依赖性。</p>
             <span aria-hidden="true">→</span>
           </a></div>
+      </section>
+    <section class="st-container guide-section" id="scope" aria-labelledby="scope-title">
+        <h2 id="scope-title" data-i18n="enterprise.home.scope_title">选择正确的整合路径</h2>
+        <p data-i18n="enterprise.home.scope_body">SharePoint 从 CSV 导入列表行，MinIO 是手动文件迁移路径，Microsoft Project 在预览中导入 XML 计划。从测试工作区中的小样本开始，并在移动实际数据之前验证权限、字段类型和校验和。</p><p data-i18n="enterprise.home.docs_note">集成应用程序中可用的每个连接器都列在生成的连接器参考中；此处的页面不声明仅存在手动路径的连接器。</p>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

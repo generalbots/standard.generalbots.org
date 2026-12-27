@@ -11,17 +11,20 @@
   <meta property="og:description" content="Com USE KB, associe uma coleção à sessão. Teste qual edição do manual o bot encontra após a atualização." data-i18n="features.training.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/pt/features/training/">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/drive.webp">
-  <meta property="og:image:alt" content="Um arquivista e um colega revisam pastas de projetos em um arquivo digital." data-i18n="apppages.drive.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-training.webp">
+  <meta property="og:image:alt" content="Um membro da equipe atualiza uma coleção de conhecimento ao lado de um laptop." data-i18n="features.training.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/pt/features/training/", "headline": "Atualize o manual que o bot consulta", "name": "Atualize o manual que o bot consulta | General Bots Standard", "inLanguage": "pt", "description": "Com USE KB, associe uma coleção à sessão. Teste qual edição do manual o bot encontra após a atualização.", "image": "https://standard.generalbots.org/img/standard/apps/drive.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/pt/features/training/", "headline": "Atualize o manual que o bot consulta", "name": "Atualize o manual que o bot consulta | General Bots Standard", "inLanguage": "pt", "description": "Com USE KB, associe uma coleção à sessão. Teste qual edição do manual o bot encontra após a atualização.", "image": "https://standard.generalbots.org/img/standard/feature-training.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lar", "item": "https://standard.generalbots.org/intl/pt/"}, {"@type": "ListItem", "position": 2, "name": "Funcionalidades", "item": "https://standard.generalbots.org/intl/pt/features/"}, {"@type": "ListItem", "position": 3, "name": "Atualize o manual que o bot consulta", "item": "https://standard.generalbots.org/intl/pt/features/training/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como faço para anexar uma coleção?", "acceptedAnswer": {"@type": "Answer", "text": "Use USE KB com o nome da coleção no script ou sessão do bot; isso seleciona quais documentos o bot recupera."}}, {"@type": "Question", "name": "Por que o manual antigo ainda é citado?", "acceptedAnswer": {"@type": "Answer", "text": "O arquivo substituído ainda pode ser indexado. Remova ou arquive-o da coleção e reindexe-o."}}, {"@type": "Question", "name": "Preciso treinar novamente o modelo?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A recuperação usa sua coleção; atualizar os documentos e o índice é a etapa principal."}}, {"@type": "Question", "name": "O USE KB é estável?", "acceptedAnswer": {"@type": "Answer", "text": "A palavra-chave está marcada como Beta; verifique a recuperação em relação aos documentos atuais antes de usá-la para respostas dos clientes."}}, {"@type": "Question", "name": "Bots diferentes podem usar coleções diferentes?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Selecione a coleção apropriada para cada bot ou sessão e revise as permissões do documento."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/training/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/training/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/training/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/training/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/training/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Pular para o conteúdo</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/pt/features/" data-i18n="nav.features">Funcionalidades</a>
-          <h1 id="guide-title" data-i18n="features.training.title">Atualize o manual que o bot consulta</h1>
-          <p data-i18n="features.training.intro">Com USE KB, associe uma coleção à sessão. Teste qual edição do manual o bot encontra após a atualização.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver exemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-kb.md"><span data-i18n="features.reference">Referência técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Caminho de navegação" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/pt/" data-i18n="nav.home">Lar</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/pt/features/" data-i18n="nav.features">Funcionalidades</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.training.title">Atualize o manual que o bot consulta</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/pt/features/" data-i18n="nav.features">Funcionalidades</a>
+            <h1 id="guide-title" data-i18n="features.training.title">Atualize o manual que o bot consulta</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Beta</span></span></div>
+            <p data-i18n="features.training.intro">Com USE KB, associe uma coleção à sessão. Teste qual edição do manual o bot encontra após a atualização.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Etapas de configuração</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-kb.md"><span data-i18n="guide.common.docs">Leia a documentação</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-training.webp" srcset="/img/standard/thumbs/feature-training.webp 448w, /img/standard/feature-training.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Um membro da equipe atualiza uma coleção de conhecimento ao lado de um laptop." data-i18n-attr="alt:features.training.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/drive.webp" srcset="/img/standard/thumbs/drive.webp 448w, /img/standard/apps/drive.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="700" fetchpriority="high" decoding="async" alt="Um arquivista e um colega revisam pastas de projetos em um arquivo digital." data-i18n-attr="alt:apppages.drive.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">De relance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="features.training.status_detail">Beta — USE KB anexa uma coleção à sessão atual.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Melhor para</span></dt><dd><span data-i18n="features.training.best_for">Atualizar e testar quais documentos de conhecimento um bot recupera após alterações no documento.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">O que você precisa</span></dt><dd><span data-i18n="features.training.prereq">Uma coleção de base de conhecimento com documentos indexados e uma sessão de bot que usa USE KB.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Aplicativo relacionado</span></dt><dd><span data-i18n="features.training.related_app">Drive, coleções de conhecimento e Chat</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacidades</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.training.matrix_caption">Atualizar e testar quais documentos de conhecimento um bot recupera após alterações no documento.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacidade</th><th scope="col" data-i18n="guide.common.col_support">Status/notas</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.training.matrix_r1_cap">Seleção de coleção</th><td data-i18n="features.training.matrix_r1_val">USE KB anexa uma coleção de conhecimento nomeada à sessão atual.</td></tr><tr><th scope="row" data-i18n="features.training.matrix_r2_cap">Indexação</th><td data-i18n="features.training.matrix_r2_val">Os documentos devem ser adicionados à coleção e indexados antes que as perguntas possam recuperá-los.</td></tr><tr><th scope="row" data-i18n="features.training.matrix_r3_cap">Verificações de edição</th><td data-i18n="features.training.matrix_r3_val">Pergunte sobre as seções alteradas e inspecione a passagem citada para confirmar a edição atual.</td></tr><tr><th scope="row" data-i18n="features.training.matrix_r4_cap">Maturidade</th><td data-i18n="features.training.matrix_r4_val">Palavra-chave beta; verifique a recuperação em relação aos documentos atuais antes de confiar nele para obter respostas.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Como funciona</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.training.flow1">Carregue o manual ou a política aprovada na coleção.</span></li><li><span data-i18n="features.training.flow2">Confirme a indexação e selecione a coleção com USE KB.</span></li><li><span data-i18n="features.training.flow3">Faça perguntas sobre seções alteradas.</span></li><li><span data-i18n="features.training.flow4">Verifique se a resposta cita a edição atual.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Conecte e configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.training.setup1_t">Indexe a fonte aprovada</h3><p data-i18n="features.training.setup1_b">Coloque a edição atual na coleção e aguarde a conclusão da indexação.</p></li><li><h3 data-i18n="features.training.setup2_t">Anexe a coleção</h3><p data-i18n="features.training.setup2_b">Use USE KB no bot ou sessão para que as perguntas pesquisem a coleção pretendida.</p></li><li><h3 data-i18n="features.training.setup3_t">Testar seções alteradas</h3><p data-i18n="features.training.setup3_b">Pergunte sobre algum detalhe que mudou entre as edições e inspecione o trecho citado.</p></li><li><h3 data-i18n="features.training.setup4_t">Atualizar nas atualizações</h3><p data-i18n="features.training.setup4_b">Reindexe após alterações no documento e remova ou arquive arquivos substituídos da coleção.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Como funciona</h2>
@@ -87,11 +114,38 @@
             <summary><span data-i18n="features.check">Conferir a resposta</span></summary>
             <p data-i18n="features.training.answer">USE KB seleciona a coleção para as próximas perguntas. Pergunte sobre um detalhe que mudou entre as edições e compare a resposta com o manual atual.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/pt/hosting/"><span data-i18n="standard.partner_cta">Ver opções de hospedagem</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/pt/contact/#demo"><span data-i18n="standard.book">Solicitar demonstração</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Segurança e tratamento de dados</h2>
+        <p data-i18n="features.training.security">Apenas indexe documentos que o bot tem permissão para recuperar. Remova edições antigas da coleção quando elas não deveriam ser citadas e revise quem pode fazer perguntas sobre essa coleção.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limites e solução de problemas</h2>
+        <p data-i18n="features.training.ops1">Se o bot citar uma edição antiga, verifique se o arquivo antigo ainda está na coleção e arquive-o antes de reindexar.</p><p data-i18n="features.training.ops2">Se USE KB não retornar resultados, confirme o nome da coleção e se a indexação foi concluída.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Perguntas frequentes</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.training.faq1_q">Como faço para anexar uma coleção?</span></summary>
+            <p><span data-i18n="features.training.faq1_a">Use USE KB com o nome da coleção no script ou sessão do bot; isso seleciona quais documentos o bot recupera.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.training.faq2_q">Por que o manual antigo ainda é citado?</span></summary>
+            <p><span data-i18n="features.training.faq2_a">O arquivo substituído ainda pode ser indexado. Remova ou arquive-o da coleção e reindexe-o.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.training.faq3_q">Preciso treinar novamente o modelo?</span></summary>
+            <p><span data-i18n="features.training.faq3_a">Não. A recuperação usa sua coleção; atualizar os documentos e o índice é a etapa principal.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.training.faq4_q">O USE KB é estável?</span></summary>
+            <p><span data-i18n="features.training.faq4_a">A palavra-chave está marcada como Beta; verifique a recuperação em relação aos documentos atuais antes de usá-la para respostas dos clientes.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.training.faq5_q">Bots diferentes podem usar coleções diferentes?</span></summary>
+            <p><span data-i18n="features.training.faq5_a">Sim. Selecione a coleção apropriada para cada bot ou sessão e revise as permissões do documento.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Próximas etapas</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-kb.md"><span data-i18n="guide.common.docs">Leia a documentação</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/pt/features/"><span data-i18n="nav.features">Funcionalidades</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/pt/use-cases/"><span data-i18n="standard.nav_workflows">Casos de uso</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/pt/contact/#demo"><span data-i18n="standard.book">Solicitar demonstração</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.whatsapp.meta">Retirada de pedidos pelo WhatsApp | General Bots Standard</title>
-  <meta name="description" content="Tire dúvidas sobre retiradas pela WhatsApp Cloud API. Valide o webhook e confira o pedido antes de combinar um horário." data-i18n="channels.whatsapp.intro">
+  <title data-i18n="channels.whatsapp.meta">Integração da API do WhatsApp Cloud | Padrão Geral de Bots</title>
+  <meta name="description" content="Conecte um número do WhatsApp Business por meio da Cloud API da Meta para responder mensagens de clientes, receber fotos e arquivos e entregar solicitações complexas à sua equipe." data-i18n="channels.whatsapp.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/pt/integrations/channels/whatsapp/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Retirada de pedidos pelo WhatsApp | General Bots Standard" data-i18n="channels.whatsapp.meta">
-  <meta property="og:description" content="Tire dúvidas sobre retiradas pela WhatsApp Cloud API. Valide o webhook e confira o pedido antes de combinar um horário." data-i18n="channels.whatsapp.intro">
+  <meta property="og:title" content="Integração da API do WhatsApp Cloud | Padrão Geral de Bots" data-i18n="channels.whatsapp.meta">
+  <meta property="og:description" content="Conecte um número do WhatsApp Business por meio da Cloud API da Meta para responder mensagens de clientes, receber fotos e arquivos e entregar solicitações complexas à sua equipe." data-i18n="channels.whatsapp.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/pt/integrations/channels/whatsapp/">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-whatsapp.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/pt/integrations/channels/whatsapp/", "headline": "Retirada de pedidos pelo WhatsApp", "name": "Retirada de pedidos pelo WhatsApp | General Bots Standard", "inLanguage": "pt", "description": "Tire dúvidas sobre retiradas pela WhatsApp Cloud API. Valide o webhook e confira o pedido antes de combinar um horário.", "image": "https://standard.generalbots.org/img/standard/channel-whatsapp.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/pt/integrations/channels/whatsapp/", "headline": "Integração da API do WhatsApp Cloud", "name": "Integração da API do WhatsApp Cloud | Padrão Geral de Bots", "inLanguage": "pt", "description": "Conecte um número do WhatsApp Business por meio da Cloud API da Meta para responder mensagens de clientes, receber fotos e arquivos e entregar solicitações complexas à sua equipe.", "image": "https://standard.generalbots.org/img/standard/channel-whatsapp.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lar", "item": "https://standard.generalbots.org/intl/pt/"}, {"@type": "ListItem", "position": 2, "name": "Integrações", "item": "https://standard.generalbots.org/intl/pt/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Canais de comunicação", "item": "https://standard.generalbots.org/intl/pt/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Integração da API do WhatsApp Cloud", "item": "https://standard.generalbots.org/intl/pt/integrations/channels/whatsapp/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual API do WhatsApp o General Bots usa?", "acceptedAnswer": {"@type": "Answer", "text": "Ele se conecta diretamente à API WhatsApp Cloud da Meta; nenhum provedor de soluções de negócios fica no meio."}}, {"@type": "Question", "name": "Os clientes podem enviar fotos e documentos?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A mídia de entrada é baixada com o token de acesso e armazenada na caixa de entrada/pasta do bot no Drive; o modelo vê um marcador e qualquer legenda."}}, {"@type": "Question", "name": "O bot pode enviar imagens ou modelos?", "acceptedAnswer": {"@type": "Answer", "text": "As mensagens enviadas são apenas em texto simples, portanto, inicie a conversa do lado do cliente ou do Gerenciador do WhatsApp quando um modelo for necessário."}}, {"@type": "Question", "name": "Por que as respostas vêm do bot errado?", "acceptedAnswer": {"@type": "Answer", "text": "Uma entrega recebida é correspondida pelo ID do número de telefone. Conecte o ID do número de telefone de cada número no bot pretendido e passe bot_id para chamadas de saída em espaços de trabalho com vários números."}}, {"@type": "Question", "name": "Onde as credenciais são armazenadas?", "acceptedAnswer": {"@type": "Answer", "text": "Os campos secretos são salvos na entrada do Vault da conexão e o roteador aplica as alterações após a reinicialização do botserver."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/whatsapp/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/whatsapp/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/whatsapp/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/whatsapp/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/whatsapp/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Pular para o conteúdo</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/pt/integrations/channels/" data-i18n="channels.series">Canais de comunicação</a>
-          <h1 id="guide-title" data-i18n="channels.whatsapp.title">Retirada de pedidos pelo WhatsApp</h1>
-          <p data-i18n="channels.whatsapp.intro">Tire dúvidas sobre retiradas pela WhatsApp Cloud API. Valide o webhook e confira o pedido antes de combinar um horário.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver exemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botwhatsapp/src/webhooks.rs"><span data-i18n="features.reference">Referência técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Caminho de navegação" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/pt/" data-i18n="nav.home">Lar</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/pt/integrations/" data-i18n="nav.integrations">Integrações</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/pt/integrations/channels/" data-i18n="channels.series">Canais de comunicação</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.whatsapp.title">Integração da API do WhatsApp Cloud</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/pt/integrations/channels/" data-i18n="channels.series">Canais de comunicação</a>
+            <h1 id="guide-title" data-i18n="channels.whatsapp.title">Integração da API do WhatsApp Cloud</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Beta</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">Bidirecional</span></span></div>
+            <p data-i18n="channels.whatsapp.intro">Conecte um número do WhatsApp Business por meio da Cloud API da Meta para responder mensagens de clientes, receber fotos e arquivos e entregar solicitações complexas à sua equipe.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Etapas de configuração</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/10-channels/whatsapp.html"><span data-i18n="guide.common.docs">Leia a documentação</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-whatsapp.webp" srcset="/img/standard/thumbs/channel-whatsapp.webp 448w, /img/standard/channel-whatsapp.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Uma supervisora de logística lê uma mensagem no celular ao lado de caixas de transporte empilhadas." data-i18n-attr="alt:channels.whatsapp.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/channel-whatsapp.webp" srcset="/img/standard/thumbs/channel-whatsapp.webp 448w, /img/standard/channel-whatsapp.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Uma supervisora de logística lê uma mensagem no celular ao lado de caixas de transporte empilhadas." data-i18n-attr="alt:channels.whatsapp.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">De relance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Provedor</span></dt><dd><span data-i18n="channels.whatsapp.provider">API Meta WhatsApp Cloud</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Melhor para</span></dt><dd><span data-i18n="channels.whatsapp.best_for">Dúvidas sobre retirada, atualizações de pedidos e suporte ao cliente onde o WhatsApp é o canal principal.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">O que você precisa</span></dt><dd><span data-i18n="channels.whatsapp.prereq">Uma conta Meta WhatsApp Business, ID de número de telefone, token de acesso, token de verificação de webhook e segredo do aplicativo.</span></dd></div><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="channels.whatsapp.status_detail">Beta — mensagens de entrada e mídia de entrada são suportadas; as respostas de saída são em texto simples.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacidades</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.whatsapp.matrix_caption">Capacidades de integração da API do WhatsApp Cloud</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacidade</th><th scope="col" data-i18n="guide.common.col_support">Status/notas</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r1_cap">Texto de entrada</th><td data-i18n="channels.whatsapp.matrix_r1_val">Suportado — as mensagens são executadas através do pipeline normal do bot.</td></tr><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r2_cap">Mídia de entrada</th><td data-i18n="channels.whatsapp.matrix_r2_val">Compatível – fotos, áudio, documentos e adesivos são armazenados na caixa de entrada do Drive e passados como marcador e legenda.</td></tr><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r3_cap">Respostas de saída</th><td data-i18n="channels.whatsapp.matrix_r3_val">Somente texto — as respostas são enviadas em partes de texto simples de até 4.096 bytes.</td></tr><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r4_cap">Mídia de saída e modelos</th><td data-i18n="channels.whatsapp.matrix_r4_val">Ainda não disponível – inicie conversas do lado do cliente ou do WhatsApp Manager.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Como funciona</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.whatsapp.flow1">O cliente envia uma mensagem do WhatsApp para o seu número comercial.</span></li><li><span data-i18n="channels.whatsapp.flow2">Meta publica um webhook assinado em /api/whatsapp/webhook e o segredo do aplicativo é verificado.</span></li><li><span data-i18n="channels.whatsapp.flow3">O bot resolve a conexão por ID de número de telefone e executa o pipeline do bot.</span></li><li><span data-i18n="channels.whatsapp.flow4">A resposta é entregue como texto simples por meio da API Cloud.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Conecte e configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.whatsapp.setup1_t">Crie a conexão do WhatsApp Business</h3><p data-i18n="channels.whatsapp.setup1_b">Em Integrações, abra a conexão do WhatsApp Business do bot e insira o ID do número de telefone, token de acesso, token de verificação do webhook e segredo do aplicativo. Os segredos são armazenados no Vault.</p></li><li><h3 data-i18n="channels.whatsapp.setup2_t">Registre o webhook</h3><p data-i18n="channels.whatsapp.setup2_b">No painel do Meta App, aponte o URL de retorno de chamada para https://your-host/api/whatsapp/webhook e use o mesmo token de verificação. Verifique se os relatórios GET /api/whatsapp/status estão configurados.</p></li><li><h3 data-i18n="channels.whatsapp.setup3_t">Vincule o número ao bot</h3><p data-i18n="channels.whatsapp.setup3_b">Combine o ID do número de telefone na conexão que deve atender. Em um espaço de trabalho com vários números, passe bot_id nas chamadas de saída.</p></li><li><h3 data-i18n="channels.whatsapp.setup4_t">Envie uma mensagem de teste</h3><p data-i18n="channels.whatsapp.setup4_b">Envie uma mensagem com o número de telefone de um cliente, confirme as respostas do bot e envie uma foto para verificar se ele chega ao Drive.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Como funciona</h2>
@@ -90,17 +119,44 @@
             <summary><span data-i18n="channels.verify">O que verificar</span></summary>
             <p data-i18n="channels.whatsapp.answer">Confirme a identidade do cliente e consulte o pedido. Se o sistema só indicar o pagamento, peça a confirmação da loja antes de informar o horário.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/pt/hosting/"><span data-i18n="standard.partner_cta">Ver opções de hospedagem</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/pt/contact/#demo"><span data-i18n="standard.book">Solicitar demonstração</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Segurança e tratamento de dados</h2>
+        <p data-i18n="channels.whatsapp.security_body">Os segredos e tokens do aplicativo ficam na entrada do Vault da conexão. Cada entrega é verificada em relação ao X-Hub-Signature-256 e solicitações inválidas ou não assinadas são recusadas. A mídia é armazenada na caixa de entrada do Drive/; mantenha o conteúdo do cliente dentro de sua política.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limites e solução de problemas</h2>
+        <p data-i18n="channels.whatsapp.ops1">O roteador lê as credenciais na inicialização; reinicie o botserver após girá-los. Fora do período de atendimento 24 horas do Meta, apenas modelos aprovados são permitidos e este canal ainda não pode enviá-los.</p><p data-i18n="channels.whatsapp.ops2">Se nada chegar, confirme se o webhook está acessível a partir do Meta, se o token de verificação corresponde e se o segredo do aplicativo está definido. Se as respostas falharem, verifique o ID do número de telefone e o caminho do Vault do bot.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Perguntas frequentes</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.whatsapp.faq1_q">Qual API do WhatsApp o General Bots usa?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq1_a">Ele se conecta diretamente à API WhatsApp Cloud da Meta; nenhum provedor de soluções de negócios fica no meio.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq2_q">Os clientes podem enviar fotos e documentos?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq2_a">Sim. A mídia de entrada é baixada com o token de acesso e armazenada na caixa de entrada/pasta do bot no Drive; o modelo vê um marcador e qualquer legenda.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq3_q">O bot pode enviar imagens ou modelos?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq3_a">As mensagens enviadas são apenas em texto simples, portanto, inicie a conversa do lado do cliente ou do Gerenciador do WhatsApp quando um modelo for necessário.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq4_q">Por que as respostas vêm do bot errado?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq4_a">Uma entrega recebida é correspondida pelo ID do número de telefone. Conecte o ID do número de telefone de cada número no bot pretendido e passe bot_id para chamadas de saída em espaços de trabalho com vários números.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq5_q">Onde as credenciais são armazenadas?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq5_a">Os campos secretos são salvos na entrada do Vault da conexão e o roteador aplica as alterações após a reinicialização do botserver.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Próximas etapas</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/10-channels/whatsapp.html"><span data-i18n="guide.common.docs">Leia a documentação</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/pt/integrations/channels/"><span data-i18n="channels.series">Canais de comunicação</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/pt/use-cases/whatsapp-business-assistant/"><span data-i18n="standard.case_whatsapp_business_assistant_label">Assistente para WhatsApp Business</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/pt/contact/#demo"><span data-i18n="standard.book">Solicitar demonstração</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Canais de comunicação</h2>
-        <a class="st-link" href="/intl/pt/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">Ajuda na escolha de produtos pelo chat do site</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/pt/integrations/channels/email/"><span data-i18n="channels.email.title">Respostas de e-mail na mesma conversa</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">Bate-papo na Web para seu site</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/integrations/channels/email/"><span data-i18n="channels.email.title">Integração de e-mail para Mail</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/pt/use-cases/whatsapp-business-assistant/"><span data-i18n="standard.case_whatsapp_business_assistant_label">Assistente para WhatsApp Business</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/pt/integrations/channels/"><span data-i18n="channels.home.title">Escolha um canal para sua equipe</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/pt/resources/"><span data-i18n="guide.all">Todos os recursos</span> <span aria-hidden="true">→</span></a>

@@ -17,8 +17,10 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "General Bots Standard", "item": "https://standard.generalbots.org/intl/ru/"}, {"@type": "ListItem", "position": 2, "name": "Варианты использования", "item": "https://standard.generalbots.org/intl/ru/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Задачи по расписанию", "item": "https://standard.generalbots.org/intl/ru/use-cases/workflow-automation/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Стабильна ли автоматизация?", "acceptedAnswer": {"@type": "Answer", "text": "Автоматизация отмечена Предварительным просмотром; протестируйте небольшой график и проверьте прогоны, прежде чем полагаться на него в критически важной работе."}}, {"@type": "Question", "name": "Какие инструменты нужны агенту?", "acceptedAnswer": {"@type": "Answer", "text": "Только источники данных и действия, необходимые для еженедельного обзора; удалить ненужные навыки и секреты."}}, {"@type": "Question", "name": "Как проверить пробег?", "acceptedAnswer": {"@type": "Answer", "text": "Откройте панель управления запуском автоматизации, сравните выходные данные с исходными данными и отметьте сбои или исключения."}}, {"@type": "Question", "name": "Может ли он действовать без проверки?", "acceptedAnswer": {"@type": "Answer", "text": "Обеспечьте человеческий контроль за принятием решений и последующими действиями; проверять предлагаемые планы перед их выполнением."}}, {"@type": "Question", "name": "Что произойдет, если график не сработает?", "acceptedAnswer": {"@type": "Answer", "text": "Проверьте историю запусков, доступ к данным и доступность модели, затем повторно запустите испытание с образцами данных, прежде чем переносить его."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/use-cases/workflow-automation/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/use-cases/workflow-automation/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/use-cases/workflow-automation/">
@@ -31,7 +33,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/use-cases/workflow-automation/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/use-cases/workflow-automation/">
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -43,7 +45,7 @@
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
-        <nav class="st-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb">
           <a href="/intl/ru/">General Bots Standard</a><span aria-hidden="true">/</span>
           <a href="/intl/ru/use-cases/" data-i18n="standard.nav_workflows">Варианты использования</a><span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="standard.case_workflow_automation_label">Задачи по расписанию</span>
@@ -98,6 +100,41 @@
           <p data-i18n="standard.case_workflow_automation_example_body">Каждый понедельник агент составляет список задержанных заказов. Руководитель сверяет его с таблицей и решает, по каким доставкам нужно связаться с перевозчиком.</p>
         </div>
       </section>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">С первого взгляда</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">Статус</dt><dd data-i18n="standard.case_workflow_automation_status">Шаблон предварительного просмотра — автоматизация — это предварительный просмотр; просмотрите историю запусков и исключения, прежде чем полагаться на расписания.</dd></div>
+        <div><dt data-i18n="guide.common.team">Команда</dt><dd data-i18n="standard.case_workflow_automation_team">Операции и доставка</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">Используемые приложения</dt><dd><span class="guide-inline-links"><a href="/intl/ru/sheet/">Sheets</a> <a href="/intl/ru/automations/">Automations</a> <a href="/intl/ru/tasks/">Tasks</a></span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">Что вам нужно</dt><dd data-i18n="standard.case_workflow_automation_setup">Для работы с Automations включите режим Preview. Дайте агенту доступ к модели и инструментам чтения данных. Начните с небольшой выборки и проверьте результат на панели запусков.</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">Безопасность и обработка данных</h2>
+      <p data-i18n="standard.case_workflow_automation_security">Агенты могут читать подключенные данные и действовать на их основе. Ограничьте инструменты и объем данных, протестируйте график на выборочных данных и выполняйте этап проверки человеком на предмет исключений.</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">Ограничения и устранение неполадок</h2>
+      <p data-i18n="standard.case_workflow_automation_limits">Автоматизация — это предварительная версия. Проверьте панель запуска на наличие сбоев, убедитесь, что токены доступа и инструменты все еще работают, и не считайте, что запланированный запуск завершен, пока вы его не проверите.</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">Часто задаваемые вопросы</h2>
+      <div data-faq-list>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_0_q">Стабильна ли автоматизация?</summary><p data-i18n="standard.case_workflow_automation_faq_0_a">Автоматизация отмечена Предварительным просмотром; протестируйте небольшой график и проверьте прогоны, прежде чем полагаться на него в критически важной работе.</p></details>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_1_q">Какие инструменты нужны агенту?</summary><p data-i18n="standard.case_workflow_automation_faq_1_a">Только источники данных и действия, необходимые для еженедельного обзора; удалить ненужные навыки и секреты.</p></details>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_2_q">Как проверить пробег?</summary><p data-i18n="standard.case_workflow_automation_faq_2_a">Откройте панель управления запуском автоматизации, сравните выходные данные с исходными данными и отметьте сбои или исключения.</p></details>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_3_q">Может ли он действовать без проверки?</summary><p data-i18n="standard.case_workflow_automation_faq_3_a">Обеспечьте человеческий контроль за принятием решений и последующими действиями; проверять предлагаемые планы перед их выполнением.</p></details>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_4_q">Что произойдет, если график не сработает?</summary><p data-i18n="standard.case_workflow_automation_faq_4_a">Проверьте историю запусков, доступ к данным и доступность модели, затем повторно запустите испытание с образцами данных, прежде чем переносить его.</p></details>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Следующие шаги</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/automations.html" hreflang="en"><span data-i18n="standard.case_workflow_automation_guide">Руководство по Automations (на английском)</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/apps/"><span data-i18n="standard.all_apps">Просмотрите каталог приложения</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="st-case-related" aria-label="Другие варианты использования" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">

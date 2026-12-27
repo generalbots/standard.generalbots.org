@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/es/features/talk-to-data/", "headline": "Cuente pedidos con una pregunta", "name": "Cuente pedidos con una pregunta | General Bots Standard", "inLanguage": "es", "description": "La plantilla Talk to Data, en fase beta, traduce preguntas a SQL. Indique la tienda y qué quiere contar. Revise la consulta antes de compartir el gráfico.", "image": "https://standard.generalbots.org/img/standard/feature-talk-to-data.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hogar", "item": "https://standard.generalbots.org/intl/es/"}, {"@type": "ListItem", "position": 2, "name": "Funciones", "item": "https://standard.generalbots.org/intl/es/features/"}, {"@type": "ListItem", "position": 3, "name": "Cuente pedidos con una pregunta", "item": "https://standard.generalbots.org/intl/es/features/talk-to-data/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Talk to Data escribe en mi base de datos?", "acceptedAnswer": {"@type": "Answer", "text": "La plantilla es para preguntas analíticas; utilice credenciales de solo lectura y no otorgue acceso de escritura para el análisis."}}, {"@type": "Question", "name": "¿Puedo confiar en el SQL que genera?", "acceptedAnswer": {"@type": "Answer", "text": "Trate el SQL generado como un borrador. Inspeccione filtros, identificadores, uniones y límites y compárelos con resultados conocidos antes de compartirlos."}}, {"@type": "Question", "name": "¿Qué bases de datos son compatibles?", "acceptedAnswer": {"@type": "Answer", "text": "Utiliza la conexión de base de datos configurada para el bot; verifique la compatibilidad del esquema y el dialecto SQL en su espacio de trabajo de prueba."}}, {"@type": "Question", "name": "¿Por qué devolvió el recuento incorrecto?", "acceptedAnswer": {"@type": "Answer", "text": "El modelo puede contar filas en lugar de entidades distintas o omitir una condición. Compare con la tabla fuente y refine la pregunta o plantilla."}}, {"@type": "Question", "name": "¿Es esta característica estable?", "acceptedAnswer": {"@type": "Answer", "text": "La plantilla está marcada como Beta; valide el acceso a los datos y las consultas con un esquema de prueba antes del uso en producción."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/talk-to-data/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/talk-to-data/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/talk-to-data/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/talk-to-data/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/talk-to-data/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Saltar al contenido</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menú" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/es/features/" data-i18n="nav.features">Funciones</a>
-          <h1 id="guide-title" data-i18n="features.talk-to-data.title">Cuente pedidos con una pregunta</h1>
-          <p data-i18n="features.talk-to-data.intro">La plantilla Talk to Data, en fase beta, traduce preguntas a SQL. Indique la tienda y qué quiere contar. Revise la consulta antes de compartir el gráfico.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver ejemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/talk-to-data.md"><span data-i18n="features.reference">Referencia técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Ruta de navegación" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/es/" data-i18n="nav.home">Hogar</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/es/features/" data-i18n="nav.features">Funciones</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.talk-to-data.title">Cuente pedidos con una pregunta</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/es/features/" data-i18n="nav.features">Funciones</a>
+            <h1 id="guide-title" data-i18n="features.talk-to-data.title">Cuente pedidos con una pregunta</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Beta</span></span></div>
+            <p data-i18n="features.talk-to-data.intro">La plantilla Talk to Data, en fase beta, traduce preguntas a SQL. Indique la tienda y qué quiere contar. Revise la consulta antes de compartir el gráfico.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Pasos de configuración</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/talk-to-data.md"><span data-i18n="guide.common.docs">Leer la documentación</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-talk-to-data.webp" srcset="/img/standard/thumbs/feature-talk-to-data.webp 448w, /img/standard/feature-talk-to-data.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Una analista compara las barras de un gráfico de pedidos en un centro de distribución." data-i18n-attr="alt:features.talk-to-data.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/feature-talk-to-data.webp" srcset="/img/standard/thumbs/feature-talk-to-data.webp 448w, /img/standard/feature-talk-to-data.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Una analista compara las barras de un gráfico de pedidos en un centro de distribución." data-i18n-attr="alt:features.talk-to-data.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">De un vistazo</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Estado</span></dt><dd><span data-i18n="features.talk-to-data.status_detail">Beta: preguntas en lenguaje natural traducidas a SQL y verificadas antes de compartirlas.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Lo mejor para</span></dt><dd><span data-i18n="features.talk-to-data.best_for">Usuarios empresariales que necesitan respuestas de una base de datos SQL sin escribir consultas.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">lo que necesitas</span></dt><dd><span data-i18n="features.talk-to-data.prereq">Una conexión de base de datos configurada con acceso de lectura y un bot que utiliza la plantilla Talk to Data.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Aplicación relacionada</span></dt><dd><span data-i18n="features.talk-to-data.related_app">Base de datos, Hojas y Chat</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacidades</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.talk-to-data.matrix_caption">Usuarios empresariales que necesitan respuestas de una base de datos SQL sin escribir consultas.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacidad</th><th scope="col" data-i18n="guide.common.col_support">Estado / notas</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r1_cap">Preguntas en lenguaje natural</th><td data-i18n="features.talk-to-data.matrix_r1_val">Traduce una pregunta a SQL según el esquema de base de datos configurado.</td></tr><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r2_cap">Inspección de consultas</th><td data-i18n="features.talk-to-data.matrix_r2_val">Los usuarios pueden revisar filtros, identificadores, uniones y límites en el SQL generado.</td></tr><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r3_cap">Acceso a datos</th><td data-i18n="features.talk-to-data.matrix_r3_val">Utiliza la conexión de base de datos configurada para el bot; concede sólo las necesidades de análisis de tablas y columnas.</td></tr><tr><th scope="row" data-i18n="features.talk-to-data.matrix_r4_cap">Madurez</th><td data-i18n="features.talk-to-data.matrix_r4_val">Plantilla beta; compare las respuestas con las filas de origen antes de usarlas en los informes.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">como funciona</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.talk-to-data.flow1">Conecte una base de datos de solo lectura y un esquema que el bot pueda consultar.</span></li><li><span data-i18n="features.talk-to-data.flow2">Haz una pregunta en lenguaje natural con la tabla y el punto.</span></li><li><span data-i18n="features.talk-to-data.flow3">Inspeccione el filtro SQL generado, las uniones y el identificador.</span></li><li><span data-i18n="features.talk-to-data.flow4">Compare el resultado con las filas de origen o un total conocido antes de compartirlo.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Conectar y configurar</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.talk-to-data.setup1_t">Conectar una base de datos de solo lectura</h3><p data-i18n="features.talk-to-data.setup1_b">Configure la conexión de base de datos que usará el bot y otorgue solo las tablas y columnas necesarias para el análisis.</p></li><li><h3 data-i18n="features.talk-to-data.setup2_t">Empezar desde la plantilla</h3><p data-i18n="features.talk-to-data.setup2_b">Utilice la plantilla Talk to Data .gbai y establezca la fuente de datos y las preguntas de ejemplo.</p></li><li><h3 data-i18n="features.talk-to-data.setup3_t">Inspeccionar el SQL generado</h3><p data-i18n="features.talk-to-data.setup3_b">Haga una pregunta de prueba cuya respuesta conozca y verifique filtros, agrupaciones e identificadores en la consulta.</p></li><li><h3 data-i18n="features.talk-to-data.setup4_t">Establecer reglas de revisión</h3><p data-i18n="features.talk-to-data.setup4_b">Dígales a los usuarios qué resultados necesitan revisión humana y vincule la consulta de origen o el panel para tomar decisiones importantes.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Cómo funciona</h2>
@@ -89,11 +116,38 @@ WHERE store_id = 7</code></pre>
             <summary><span data-i18n="features.check">Comprobar la respuesta</span></summary>
             <p data-i18n="features.talk-to-data.answer">Dos pedidos. COUNT(DISTINCT order_id) cuenta el 104 una sola vez. COUNT(*) contaría las tres líneas. Adapte los nombres del ejemplo al esquema de su base de datos antes de ejecutar la consulta.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/es/hosting/"><span data-i18n="standard.partner_cta">Explora las opciones de alojamiento</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Seguridad y manejo de datos</h2>
+        <p data-i18n="features.talk-to-data.security">Utilice credenciales de solo lectura y limite los esquemas que el bot puede ver. El SQL generado puede ser incorrecto o costoso; revise los filtros, uniones y límites antes de ejecutar informes con datos de producción.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Límites y solución de problemas</h2>
+        <p data-i18n="features.talk-to-data.ops1">Si los recuentos difieren de la fuente, verifique si la consulta usa COUNT(*) en lugar de COUNT(DISTINCT...) o si omite un filtro.</p><p data-i18n="features.talk-to-data.ops2">Si la consulta tiene como objetivo una tabla o columna que falta, confirme que el esquema configurado y los términos de la pregunta coincidan con la base de datos.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Preguntas frecuentes</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.talk-to-data.faq1_q">¿Talk to Data escribe en mi base de datos?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq1_a">La plantilla es para preguntas analíticas; utilice credenciales de solo lectura y no otorgue acceso de escritura para el análisis.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq2_q">¿Puedo confiar en el SQL que genera?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq2_a">Trate el SQL generado como un borrador. Inspeccione filtros, identificadores, uniones y límites y compárelos con resultados conocidos antes de compartirlos.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq3_q">¿Qué bases de datos son compatibles?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq3_a">Utiliza la conexión de base de datos configurada para el bot; verifique la compatibilidad del esquema y el dialecto SQL en su espacio de trabajo de prueba.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq4_q">¿Por qué devolvió el recuento incorrecto?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq4_a">El modelo puede contar filas en lugar de entidades distintas o omitir una condición. Compare con la tabla fuente y refine la pregunta o plantilla.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.talk-to-data.faq5_q">¿Es esta característica estable?</span></summary>
+            <p><span data-i18n="features.talk-to-data.faq5_a">La plantilla está marcada como Beta; valide el acceso a los datos y las consultas con un esquema de prueba antes del uso en producción.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Próximos pasos</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/talk-to-data.md"><span data-i18n="guide.common.docs">Leer la documentación</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/features/"><span data-i18n="nav.features">Funciones</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/use-cases/"><span data-i18n="standard.nav_workflows">Casos de uso</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

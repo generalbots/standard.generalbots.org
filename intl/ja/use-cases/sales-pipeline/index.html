@@ -17,8 +17,10 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "General Bots Standard", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "ユースケース", "item": "https://standard.generalbots.org/intl/ja/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "営業管理と請求", "item": "https://standard.generalbots.org/intl/ja/use-cases/sales-pipeline/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "このワークフローを構成するアプリはどれですか?", "acceptedAnswer": {"@type": "Answer", "text": "アカウントと商談の CRM、フォローアップのカレンダー、見積書と請求書の請求、カタログの製品。"}}, {"@type": "Question", "name": "概要から請求書を送ることはできますか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。送信する前に、請求書で顧客、品目、数量、合計を確認してください。自動出力はドラフトです。"}}, {"@type": "Question", "name": "支払いはどこに記録すればよいですか?", "acceptedAnswer": {"@type": "Answer", "text": "顧客の支払い後に請求を行い、CRM の商談ステージを最新の状態に保ちます。"}}, {"@type": "Question", "name": "誰がアクセスできるべきですか?", "acceptedAnswer": {"@type": "Answer", "text": "営業と財務には、ワークフローの各部門に必要な最も狭い役割を与えます。"}}, {"@type": "Question", "name": "見積もりの前に何を確認すればよいですか?", "acceptedAnswer": {"@type": "Answer", "text": "範囲、価格、製品の在庫状況、最終見積書または請求書の承認者を確認します。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/use-cases/sales-pipeline/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/use-cases/sales-pipeline/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/use-cases/sales-pipeline/">
@@ -31,7 +33,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/use-cases/sales-pipeline/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/use-cases/sales-pipeline/">
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -43,7 +45,7 @@
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
-        <nav class="st-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb">
           <a href="/intl/ja/">General Bots Standard</a><span aria-hidden="true">/</span>
           <a href="/intl/ja/use-cases/" data-i18n="standard.nav_workflows">ユースケース</a><span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="standard.case_sales_pipeline_label">営業管理と請求</span>
@@ -98,6 +100,41 @@
           <p data-i18n="standard.case_sales_pipeline_example_body">顧客から提案の修正依頼が届いたら、営業担当者は商談情報を更新し、次の打ち合わせを設定します。作業範囲と金額が決まると、経理担当者が Billing で請求書を作成し、入金後に記録します。</p>
         </div>
       </section>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目でわかる</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">状態</dt><dd data-i18n="standard.case_sales_pipeline_status">サポートされているパターン — CRM、カレンダー、請求および製品。権限と請求書の合計を確認します。</dd></div>
+        <div><dt data-i18n="guide.common.team">チーム</dt><dd data-i18n="standard.case_sales_pipeline_team">販売と財務</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">使用したアプリ</dt><dd><span class="guide-inline-links"><a href="/intl/ja/crm/">CRM</a> <a href="/intl/ja/calendar/">Calendar</a> <a href="/intl/ja/billing/">Billing</a></span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">必要なもの</dt><dd data-i18n="standard.case_sales_pipeline_setup">営業と経理の担当者に CRM と Billing の利用権限を付与し、商品やサービスのカタログを用意します。アプリ一覧に XRM と表示される場合は、そこから商談の進捗を確認できます。</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">セキュリティとデータの取り扱い</h2>
+      <p data-i18n="standard.case_sales_pipeline_security">営業と財務に必要な CRM、請求、製品へのアクセスのみを許可します。見積書や請求書を送信する前に、顧客、品目、合計を確認してください。</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">制限とトラブルシューティング</h2>
+      <p data-i18n="standard.case_sales_pipeline_limits">請求書に予期しない合計額が表示されている場合は、製品カタログの価格と項目を確認してください。顧客に何かを送信する前に、アクションをプレビューして確認します。</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">よくある質問</h2>
+      <div data-faq-list>
+        <details><summary data-i18n="standard.case_sales_pipeline_faq_0_q">このワークフローを構成するアプリはどれですか?</summary><p data-i18n="standard.case_sales_pipeline_faq_0_a">アカウントと商談の CRM、フォローアップのカレンダー、見積書と請求書の請求、カタログの製品。</p></details>
+        <details><summary data-i18n="standard.case_sales_pipeline_faq_1_q">概要から請求書を送ることはできますか?</summary><p data-i18n="standard.case_sales_pipeline_faq_1_a">いいえ。送信する前に、請求書で顧客、品目、数量、合計を確認してください。自動出力はドラフトです。</p></details>
+        <details><summary data-i18n="standard.case_sales_pipeline_faq_2_q">支払いはどこに記録すればよいですか?</summary><p data-i18n="standard.case_sales_pipeline_faq_2_a">顧客の支払い後に請求を行い、CRM の商談ステージを最新の状態に保ちます。</p></details>
+        <details><summary data-i18n="standard.case_sales_pipeline_faq_3_q">誰がアクセスできるべきですか?</summary><p data-i18n="standard.case_sales_pipeline_faq_3_a">営業と財務には、ワークフローの各部門に必要な最も狭い役割を与えます。</p></details>
+        <details><summary data-i18n="standard.case_sales_pipeline_faq_4_q">見積もりの前に何を確認すればよいですか?</summary><p data-i18n="standard.case_sales_pipeline_faq_4_a">範囲、価格、製品の在庫状況、最終見積書または請求書の承認者を確認します。</p></details>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">次のステップ</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="https://docs.generalbots.org/standard/en/06-business/people-crm.html" hreflang="en"><span data-i18n="standard.case_sales_pipeline_guide">CRM ガイド（英語）</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/apps/"><span data-i18n="standard.all_apps">アプリディレクトリを参照する</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="st-case-related" aria-label="その他の使用例" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">

@@ -11,17 +11,20 @@
   <meta property="og:description" content="Директива USE WEBSITE в бета-версии позволяет запланировать обход разрешённого сайта документации и привязать коллекцию к сеансу." data-i18n="features.web-automation.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ru/features/web-automation/">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/delivery-review.webp">
-  <meta property="og:image:alt" content="Руководительница отдела логистики показывает коллеге отмеченную на экране отправку." data-i18n="apppages.automations.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-web-automation.webp">
+  <meta property="og:image:alt" content="Веб-сайт документации обновляется как источник знаний на экране ноутбука." data-i18n="features.web-automation.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/features/web-automation/", "headline": "Как обновлять данные с сайта", "name": "Как обновлять данные с сайта | General Bots Standard", "inLanguage": "ru", "description": "Директива USE WEBSITE в бета-версии позволяет запланировать обход разрешённого сайта документации и привязать коллекцию к сеансу.", "image": "https://standard.generalbots.org/img/standard/delivery-review.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/features/web-automation/", "headline": "Как обновлять данные с сайта", "name": "Как обновлять данные с сайта | General Bots Standard", "inLanguage": "ru", "description": "Директива USE WEBSITE в бета-версии позволяет запланировать обход разрешённого сайта документации и привязать коллекцию к сеансу.", "image": "https://standard.generalbots.org/img/standard/feature-web-automation.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Дом", "item": "https://standard.generalbots.org/intl/ru/"}, {"@type": "ListItem", "position": 2, "name": "Возможности", "item": "https://standard.generalbots.org/intl/ru/features/"}, {"@type": "ListItem", "position": 3, "name": "Как обновлять данные с сайта", "item": "https://standard.generalbots.org/intl/ru/features/web-automation/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что делает ИСПОЛЬЗОВАНИЕ ВЕБ-САЙТА?", "acceptedAnswer": {"@type": "Answer", "text": "Он регистрирует веб-сайт для сканирования и связывает его проиндексированные страницы с коллекцией знаний."}}, {"@type": "Question", "name": "Как часто он может обновляться?", "acceptedAnswer": {"@type": "Answer", "text": "Установите интервал ОБНОВЛЕНИЯ при регистрации сайта, например 1д; проверьте расписание и индексацию в вашем развертывании."}}, {"@type": "Question", "name": "Может ли он сканировать любой сайт?", "acceptedAnswer": {"@type": "Answer", "text": "Только сайты, на использование которых вам разрешено; ограничьте объем и просмотрите роботов и условия перед сканированием."}}, {"@type": "Question", "name": "Нужна ли коллекция?", "acceptedAnswer": {"@type": "Answer", "text": "Да; прикрепите коллекцию к боту или сеансу, чтобы вопросы искали проиндексированные страницы."}}, {"@type": "Question", "name": "Является ли веб-автоматизация стабильной?", "acceptedAnswer": {"@type": "Answer", "text": "ИСПОЛЬЗОВАНИЕ ВЕБ-САЙТА отмечено бета-версией; проверьте объем и актуальность сканирования, прежде чем полагаться на него для получения живых ответов."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/web-automation/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/web-automation/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/web-automation/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/web-automation/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/web-automation/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Меню" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
-          <h1 id="guide-title" data-i18n="features.web-automation.title">Как обновлять данные с сайта</h1>
-          <p data-i18n="features.web-automation.intro">Директива USE WEBSITE в бета-версии позволяет запланировать обход разрешённого сайта документации и привязать коллекцию к сеансу.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Посмотреть пример</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-website.md"><span data-i18n="features.reference">Техническая справка</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ru/" data-i18n="nav.home">Дом</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.web-automation.title">Как обновлять данные с сайта</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
+            <h1 id="guide-title" data-i18n="features.web-automation.title">Как обновлять данные с сайта</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Бета</span></span></div>
+            <p data-i18n="features.web-automation.intro">Директива USE WEBSITE в бета-версии позволяет запланировать обход разрешённого сайта документации и привязать коллекцию к сеансу.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Шаги настройки</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-website.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-web-automation.webp" srcset="/img/standard/thumbs/feature-web-automation.webp 448w, /img/standard/feature-web-automation.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Веб-сайт документации обновляется как источник знаний на экране ноутбука." data-i18n-attr="alt:features.web-automation.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/delivery-review.webp" srcset="/img/standard/thumbs/delivery-review.webp 448w, /img/standard/delivery-review.webp 1152w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1152" height="768" fetchpriority="high" decoding="async" alt="Руководительница отдела логистики показывает коллеге отмеченную на экране отправку." data-i18n-attr="alt:apppages.automations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">С первого взгляда</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Статус</span></dt><dd><span data-i18n="features.web-automation.status_detail">Бета-версия — USE WEBSITE регистрирует сайт для сканирования и обновления.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Лучшее для</span></dt><dd><span data-i18n="features.web-automation.best_for">Планирование обновлений утвержденного веб-сайта документации как источника знаний.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Что вам нужно</span></dt><dd><span data-i18n="features.web-automation.prereq">Утвержденный URL-адрес общедоступной документации, бот с включенным сканированием веб-страниц и коллекция проиндексированных страниц.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Связанное приложение</span></dt><dd><span data-i18n="features.web-automation.related_app">Драйв, коллекции знаний и чат</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Возможности</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.web-automation.matrix_caption">Планирование обновлений утвержденного веб-сайта документации как источника знаний.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Возможность</th><th scope="col" data-i18n="guide.common.col_support">Статус / примечания</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.web-automation.matrix_r1_cap">Регистрация сайта</th><td data-i18n="features.web-automation.matrix_r1_val">USE WEBSITE регистрирует одобренный веб-сайт для сканирования и обновления.</td></tr><tr><th scope="row" data-i18n="features.web-automation.matrix_r2_cap">Обновить расписание</th><td data-i18n="features.web-automation.matrix_r2_val">Интервал ОБНОВЛЕНИЯ контролирует частоту повторного посещения сайта.</td></tr><tr><th scope="row" data-i18n="features.web-automation.matrix_r3_cap">Объем коллекции</th><td data-i18n="features.web-automation.matrix_r3_val">Просканированные страницы индексируются в коллекцию, прикрепленную к боту или сеансу.</td></tr><tr><th scope="row" data-i18n="features.web-automation.matrix_r4_cap">Зрелость</th><td data-i18n="features.web-automation.matrix_r4_val">Бета-директива; проверьте объем сканирования, актуальность и разрешения, прежде чем полагаться на живые ответы.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Как это работает</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.web-automation.flow1">Выберите одобренный сайт и объем документации.</span></li><li><span data-i18n="features.web-automation.flow2">Зарегистрируйте его с помощью USE WEBSITE и интервалом обновления.</span></li><li><span data-i18n="features.web-automation.flow3">Сканирование и индексирование разрешенных страниц в коллекции.</span></li><li><span data-i18n="features.web-automation.flow4">Задавайте вопросы и проверяйте, чтобы ответы ссылались на текущий контент.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Подключите и настройте</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.web-automation.setup1_t">Утвердить сайт и объем</h3><p data-i18n="features.web-automation.setup1_b">Убедитесь, что сайт принадлежит вашей организации или разрешено для сканирования, и ограничьте необходимые вам пути.</p></li><li><h3 data-i18n="features.web-automation.setup2_t">Зарегистрировать сайт</h3><p data-i18n="features.web-automation.setup2_b">Используйте USE WEBSITE с URL-адресом и интервалом ОБНОВЛЕНИЯ; проверьте, какие страницы проиндексированы.</p></li><li><h3 data-i18n="features.web-automation.setup3_t">Прикрепите коллекцию</h3><p data-i18n="features.web-automation.setup3_b">Выберите коллекцию для бота или сеанса, который должен ответить с сайта.</p></li><li><h3 data-i18n="features.web-automation.setup4_t">Проверить свежесть</h3><p data-i18n="features.web-automation.setup4_b">Обновите тестовую страницу или дождитесь обновления и подтвердите ответы бота на основе последнего проиндексированного контента.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Принцип работы</h2>
@@ -87,11 +114,38 @@
             <summary><span data-i18n="features.check">Проверить ответ</span></summary>
             <p data-i18n="features.web-automation.answer">Старый текст может оставаться доступным до следующего успешного обхода. Откройте исходную страницу, прежде чем подтверждать новый срок.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ru/hosting/"><span data-i18n="standard.partner_cta">Изучите варианты хостинга</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Безопасность и обработка данных</h2>
+        <p data-i18n="features.web-automation.security">Сканируйте только те сайты, на использование которых у вас есть разрешение, и соблюдайте политику в отношении роботов и условий использования. Не индексируйте аутентифицированные или частные страницы, если для сканера не настроен безопасный доступ, и не проверяйте, какой контент достигает пользователей.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Ограничения и устранение неполадок</h2>
+        <p data-i18n="features.web-automation.ops1">Если контент устарел, проверьте расписание обновления, журналы сканирования и проверьте, была ли пропущена страница.</p><p data-i18n="features.web-automation.ops2">Если бот цитирует неправильную страницу, просмотрите область сканирования и членство в коллекции и проверьте вопрос на известной странице.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Часто задаваемые вопросы</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.web-automation.faq1_q">Что делает ИСПОЛЬЗОВАНИЕ ВЕБ-САЙТА?</span></summary>
+            <p><span data-i18n="features.web-automation.faq1_a">Он регистрирует веб-сайт для сканирования и связывает его проиндексированные страницы с коллекцией знаний.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq2_q">Как часто он может обновляться?</span></summary>
+            <p><span data-i18n="features.web-automation.faq2_a">Установите интервал ОБНОВЛЕНИЯ при регистрации сайта, например 1д; проверьте расписание и индексацию в вашем развертывании.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq3_q">Может ли он сканировать любой сайт?</span></summary>
+            <p><span data-i18n="features.web-automation.faq3_a">Только сайты, на использование которых вам разрешено; ограничьте объем и просмотрите роботов и условия перед сканированием.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq4_q">Нужна ли коллекция?</span></summary>
+            <p><span data-i18n="features.web-automation.faq4_a">Да; прикрепите коллекцию к боту или сеансу, чтобы вопросы искали проиндексированные страницы.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq5_q">Является ли веб-автоматизация стабильной?</span></summary>
+            <p><span data-i18n="features.web-automation.faq5_a">ИСПОЛЬЗОВАНИЕ ВЕБ-САЙТА отмечено бета-версией; проверьте объем и актуальность сканирования, прежде чем полагаться на него для получения живых ответов.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Следующие шаги</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-website.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/features/"><span data-i18n="nav.features">Возможности</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/use-cases/"><span data-i18n="standard.nav_workflows">Варианты использования</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

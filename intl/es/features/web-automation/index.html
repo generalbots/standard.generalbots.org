@@ -11,17 +11,20 @@
   <meta property="og:description" content="La directiva USE WEBSITE, en fase beta, permite programar el rastreo de un sitio de documentación autorizado y asociar su colección a la sesión." data-i18n="features.web-automation.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/es/features/web-automation/">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/delivery-review.webp">
-  <meta property="og:image:alt" content="Una responsable de logística muestra a un compañero un envío marcado en la pantalla." data-i18n="apppages.automations.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-web-automation.webp">
+  <meta property="og:image:alt" content="Un sitio web de documentación se actualiza como fuente de conocimiento en la pantalla de una computadora portátil." data-i18n="features.web-automation.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/es/features/web-automation/", "headline": "Actualice una fuente web", "name": "Actualice una fuente web | General Bots Standard", "inLanguage": "es", "description": "La directiva USE WEBSITE, en fase beta, permite programar el rastreo de un sitio de documentación autorizado y asociar su colección a la sesión.", "image": "https://standard.generalbots.org/img/standard/delivery-review.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/es/features/web-automation/", "headline": "Actualice una fuente web", "name": "Actualice una fuente web | General Bots Standard", "inLanguage": "es", "description": "La directiva USE WEBSITE, en fase beta, permite programar el rastreo de un sitio de documentación autorizado y asociar su colección a la sesión.", "image": "https://standard.generalbots.org/img/standard/feature-web-automation.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hogar", "item": "https://standard.generalbots.org/intl/es/"}, {"@type": "ListItem", "position": 2, "name": "Funciones", "item": "https://standard.generalbots.org/intl/es/features/"}, {"@type": "ListItem", "position": 3, "name": "Actualice una fuente web", "item": "https://standard.generalbots.org/intl/es/features/web-automation/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué hace USAR EL SITIO WEB?", "acceptedAnswer": {"@type": "Answer", "text": "Registra un sitio web para su rastreo y vincula sus páginas indexadas a una colección de conocimientos."}}, {"@type": "Question", "name": "¿Con qué frecuencia se puede actualizar?", "acceptedAnswer": {"@type": "Answer", "text": "Establezca un intervalo de ACTUALIZACIÓN al registrar el sitio, como 1d; verifique la programación y la indexación en su implementación."}}, {"@type": "Question", "name": "¿Puede rastrear cualquier sitio?", "acceptedAnswer": {"@type": "Answer", "text": "Sólo sitios que usted está autorizado a utilizar; restrinja el alcance y revise los robots y los términos antes de rastrear."}}, {"@type": "Question", "name": "¿Necesita una colección?", "acceptedAnswer": {"@type": "Answer", "text": "Sí; Adjunte la colección al bot o a la sesión para que las preguntas busquen en las páginas indexadas."}}, {"@type": "Question", "name": "¿Es estable la automatización web?", "acceptedAnswer": {"@type": "Answer", "text": "UTILIZAR EL SITIO WEB está marcado como Beta; Pruebe el alcance y la actualización del rastreo antes de confiar en él para obtener respuestas en vivo."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/web-automation/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/web-automation/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/web-automation/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/web-automation/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/web-automation/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Saltar al contenido</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menú" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/es/features/" data-i18n="nav.features">Funciones</a>
-          <h1 id="guide-title" data-i18n="features.web-automation.title">Actualice una fuente web</h1>
-          <p data-i18n="features.web-automation.intro">La directiva USE WEBSITE, en fase beta, permite programar el rastreo de un sitio de documentación autorizado y asociar su colección a la sesión.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver ejemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-website.md"><span data-i18n="features.reference">Referencia técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Ruta de navegación" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/es/" data-i18n="nav.home">Hogar</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/es/features/" data-i18n="nav.features">Funciones</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.web-automation.title">Actualice una fuente web</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/es/features/" data-i18n="nav.features">Funciones</a>
+            <h1 id="guide-title" data-i18n="features.web-automation.title">Actualice una fuente web</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Beta</span></span></div>
+            <p data-i18n="features.web-automation.intro">La directiva USE WEBSITE, en fase beta, permite programar el rastreo de un sitio de documentación autorizado y asociar su colección a la sesión.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Pasos de configuración</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-website.md"><span data-i18n="guide.common.docs">Leer la documentación</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-web-automation.webp" srcset="/img/standard/thumbs/feature-web-automation.webp 448w, /img/standard/feature-web-automation.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Un sitio web de documentación se actualiza como fuente de conocimiento en la pantalla de una computadora portátil." data-i18n-attr="alt:features.web-automation.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/delivery-review.webp" srcset="/img/standard/thumbs/delivery-review.webp 448w, /img/standard/delivery-review.webp 1152w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1152" height="768" fetchpriority="high" decoding="async" alt="Una responsable de logística muestra a un compañero un envío marcado en la pantalla." data-i18n-attr="alt:apppages.automations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">De un vistazo</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Estado</span></dt><dd><span data-i18n="features.web-automation.status_detail">Beta: USE WEBSITE registra un sitio para rastrearlo y actualizarlo.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Lo mejor para</span></dt><dd><span data-i18n="features.web-automation.best_for">Programar actualizaciones de un sitio web de documentación aprobado como fuente de conocimiento.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">lo que necesitas</span></dt><dd><span data-i18n="features.web-automation.prereq">Una URL de documentación pública aprobada, un bot con rastreo web habilitado y una colección de páginas indexadas.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Aplicación relacionada</span></dt><dd><span data-i18n="features.web-automation.related_app">Drive, colecciones de conocimientos y Chat</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacidades</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.web-automation.matrix_caption">Programar actualizaciones de un sitio web de documentación aprobado como fuente de conocimiento.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacidad</th><th scope="col" data-i18n="guide.common.col_support">Estado / notas</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.web-automation.matrix_r1_cap">Registro del sitio</th><td data-i18n="features.web-automation.matrix_r1_val">USE WEBSITE registra un sitio web aprobado para rastrearlo y actualizarlo.</td></tr><tr><th scope="row" data-i18n="features.web-automation.matrix_r2_cap">Actualizar horario</th><td data-i18n="features.web-automation.matrix_r2_val">Un intervalo de REFRESH controla la frecuencia con la que se vuelve a visitar el sitio.</td></tr><tr><th scope="row" data-i18n="features.web-automation.matrix_r3_cap">Alcance de la colección</th><td data-i18n="features.web-automation.matrix_r3_val">Las páginas rastreadas se indexan en una colección adjunta al bot o a la sesión.</td></tr><tr><th scope="row" data-i18n="features.web-automation.matrix_r4_cap">Madurez</th><td data-i18n="features.web-automation.matrix_r4_val">directiva beta; Pruebe el alcance, la actualización y los permisos del rastreo antes de confiar en respuestas en vivo.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">como funciona</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.web-automation.flow1">Elija un sitio y alcance de documentación aprobados.</span></li><li><span data-i18n="features.web-automation.flow2">Regístrelo en USE WEBSITE y un intervalo de actualización.</span></li><li><span data-i18n="features.web-automation.flow3">Rastrear e indexar páginas permitidas en una colección.</span></li><li><span data-i18n="features.web-automation.flow4">Haga preguntas y verifique que las respuestas citen el contenido actual.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Conectar y configurar</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.web-automation.setup1_t">Aprobar el sitio y el alcance</h3><p data-i18n="features.web-automation.setup1_b">Confirme que el sitio pertenece a su organización o que puede rastrearse y limite las rutas que necesita.</p></li><li><h3 data-i18n="features.web-automation.setup2_t">Registre el sitio web</h3><p data-i18n="features.web-automation.setup2_b">Utilice USAR SITIO WEB con la URL y el intervalo ACTUALIZAR; revisar qué páginas están indexadas.</p></li><li><h3 data-i18n="features.web-automation.setup3_t">Adjuntar la colección</h3><p data-i18n="features.web-automation.setup3_b">Seleccione la colección para el bot o sesión que debe responder desde el sitio.</p></li><li><h3 data-i18n="features.web-automation.setup4_t">Prueba de frescura</h3><p data-i18n="features.web-automation.setup4_b">Actualice una página de prueba o espere a que se actualice y confirme las respuestas del bot a partir del contenido indexado más reciente.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Cómo funciona</h2>
@@ -87,11 +114,38 @@
             <summary><span data-i18n="features.check">Comprobar la respuesta</span></summary>
             <p data-i18n="features.web-automation.answer">El texto anterior puede seguir disponible hasta el próximo rastreo correcto. Consulte la página original antes de confirmar el nuevo plazo.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/es/hosting/"><span data-i18n="standard.partner_cta">Explora las opciones de alojamiento</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Seguridad y manejo de datos</h2>
+        <p data-i18n="features.web-automation.security">Solo rastree los sitios para los que esté autorizado a utilizar y respete las políticas de términos y robots. No indexe páginas autenticadas o privadas a menos que el rastreador esté configurado con acceso seguro, y revise qué contenido llega a los usuarios.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Límites y solución de problemas</h2>
+        <p data-i18n="features.web-automation.ops1">Si el contenido está obsoleto, verifique el programa de actualización, los registros de rastreo y si se omitió la página.</p><p data-i18n="features.web-automation.ops2">Si el bot cita la página incorrecta, revise el alcance del rastreo y la membresía de la colección y pruebe una pregunta con una página conocida.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Preguntas frecuentes</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.web-automation.faq1_q">¿Qué hace USAR EL SITIO WEB?</span></summary>
+            <p><span data-i18n="features.web-automation.faq1_a">Registra un sitio web para su rastreo y vincula sus páginas indexadas a una colección de conocimientos.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq2_q">¿Con qué frecuencia se puede actualizar?</span></summary>
+            <p><span data-i18n="features.web-automation.faq2_a">Establezca un intervalo de ACTUALIZACIÓN al registrar el sitio, como 1d; verifique la programación y la indexación en su implementación.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq3_q">¿Puede rastrear cualquier sitio?</span></summary>
+            <p><span data-i18n="features.web-automation.faq3_a">Sólo sitios que usted está autorizado a utilizar; restrinja el alcance y revise los robots y los términos antes de rastrear.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq4_q">¿Necesita una colección?</span></summary>
+            <p><span data-i18n="features.web-automation.faq4_a">Sí; Adjunte la colección al bot o a la sesión para que las preguntas busquen en las páginas indexadas.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.web-automation.faq5_q">¿Es estable la automatización web?</span></summary>
+            <p><span data-i18n="features.web-automation.faq5_a">UTILIZAR EL SITIO WEB está marcado como Beta; Pruebe el alcance y la actualización del rastreo antes de confiar en él para obtener respuestas en vivo.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Próximos pasos</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-website.md"><span data-i18n="guide.common.docs">Leer la documentación</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/features/"><span data-i18n="nav.features">Funciones</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/use-cases/"><span data-i18n="standard.nav_workflows">Casos de uso</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.facebook-pages.meta">使用 Messenger 回复 Facebook 主页私信 | General Bots Standard</title>
-  <meta name="description" content="以 Facebook 主页的身份私下回复。Messenger 网关负责发送消息。接收提问需要单独配置集成。" data-i18n="channels.facebook-pages.intro">
+  <title data-i18n="channels.facebook-pages.meta">Facebook 页面通过 Messenger 进行私人回复 |通用机器人标准</title>
+  <meta name="description" content="通过消息网关从 Facebook 页面发送私人 Messenger 回复。传入页面对话需要单独的收件箱集成。" data-i18n="channels.facebook-pages.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/integrations/channels/facebook-pages/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="使用 Messenger 回复 Facebook 主页私信 | General Bots Standard" data-i18n="channels.facebook-pages.meta">
-  <meta property="og:description" content="以 Facebook 主页的身份私下回复。Messenger 网关负责发送消息。接收提问需要单独配置集成。" data-i18n="channels.facebook-pages.intro">
+  <meta property="og:title" content="Facebook 页面通过 Messenger 进行私人回复 |通用机器人标准" data-i18n="channels.facebook-pages.meta">
+  <meta property="og:description" content="通过消息网关从 Facebook 页面发送私人 Messenger 回复。传入页面对话需要单独的收件箱集成。" data-i18n="channels.facebook-pages.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/integrations/channels/facebook-pages/">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/crm.webp">
-  <meta property="og:image:alt" content="客户经理和工作室负责人在数字销售看板上查看商机。" data-i18n="apppages.crm.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-facebook-pages.webp">
+  <meta property="og:image:alt" content="支持专家在整洁的办公桌上私下回复。" data-i18n="channels.facebook-pages.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/facebook-pages/", "headline": "使用 Messenger 回复 Facebook 主页私信", "name": "使用 Messenger 回复 Facebook 主页私信 | General Bots Standard", "inLanguage": "zh-cn", "description": "以 Facebook 主页的身份私下回复。Messenger 网关负责发送消息。接收提问需要单独配置集成。", "image": "https://standard.generalbots.org/img/standard/apps/crm.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/facebook-pages/", "headline": "Facebook 页面私人回复", "name": "Facebook 页面通过 Messenger 进行私人回复 |通用机器人标准", "inLanguage": "zh-cn", "description": "通过消息网关从 Facebook 页面发送私人 Messenger 回复。传入页面对话需要单独的收件箱集成。", "image": "https://standard.generalbots.org/img/standard/channel-facebook-pages.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "集成", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/"}, {"@type": "ListItem", "position": 3, "name": "消息渠道", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Facebook 页面私人回复", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/facebook-pages/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "机器人可以读取 Facebook 页面消息吗？", "acceptedAnswer": {"@type": "Answer", "text": "不通过此出站路径。接收页面问题需要与其自己的 webhook 和权限单独集成。"}}, {"@type": "Question", "name": "回复会显示为评论吗？", "acceptedAnswer": {"@type": "Answer", "text": "否。网关向收件人 ID 发送私人 Messenger 回复；它不会在公共页面上发布。"}}, {"@type": "Question", "name": "在哪里可以找到收件人 ID？", "acceptedAnswer": {"@type": "Answer", "text": "它是与对话或测试事件关联的页面范围 ID；确保它与令牌属于同一页面。"}}, {"@type": "Question", "name": "我可以发送附件吗？", "acceptedAnswer": {"@type": "Answer", "text": "在依赖附件之前，请确认您的网关合同和页面权限中的媒体支持；首先使用内部联系人进行测试。"}}, {"@type": "Question", "name": "代币如何受到保护？", "acceptedAnswer": {"@type": "Answer", "text": "秘密存储在Vault中并由网关使用；当页面权限或员工访问权限发生变化时轮换它们。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/facebook-pages/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/facebook-pages/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/facebook-pages/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/facebook-pages/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/facebook-pages/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
-          <h1 id="guide-title" data-i18n="channels.facebook-pages.title">使用 Messenger 回复 Facebook 主页私信</h1>
-          <p data-i18n="channels.facebook-pages.intro">以 Facebook 主页的身份私下回复。Messenger 网关负责发送消息。接收提问需要单独配置集成。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/" data-i18n="nav.integrations">集成</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.facebook-pages.title">Facebook 页面私人回复</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
+            <h1 id="guide-title" data-i18n="channels.facebook-pages.title">Facebook 页面私人回复</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.outbound_only">仅限出境</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">出境</span></span></div>
+            <p data-i18n="channels.facebook-pages.intro">通过消息网关从 Facebook 页面发送私人 Messenger 回复。传入页面对话需要单独的收件箱集成。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-facebook-pages.webp" srcset="/img/standard/thumbs/channel-facebook-pages.webp 448w, /img/standard/channel-facebook-pages.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="支持专家在整洁的办公桌上私下回复。" data-i18n-attr="alt:channels.facebook-pages.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/crm.webp" srcset="/img/standard/thumbs/crm.webp 448w, /img/standard/apps/crm.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="933" fetchpriority="high" decoding="async" alt="客户经理和工作室负责人在数字销售看板上查看商机。" data-i18n-attr="alt:apppages.crm.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">提供商</span></dt><dd><span data-i18n="channels.facebook-pages.provider">Meta Messenger 通过消息网关发送 API</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="channels.facebook-pages.best_for">对主页查询的私人回复和主动主页更新。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="channels.facebook-pages.prereq">连接到 Meta 的 Facebook 页面、访问令牌、应用程序密钥、验证令牌和接收者的页面范围 ID。</span></dd></div><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="channels.facebook-pages.status_detail">仅限出站 — 私人主页回复；传入的页面对话需要单独的集成。</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.facebook-pages.matrix_caption">Facebook 页面私人回复功能</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.facebook-pages.matrix_r1_cap">出站私人回复</th><td data-i18n="channels.facebook-pages.matrix_r1_val">支持 — Messenger 使用页面访问令牌通过网关发送合约。</td></tr><tr><th scope="row" data-i18n="channels.facebook-pages.matrix_r2_cap">传入对话</th><td data-i18n="channels.facebook-pages.matrix_r2_val">不由该出站发送路径处理；如果您需要入站主页消息，请使用单独的收件箱集成。</td></tr><tr><th scope="row" data-i18n="channels.facebook-pages.matrix_r3_cap">消息类型</th><td data-i18n="channels.facebook-pages.matrix_r3_val">通过记录在案的 Messenger 发送合同进行文本回复；在承诺附件之前先确认媒体支持。</td></tr><tr><th scope="row" data-i18n="channels.facebook-pages.matrix_r4_cap">公共页面帖子</th><td data-i18n="channels.facebook-pages.matrix_r4_val">未更改 - 此路径不会发布到公共页面提要。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.facebook-pages.flow1">团队或机器人决定主页联系人需要私人 Messenger 回复。</span></li><li><span data-i18n="channels.facebook-pages.flow2">网关使用页面范围的收件人 ID 构建 Messenger 发送请求。</span></li><li><span data-i18n="channels.facebook-pages.flow3">合约使用 Page 令牌发布到 Meta Graph 消息端点。</span></li><li><span data-i18n="channels.facebook-pages.flow4">回复出现在 Messenger 中；传入的回复仍然需要自己处理。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.facebook-pages.setup1_t">连接页面凭据</h3><p data-i18n="channels.facebook-pages.setup1_b">将页面访问令牌、应用程序密钥和验证令牌存储在连接的保管库条目中，并记录您的工作区使用的页面身份。</p></li><li><h3 data-i18n="channels.facebook-pages.setup2_t">收集收件人 ID</h3><p data-i18n="channels.facebook-pages.setup2_b">使用对话或测试负载中的页面范围的收件人 ID；请勿使用其他应用程序的个人资料 ID。</p></li><li><h3 data-i18n="channels.facebook-pages.setup3_t">发送测试回复</h3><p data-i18n="channels.facebook-pages.setup3_b">向内部主页联系人发送测试消息，并确认其显示为私人 Messenger 回复，而不是公开评论。</p></li><li><h3 data-i18n="channels.facebook-pages.setup4_t">计划传入消息</h3><p data-i18n="channels.facebook-pages.setup4_b">决定客户回复应落在何处；如果您需要双向对话，请连接入站集成并测试切换。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -89,17 +118,44 @@
             <summary><span data-i18n="channels.verify">核对要点</span></summary>
             <p data-i18n="channels.facebook-pages.answer">使用测试对话，确保回复到达指定的 Messenger 账号，且公开主页上没有出现相关帖子。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="channels.facebook-pages.security_body">页面访问令牌和应用程序机密属于 Vault，绝不能在聊天或日志中公开。不公开发布私人信息；发送前请检查收件人和主页身份。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="channels.facebook-pages.ops1">如果回复失败，请确认收件人ID属于同一Page且token有效。当页面权限更改时，Messenger 令牌可能会过期或被撤销。</p><p data-i18n="channels.facebook-pages.ops2">如果客户回答，请检查您单独的收件箱集成是否实际收到页面事件；不要假设此出站路径读取回复。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.facebook-pages.faq1_q">机器人可以读取 Facebook 页面消息吗？</span></summary>
+            <p><span data-i18n="channels.facebook-pages.faq1_a">不通过此出站路径。接收页面问题需要与其自己的 webhook 和权限单独集成。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.facebook-pages.faq2_q">回复会显示为评论吗？</span></summary>
+            <p><span data-i18n="channels.facebook-pages.faq2_a">否。网关向收件人 ID 发送私人 Messenger 回复；它不会在公共页面上发布。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.facebook-pages.faq3_q">在哪里可以找到收件人 ID？</span></summary>
+            <p><span data-i18n="channels.facebook-pages.faq3_a">它是与对话或测试事件关联的页面范围 ID；确保它与令牌属于同一页面。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.facebook-pages.faq4_q">我可以发送附件吗？</span></summary>
+            <p><span data-i18n="channels.facebook-pages.faq4_a">在依赖附件之前，请确认您的网关合同和页面权限中的媒体支持；首先使用内部联系人进行测试。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.facebook-pages.faq5_q">代币如何受到保护？</span></summary>
+            <p><span data-i18n="channels.facebook-pages.faq5_a">秘密存储在Vault中并由网关使用；当页面权限或员工访问权限发生变化时轮换它们。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/integrations/channels/"><span data-i18n="channels.series">消息渠道</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">消息渠道</h2>
-        <a class="st-link" href="/intl/zh-cn/integrations/channels/instagram/"><span data-i18n="channels.instagram.title">在 Instagram 上回复私信</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/zh-cn/integrations/channels/sms/"><span data-i18n="channels.sms.title">通过 Twilio 发送短信提醒</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/channels/instagram/"><span data-i18n="channels.instagram.title">Instagram 直接消息</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/channels/sms/"><span data-i18n="channels.sms.title">使用 Twilio 发送短信</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/zh-cn/integrations/channels/"><span data-i18n="channels.home.title">为团队选择合适的沟通渠道</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/zh-cn/resources/"><span data-i18n="guide.all">全部资源</span> <span aria-hidden="true">→</span></a>
       </section>

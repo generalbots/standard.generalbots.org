@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="teamwork.teams.meta">Consultas por WhatsApp y Microsoft Teams | General Bots Standard</title>
-  <meta name="description" content="Un cliente pregunta por una reparación. Consulta al taller en Teams y responde en el chat original de WhatsApp. Las conversaciones se mantienen separadas." data-i18n="teamwork.teams.intro">
+  <title data-i18n="teamwork.teams.meta">Actualizaciones de reparación de WhatsApp y Microsoft Teams | Estándar general de robots</title>
+  <meta name="description" content="Un cliente pregunta por una reparación por WhatsApp. Verifica el número de reparación, pregunta al taller en Microsoft Teams y responde al cliente por WhatsApp una vez que el mecánico lo confirme." data-i18n="teamwork.teams.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/es/integrations/team-work/whatsapp-microsoft-teams/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Consultas por WhatsApp y Microsoft Teams | General Bots Standard" data-i18n="teamwork.teams.meta">
-  <meta property="og:description" content="Un cliente pregunta por una reparación. Consulta al taller en Teams y responde en el chat original de WhatsApp. Las conversaciones se mantienen separadas." data-i18n="teamwork.teams.intro">
+  <meta property="og:title" content="Actualizaciones de reparación de WhatsApp y Microsoft Teams | Estándar general de robots" data-i18n="teamwork.teams.meta">
+  <meta property="og:description" content="Un cliente pregunta por una reparación por WhatsApp. Verifica el número de reparación, pregunta al taller en Microsoft Teams y responde al cliente por WhatsApp una vez que el mecánico lo confirme." data-i18n="teamwork.teams.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/es/integrations/team-work/whatsapp-microsoft-teams/">
   <meta property="og:locale" content="es_ES">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/team-repair.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/es/integrations/team-work/whatsapp-microsoft-teams/", "headline": "Consultas por WhatsApp y Microsoft Teams", "name": "Consultas por WhatsApp y Microsoft Teams | General Bots Standard", "inLanguage": "es", "description": "Un cliente pregunta por una reparación. Consulta al taller en Teams y responde en el chat original de WhatsApp. Las conversaciones se mantienen separadas.", "image": "https://standard.generalbots.org/img/standard/team-repair.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/es/integrations/team-work/whatsapp-microsoft-teams/", "headline": "Actualizaciones de reparación de WhatsApp y Microsoft Teams", "name": "Actualizaciones de reparación de WhatsApp y Microsoft Teams | Estándar general de robots", "inLanguage": "es", "description": "Un cliente pregunta por una reparación por WhatsApp. Verifica el número de reparación, pregunta al taller en Microsoft Teams y responde al cliente por WhatsApp una vez que el mecánico lo confirme.", "image": "https://standard.generalbots.org/img/standard/team-repair.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hogar", "item": "https://standard.generalbots.org/intl/es/"}, {"@type": "ListItem", "position": 2, "name": "Integraciones", "item": "https://standard.generalbots.org/intl/es/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Comunicación en equipo", "item": "https://standard.generalbots.org/intl/es/integrations/team-work/"}, {"@type": "ListItem", "position": 4, "name": "Actualizaciones de reparación de WhatsApp y Microsoft Teams", "item": "https://standard.generalbots.org/intl/es/integrations/team-work/whatsapp-microsoft-teams/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es este un conector directo de WhatsApp a Teams?", "acceptedAnswer": {"@type": "Answer", "text": "No. El bot recibe el mensaje del cliente en WhatsApp y publica una nota interna separada en Teams; las dos conversaciones permanecen separadas."}}, {"@type": "Question", "name": "¿Qué debo poner en la nota de Teams?", "acceptedAnswer": {"@type": "Answer", "text": "Sólo lo que el taller necesita responder, normalmente el número del caso de reparación y la pregunta. Omita el nombre del cliente, el número de teléfono y los detalles de pago."}}, {"@type": "Question", "name": "¿Microsoft Teams requiere el registro de Azure Bot?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El lado de Teams necesita un recurso de Azure Bot, un punto de conexión de mensajería, credenciales de conexión y la aplicación de Teams empaquetada instalada en su inquilino."}}, {"@type": "Question", "name": "¿Es este flujo de trabajo estable?", "acceptedAnswer": {"@type": "Answer", "text": "Ambas rutas de canal dependen de los adaptadores de WhatsApp y Microsoft Teams, que están marcados como Beta. Pruebe con cuentas internas antes de usarlo con clientes."}}, {"@type": "Question", "name": "¿Por qué el cliente recibió dos respuestas?", "acceptedAnswer": {"@type": "Answer", "text": "Verifique la lógica del bot y las reglas de transferencia para que la confirmación del mecánico sea el único desencadenante de la respuesta de WhatsApp."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/team-work/whatsapp-microsoft-teams/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/team-work/whatsapp-microsoft-teams/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/team-work/whatsapp-microsoft-teams/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/team-work/whatsapp-microsoft-teams/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/team-work/whatsapp-microsoft-teams/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Saltar al contenido</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menú" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/es/integrations/team-work/" data-i18n="teamwork.series">Comunicación en equipo</a>
-          <h1 id="guide-title" data-i18n="teamwork.teams.title">Consultas por WhatsApp y Microsoft Teams</h1>
-          <p data-i18n="teamwork.teams.intro">Un cliente pregunta por una reparación. Consulta al taller en Teams y responde en el chat original de WhatsApp. Las conversaciones se mantienen separadas.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver ejemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botmsteams/src/webhook.rs"><span data-i18n="features.reference">Referencia técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Ruta de navegación" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/es/" data-i18n="nav.home">Hogar</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/es/integrations/" data-i18n="nav.integrations">Integraciones</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/es/integrations/team-work/" data-i18n="teamwork.series">Comunicación en equipo</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="teamwork.teams.title">Actualizaciones de reparación de WhatsApp y Microsoft Teams</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/es/integrations/team-work/" data-i18n="teamwork.series">Comunicación en equipo</a>
+            <h1 id="guide-title" data-i18n="teamwork.teams.title">Actualizaciones de reparación de WhatsApp y Microsoft Teams</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Beta</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">bidireccional</span></span></div>
+            <p data-i18n="teamwork.teams.intro">Un cliente pregunta por una reparación por WhatsApp. Verifica el número de reparación, pregunta al taller en Microsoft Teams y responde al cliente por WhatsApp una vez que el mecánico lo confirme.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Pasos de configuración</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Leer la documentación</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/team-repair.webp" srcset="/img/standard/thumbs/team-repair.webp 448w, /img/standard/team-repair.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="La responsable de atención al cliente, con el móvil en la mano, consulta a un mecánico junto al freno delantero de una bicicleta." data-i18n-attr="alt:teamwork.teams.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/team-repair.webp" srcset="/img/standard/thumbs/team-repair.webp 448w, /img/standard/team-repair.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="La responsable de atención al cliente, con el móvil en la mano, consulta a un mecánico junto al freno delantero de una bicicleta." data-i18n-attr="alt:teamwork.teams.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">De un vistazo</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Proveedor</span></dt><dd><span data-i18n="teamwork.teams.provider">API de WhatsApp Cloud y marco de bots de Microsoft Teams</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Lo mejor para</span></dt><dd><span data-i18n="teamwork.teams.best_for">Equipos de servicio que coordinan la pregunta de un cliente en Teams sin salir de la conversación del cliente en WhatsApp.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">lo que necesitas</span></dt><dd><span data-i18n="teamwork.teams.prereq">Una conexión API de WhatsApp Cloud, una conexión de bot de Microsoft Teams y un bot configurado para enrutar las dos conversaciones sin reenviar la PII del cliente.</span></dd></div><div><dt><span data-i18n="guide.common.status">Estado</span></dt><dd><span data-i18n="teamwork.teams.status_detail">Beta: dos canales de conversaciones separados conectados a través de la sesión del bot; no es un puente directo de WhatsApp a Teams.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacidades</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="teamwork.teams.matrix_caption">Capacidades de actualización de reparación de WhatsApp y Microsoft Teams</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacidad</th><th scope="col" data-i18n="guide.common.col_support">Estado / notas</th></tr></thead><tbody><tr><th scope="row" data-i18n="teamwork.teams.matrix_r1_cap">Mensaje de cliente entrante</th><td data-i18n="teamwork.teams.matrix_r1_val">La API de WhatsApp Cloud recibe el mensaje del cliente e inicia o reanuda la sesión.</td></tr><tr><th scope="row" data-i18n="teamwork.teams.matrix_r2_cap">nota interna</th><td data-i18n="teamwork.teams.matrix_r2_val">El adaptador de Teams publica la pregunta del mecánico en la conversación de Teams a través del registro de Azure Bot.</td></tr><tr><th scope="row" data-i18n="teamwork.teams.matrix_r3_cap">Respuesta del cliente</th><td data-i18n="teamwork.teams.matrix_r3_val">Después de que el mecánico confirma, el bot envía una respuesta de WhatsApp en texto sin formato en el chat original.</td></tr><tr><th scope="row" data-i18n="teamwork.teams.matrix_r4_cap">Separación de datos</th><td data-i18n="teamwork.teams.matrix_r4_val">Deje los nombres y números de teléfono fuera de la nota de Teams; Verifique únicamente el número del caso de reparación y la pregunta.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">como funciona</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="teamwork.teams.flow1">Un cliente envía una pregunta de reparación por WhatsApp.</span></li><li><span data-i18n="teamwork.teams.flow2">El bot verifica el número de reparación con el cliente y abre la sesión correspondiente.</span></li><li><span data-i18n="teamwork.teams.flow3">El bot solicita el taller en Microsoft Teams solo con el número de caso y la pregunta.</span></li><li><span data-i18n="teamwork.teams.flow4">Después de que el mecánico confirma, el bot responde en WhatsApp y mantiene ambos hilos separados.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Conectar y configurar</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="teamwork.teams.setup1_t">Conecte la API de la nube de WhatsApp</h3><p data-i18n="teamwork.teams.setup1_b">Configure la conexión de WhatsApp Business con el ID del número de teléfono, el token de acceso, el token de verificación y el secreto de la aplicación, y registre el webhook firmado.</p></li><li><h3 data-i18n="teamwork.teams.setup2_t">Conecte el bot de Microsoft Teams</h3><p data-i18n="teamwork.teams.setup2_b">Cree el registro de Azure Bot, configure el punto final de mensajería en /api/msteams/messages, complete la conexión de Teams e instale el paquete de la aplicación en Teams.</p></li><li><h3 data-i18n="teamwork.teams.setup3_t">Diseñar la nota interna.</h3><p data-i18n="teamwork.teams.setup3_b">Decida qué campos de caso puede contener la nota de Teams. Excluya nombres de clientes, números de teléfono y detalles privados antes de realizar la prueba.</p></li><li><h3 data-i18n="teamwork.teams.setup4_t">Prueba ambos lados</h3><p data-i18n="teamwork.teams.setup4_b">Envíe un mensaje de prueba al cliente, confirme que llegue la nota de Teams, pida a un compañero de equipo que lo confirme y verifique que la respuesta de WhatsApp aparezca en el chat original.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Cómo funciona</h2>
@@ -78,7 +107,6 @@
             </svg>
             <span data-i18n="teamwork.teams.step3">Espera la confirmación del mecánico antes de responder por WhatsApp.</span>
           </li></ol>
-          <p class="channel-beta" data-i18n="teamwork.beta">Usa cuentas de prueba para este ejercicio. Los adaptadores de WhatsApp y Microsoft Teams están en fase beta.</p>
         </div>
         <div class="lesson" id="gridTeamsB">
           <h2 id="question" data-i18n="teamwork.teams.question">¿Qué necesita saber el mecánico?</h2>
@@ -94,19 +122,45 @@
           </figure>
             <p data-i18n="teamwork.teams.answer">Omite el nombre y el teléfono del cliente. El adaptador de Teams localiza la sesión por el identificador de la conversación. Asignar la sesión a un agente no envía una respuesta al cliente.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/es/hosting/"><span data-i18n="standard.partner_cta">Explora las opciones de alojamiento</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Seguridad y manejo de datos</h2>
+        <p data-i18n="teamwork.teams.security">Los tokens de WhatsApp y el secreto del cliente de Teams permanecen en Vault. Las actividades de Inbound Teams se validan con un Bot Framework JWT. Las dos conversaciones son sesiones separadas, así que revise lo que el bot copia en el canal del equipo y mantenga la PII del cliente fuera de él.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Límites y solución de problemas</h2>
+        <p data-i18n="teamwork.teams.ops1">Si la nota de Teams no aparece, verifique el punto final de mensajería de Azure, la instalación del bot en Teams y el estado de la conexión de Teams. Consulte WhatsApp por separado si el cliente no recibe respuesta.</p><p data-i18n="teamwork.teams.ops2">Evite poner nombres de clientes o números de teléfono en la nota de Teams. Si un compañero de equipo necesita más contexto, pregúntele al cliente por WhatsApp y confirme primero el número de caso.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Preguntas frecuentes</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="teamwork.teams.faq1_q">¿Es este un conector directo de WhatsApp a Teams?</span></summary>
+            <p><span data-i18n="teamwork.teams.faq1_a">No. El bot recibe el mensaje del cliente en WhatsApp y publica una nota interna separada en Teams; las dos conversaciones permanecen separadas.</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.teams.faq2_q">¿Qué debo poner en la nota de Teams?</span></summary>
+            <p><span data-i18n="teamwork.teams.faq2_a">Sólo lo que el taller necesita responder, normalmente el número del caso de reparación y la pregunta. Omita el nombre del cliente, el número de teléfono y los detalles de pago.</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.teams.faq3_q">¿Microsoft Teams requiere el registro de Azure Bot?</span></summary>
+            <p><span data-i18n="teamwork.teams.faq3_a">Sí. El lado de Teams necesita un recurso de Azure Bot, un punto de conexión de mensajería, credenciales de conexión y la aplicación de Teams empaquetada instalada en su inquilino.</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.teams.faq4_q">¿Es este flujo de trabajo estable?</span></summary>
+            <p><span data-i18n="teamwork.teams.faq4_a">Ambas rutas de canal dependen de los adaptadores de WhatsApp y Microsoft Teams, que están marcados como Beta. Pruebe con cuentas internas antes de usarlo con clientes.</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.teams.faq5_q">¿Por qué el cliente recibió dos respuestas?</span></summary>
+            <p><span data-i18n="teamwork.teams.faq5_a">Verifique la lógica del bot y las reglas de transferencia para que la confirmación del mecánico sea el único desencadenante de la respuesta de WhatsApp.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Próximos pasos</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Leer la documentación</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/integrations/team-work/"><span data-i18n="teamwork.series">Comunicación en equipo</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/integrations/channels/"><span data-i18n="channels.series">Canales de comunicación</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="teamwork.series">Comunicación en equipo</h2>
-        <a class="st-link" href="/intl/es/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">Recogida de pedidos por WhatsApp</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/es/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Solicitudes de ayuda en Microsoft Teams</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/es/integrations/team-work/whatsapp-google-workspace/"><span data-i18n="teamwork.workspace.title">Avisos de WhatsApp en Google Workspace</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/es/integrations/team-work/whatsapp-facebook-workplace/"><span data-i18n="teamwork.workplace.title">Avisos de turno tras el cierre de Workplace de Meta</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">Integración de la API de la nube de WhatsApp</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Integración de equipos de Microsoft</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/integrations/team-work/whatsapp-google-workspace/"><span data-i18n="teamwork.workspace.title">Alertas de WhatsApp en Google Chat</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/es/resources/"><span data-i18n="guide.all">Todos los recursos</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">

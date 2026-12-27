@@ -11,17 +11,20 @@
   <meta property="og:description" content="CSV 形式で連絡先を用意します。配信に同意した人に送る前に、一斉配信テンプレートの抽出条件を試します。" data-i18n="features.broadcast.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ja/features/broadcast/">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/mail.webp">
-  <meta property="og:image:alt" content="デザイナーがノートパソコンで生地サンプルの納品について返信を書いている様子。" data-i18n="apppages.mail.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-broadcast.webp">
+  <meta property="og:image:alt" content="運用リーダーは、アナウンスを送信する前に連絡先リストを確認します。" data-i18n="features.broadcast.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/features/broadcast/", "headline": "一斉配信の宛先を確認する", "name": "一斉配信の宛先を確認する | General Bots Standard", "inLanguage": "ja", "description": "CSV 形式で連絡先を用意します。配信に同意した人に送る前に、一斉配信テンプレートの抽出条件を試します。", "image": "https://standard.generalbots.org/img/standard/apps/mail.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/features/broadcast/", "headline": "一斉配信の宛先を確認する", "name": "一斉配信の宛先を確認する | General Bots Standard", "inLanguage": "ja", "description": "CSV 形式で連絡先を用意します。配信に同意した人に送る前に、一斉配信テンプレートの抽出条件を試します。", "image": "https://standard.generalbots.org/img/standard/feature-broadcast.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "機能", "item": "https://standard.generalbots.org/intl/ja/features/"}, {"@type": "ListItem", "position": 3, "name": "一斉配信の宛先を確認する", "item": "https://standard.generalbots.org/intl/ja/features/broadcast/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ブロードキャストは連絡先の同意を証明しますか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。連絡先リストには同意とオプトアウトの状態が含まれている必要があります。アクティブなフラグだけでは許可は確立されません。"}}, {"@type": "Question", "name": "どのチャンネルが放送を受信できますか?", "acceptedAnswer": {"@type": "Answer", "text": "ボット用に構成されたメッセージング チャネルとプロバイダーを使用します。キャンペーンを計画する前に、サポートと制限を確認してください。"}}, {"@type": "Question", "name": "視聴者をプレビューすることはできますか?", "acceptedAnswer": {"@type": "Answer", "text": "はい。送信する前にリストをフィルターし、一致する連絡先を確認します。プレビューは送信ではなくチェックです。"}}, {"@type": "Question", "name": "ブロードキャスト制作の準備はできていますか?", "acceptedAnswer": {"@type": "Answer", "text": "このテンプレートはベータ版としてマークされています。管理されたテストを実行し、大規模な送信の前に承認ステップを維持します。"}}, {"@type": "Question", "name": "オプトアウトはどのように処理すればよいですか?", "acceptedAnswer": {"@type": "Answer", "text": "送信前にオプトアウトされた連絡先を除外し、誰かがメッセージの受信停止を要求するたびにリストを更新します。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/broadcast/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/broadcast/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/broadcast/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/broadcast/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/broadcast/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ja/features/" data-i18n="nav.features">機能</a>
-          <h1 id="guide-title" data-i18n="features.broadcast.title">一斉配信の宛先を確認する</h1>
-          <p data-i18n="features.broadcast.intro">CSV 形式で連絡先を用意します。配信に同意した人に送る前に、一斉配信テンプレートの抽出条件を試します。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">例を見る</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/bottemplates/bots/communications/broadcast.gbai/broadcast.gbdialog/broadcast.bas"><span data-i18n="features.reference">技術資料</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ja/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/features/" data-i18n="nav.features">機能</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.broadcast.title">一斉配信の宛先を確認する</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ja/features/" data-i18n="nav.features">機能</a>
+            <h1 id="guide-title" data-i18n="features.broadcast.title">一斉配信の宛先を確認する</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">ベータ</span></span></div>
+            <p data-i18n="features.broadcast.intro">CSV 形式で連絡先を用意します。配信に同意した人に送る前に、一斉配信テンプレートの抽出条件を試します。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">セットアップ手順</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/broadcast.md"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-broadcast.webp" srcset="/img/standard/thumbs/feature-broadcast.webp 448w, /img/standard/feature-broadcast.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="運用リーダーは、アナウンスを送信する前に連絡先リストを確認します。" data-i18n-attr="alt:features.broadcast.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/mail.webp" srcset="/img/standard/thumbs/mail.webp 448w, /img/standard/apps/mail.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="700" fetchpriority="high" decoding="async" alt="デザイナーがノートパソコンで生地サンプルの納品について返信を書いている様子。" data-i18n-attr="alt:apppages.mail.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目でわかる</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">状態</span></dt><dd><span data-i18n="features.broadcast.status_detail">ベータ — ブロードキャスト テンプレートは、送信前に視聴者をプレビューします。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">こんな方に最適</span></dt><dd><span data-i18n="features.broadcast.best_for">サポートされているチャネル全体でオプトイン アナウンスを準備および送信します。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">必要なもの</span></dt><dd><span data-i18n="features.broadcast.prereq">オプトインされた連絡先リスト、構成されたメッセージング チャネルまたはプロバイダー、およびテスト対象者。</span></dd></div><div><dt><span data-i18n="guide.common.related_app">関連アプリ</span></dt><dd><span data-i18n="features.broadcast.related_app">キャンペーン、メールおよびメッセージング チャネル</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.broadcast.matrix_caption">サポートされているチャネル全体でオプトイン アナウンスを準備および送信します。</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">ステータス・注意事項</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.broadcast.matrix_r1_cap">視聴者のフィルタリング</th><td data-i18n="features.broadcast.matrix_r1_val">status=active などのフィルターを連絡先リストに適用し、一致する連絡先をプレビューします。</td></tr><tr><th scope="row" data-i18n="features.broadcast.matrix_r2_cap">チャンネル</th><td data-i18n="features.broadcast.matrix_r2_val">ボット用に構成されたメッセージング チャネルとプロバイダーを使用します。サポートと制限を確認します。</td></tr><tr><th scope="row" data-i18n="features.broadcast.matrix_r3_cap">同意</th><td data-i18n="features.broadcast.matrix_r3_val">オプトインとオプトアウトの状態はリスト内で追跡され、送信前にチェックされる必要があります。</td></tr><tr><th scope="row" data-i18n="features.broadcast.matrix_r4_cap">成熟</th><td data-i18n="features.broadcast.matrix_r4_val">ベータ版テンプレート。管理されたテストを実行し、大規模な送信の前に承認ステップを維持します。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">仕組み</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.broadcast.flow1">同意ステータスを含む連絡先リストをインポートまたは準備します。</span></li><li><span data-i18n="features.broadcast.flow2">フィルターを適用し、一致するオーディエンスをプレビューします。</span></li><li><span data-i18n="features.broadcast.flow3">メッセージのコピー、チャネル、オプトアウトを確認します。</span></li><li><span data-i18n="features.broadcast.flow4">テストを送信し、承認された対象者に配信して結果を追跡します。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">接続して設定する</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.broadcast.setup1_t">同意された連絡先を準備する</h3><p data-i18n="features.broadcast.setup1_b">明示的なオプトインおよびオプトアウトフィールドを維持し、メッセージの受信に同意しなかった連絡先を除外します。</p></li><li><h3 data-i18n="features.broadcast.setup2_t">宛先チャンネルを設定する</h3><p data-i18n="features.broadcast.setup2_b">送信プロバイダーまたはチャネルに接続し、制限と送信者の ID を確認します。</p></li><li><h3 data-i18n="features.broadcast.setup3_t">フィルタリングされたオーディエンスをプレビューする</h3><p data-i18n="features.broadcast.setup3_b">status=active などのテンプレート フィルターを使用し、送信前に一致する連絡先を確認します。</p></li><li><h3 data-i18n="features.broadcast.setup4_t">テストして送信する</h3><p data-i18n="features.broadcast.setup4_b">内部テスト リストに送信し、メッセージを確認してから、承認された対象者に送信してキャンペーンを記録します。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">仕組み</h2>
@@ -89,11 +116,38 @@ Sam,+12025550102,paused</code></pre>
             <summary><span data-i18n="features.check">答えを確認する</span></summary>
             <p data-i18n="features.broadcast.answer">条件に合うのは Lee だけです。アカウントが有効でも配信への同意は確認できません。配信停止の希望を確認し、まず社内用リストで送信を試してください。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ja/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">セキュリティとデータの取り扱い</h2>
+        <p data-i18n="features.broadcast.security">同意とオプトアウトは必須です。法的根拠なしにリストをアップロードしたり、ブロードキャスト チャネルを介して機密データを送信したりしないでください。顧客に連絡する前に、社内リストを使用してテストします。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">制限とトラブルシューティング</h2>
+        <p data-i18n="features.broadcast.ops1">カウントが間違っていると思われる場合は、送信する前にフィルターと同意フィールドを確認してください。プレビューには、除外すべき連絡先が含まれている場合があります。</p><p data-i18n="features.broadcast.ops2">配信が失敗した場合は、設定されているチャネル認証、送信者、およびレート制限を確認してください。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">よくある質問</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.broadcast.faq1_q">ブロードキャストは連絡先の同意を証明しますか?</span></summary>
+            <p><span data-i18n="features.broadcast.faq1_a">いいえ。連絡先リストには同意とオプトアウトの状態が含まれている必要があります。アクティブなフラグだけでは許可は確立されません。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq2_q">どのチャンネルが放送を受信できますか?</span></summary>
+            <p><span data-i18n="features.broadcast.faq2_a">ボット用に構成されたメッセージング チャネルとプロバイダーを使用します。キャンペーンを計画する前に、サポートと制限を確認してください。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq3_q">視聴者をプレビューすることはできますか?</span></summary>
+            <p><span data-i18n="features.broadcast.faq3_a">はい。送信する前にリストをフィルターし、一致する連絡先を確認します。プレビューは送信ではなくチェックです。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq4_q">ブロードキャスト制作の準備はできていますか?</span></summary>
+            <p><span data-i18n="features.broadcast.faq4_a">このテンプレートはベータ版としてマークされています。管理されたテストを実行し、大規模な送信の前に承認ステップを維持します。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq5_q">オプトアウトはどのように処理すればよいですか?</span></summary>
+            <p><span data-i18n="features.broadcast.faq5_a">送信前にオプトアウトされた連絡先を除外し、誰かがメッセージの受信停止を要求するたびにリストを更新します。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">次のステップ</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/broadcast.md"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/features/"><span data-i18n="nav.features">機能</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/use-cases/"><span data-i18n="standard.nav_workflows">ユースケース</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

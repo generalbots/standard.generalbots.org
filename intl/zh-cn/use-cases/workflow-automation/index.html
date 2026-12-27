@@ -17,8 +17,10 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "General Bots Standard", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "使用案例", "item": "https://standard.generalbots.org/intl/zh-cn/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "定时自动化任务", "item": "https://standard.generalbots.org/intl/zh-cn/use-cases/workflow-automation/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "自动化稳定吗？", "acceptedAnswer": {"@type": "Answer", "text": "自动化被标记为预览；在依赖它完成关键工作之前测试一个小计划并检查运行情况。"}}, {"@type": "Question", "name": "代理需要什么工具？", "acceptedAnswer": {"@type": "Answer", "text": "仅每周审核所需的数据来源和操作；删除不需要的技能和秘密。"}}, {"@type": "Question", "name": "如何检查运行情况？", "acceptedAnswer": {"@type": "Answer", "text": "打开自动化运行仪表板，将输出与源数据进行比较并记录故障或异常。"}}, {"@type": "Question", "name": "不经过审查就可以行动吗？", "acceptedAnswer": {"@type": "Answer", "text": "对决策和后续行动进行人工审查；在执行之前检查拟议的计划。"}}, {"@type": "Question", "name": "如果计划失败会发生什么？", "acceptedAnswer": {"@type": "Answer", "text": "检查运行历史记录、数据访问和模型可用性，然后在重新安排之前使用示例数据重新运行试验。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/use-cases/workflow-automation/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/use-cases/workflow-automation/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/use-cases/workflow-automation/">
@@ -31,7 +33,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/use-cases/workflow-automation/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/use-cases/workflow-automation/">
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -43,7 +45,7 @@
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
-        <nav class="st-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb">
           <a href="/intl/zh-cn/">General Bots Standard</a><span aria-hidden="true">/</span>
           <a href="/intl/zh-cn/use-cases/" data-i18n="standard.nav_workflows">使用案例</a><span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="standard.case_workflow_automation_label">定时自动化任务</span>
@@ -98,6 +100,41 @@
           <p data-i18n="standard.case_workflow_automation_example_body">每周一，智能体会列出配送延误的订单。运营负责人对照原始表格核实情况，决定哪些订单需要联系承运商跟进。</p>
         </div>
       </section>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">地位</dt><dd data-i18n="standard.case_workflow_automation_status">预览模式——自动化就是预览；在依赖计划之前查看运行历史记录和异常情况。</dd></div>
+        <div><dt data-i18n="guide.common.team">团队</dt><dd data-i18n="standard.case_workflow_automation_team">运营及交付</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">使用的应用程序</dt><dd><span class="guide-inline-links"><a href="/intl/zh-cn/sheet/">Sheets</a> <a href="/intl/zh-cn/automations/">Automations</a> <a href="/intl/zh-cn/tasks/">Tasks</a></span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">你需要什么</dt><dd data-i18n="standard.case_workflow_automation_setup">启用 Preview 模式即可使用 Automations。为智能体配置模型和数据读取工具的访问权限。先用少量数据测试，再到运行面板核对结果。</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">安全和数据处理</h2>
+      <p data-i18n="standard.case_workflow_automation_security">代理可以读取连接的数据并对其进行操作。限制工具和数据范围，测试样本数据的计划，并针对异常情况保留人工审核步骤。</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+      <p data-i18n="standard.case_workflow_automation_limits">自动化是预览版。检查运行仪表板是否出现故障，确认访问令牌和工具仍然有效，并且在检查之前不要假设计划的运行已完成。</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+      <div data-faq-list>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_0_q">自动化稳定吗？</summary><p data-i18n="standard.case_workflow_automation_faq_0_a">自动化被标记为预览；在依赖它完成关键工作之前测试一个小计划并检查运行情况。</p></details>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_1_q">代理需要什么工具？</summary><p data-i18n="standard.case_workflow_automation_faq_1_a">仅每周审核所需的数据来源和操作；删除不需要的技能和秘密。</p></details>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_2_q">如何检查运行情况？</summary><p data-i18n="standard.case_workflow_automation_faq_2_a">打开自动化运行仪表板，将输出与源数据进行比较并记录故障或异常。</p></details>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_3_q">不经过审查就可以行动吗？</summary><p data-i18n="standard.case_workflow_automation_faq_3_a">对决策和后续行动进行人工审查；在执行之前检查拟议的计划。</p></details>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_4_q">如果计划失败会发生什么？</summary><p data-i18n="standard.case_workflow_automation_faq_4_a">检查运行历史记录、数据访问和模型可用性，然后在重新安排之前使用示例数据重新运行试验。</p></details>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/automations.html" hreflang="en"><span data-i18n="standard.case_workflow_automation_guide">Automations 使用指南（英文）</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/apps/"><span data-i18n="standard.all_apps">浏览应用程序目录</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="st-case-related" aria-label="其他用例" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">

@@ -11,17 +11,20 @@
   <meta property="og:description" content="用 USE KB 将集合关联到会话。更新手册后，测试机器人检索到的是哪个版本。" data-i18n="features.training.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/features/training/">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/drive.webp">
-  <meta property="og:image:alt" content="档案管理员和同事审查数字档案中的项目文件夹。" data-i18n="apppages.drive.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-training.webp">
+  <meta property="og:image:alt" content="团队成员在笔记本电脑旁边更新知识库。" data-i18n="features.training.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/features/training/", "headline": "更新机器人查阅的手册", "name": "更新机器人查阅的手册 | General Bots Standard", "inLanguage": "zh-cn", "description": "用 USE KB 将集合关联到会话。更新手册后，测试机器人检索到的是哪个版本。", "image": "https://standard.generalbots.org/img/standard/apps/drive.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/features/training/", "headline": "更新机器人查阅的手册", "name": "更新机器人查阅的手册 | General Bots Standard", "inLanguage": "zh-cn", "description": "用 USE KB 将集合关联到会话。更新手册后，测试机器人检索到的是哪个版本。", "image": "https://standard.generalbots.org/img/standard/feature-training.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "功能", "item": "https://standard.generalbots.org/intl/zh-cn/features/"}, {"@type": "ListItem", "position": 3, "name": "更新机器人查阅的手册", "item": "https://standard.generalbots.org/intl/zh-cn/features/training/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何附加集合？", "acceptedAnswer": {"@type": "Answer", "text": "在机器人脚本或会话中使用 USE KB 和集合名称；这将选择机器人检索哪些文档。"}}, {"@type": "Question", "name": "为什么仍然引用旧手册？", "acceptedAnswer": {"@type": "Answer", "text": "被取代的文件可能仍会被索引。从集合中删除或存档它并重新索引。"}}, {"@type": "Question", "name": "我需要重新训练模型吗？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。检索使用您的收藏；更新文档和索引是首要步骤。"}}, {"@type": "Question", "name": "USE KB 稳定吗？", "acceptedAnswer": {"@type": "Answer", "text": "关键字标记为Beta；在将其用于客户答案之前验证当前文档的检索。"}}, {"@type": "Question", "name": "不同的机器人可以使用不同的集合吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的。选择适合每个机器人或会话的集合并查看文档权限。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/training/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/training/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/training/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/training/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/training/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
-          <h1 id="guide-title" data-i18n="features.training.title">更新机器人查阅的手册</h1>
-          <p data-i18n="features.training.intro">用 USE KB 将集合关联到会话。更新手册后，测试机器人检索到的是哪个版本。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-kb.md"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.training.title">更新机器人查阅的手册</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+            <h1 id="guide-title" data-i18n="features.training.title">更新机器人查阅的手册</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">贝塔</span></span></div>
+            <p data-i18n="features.training.intro">用 USE KB 将集合关联到会话。更新手册后，测试机器人检索到的是哪个版本。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-kb.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-training.webp" srcset="/img/standard/thumbs/feature-training.webp 448w, /img/standard/feature-training.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="团队成员在笔记本电脑旁边更新知识库。" data-i18n-attr="alt:features.training.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/drive.webp" srcset="/img/standard/thumbs/drive.webp 448w, /img/standard/apps/drive.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="700" fetchpriority="high" decoding="async" alt="档案管理员和同事审查数字档案中的项目文件夹。" data-i18n-attr="alt:apppages.drive.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="features.training.status_detail">Beta - USE KB 将集合附加到当前会话。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="features.training.best_for">更新和测试机器人在文档更改后检索哪些知识文档。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="features.training.prereq">包含索引文档和使用 USE KB 的机器人会话的知识库集合。</span></dd></div><div><dt><span data-i18n="guide.common.related_app">相关应用</span></dt><dd><span data-i18n="features.training.related_app">驾驶、知识收集和聊天</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.training.matrix_caption">更新和测试机器人在文档更改后检索哪些知识文档。</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.training.matrix_r1_cap">收藏精选</th><td data-i18n="features.training.matrix_r1_val">USE KB 将命名知识集合附加到当前会话。</td></tr><tr><th scope="row" data-i18n="features.training.matrix_r2_cap">索引</th><td data-i18n="features.training.matrix_r2_val">必须先将文档添加到集合中并建立索引，然后问题才能检索它们。</td></tr><tr><th scope="row" data-i18n="features.training.matrix_r3_cap">版本检查</th><td data-i18n="features.training.matrix_r3_val">询问更改的部分并检查引用的段落以确认当前版本。</td></tr><tr><th scope="row" data-i18n="features.training.matrix_r4_cap">到期</th><td data-i18n="features.training.matrix_r4_val">测试版关键字；在依赖当前文档获取答案之前验证检索结果。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.training.flow1">将批准的手册或政策上传到集合中。</span></li><li><span data-i18n="features.training.flow2">确认索引并使用 USE KB 选择集合。</span></li><li><span data-i18n="features.training.flow3">询问有关更改部分的问题。</span></li><li><span data-i18n="features.training.flow4">检查答案是否引用了当前版本。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.training.setup1_t">索引批准的来源</h3><p data-i18n="features.training.setup1_b">将当前版本放入集合中并等待索引完成。</p></li><li><h3 data-i18n="features.training.setup2_t">附上合集</h3><p data-i18n="features.training.setup2_b">在机器人或会话中使用 USE KB，以便问题搜索预期的集合。</p></li><li><h3 data-i18n="features.training.setup3_t">测试更改的部分</h3><p data-i18n="features.training.setup3_b">询问版本之间发生变化的细节并检查引用的段落。</p></li><li><h3 data-i18n="features.training.setup4_t">刷新更新</h3><p data-i18n="features.training.setup4_b">文档更改后重新索引，并从集合中删除或归档被取代的文件。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -87,11 +114,38 @@
             <summary><span data-i18n="features.check">核对答案</span></summary>
             <p data-i18n="features.training.answer">USE KB 为后续问题选择集合。请针对改动的细节提问，并将答案与现行手册对照。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="features.training.security">仅允许机器人检索索引文档。当不应引用旧版本时，将其从集合中删除，并审查谁可以针对该集合提出问题。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="features.training.ops1">如果机器人引用旧版本，请检查旧文件是否仍在集合中，并在重新索引之前将其存档。</p><p data-i18n="features.training.ops2">如果 USE KB 没有返回结果，请确认集合名称以及索引已完成。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.training.faq1_q">如何附加集合？</span></summary>
+            <p><span data-i18n="features.training.faq1_a">在机器人脚本或会话中使用 USE KB 和集合名称；这将选择机器人检索哪些文档。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.training.faq2_q">为什么仍然引用旧手册？</span></summary>
+            <p><span data-i18n="features.training.faq2_a">被取代的文件可能仍会被索引。从集合中删除或存档它并重新索引。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.training.faq3_q">我需要重新训练模型吗？</span></summary>
+            <p><span data-i18n="features.training.faq3_a">不可以。检索使用您的收藏；更新文档和索引是首要步骤。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.training.faq4_q">USE KB 稳定吗？</span></summary>
+            <p><span data-i18n="features.training.faq4_a">关键字标记为Beta；在将其用于客户答案之前验证当前文档的检索。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.training.faq5_q">不同的机器人可以使用不同的集合吗？</span></summary>
+            <p><span data-i18n="features.training.faq5_a">是的。选择适合每个机器人或会话的集合并查看文档权限。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-kb.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/features/"><span data-i18n="nav.features">功能</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/use-cases/"><span data-i18n="standard.nav_workflows">使用案例</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

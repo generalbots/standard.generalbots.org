@@ -11,17 +11,20 @@
   <meta property="og:description" content="Wählen Sie ein passendes .gbai-Paket. Prüfen Sie die Dialogskripte und Wissensquellen, bevor Sie einen Kundenkanal anbinden." data-i18n="features.bot-factory.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/de/features/bot-factory/">
   <meta property="og:locale" content="de_DE">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/chat.webp">
-  <meta property="og:image:alt" content="Ein Ingenieur bespricht einen Motortest mit einem Assistenten in einem Tablet-Chat-Thread." data-i18n="apppages.chat.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-bot-factory.webp">
+  <meta property="og:image:alt" content="Ein Builder stellt aus sauberen Blöcken eine modulare Bot-Vorlage zusammen." data-i18n="features.bot-factory.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/de/features/bot-factory/", "headline": "Einen Bot aus einer Vorlage erstellen", "name": "Einen Bot aus einer Vorlage erstellen | General Bots Standard", "inLanguage": "de", "description": "Wählen Sie ein passendes .gbai-Paket. Prüfen Sie die Dialogskripte und Wissensquellen, bevor Sie einen Kundenkanal anbinden.", "image": "https://standard.generalbots.org/img/standard/apps/chat.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/de/features/bot-factory/", "headline": "Einen Bot aus einer Vorlage erstellen", "name": "Einen Bot aus einer Vorlage erstellen | General Bots Standard", "inLanguage": "de", "description": "Wählen Sie ein passendes .gbai-Paket. Prüfen Sie die Dialogskripte und Wissensquellen, bevor Sie einen Kundenkanal anbinden.", "image": "https://standard.generalbots.org/img/standard/feature-bot-factory.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Heim", "item": "https://standard.generalbots.org/intl/de/"}, {"@type": "ListItem", "position": 2, "name": "Funktionen", "item": "https://standard.generalbots.org/intl/de/features/"}, {"@type": "ListItem", "position": 3, "name": "Einen Bot aus einer Vorlage erstellen", "item": "https://standard.generalbots.org/intl/de/features/bot-factory/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist ein .gbai-Paket?", "acceptedAnswer": {"@type": "Answer", "text": "Eine gepackte Bot-Vorlage mit Dialog, Skripten, Eingabeaufforderungen und optionalem Wissen oder Beispieldaten."}}, {"@type": "Question", "name": "Kann ich eine Vorlage bearbeiten, nachdem ich sie erstellt habe?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Überprüfen und passen Sie Skripte, Eingabeaufforderungen, Tools und Wissensquellen für Ihren Arbeitsbereich an."}}, {"@type": "Question", "name": "Verbindet Bot Factory Kanäle automatisch?", "acceptedAnswer": {"@type": "Answer", "text": "NEIN; Die Kanaleinrichtung erfolgt separat und sollte getestet werden, nachdem der Bot im Chat funktioniert."}}, {"@type": "Question", "name": "Wohin gehen die Anmeldedaten?", "acceptedAnswer": {"@type": "Answer", "text": "Verwenden Sie Integrationen und Vault; Codieren Sie Geheimnisse nicht in Vorlagenskripten oder Eingabeaufforderungen fest."}}, {"@type": "Question", "name": "Wie teste ich einen neuen Bot?", "acceptedAnswer": {"@type": "Answer", "text": "Verwenden Sie einen Testarbeitsbereich und repräsentative Fragen, auch in Fällen, in denen die Antwort fehlt oder der Benutzer nach einer Person fragt."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/bot-factory/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/bot-factory/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/bot-factory/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/bot-factory/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/bot-factory/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Zum Inhalt springen</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menü" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/de/features/" data-i18n="nav.features">Funktionen</a>
-          <h1 id="guide-title" data-i18n="features.bot-factory.title">Einen Bot aus einer Vorlage erstellen</h1>
-          <p data-i18n="features.bot-factory.intro">Wählen Sie ein passendes .gbai-Paket. Prüfen Sie die Dialogskripte und Wissensquellen, bevor Sie einen Kundenkanal anbinden.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Beispiel ansehen</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/02-architecture-packages/templates.md"><span data-i18n="features.reference">Technische Referenz</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Navigationspfad" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/de/" data-i18n="nav.home">Heim</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/de/features/" data-i18n="nav.features">Funktionen</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.bot-factory.title">Einen Bot aus einer Vorlage erstellen</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/de/features/" data-i18n="nav.features">Funktionen</a>
+            <h1 id="guide-title" data-i18n="features.bot-factory.title">Einen Bot aus einer Vorlage erstellen</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">Unterstützt</span></span></div>
+            <p data-i18n="features.bot-factory.intro">Wählen Sie ein passendes .gbai-Paket. Prüfen Sie die Dialogskripte und Wissensquellen, bevor Sie einen Kundenkanal anbinden.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Einrichtungsschritte</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/02-architecture-packages/templates.md"><span data-i18n="guide.common.docs">Lesen Sie die Dokumentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-bot-factory.webp" srcset="/img/standard/thumbs/feature-bot-factory.webp 448w, /img/standard/feature-bot-factory.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Ein Builder stellt aus sauberen Blöcken eine modulare Bot-Vorlage zusammen." data-i18n-attr="alt:features.bot-factory.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/chat.webp" srcset="/img/standard/thumbs/chat.webp 448w, /img/standard/apps/chat.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="933" fetchpriority="high" decoding="async" alt="Ein Ingenieur bespricht einen Motortest mit einem Assistenten in einem Tablet-Chat-Thread." data-i18n-attr="alt:apppages.chat.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">Auf einen Blick</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="features.bot-factory.status_detail">Unterstützter Workflow – beginnen Sie mit einem .gbai-Paket und überprüfen Sie die Skripte, bevor Sie Kanäle verbinden.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Am besten für</span></dt><dd><span data-i18n="features.bot-factory.best_for">Teams erstellen einen neuen Bot aus einer gepackten Vorlage, ohne bei Null anzufangen.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Was Sie brauchen</span></dt><dd><span data-i18n="features.bot-factory.prereq">Ein ausgewähltes .gbai-Vorlagenpaket und ein Arbeitsbereich, in dem Sie seine Skripte und Wissensquellen überprüfen können.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Verwandte App</span></dt><dd><span data-i18n="features.bot-factory.related_app">Chat, Apps und Vorlagenpakete</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Fähigkeiten</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.bot-factory.matrix_caption">Teams erstellen einen neuen Bot aus einer gepackten Vorlage, ohne bei Null anzufangen.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Fähigkeit</th><th scope="col" data-i18n="guide.common.col_support">Status/Notizen</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.bot-factory.matrix_r1_cap">Vorlagenpakete</th><td data-i18n="features.bot-factory.matrix_r1_val">Beginnen Sie mit einem .gbai-Paket, das Dialoge, Skripte, Eingabeaufforderungen und optionales Wissen enthält.</td></tr><tr><th scope="row" data-i18n="features.bot-factory.matrix_r2_cap">Inspektion</th><td data-i18n="features.bot-factory.matrix_r2_val">Überprüfen Sie die Paketdateien auf Platzhalterdaten, Tools und Annahmen, bevor Sie sie ausführen.</td></tr><tr><th scope="row" data-i18n="features.bot-factory.matrix_r3_cap">Testen</th><td data-i18n="features.bot-factory.matrix_r3_val">Testen Sie im Chat, bevor Sie einen Kundenkanal oder Produktionsdaten verbinden.</td></tr><tr><th scope="row" data-i18n="features.bot-factory.matrix_r4_cap">Kanäle</th><td data-i18n="features.bot-factory.matrix_r4_val">Die Kanaleinrichtung ist ein separater Schritt. In diesem Handbuch werden keine Anbieteranmeldeinformationen gebündelt.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Wie es funktioniert</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.bot-factory.flow1">Wählen Sie eine Vorlage, die zur Aufgabe passt.</span></li><li><span data-i18n="features.bot-factory.flow2">Sehen Sie sich den Dialog, die BASIC-Skripte und die Wissensquellen an.</span></li><li><span data-i18n="features.bot-factory.flow3">Konfigurieren Sie Anmeldeinformationen, Modelle und Daten für Ihren Arbeitsbereich.</span></li><li><span data-i18n="features.bot-factory.flow4">Testen Sie im Chat und verbinden Sie dann den Kundenkanal.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Anschließen und konfigurieren</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.bot-factory.setup1_t">Wählen Sie eine Vorlage</h3><p data-i18n="features.bot-factory.setup1_b">Vergleichen Sie die verfügbaren .gbai-Pakete und wählen Sie eines aus, das dem von Ihnen benötigten Workflow am nächsten kommt.</p></li><li><h3 data-i18n="features.bot-factory.setup2_t">Überprüfen Sie das Paket</h3><p data-i18n="features.bot-factory.setup2_b">Überprüfen Sie die Dialoge, Skripte, Eingabeaufforderungen und Wissensquellen auf Platzhalterdaten oder Annahmen, die nicht passen.</p></li><li><h3 data-i18n="features.bot-factory.setup3_t">Konfigurieren und testen</h3><p data-i18n="features.bot-factory.setup3_b">Legen Sie Modelle, Tools und Wissen fest, führen Sie Testgespräche und überprüfen Sie Fehlerpfade.</p></li><li><h3 data-i18n="features.bot-factory.setup4_t">Verbinden Sie einen Kanal</h3><p data-i18n="features.bot-factory.setup4_b">Fügen Sie den Messaging-Kanal erst hinzu, nachdem die Tests bestanden wurden. Verwenden Sie dazu zunächst ein Testkonto.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">So funktioniert es</h2>
@@ -89,11 +116,38 @@
             <summary><span data-i18n="features.check">Antwort prüfen</span></summary>
             <p data-i18n="features.bot-factory.answer">Prüfen Sie die Dokumente in .gbkb und die vom Skript in .gbdialog gewählte Sammlung. Wiederholen Sie nach der Indexierung die Frage und prüfen Sie das Datum der Quelle.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/de/hosting/"><span data-i18n="standard.partner_cta">Entdecken Sie Hosting-Optionen</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/de/contact/#demo"><span data-i18n="standard.book">Demo anfragen</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Sicherheit und Datenverarbeitung</h2>
+        <p data-i18n="features.bot-factory.security">Überprüfen Sie den Paketinhalt, bevor Sie ihn ausführen. Vorlagen können Skripte und Tools mit Berechtigungen enthalten. Verbinden Sie Produktionskanäle erst, wenn Sie verstanden haben, was der Bot lesen und tun kann.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Grenzen und Fehlerbehebung</h2>
+        <p data-i18n="features.bot-factory.ops1">Wenn sich der Bot anders verhält als im Vorlagenbeispiel, vergleichen Sie Ihre bearbeiteten Skripte, Ihr Modell und Ihre Wissenskonfiguration mit dem Originalpaket.</p><p data-i18n="features.bot-factory.ops2">Wenn ein Kanal nicht antwortet, testen Sie zunächst Chat, um die Bot-Logik von der Kanaleinrichtung zu trennen.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Häufig gestellte Fragen</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.bot-factory.faq1_q">Was ist ein .gbai-Paket?</span></summary>
+            <p><span data-i18n="features.bot-factory.faq1_a">Eine gepackte Bot-Vorlage mit Dialog, Skripten, Eingabeaufforderungen und optionalem Wissen oder Beispieldaten.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.bot-factory.faq2_q">Kann ich eine Vorlage bearbeiten, nachdem ich sie erstellt habe?</span></summary>
+            <p><span data-i18n="features.bot-factory.faq2_a">Ja. Überprüfen und passen Sie Skripte, Eingabeaufforderungen, Tools und Wissensquellen für Ihren Arbeitsbereich an.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.bot-factory.faq3_q">Verbindet Bot Factory Kanäle automatisch?</span></summary>
+            <p><span data-i18n="features.bot-factory.faq3_a">NEIN; Die Kanaleinrichtung erfolgt separat und sollte getestet werden, nachdem der Bot im Chat funktioniert.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.bot-factory.faq4_q">Wohin gehen die Anmeldedaten?</span></summary>
+            <p><span data-i18n="features.bot-factory.faq4_a">Verwenden Sie Integrationen und Vault; Codieren Sie Geheimnisse nicht in Vorlagenskripten oder Eingabeaufforderungen fest.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.bot-factory.faq5_q">Wie teste ich einen neuen Bot?</span></summary>
+            <p><span data-i18n="features.bot-factory.faq5_a">Verwenden Sie einen Testarbeitsbereich und repräsentative Fragen, auch in Fällen, in denen die Antwort fehlt oder der Benutzer nach einer Person fragt.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Nächste Schritte</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/02-architecture-packages/templates.md"><span data-i18n="guide.common.docs">Lesen Sie die Dokumentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/de/features/"><span data-i18n="nav.features">Funktionen</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/de/use-cases/"><span data-i18n="standard.nav_workflows">Anwendungsfälle</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/de/contact/#demo"><span data-i18n="standard.book">Demo anfragen</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

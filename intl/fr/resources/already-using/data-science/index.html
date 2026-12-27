@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="guide.science.meta">Science des données dans Sheets : taux d’occupation | General Bots Standard</title>
+  <title data-i18n="guide.science.meta">Calculer l'occupation dans Sheets | Norme générale sur les robots</title>
   <meta name="description" content="Calculez la proportion de places réservées pour deux groupes de tailles différentes. Vérifiez les totaux avant de publier le taux dans un rapport." data-i18n="guide.science.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/fr/resources/already-using/data-science/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Science des données dans Sheets : taux d’occupation | General Bots Standard" data-i18n="guide.science.meta">
+  <meta property="og:title" content="Calculer l'occupation dans Sheets | Norme générale sur les robots" data-i18n="guide.science.meta">
   <meta property="og:description" content="Calculez la proportion de places réservées pour deux groupes de tailles différentes. Vérifiez les totaux avant de publier le taux dans un rapport." data-i18n="guide.science.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/fr/resources/already-using/data-science/">
   <meta property="og:locale" content="fr_FR">
@@ -19,8 +19,11 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/fr/resources/already-using/data-science/", "headline": "Calculez le taux d’occupation dans Sheets", "name": "Science des données dans Sheets : taux d’occupation | General Bots Standard", "inLanguage": "fr", "description": "Calculez la proportion de places réservées pour deux groupes de tailles différentes. Vérifiez les totaux avant de publier le taux dans un rapport.", "image": "https://standard.generalbots.org/img/standard/guide-analysis.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/fr/resources/already-using/data-science/", "headline": "Calculer l'occupation dans Sheets", "name": "Calculer l'occupation dans Sheets | Norme générale sur les robots", "inLanguage": "fr", "description": "Calculez la proportion de places réservées pour deux groupes de tailles différentes. Vérifiez les totaux avant de publier le taux dans un rapport.", "image": "https://standard.generalbots.org/img/standard/guide-analysis.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Maison", "item": "https://standard.generalbots.org/intl/fr/"}, {"@type": "ListItem", "position": 2, "name": "Ressources", "item": "https://standard.generalbots.org/intl/fr/resources/"}, {"@type": "ListItem", "position": 3, "name": "Guides d’exploitation", "item": "https://standard.generalbots.org/intl/fr/resources/already-using/"}, {"@type": "ListItem", "position": 4, "name": "Calculer l'occupation dans Sheets", "item": "https://standard.generalbots.org/intl/fr/resources/already-using/data-science/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Pourquoi utiliser SUM/SUM au lieu de faire la moyenne des pourcentages ?", "acceptedAnswer": {"@type": "Answer", "text": "Les deux groupes ont des capacités différentes, le tarif combiné doit donc pondérer chaque groupe par sa capacité."}}, {"@type": "Question", "name": "L'exemple change-t-il la feuille ?", "acceptedAnswer": {"@type": "Answer", "text": "Le panneau interactif illustre le calcul ; vous saisissez vous-même la formule dans une feuille de test."}}, {"@type": "Question", "name": "Quelle application est utilisée ?", "acceptedAnswer": {"@type": "Answer", "text": "Sheets, une application de feuille de calcul en aperçu dans General Bots Standard."}}, {"@type": "Question", "name": "Comment dois-je vérifier le résultat ?", "acceptedAnswer": {"@type": "Answer", "text": "Ajoutez manuellement les réservations et la capacité et confirmez que le pourcentage correspond au total réservé divisé par la capacité totale."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/resources/already-using/data-science/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/resources/already-using/data-science/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/resources/already-using/data-science/">
@@ -33,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/resources/already-using/data-science/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/resources/already-using/data-science/">
 </head>
-<body class="standard-page workshop">
+<body class="standard-page workshop long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Passer au contenu</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -44,19 +47,32 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/fr/resources/" data-i18n="guide.series">Guides pratiques</a>
-          <h1 id="guide-title" data-i18n="guide.science.title">Calculez le taux d’occupation dans Sheets</h1>
-          <p data-i18n="guide.science.intro">Calculez la proportion de places réservées pour deux groupes de tailles différentes. Vérifiez les totaux avant de publier le taux dans un rapport.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">Essayer l’exemple</span> <span aria-hidden="true">↓</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Fil d’Ariane" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/fr/" data-i18n="nav.home">Maison</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/fr/resources/" data-i18n="nav.resources">Ressources</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/fr/resources/already-using/" data-i18n="guide.already-using.title">Guides d’exploitation</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="guide.science.title">Calculer l'occupation dans Sheets</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/fr/resources/" data-i18n="guide.series">Guides pratiques</a>
+            <h1 id="guide-title" data-i18n="guide.science.title">Calculer l'occupation dans Sheets</h1>
+            <p data-i18n="guide.science.intro">Calculez la proportion de places réservées pour deux groupes de tailles différentes. Vérifiez les totaux avant de publier le taux dans un rapport.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">Essayer l’exemple</span> <span aria-hidden="true">↓</span></a>
             <a class="st-button st-button-outline" href="https://features.generalbots.org/apps/sheet.html"><span data-i18n="guide.science.source">Fonctions de Sheets</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/guide-analysis.webp" srcset="/img/standard/thumbs/guide-analysis.webp 448w, /img/standard/guide-analysis.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Un analyste en chemise violette montre une tendance sur un grand écran." data-i18n-attr="alt:guide.science.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/guide-analysis.webp" srcset="/img/standard/thumbs/guide-analysis.webp 448w, /img/standard/guide-analysis.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Un analyste en chemise violette montre une tendance sur un grand écran." data-i18n-attr="alt:guide.science.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">En un coup d'œil</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Statut</span></dt><dd><span data-i18n="guide.science.status">Guide pris en charge : un exemple d'aperçu Sheets avec une formule d'occupation pondérée.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Idéal pour</span></dt><dd><span data-i18n="guide.science.best_for">Les équipes opérationnelles calculent un taux pour des groupes de différentes tailles.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Ce dont vous avez besoin</span></dt><dd><span data-i18n="guide.science.prereq">Un espace de travail Sheets et deux groupes avec des réservations et des valeurs de capacité que vous pouvez vérifier manuellement.</span></dd></div></dl>
+      </section>
         <section id="exercise" class="st-container" aria-labelledby="question" data-guide="science">
       <div class="st-section-head">
         <h2 id="question" data-i18n="guide.science.question">Quelle part des places est réservée ?</h2>
@@ -98,6 +114,34 @@
         </div>
       </div>
     </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Sécurité et traitement des données</h2>
+        <p data-i18n="guide.science.security">Utilisez des exemples de données d'occupation dans des exemples partagés et vérifiez qui peut ouvrir la feuille avant d'ajouter de vraies réservations.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limites et dépannage</h2>
+        <p data-i18n="guide.science.limits">Sheets est marqué Aperçu ; vérifiez le formatage et les formules avant d'utiliser le calcul dans un rapport, et ne faites pas la moyenne des pourcentages sur des groupes de tailles inégales.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Questions fréquemment posées</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="guide.science.faq1_q">Pourquoi utiliser SUM/SUM au lieu de faire la moyenne des pourcentages ?</span></summary>
+            <p><span data-i18n="guide.science.faq1_a">Les deux groupes ont des capacités différentes, le tarif combiné doit donc pondérer chaque groupe par sa capacité.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.science.faq2_q">L'exemple change-t-il la feuille ?</span></summary>
+            <p><span data-i18n="guide.science.faq2_a">Le panneau interactif illustre le calcul ; vous saisissez vous-même la formule dans une feuille de test.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.science.faq3_q">Quelle application est utilisée ?</span></summary>
+            <p><span data-i18n="guide.science.faq3_a">Sheets, une application de feuille de calcul en aperçu dans General Bots Standard.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.science.faq4_q">Comment dois-je vérifier le résultat ?</span></summary>
+            <p><span data-i18n="guide.science.faq4_a">Ajoutez manuellement les réservations et la capacité et confirmez que le pourcentage correspond au total réservé divisé par la capacité totale.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Prochaines étapes</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/intl/fr/resources/"><span data-i18n="nav.resources">Ressources</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/fr/contact/"><span data-i18n="nav.contact">Contact</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/fr/sheet/"><span data-i18n="nav.apps.sheet">Sheets</span> <span aria-hidden="true">→</span></a></div>
+      </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="guide.series">Guides pratiques</h2>

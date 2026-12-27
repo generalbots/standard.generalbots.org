@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.sms.meta">Напоминания по СМС через Twilio | General Bots Standard</title>
-  <meta name="description" content="Отправьте короткое напоминание клиенту, который дал на это согласие. Служба SMS в Twilio доставляет сообщения отдельно от шлюза чата." data-i18n="channels.sms.intro">
+  <title data-i18n="channels.sms.meta">SMS-напоминания и оповещения с Twilio | Общий стандарт ботов</title>
+  <meta name="description" content="Отправляйте краткие, согласованные SMS-напоминания через Twilio или другого настроенного поставщика и проверяйте статус доставки поставщика, прежде чем предполагать, что сообщение получено." data-i18n="channels.sms.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ru/integrations/channels/sms/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Напоминания по СМС через Twilio | General Bots Standard" data-i18n="channels.sms.meta">
-  <meta property="og:description" content="Отправьте короткое напоминание клиенту, который дал на это согласие. Служба SMS в Twilio доставляет сообщения отдельно от шлюза чата." data-i18n="channels.sms.intro">
+  <meta property="og:title" content="SMS-напоминания и оповещения с Twilio | Общий стандарт ботов" data-i18n="channels.sms.meta">
+  <meta property="og:description" content="Отправляйте краткие, согласованные SMS-напоминания через Twilio или другого настроенного поставщика и проверяйте статус доставки поставщика, прежде чем предполагать, что сообщение получено." data-i18n="channels.sms.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ru/integrations/channels/sms/">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/tickets.webp">
-  <meta property="og:image:alt" content="Старший техник камеры и его коллега просматривают открытую заявку на ремонт рядом с камерой." data-i18n="apppages.tickets.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-sms.webp">
+  <meta property="og:image:alt" content="Заказ самовывоза клиента с уведомлением по телефону в современном магазине." data-i18n="channels.sms.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/integrations/channels/sms/", "headline": "Напоминания по СМС через Twilio", "name": "Напоминания по СМС через Twilio | General Bots Standard", "inLanguage": "ru", "description": "Отправьте короткое напоминание клиенту, который дал на это согласие. Служба SMS в Twilio доставляет сообщения отдельно от шлюза чата.", "image": "https://standard.generalbots.org/img/standard/apps/tickets.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/integrations/channels/sms/", "headline": "Обмен SMS-сообщениями с помощью Twilio", "name": "SMS-напоминания и оповещения с Twilio | Общий стандарт ботов", "inLanguage": "ru", "description": "Отправляйте краткие, согласованные SMS-напоминания через Twilio или другого настроенного поставщика и проверяйте статус доставки поставщика, прежде чем предполагать, что сообщение получено.", "image": "https://standard.generalbots.org/img/standard/channel-sms.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Дом", "item": "https://standard.generalbots.org/intl/ru/"}, {"@type": "ListItem", "position": 2, "name": "Интеграции", "item": "https://standard.generalbots.org/intl/ru/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Каналы связи", "item": "https://standard.generalbots.org/intl/ru/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Обмен SMS-сообщениями с помощью Twilio", "item": "https://standard.generalbots.org/intl/ru/integrations/channels/sms/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Каких SMS-провайдеров я могу использовать?", "acceptedAnswer": {"@type": "Answer", "text": "Twilio используется по умолчанию. Бот может выбрать AWS SNS, Vonage (Nexmo), MessageBird или настроенного поставщика веб-перехватчиков; Для каждого бота активен только один провайдер."}}, {"@type": "Question", "name": "Как подключить Твилио?", "acceptedAnswer": {"@type": "Answer", "text": "В разделе «Интеграции» откройте Twilio, введите SID учетной записи, токен аутентификации и номер отправителя и надежно сохраните; Токен аутентификации хранится в Vault."}}, {"@type": "Question", "name": "Означает ли наличие сообщения в очереди, что оно было доставлено?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Статус «в очереди» означает только то, что провайдер принял его для обработки; проверяйте квитанции о доставке и никогда не рассматривайте их как доказательство прочтения."}}, {"@type": "Question", "name": "Могу ли я отправлять изображения по SMS?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Этот путь является только текстовым; используйте канал обмена сообщениями с поддержкой мультимедиа, когда вам нужны вложения."}}, {"@type": "Question", "name": "Как я уважаю отказ от участия?", "acceptedAnswer": {"@type": "Answer", "text": "Отслеживайте согласие за пределами звонка по отправке SMS, исключайте отказавшиеся контакты перед отправкой и отслеживайте, кто авторизовал каждое сообщение."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/sms/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/sms/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/sms/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/sms/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/sms/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Меню" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ru/integrations/channels/" data-i18n="channels.series">Каналы связи</a>
-          <h1 id="guide-title" data-i18n="channels.sms.title">Напоминания по СМС через Twilio</h1>
-          <p data-i18n="channels.sms.intro">Отправьте короткое напоминание клиенту, который дал на это согласие. Служба SMS в Twilio доставляет сообщения отдельно от шлюза чата.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Посмотреть пример</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botchannels/src/twilio_sms/send_sms.rs"><span data-i18n="features.reference">Техническая справка</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ru/" data-i18n="nav.home">Дом</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/integrations/" data-i18n="nav.integrations">Интеграции</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/integrations/channels/" data-i18n="channels.series">Каналы связи</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.sms.title">Обмен SMS-сообщениями с помощью Twilio</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ru/integrations/channels/" data-i18n="channels.series">Каналы связи</a>
+            <h1 id="guide-title" data-i18n="channels.sms.title">Обмен SMS-сообщениями с помощью Twilio</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Бета</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">Исходящий</span></span></div>
+            <p data-i18n="channels.sms.intro">Отправляйте краткие, согласованные SMS-напоминания через Twilio или другого настроенного поставщика и проверяйте статус доставки поставщика, прежде чем предполагать, что сообщение получено.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Шаги настройки</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/sms-providers.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-sms.webp" srcset="/img/standard/thumbs/channel-sms.webp 448w, /img/standard/channel-sms.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Заказ самовывоза клиента с уведомлением по телефону в современном магазине." data-i18n-attr="alt:channels.sms.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/tickets.webp" srcset="/img/standard/thumbs/tickets.webp 448w, /img/standard/apps/tickets.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="700" fetchpriority="high" decoding="async" alt="Старший техник камеры и его коллега просматривают открытую заявку на ремонт рядом с камерой." data-i18n-attr="alt:apppages.tickets.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">С первого взгляда</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Поставщик</span></dt><dd><span data-i18n="channels.sms.provider">Твилио по умолчанию; AWS SNS, Vonage и MessageBird можно настроить для каждого бота.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Лучшее для</span></dt><dd><span data-i18n="channels.sms.best_for">Включенные напоминания о получении, оповещения о встречах и короткие оперативные уведомления.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Что вам нужно</span></dt><dd><span data-i18n="channels.sms.prereq">Учетная запись поставщика, подключенная в интеграции (по умолчанию используется Twilio), номер отправителя и документированный процесс согласия и отказа.</span></dd></div><div><dt><span data-i18n="guide.common.status">Статус</span></dt><dd><span data-i18n="channels.sms.status_detail">Бета — исходящие SMS через SEND SMS с одним активным провайдером на каждого бота.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Возможности</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.sms.matrix_caption">Обмен SMS-сообщениями с возможностями Twilio</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Возможность</th><th scope="col" data-i18n="guide.common.col_support">Статус / примечания</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.sms.matrix_r1_cap">Исходящие СМС</th><td data-i18n="channels.sms.matrix_r1_val">Поддерживается — SEND SMS отправляет текст через выбранного провайдера и поддерживает уровни приоритета.</td></tr><tr><th scope="row" data-i18n="channels.sms.matrix_r2_cap">Провайдеры</th><td data-i18n="channels.sms.matrix_r2_val">Twilio, AWS SNS, Vonage и MessageBird; Для каждого бота активен один провайдер без резервной цепочки.</td></tr><tr><th scope="row" data-i18n="channels.sms.matrix_r3_cap">Статус доставки</th><td data-i18n="channels.sms.matrix_r3_val">Проверьте ответ провайдера и статус идентификатора сообщения; сообщение в очереди не является доказательством прочтения.</td></tr><tr><th scope="row" data-i18n="channels.sms.matrix_r4_cap">Мультимедийная и входящая</th><td data-i18n="channels.sms.matrix_r4_val">Не является частью этого исходящего пути; используйте другой канал для разговоров и вложений.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Как это работает</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.sms.flow1">Ваш бот или скрипт решает, что клиент должен получить напоминание.</span></li><li><span data-i18n="channels.sms.flow2">Бот подтверждает номер телефона, согласие и настроенного для бота SMS-провайдера.</span></li><li><span data-i18n="channels.sms.flow3">SEND SMS вызывает API провайдера с выбранным приоритетом.</span></li><li><span data-i18n="channels.sms.flow4">Поставщик возвращает идентификатор сообщения; проверьте статус доставки, а не предполагайте прибытие.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Подключите и настройте</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.sms.setup1_t">Подключите Twilio в интеграции</h3><p data-i18n="channels.sms.setup1_b">Откройте «Интеграции», выберите Twilio и введите SID учетной записи, токен аутентификации и номер отправителя. Сохраните безопасно, чтобы токен аутентификации попал в Vault.</p></li><li><h3 data-i18n="channels.sms.setup2_t">Выберите провайдера</h3><p data-i18n="channels.sms.setup2_b">Оставьте смс-провайдер отключенным для Twilio или установите для него значение twilio, aws, vonage или messagebird в строке конфигурации бота; дополнительный режим выбирает одного провайдера для звонка.</p></li><li><h3 data-i18n="channels.sms.setup3_t">Составьте проект сообщения и правила согласия</h3><p data-i18n="channels.sms.setup3_b">Сообщения должны быть короткими, определять отправителя и подтверждать согласие получателя. Соблюдайте режим отказа и соблюдайте тишину перед отправкой.</p></li><li><h3 data-i18n="channels.sms.setup4_t">Отправьте тест самому себе</h3><p data-i18n="channels.sms.setup4_b">Запустите SEND SMS на внутренний номер и убедитесь, что провайдер возвращает идентификатор сообщения и статус доставки достигает вашего тестового телефона.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Принцип работы</h2>
@@ -89,17 +118,44 @@
             <summary><span data-i18n="channels.verify">Что проверить</span></summary>
             <p data-i18n="channels.sms.answer">Найдите статус по идентификатору сообщения. Сообщение в очереди ещё ждёт отправки. Уведомление о доставке не подтверждает, что клиент его прочитал.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ru/hosting/"><span data-i18n="standard.partner_cta">Изучите варианты хостинга</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Безопасность и обработка данных</h2>
+        <p data-i18n="channels.sms.security_body">Токен аутентификации и другие секреты поставщика хранятся в Vault через форму подключения. Отправляйте только согласившимся получателям; никогда не помещайте личные или финансовые данные в предварительный просмотр SMS. Ограничьте тех, кто может активировать отправку SMS.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Ограничения и устранение неполадок</h2>
+        <p data-i18n="channels.sms.ops1">Если SEND SMS сообщает, что Twilio не настроен, проверьте, существует ли соединение с провайдером для этого бота и что sms-провайдер называет подключенного провайдера. В каждый момент времени активен один поставщик, без автоматической повторной попытки подключения к другому поставщику.</p><p data-i18n="channels.sms.ops2">Длинные сообщения могут разделяться на части. Высокие и срочные приоритеты добавляют маркеры или маршрутизацию, специфичные для поставщика, поэтому проверьте, как каждый поставщик обрабатывает их.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Часто задаваемые вопросы</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.sms.faq1_q">Каких SMS-провайдеров я могу использовать?</span></summary>
+            <p><span data-i18n="channels.sms.faq1_a">Twilio используется по умолчанию. Бот может выбрать AWS SNS, Vonage (Nexmo), MessageBird или настроенного поставщика веб-перехватчиков; Для каждого бота активен только один провайдер.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.sms.faq2_q">Как подключить Твилио?</span></summary>
+            <p><span data-i18n="channels.sms.faq2_a">В разделе «Интеграции» откройте Twilio, введите SID учетной записи, токен аутентификации и номер отправителя и надежно сохраните; Токен аутентификации хранится в Vault.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.sms.faq3_q">Означает ли наличие сообщения в очереди, что оно было доставлено?</span></summary>
+            <p><span data-i18n="channels.sms.faq3_a">Нет. Статус «в очереди» означает только то, что провайдер принял его для обработки; проверяйте квитанции о доставке и никогда не рассматривайте их как доказательство прочтения.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.sms.faq4_q">Могу ли я отправлять изображения по SMS?</span></summary>
+            <p><span data-i18n="channels.sms.faq4_a">Нет. Этот путь является только текстовым; используйте канал обмена сообщениями с поддержкой мультимедиа, когда вам нужны вложения.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.sms.faq5_q">Как я уважаю отказ от участия?</span></summary>
+            <p><span data-i18n="channels.sms.faq5_a">Отслеживайте согласие за пределами звонка по отправке SMS, исключайте отказавшиеся контакты перед отправкой и отслеживайте, кто авторизовал каждое сообщение.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Следующие шаги</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/sms-providers.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/integrations/channels/"><span data-i18n="channels.series">Каналы связи</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Каналы связи</h2>
-        <a class="st-link" href="/intl/ru/integrations/channels/instagram/"><span data-i18n="channels.instagram.title">Личные сообщения в Instagram</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/ru/integrations/channels/facebook-pages/"><span data-i18n="channels.facebook-pages.title">Messenger для страниц Facebook</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/integrations/channels/instagram/"><span data-i18n="channels.instagram.title">Прямые сообщения в Instagram</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/integrations/channels/facebook-pages/"><span data-i18n="channels.facebook-pages.title">Частные ответы на странице Facebook</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/integrations/channels/"><span data-i18n="channels.home.title">Выберите канал для команды</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/resources/"><span data-i18n="guide.all">Все материалы</span> <span aria-hidden="true">→</span></a>
       </section>

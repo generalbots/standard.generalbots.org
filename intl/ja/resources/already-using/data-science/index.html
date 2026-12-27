@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="guide.science.meta">Sheets で学ぶデータ分析と予約率 | General Bots Standard</title>
+  <title data-i18n="guide.science.meta">スプレッドシートで占有率を計算する |一般的なボット標準</title>
   <meta name="description" content="定員の異なる 2 つのグループについて、全席に占める予約済みの席の割合を求めます。レポートに載せる前に合計を確認しましょう。" data-i18n="guide.science.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ja/resources/already-using/data-science/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Sheets で学ぶデータ分析と予約率 | General Bots Standard" data-i18n="guide.science.meta">
+  <meta property="og:title" content="スプレッドシートで占有率を計算する |一般的なボット標準" data-i18n="guide.science.meta">
   <meta property="og:description" content="定員の異なる 2 つのグループについて、全席に占める予約済みの席の割合を求めます。レポートに載せる前に合計を確認しましょう。" data-i18n="guide.science.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ja/resources/already-using/data-science/">
   <meta property="og:locale" content="ja_JP">
@@ -19,8 +19,11 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/resources/already-using/data-science/", "headline": "Sheets で予約率を計算する", "name": "Sheets で学ぶデータ分析と予約率 | General Bots Standard", "inLanguage": "ja", "description": "定員の異なる 2 つのグループについて、全席に占める予約済みの席の割合を求めます。レポートに載せる前に合計を確認しましょう。", "image": "https://standard.generalbots.org/img/standard/guide-analysis.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/resources/already-using/data-science/", "headline": "スプレッドシートで占有率を計算する", "name": "スプレッドシートで占有率を計算する |一般的なボット標準", "inLanguage": "ja", "description": "定員の異なる 2 つのグループについて、全席に占める予約済みの席の割合を求めます。レポートに載せる前に合計を確認しましょう。", "image": "https://standard.generalbots.org/img/standard/guide-analysis.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "リソース", "item": "https://standard.generalbots.org/intl/ja/resources/"}, {"@type": "ListItem", "position": 3, "name": "運用ガイド", "item": "https://standard.generalbots.org/intl/ja/resources/already-using/"}, {"@type": "ListItem", "position": 4, "name": "スプレッドシートで占有率を計算する", "item": "https://standard.generalbots.org/intl/ja/resources/already-using/data-science/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "パーセンテージを平均する代わりに SUM/SUM を使用するのはなぜですか?", "acceptedAnswer": {"@type": "Answer", "text": "2 つのグループの容量は異なるため、合計料金では各グループをその容量に基づいて計算する必要があります。"}}, {"@type": "Question", "name": "この例ではシートが変更されますか?", "acceptedAnswer": {"@type": "Answer", "text": "インタラクティブなパネルに計算が示されます。自分でテストシートに数式を入力します。"}}, {"@type": "Question", "name": "どのアプリが使用されますか?", "acceptedAnswer": {"@type": "Answer", "text": "スプレッドシート、General Bots Standard のプレビュー スプレッドシート アプリ。"}}, {"@type": "Question", "name": "結果はどのように確認すればよいですか?", "acceptedAnswer": {"@type": "Answer", "text": "予約とキャパシティを手動で追加し、パーセンテージが予約合計を合計キャパシティで割った値と一致することを確認します。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/resources/already-using/data-science/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/resources/already-using/data-science/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/resources/already-using/data-science/">
@@ -33,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/resources/already-using/data-science/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/resources/already-using/data-science/">
 </head>
-<body class="standard-page workshop">
+<body class="standard-page workshop long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
@@ -44,19 +47,32 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ja/resources/" data-i18n="guide.series">実践ガイド</a>
-          <h1 id="guide-title" data-i18n="guide.science.title">Sheets で予約率を計算する</h1>
-          <p data-i18n="guide.science.intro">定員の異なる 2 つのグループについて、全席に占める予約済みの席の割合を求めます。レポートに載せる前に合計を確認しましょう。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">例を試す</span> <span aria-hidden="true">↓</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ja/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/resources/" data-i18n="nav.resources">リソース</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/resources/already-using/" data-i18n="guide.already-using.title">運用ガイド</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="guide.science.title">スプレッドシートで占有率を計算する</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ja/resources/" data-i18n="guide.series">実践ガイド</a>
+            <h1 id="guide-title" data-i18n="guide.science.title">スプレッドシートで占有率を計算する</h1>
+            <p data-i18n="guide.science.intro">定員の異なる 2 つのグループについて、全席に占める予約済みの席の割合を求めます。レポートに載せる前に合計を確認しましょう。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">例を試す</span> <span aria-hidden="true">↓</span></a>
             <a class="st-button st-button-outline" href="https://features.generalbots.org/apps/sheet.html"><span data-i18n="guide.science.source">Sheets の機能</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/guide-analysis.webp" srcset="/img/standard/thumbs/guide-analysis.webp 448w, /img/standard/guide-analysis.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="紫のシャツを着た分析担当者が大きな画面でグラフの傾向を指し示している様子。" data-i18n-attr="alt:guide.science.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/guide-analysis.webp" srcset="/img/standard/thumbs/guide-analysis.webp 448w, /img/standard/guide-analysis.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="紫のシャツを着た分析担当者が大きな画面でグラフの傾向を指し示している様子。" data-i18n-attr="alt:guide.science.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目でわかる</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">状態</span></dt><dd><span data-i18n="guide.science.status">サポートされているガイド — 加重占有数式を使用したスプレッドシートのプレビューの例。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">こんな方に最適</span></dt><dd><span data-i18n="guide.science.best_for">運用チームは、さまざまなサイズのグループにわたる料金を計算します。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">必要なもの</span></dt><dd><span data-i18n="guide.science.prereq">スプレッドシート ワークスペースと、手動で確認できる予約と収容人数の値を含む 2 つのグループ。</span></dd></div></dl>
+      </section>
         <section id="exercise" class="st-container" aria-labelledby="question" data-guide="science">
       <div class="st-section-head">
         <h2 id="question" data-i18n="guide.science.question">全体の何パーセントが予約済みですか？</h2>
@@ -98,6 +114,34 @@
         </div>
       </div>
     </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">セキュリティとデータの取り扱い</h2>
+        <p data-i18n="guide.science.security">共有例でサンプル占有率データを使用し、実際の予約を追加する前に誰がシートを開けられるかを確認します。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">制限とトラブルシューティング</h2>
+        <p data-i18n="guide.science.limits">スプレッドシートはプレビューとしてマークされています。レポートで計算を使用する前に書式設定と数式を確認し、異なるグループ サイズのパーセンテージを平均しないでください。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">よくある質問</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="guide.science.faq1_q">パーセンテージを平均する代わりに SUM/SUM を使用するのはなぜですか?</span></summary>
+            <p><span data-i18n="guide.science.faq1_a">2 つのグループの容量は異なるため、合計料金では各グループをその容量に基づいて計算する必要があります。</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.science.faq2_q">この例ではシートが変更されますか?</span></summary>
+            <p><span data-i18n="guide.science.faq2_a">インタラクティブなパネルに計算が示されます。自分でテストシートに数式を入力します。</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.science.faq3_q">どのアプリが使用されますか?</span></summary>
+            <p><span data-i18n="guide.science.faq3_a">スプレッドシート、General Bots Standard のプレビュー スプレッドシート アプリ。</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.science.faq4_q">結果はどのように確認すればよいですか?</span></summary>
+            <p><span data-i18n="guide.science.faq4_a">予約とキャパシティを手動で追加し、パーセンテージが予約合計を合計キャパシティで割った値と一致することを確認します。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">次のステップ</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/intl/ja/resources/"><span data-i18n="nav.resources">リソース</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/contact/"><span data-i18n="nav.contact">お問い合わせ</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/sheet/"><span data-i18n="nav.apps.sheet">Sheets</span> <span aria-hidden="true">→</span></a></div>
+      </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="guide.series">実践ガイド</h2>

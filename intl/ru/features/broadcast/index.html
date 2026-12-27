@@ -11,17 +11,20 @@
   <meta property="og:description" content="Подготовьте список контактов в CSV и проверьте фильтр шаблона рассылки, прежде чем писать тем, кто дал согласие." data-i18n="features.broadcast.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ru/features/broadcast/">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/mail.webp">
-  <meta property="og:image:alt" content="Дизайнер отвечает на ноутбуке на письмо о доставке образцов ткани." data-i18n="apppages.mail.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-broadcast.webp">
+  <meta property="og:image:alt" content="Руководитель операций проверяет список контактов перед отправкой объявления." data-i18n="features.broadcast.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/features/broadcast/", "headline": "Как проверить получателей рассылки", "name": "Как проверить получателей рассылки | General Bots Standard", "inLanguage": "ru", "description": "Подготовьте список контактов в CSV и проверьте фильтр шаблона рассылки, прежде чем писать тем, кто дал согласие.", "image": "https://standard.generalbots.org/img/standard/apps/mail.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/features/broadcast/", "headline": "Как проверить получателей рассылки", "name": "Как проверить получателей рассылки | General Bots Standard", "inLanguage": "ru", "description": "Подготовьте список контактов в CSV и проверьте фильтр шаблона рассылки, прежде чем писать тем, кто дал согласие.", "image": "https://standard.generalbots.org/img/standard/feature-broadcast.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Дом", "item": "https://standard.generalbots.org/intl/ru/"}, {"@type": "ListItem", "position": 2, "name": "Возможности", "item": "https://standard.generalbots.org/intl/ru/features/"}, {"@type": "ListItem", "position": 3, "name": "Как проверить получателей рассылки", "item": "https://standard.generalbots.org/intl/ru/features/broadcast/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Доказывает ли Broadcast, что контакт дал согласие?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. В списке контактов должно быть указано согласие и отказ; сам по себе активный флаг не устанавливает разрешения."}}, {"@type": "Question", "name": "Какие каналы могут принимать трансляции?", "acceptedAnswer": {"@type": "Answer", "text": "Он использует каналы обмена сообщениями и провайдеров, настроенные для бота; проверьте поддержку и ограничения перед планированием кампании."}}, {"@type": "Question", "name": "Могу ли я предварительно просмотреть аудиторию?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Отфильтруйте список и просмотрите совпадающие контакты перед отправкой; предварительный просмотр — это проверка, а не отправка."}}, {"@type": "Question", "name": "Готова ли трансляция к производству?", "acceptedAnswer": {"@type": "Answer", "text": "Шаблон имеет пометку Beta; запускайте контролируемые тесты и выполняйте этап утверждения перед отправкой больших объемов данных."}}, {"@type": "Question", "name": "Как мне справиться с отказами?", "acceptedAnswer": {"@type": "Answer", "text": "Исключайте отказавшиеся контакты перед отправкой и обновляйте список всякий раз, когда кто-то просит прекратить получать сообщения."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/broadcast/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/broadcast/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/broadcast/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/broadcast/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/broadcast/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Меню" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
-          <h1 id="guide-title" data-i18n="features.broadcast.title">Как проверить получателей рассылки</h1>
-          <p data-i18n="features.broadcast.intro">Подготовьте список контактов в CSV и проверьте фильтр шаблона рассылки, прежде чем писать тем, кто дал согласие.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Посмотреть пример</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/bottemplates/bots/communications/broadcast.gbai/broadcast.gbdialog/broadcast.bas"><span data-i18n="features.reference">Техническая справка</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ru/" data-i18n="nav.home">Дом</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.broadcast.title">Как проверить получателей рассылки</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
+            <h1 id="guide-title" data-i18n="features.broadcast.title">Как проверить получателей рассылки</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Бета</span></span></div>
+            <p data-i18n="features.broadcast.intro">Подготовьте список контактов в CSV и проверьте фильтр шаблона рассылки, прежде чем писать тем, кто дал согласие.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Шаги настройки</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/broadcast.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-broadcast.webp" srcset="/img/standard/thumbs/feature-broadcast.webp 448w, /img/standard/feature-broadcast.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Руководитель операций проверяет список контактов перед отправкой объявления." data-i18n-attr="alt:features.broadcast.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/mail.webp" srcset="/img/standard/thumbs/mail.webp 448w, /img/standard/apps/mail.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="700" fetchpriority="high" decoding="async" alt="Дизайнер отвечает на ноутбуке на письмо о доставке образцов ткани." data-i18n-attr="alt:apppages.mail.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">С первого взгляда</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Статус</span></dt><dd><span data-i18n="features.broadcast.status_detail">Бета-версия — шаблон трансляции предварительно просматривает аудиторию перед отправкой.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Лучшее для</span></dt><dd><span data-i18n="features.broadcast.best_for">Подготовка и рассылка согласившихся объявлений по поддерживаемым каналам.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Что вам нужно</span></dt><dd><span data-i18n="features.broadcast.prereq">Согласованный список контактов, настроенный канал или поставщик сообщений и тестовая аудитория.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Связанное приложение</span></dt><dd><span data-i18n="features.broadcast.related_app">Кампании, Почта и каналы обмена сообщениями</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Возможности</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.broadcast.matrix_caption">Подготовка и рассылка согласившихся объявлений по поддерживаемым каналам.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Возможность</th><th scope="col" data-i18n="guide.common.col_support">Статус / примечания</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.broadcast.matrix_r1_cap">Фильтрация аудитории</th><td data-i18n="features.broadcast.matrix_r1_val">Применяет фильтр, например status=active, к списку контактов и осуществляет предварительный просмотр соответствующих контактов.</td></tr><tr><th scope="row" data-i18n="features.broadcast.matrix_r2_cap">Каналы</th><td data-i18n="features.broadcast.matrix_r2_val">Использует каналы обмена сообщениями и провайдеров, настроенные для бота; проверьте поддержку и ограничения.</td></tr><tr><th scope="row" data-i18n="features.broadcast.matrix_r3_cap">Согласие</th><td data-i18n="features.broadcast.matrix_r3_val">Состояние согласия и отказа должно отслеживаться в списке и проверяться перед отправкой.</td></tr><tr><th scope="row" data-i18n="features.broadcast.matrix_r4_cap">Зрелость</th><td data-i18n="features.broadcast.matrix_r4_val">Бета-шаблон; запускайте контролируемые тесты и выполняйте этап утверждения перед отправкой больших объемов данных.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Как это работает</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.broadcast.flow1">Импортируйте или подготовьте список контактов со статусом согласия.</span></li><li><span data-i18n="features.broadcast.flow2">Примените фильтры и просмотрите соответствующую аудиторию.</span></li><li><span data-i18n="features.broadcast.flow3">Просмотрите копию сообщения, канал и отказ от рассылки.</span></li><li><span data-i18n="features.broadcast.flow4">Отправьте тест, затем доставьте его одобренной аудитории и отслеживайте результаты.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Подключите и настройте</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.broadcast.setup1_t">Подготовьте согласованные контакты</h3><p data-i18n="features.broadcast.setup1_b">Сохраните явное поле согласия и отказа и исключите контакты, которые не согласились получать сообщения.</p></li><li><h3 data-i18n="features.broadcast.setup2_t">Настройте целевой канал</h3><p data-i18n="features.broadcast.setup2_b">Подключите отправляющего провайдера или канал и подтвердите лимиты и личность отправителя.</p></li><li><h3 data-i18n="features.broadcast.setup3_t">Предварительный просмотр отфильтрованной аудитории</h3><p data-i18n="features.broadcast.setup3_b">Используйте фильтр шаблонов, например status=active, и проверяйте совпадающие контакты перед отправкой.</p></li><li><h3 data-i18n="features.broadcast.setup4_t">Тестируйте и отправляйте</h3><p data-i18n="features.broadcast.setup4_b">Отправьте во внутренний тестовый список, просмотрите сообщение, затем отправьте одобренной аудитории и запишите кампанию.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Принцип работы</h2>
@@ -89,11 +116,38 @@ Sam,+12025550102,paused</code></pre>
             <summary><span data-i18n="features.check">Проверить ответ</span></summary>
             <p data-i18n="features.broadcast.answer">Условию соответствует только Lee. Активный аккаунт сам по себе не подтверждает согласие. Проверьте отписки и сначала протестируйте отправку на внутреннем списке.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ru/hosting/"><span data-i18n="standard.partner_cta">Изучите варианты хостинга</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Безопасность и обработка данных</h2>
+        <p data-i18n="features.broadcast.security">Согласие и отказ являются обязательными. Не загружайте списки без законного основания и избегайте отправки конфиденциальных данных по каналам вещания. Прежде чем связываться с клиентами, протестируйте внутренний список.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Ограничения и устранение неполадок</h2>
+        <p data-i18n="features.broadcast.ops1">Если счетчик кажется неправильным, проверьте фильтр и поле согласия перед отправкой; предварительный просмотр может включать контакты, которые следует исключить.</p><p data-i18n="features.broadcast.ops2">Если доставка не удалась, проверьте настроенную авторизацию канала, отправителя и ограничения скорости.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Часто задаваемые вопросы</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.broadcast.faq1_q">Доказывает ли Broadcast, что контакт дал согласие?</span></summary>
+            <p><span data-i18n="features.broadcast.faq1_a">Нет. В списке контактов должно быть указано согласие и отказ; сам по себе активный флаг не устанавливает разрешения.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq2_q">Какие каналы могут принимать трансляции?</span></summary>
+            <p><span data-i18n="features.broadcast.faq2_a">Он использует каналы обмена сообщениями и провайдеров, настроенные для бота; проверьте поддержку и ограничения перед планированием кампании.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq3_q">Могу ли я предварительно просмотреть аудиторию?</span></summary>
+            <p><span data-i18n="features.broadcast.faq3_a">Да. Отфильтруйте список и просмотрите совпадающие контакты перед отправкой; предварительный просмотр — это проверка, а не отправка.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq4_q">Готова ли трансляция к производству?</span></summary>
+            <p><span data-i18n="features.broadcast.faq4_a">Шаблон имеет пометку Beta; запускайте контролируемые тесты и выполняйте этап утверждения перед отправкой больших объемов данных.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq5_q">Как мне справиться с отказами?</span></summary>
+            <p><span data-i18n="features.broadcast.faq5_a">Исключайте отказавшиеся контакты перед отправкой и обновляйте список всякий раз, когда кто-то просит прекратить получать сообщения.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Следующие шаги</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/broadcast.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/features/"><span data-i18n="nav.features">Возможности</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/use-cases/"><span data-i18n="standard.nav_workflows">Варианты использования</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

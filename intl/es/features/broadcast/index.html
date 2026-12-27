@@ -11,17 +11,20 @@
   <meta property="og:description" content="Prepare una lista de contactos en CSV y pruebe el filtro de la plantilla de difusión antes de escribir a quienes dieron su consentimiento." data-i18n="features.broadcast.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/es/features/broadcast/">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/mail.webp">
-  <meta property="og:image:alt" content="Un diseñador redacta en su portátil una respuesta sobre la entrega de muestras de tela." data-i18n="apppages.mail.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-broadcast.webp">
+  <meta property="og:image:alt" content="Un líder de operaciones verifica una lista de contactos antes de enviar un anuncio." data-i18n="features.broadcast.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/es/features/broadcast/", "headline": "Revise los destinatarios de un envío", "name": "Revise los destinatarios de un envío | General Bots Standard", "inLanguage": "es", "description": "Prepare una lista de contactos en CSV y pruebe el filtro de la plantilla de difusión antes de escribir a quienes dieron su consentimiento.", "image": "https://standard.generalbots.org/img/standard/apps/mail.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/es/features/broadcast/", "headline": "Revise los destinatarios de un envío", "name": "Revise los destinatarios de un envío | General Bots Standard", "inLanguage": "es", "description": "Prepare una lista de contactos en CSV y pruebe el filtro de la plantilla de difusión antes de escribir a quienes dieron su consentimiento.", "image": "https://standard.generalbots.org/img/standard/feature-broadcast.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hogar", "item": "https://standard.generalbots.org/intl/es/"}, {"@type": "ListItem", "position": 2, "name": "Funciones", "item": "https://standard.generalbots.org/intl/es/features/"}, {"@type": "ListItem", "position": 3, "name": "Revise los destinatarios de un envío", "item": "https://standard.generalbots.org/intl/es/features/broadcast/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿La transmisión prueba que un contacto dio su consentimiento?", "acceptedAnswer": {"@type": "Answer", "text": "No. La lista de contactos debe tener un estado de consentimiento y exclusión voluntaria; una bandera activa por sí sola no establece permiso."}}, {"@type": "Question", "name": "¿Qué canales pueden recibir transmisiones?", "acceptedAnswer": {"@type": "Answer", "text": "Utiliza los canales y proveedores de mensajería configurados para el bot; Verifique el soporte y los límites antes de planificar una campaña."}}, {"@type": "Question", "name": "¿Puedo obtener una vista previa de la audiencia?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Filtre la lista y revise los contactos coincidentes antes de enviar; Las vistas previas son una verificación, no un envío."}}, {"@type": "Question", "name": "¿Está lista la producción de Broadcast?", "acceptedAnswer": {"@type": "Answer", "text": "La plantilla está marcada como Beta; ejecute pruebas controladas y mantenga un paso de aprobación antes de envíos grandes."}}, {"@type": "Question", "name": "¿Cómo manejo las cancelaciones voluntarias?", "acceptedAnswer": {"@type": "Answer", "text": "Excluya los contactos excluidos antes del envío y actualice la lista cada vez que alguien solicite dejar de recibir mensajes."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/broadcast/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/broadcast/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/broadcast/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/broadcast/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/broadcast/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Saltar al contenido</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menú" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/es/features/" data-i18n="nav.features">Funciones</a>
-          <h1 id="guide-title" data-i18n="features.broadcast.title">Revise los destinatarios de un envío</h1>
-          <p data-i18n="features.broadcast.intro">Prepare una lista de contactos en CSV y pruebe el filtro de la plantilla de difusión antes de escribir a quienes dieron su consentimiento.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver ejemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/bottemplates/bots/communications/broadcast.gbai/broadcast.gbdialog/broadcast.bas"><span data-i18n="features.reference">Referencia técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Ruta de navegación" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/es/" data-i18n="nav.home">Hogar</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/es/features/" data-i18n="nav.features">Funciones</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.broadcast.title">Revise los destinatarios de un envío</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/es/features/" data-i18n="nav.features">Funciones</a>
+            <h1 id="guide-title" data-i18n="features.broadcast.title">Revise los destinatarios de un envío</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Beta</span></span></div>
+            <p data-i18n="features.broadcast.intro">Prepare una lista de contactos en CSV y pruebe el filtro de la plantilla de difusión antes de escribir a quienes dieron su consentimiento.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Pasos de configuración</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/broadcast.md"><span data-i18n="guide.common.docs">Leer la documentación</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-broadcast.webp" srcset="/img/standard/thumbs/feature-broadcast.webp 448w, /img/standard/feature-broadcast.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Un líder de operaciones verifica una lista de contactos antes de enviar un anuncio." data-i18n-attr="alt:features.broadcast.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/mail.webp" srcset="/img/standard/thumbs/mail.webp 448w, /img/standard/apps/mail.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="700" fetchpriority="high" decoding="async" alt="Un diseñador redacta en su portátil una respuesta sobre la entrega de muestras de tela." data-i18n-attr="alt:apppages.mail.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">De un vistazo</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Estado</span></dt><dd><span data-i18n="features.broadcast.status_detail">Beta: la plantilla de transmisión muestra una vista previa de una audiencia antes de enviarla.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Lo mejor para</span></dt><dd><span data-i18n="features.broadcast.best_for">Preparar y enviar anuncios de suscripción voluntaria a través de canales admitidos.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">lo que necesitas</span></dt><dd><span data-i18n="features.broadcast.prereq">Una lista de contactos aceptada, un canal o proveedor de mensajería configurado y una audiencia de prueba.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Aplicación relacionada</span></dt><dd><span data-i18n="features.broadcast.related_app">Campañas, Mail y canales de mensajería</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacidades</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.broadcast.matrix_caption">Preparar y enviar anuncios de suscripción voluntaria a través de canales admitidos.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacidad</th><th scope="col" data-i18n="guide.common.col_support">Estado / notas</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.broadcast.matrix_r1_cap">Filtrado de audiencia</th><td data-i18n="features.broadcast.matrix_r1_val">Aplica un filtro como status=active a una lista de contactos y obtiene una vista previa de los contactos coincidentes.</td></tr><tr><th scope="row" data-i18n="features.broadcast.matrix_r2_cap">Canales</th><td data-i18n="features.broadcast.matrix_r2_val">Utiliza los canales y proveedores de mensajería configurados para el bot; verificar soporte y límites.</td></tr><tr><th scope="row" data-i18n="features.broadcast.matrix_r3_cap">Consentir</th><td data-i18n="features.broadcast.matrix_r3_val">Se debe realizar un seguimiento del estado de participación y exclusión en la lista y verificarlo antes de cualquier envío.</td></tr><tr><th scope="row" data-i18n="features.broadcast.matrix_r4_cap">Madurez</th><td data-i18n="features.broadcast.matrix_r4_val">Plantilla beta; ejecute pruebas controladas y mantenga un paso de aprobación antes de envíos grandes.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">como funciona</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.broadcast.flow1">Importe o prepare una lista de contactos con estado de consentimiento.</span></li><li><span data-i18n="features.broadcast.flow2">Aplique filtros y obtenga una vista previa de la audiencia coincidente.</span></li><li><span data-i18n="features.broadcast.flow3">Revisar la copia del mensaje, el canal y las opciones de exclusión.</span></li><li><span data-i18n="features.broadcast.flow4">Envíe una prueba, luego entréguela a la audiencia aprobada y realice un seguimiento de los resultados.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Conectar y configurar</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.broadcast.setup1_t">Preparar contactos consentidos</h3><p data-i18n="features.broadcast.setup1_b">Mantenga un campo explícito de participación y exclusión y excluya los contactos que no aceptaron recibir mensajes.</p></li><li><h3 data-i18n="features.broadcast.setup2_t">Configurar el canal de destino</h3><p data-i18n="features.broadcast.setup2_b">Conecte el proveedor o canal de envío y confirme los límites y la identidad del remitente.</p></li><li><h3 data-i18n="features.broadcast.setup3_t">Vista previa de la audiencia filtrada</h3><p data-i18n="features.broadcast.setup3_b">Utilice el filtro de plantilla, como status=active, y verifique los contactos coincidentes antes de cualquier envío.</p></li><li><h3 data-i18n="features.broadcast.setup4_t">Probar y enviar</h3><p data-i18n="features.broadcast.setup4_b">Envíe a una lista de prueba interna, revise el mensaje, luego envíelo a la audiencia aprobada y registre la campaña.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Cómo funciona</h2>
@@ -89,11 +116,38 @@ Sam,+12025550102,paused</code></pre>
             <summary><span data-i18n="features.check">Comprobar la respuesta</span></summary>
             <p data-i18n="features.broadcast.answer">Solo Lee cumple la condición. Una cuenta activa no demuestra consentimiento. Compruebe las bajas y haga primero una prueba con una lista interna.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/es/hosting/"><span data-i18n="standard.partner_cta">Explora las opciones de alojamiento</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Seguridad y manejo de datos</h2>
+        <p data-i18n="features.broadcast.security">El consentimiento y la exclusión voluntaria son obligatorios. No subas listas sin base legal y evita enviar datos sensibles a través de canales de difusión. Pruebe con una lista interna antes de contactar a los clientes.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Límites y solución de problemas</h2>
+        <p data-i18n="features.broadcast.ops1">Si el recuento parece incorrecto, verifique el filtro y el campo de consentimiento antes de enviar; Las vistas previas pueden incluir contactos que debes excluir.</p><p data-i18n="features.broadcast.ops2">Si la entrega falla, verifique la autorización del canal configurado, el remitente y los límites de velocidad.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Preguntas frecuentes</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.broadcast.faq1_q">¿La transmisión prueba que un contacto dio su consentimiento?</span></summary>
+            <p><span data-i18n="features.broadcast.faq1_a">No. La lista de contactos debe tener un estado de consentimiento y exclusión voluntaria; una bandera activa por sí sola no establece permiso.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq2_q">¿Qué canales pueden recibir transmisiones?</span></summary>
+            <p><span data-i18n="features.broadcast.faq2_a">Utiliza los canales y proveedores de mensajería configurados para el bot; Verifique el soporte y los límites antes de planificar una campaña.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq3_q">¿Puedo obtener una vista previa de la audiencia?</span></summary>
+            <p><span data-i18n="features.broadcast.faq3_a">Sí. Filtre la lista y revise los contactos coincidentes antes de enviar; Las vistas previas son una verificación, no un envío.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq4_q">¿Está lista la producción de Broadcast?</span></summary>
+            <p><span data-i18n="features.broadcast.faq4_a">La plantilla está marcada como Beta; ejecute pruebas controladas y mantenga un paso de aprobación antes de envíos grandes.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.broadcast.faq5_q">¿Cómo manejo las cancelaciones voluntarias?</span></summary>
+            <p><span data-i18n="features.broadcast.faq5_a">Excluya los contactos excluidos antes del envío y actualice la lista cada vez que alguien solicite dejar de recibir mensajes.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Próximos pasos</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/broadcast.md"><span data-i18n="guide.common.docs">Leer la documentación</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/features/"><span data-i18n="nav.features">Funciones</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/use-cases/"><span data-i18n="standard.nav_workflows">Casos de uso</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

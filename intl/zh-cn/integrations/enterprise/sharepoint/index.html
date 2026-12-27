@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="enterprise.sharepoint.meta">将 CSV 导入 SharePoint 列表 | General Bots Standard</title>
-  <meta name="description" content="将库存数据映射到 SharePoint 列，找出无法通过验证的数量。每次传输只按所选方向执行一次。" data-i18n="enterprise.sharepoint.intro">
+  <title data-i18n="enterprise.sharepoint.meta">将 CSV 行导入 SharePoint 列表 |通用机器人标准</title>
+  <meta name="description" content="将 CSV 行映射到 Microsoft Graph SharePoint 列，捕获验证错误（例如带有单位的数量），并在写入实时列表之前检查每个单向导入。" data-i18n="enterprise.sharepoint.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/sharepoint/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="将 CSV 导入 SharePoint 列表 | General Bots Standard" data-i18n="enterprise.sharepoint.meta">
-  <meta property="og:description" content="将库存数据映射到 SharePoint 列，找出无法通过验证的数量。每次传输只按所选方向执行一次。" data-i18n="enterprise.sharepoint.intro">
+  <meta property="og:title" content="将 CSV 行导入 SharePoint 列表 |通用机器人标准" data-i18n="enterprise.sharepoint.meta">
+  <meta property="og:description" content="将 CSV 行映射到 Microsoft Graph SharePoint 列，捕获验证错误（例如带有单位的数量），并在写入实时列表之前检查每个单向导入。" data-i18n="enterprise.sharepoint.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/sharepoint/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/enterprise-sharepoint.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/sharepoint/", "headline": "将 CSV 导入 SharePoint 列表", "name": "将 CSV 导入 SharePoint 列表 | General Bots Standard", "inLanguage": "zh-cn", "description": "将库存数据映射到 SharePoint 列，找出无法通过验证的数量。每次传输只按所选方向执行一次。", "image": "https://standard.generalbots.org/img/standard/enterprise-sharepoint.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/sharepoint/", "headline": "SharePoint 列表集成", "name": "将 CSV 行导入 SharePoint 列表 |通用机器人标准", "inLanguage": "zh-cn", "description": "将 CSV 行映射到 Microsoft Graph SharePoint 列，捕获验证错误（例如带有单位的数量），并在写入实时列表之前检查每个单向导入。", "image": "https://standard.generalbots.org/img/standard/enterprise-sharepoint.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "集成", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/"}, {"@type": "ListItem", "position": 3, "name": "企业集成", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/"}, {"@type": "ListItem", "position": 4, "name": "SharePoint 列表集成", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/sharepoint/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "这是否可以双向同步 SharePoint？", "acceptedAnswer": {"@type": "Answer", "text": "不会。记录的导入以一种方式从 CSV 运行到 SharePoint 列表；如果您需要连续双向同步，请计划一个单独的过程。"}}, {"@type": "Question", "name": "我需要什么权限？", "acceptedAnswer": {"@type": "Answer", "text": "可以访问目标站点和列表的 Microsoft Graph 连接，使用允许写入导入的行的最窄权限。"}}, {"@type": "Question", "name": "为什么一行被拒绝？", "acceptedAnswer": {"@type": "Answer", "text": "必填字段为空、列名称与内部名称不匹配或值的类型错误，例如数字列中的文本。"}}, {"@type": "Question", "name": "我可以在写入真实列表之前进行测试吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的。使用测试 SharePoint 列表和小型 CSV 示例，在针对生产数据运行之前检查映射并验证结果。"}}, {"@type": "Question", "name": "我应该将源文件保存在哪里？", "acceptedAnswer": {"@type": "Answer", "text": "保留原始 CSV，直到将导入的行与其进行比较；导入的列表不是源文件的备份。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/sharepoint/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/sharepoint/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/sharepoint/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/sharepoint/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/sharepoint/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/integrations/enterprise/" data-i18n="enterprise.series">企业集成</a>
-          <h1 id="guide-title" data-i18n="enterprise.sharepoint.title">将 CSV 导入 SharePoint 列表</h1>
-          <p data-i18n="enterprise.sharepoint.intro">将库存数据映射到 SharePoint 列，找出无法通过验证的数量。每次传输只按所选方向执行一次。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botdrive/src/external/sharepoint/columns.rs"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/" data-i18n="nav.integrations">集成</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/enterprise/" data-i18n="enterprise.series">企业集成</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="enterprise.sharepoint.title">SharePoint 列表集成</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/integrations/enterprise/" data-i18n="enterprise.series">企业集成</a>
+            <h1 id="guide-title" data-i18n="enterprise.sharepoint.title">SharePoint 列表集成</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.partial">部分的</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">出境</span></span></div>
+            <p data-i18n="enterprise.sharepoint.intro">将 CSV 行映射到 Microsoft Graph SharePoint 列，捕获验证错误（例如带有单位的数量），并在写入实时列表之前检查每个单向导入。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://learn.microsoft.com/graph/api/resources/sharepoint"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/enterprise-sharepoint.webp" srcset="/img/standard/thumbs/enterprise-sharepoint.webp 448w, /img/standard/enterprise-sharepoint.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="在零件展厅里，库存主管指着显示器上的条目向同事讲解。" data-i18n-attr="alt:enterprise.sharepoint.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/enterprise-sharepoint.webp" srcset="/img/standard/thumbs/enterprise-sharepoint.webp 448w, /img/standard/enterprise-sharepoint.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="在零件展厅里，库存主管指着显示器上的条目向同事讲解。" data-i18n-attr="alt:enterprise.sharepoint.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">提供商</span></dt><dd><span data-i18n="enterprise.sharepoint.provider">SharePoint 列表集成</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="enterprise.sharepoint.best_for">将清单、联系人或查找单向导入到 SharePoint 列表中。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="enterprise.sharepoint.prereq">SharePoint 网站和列表、具有 Microsoft Graph 权限的 Azure 应用程序或连接，以及具有匹配列名称的小型 CSV 示例。</span></dd></div><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="enterprise.sharepoint.status_detail">部分 — 记录了 CSV 导入和列验证；验证租户中的 SharePoint 连接和图形权限。</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="enterprise.sharepoint.matrix_caption">SharePoint 列表集成功能</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="enterprise.sharepoint.matrix_r1_cap">CSV 到 SharePoint 列表</th><td data-i18n="enterprise.sharepoint.matrix_r1_val">单向导入将 CSV 标题映射到内部列表列名称，并在写入行之前验证类型。</td></tr><tr><th scope="row" data-i18n="enterprise.sharepoint.matrix_r2_cap">列映射</th><td data-i18n="enterprise.sharepoint.matrix_r2_val">检查数字、文本和必填列；诸如 pcs 之类的单位属于单独的文本列。</td></tr><tr><th scope="row" data-i18n="enterprise.sharepoint.matrix_r3_cap">运行模型</th><td data-i18n="enterprise.sharepoint.matrix_r3_val">每次换乘均按您选择的方向运行一次；此页面的路径上没有连续的双向同步。</td></tr><tr><th scope="row" data-i18n="enterprise.sharepoint.matrix_r4_cap">权限</th><td data-i18n="enterprise.sharepoint.matrix_r4_val">使用 Microsoft Graph 连接；在写入之前确认站点访问权限和最低权限委派权限。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="enterprise.sharepoint.flow1">准备一个小型 CSV 和一个测试 SharePoint 列表。</span></li><li><span data-i18n="enterprise.sharepoint.flow2">连接 Microsoft Graph 并确认连接可以写入列表。</span></li><li><span data-i18n="enterprise.sharepoint.flow3">将 CSV 标题映射到内部列名称并检查值类型和必填字段。</span></li><li><span data-i18n="enterprise.sharepoint.flow4">运行导入一次，检查写入的行并将 CSV 保留为源副本。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="enterprise.sharepoint.setup1_t">准备列表和示例 CSV</h3><p data-i18n="enterprise.sharepoint.setup1_b">选择一个测试列表，确认连接可以写入该列表，并收集一个小型 CSV，其标题与您计划映射的列表列相匹配。</p></li><li><h3 data-i18n="enterprise.sharepoint.setup2_t">连接 Microsoft Graph</h3><p data-i18n="enterprise.sharepoint.setup2_b">使用适合您的租户的 Microsoft Graph 凭据和管理员同意来配置 SharePoint 集成。将客户机密保存在 Vault 中。</p></li><li><h3 data-i18n="enterprise.sharepoint.setup3_t">映射列并验证</h3><p data-i18n="enterprise.sharepoint.setup3_b">将每个 CSV 标题与列表列的内部名称进行匹配，检查必填字段并捕获无效值，例如数字列中的字母。</p></li><li><h3 data-i18n="enterprise.sharepoint.setup4_t">运行并比较</h3><p data-i18n="enterprise.sharepoint.setup4_b">运行一次传输，在 SharePoint 中打开列表，然后将导入的行与 CSV 进行比较，然后再停用任何内容。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -93,17 +122,44 @@
             <summary><span data-i18n="enterprise.explain">查看解析</span></summary>
             <p data-i18n="enterprise.sharepoint.answer">将 BX-04 的数量填为 12，把单位放在单独的文本列中。数字字段不接受汉字。导入后，将这两条记录与 CSV 逐一核对。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="enterprise.sharepoint.security">使用最低权限的 Microsoft Graph 权限并将客户端机密保存在 Vault 中。导入写入特定站点和列表，因此在移动实际业务数据之前确认目的地并使用合成行进行测试。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="enterprise.sharepoint.ops1">如果行验证失败，请将 CSV 标题和值与内部 SharePoint 列名称和类型进行比较。数字字段拒绝单位，除非您使用单独的文本列。</p><p data-i18n="enterprise.sharepoint.ops2">单向运行稍后不会更新记录。使用更正后的 CSV 重新运行并保留原始文件，直到您确认存储的行。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="enterprise.sharepoint.faq1_q">这是否可以双向同步 SharePoint？</span></summary>
+            <p><span data-i18n="enterprise.sharepoint.faq1_a">不会。记录的导入以一种方式从 CSV 运行到 SharePoint 列表；如果您需要连续双向同步，请计划一个单独的过程。</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.sharepoint.faq2_q">我需要什么权限？</span></summary>
+            <p><span data-i18n="enterprise.sharepoint.faq2_a">可以访问目标站点和列表的 Microsoft Graph 连接，使用允许写入导入的行的最窄权限。</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.sharepoint.faq3_q">为什么一行被拒绝？</span></summary>
+            <p><span data-i18n="enterprise.sharepoint.faq3_a">必填字段为空、列名称与内部名称不匹配或值的类型错误，例如数字列中的文本。</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.sharepoint.faq4_q">我可以在写入真实列表之前进行测试吗？</span></summary>
+            <p><span data-i18n="enterprise.sharepoint.faq4_a">是的。使用测试 SharePoint 列表和小型 CSV 示例，在针对生产数据运行之前检查映射并验证结果。</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.sharepoint.faq5_q">我应该将源文件保存在哪里？</span></summary>
+            <p><span data-i18n="enterprise.sharepoint.faq5_a">保留原始 CSV，直到将导入的行与其进行比较；导入的列表不是源文件的备份。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://learn.microsoft.com/graph/api/resources/sharepoint"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/integrations/enterprise/"><span data-i18n="enterprise.series">企业集成</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/integrations/"><span data-i18n="nav.integrations">集成</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="enterprise.series">企业集成</h2>
-        <a class="st-link" href="/intl/zh-cn/integrations/enterprise/minio/"><span data-i18n="enterprise.minio.title">从 MinIO 复制文件到 Drive</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/zh-cn/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">导入 Microsoft Project 计划</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/enterprise/minio/"><span data-i18n="enterprise.minio.title">将文件从 MinIO 移动到云端硬盘</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">Microsoft Project 计划导入</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/zh-cn/integrations/"><span data-i18n="apps.integrations.title">Integrations</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/zh-cn/resources/"><span data-i18n="guide.all">全部资源</span> <span aria-hidden="true">→</span></a>
       </section>

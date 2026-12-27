@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.sms.meta">通过 Twilio 发送短信提醒 | General Bots Standard</title>
-  <meta name="description" content="向同意接收短信的顾客发送简短提醒。Twilio 短信服务独立于聊天网关，负责投递短信。" data-i18n="channels.sms.intro">
+  <title data-i18n="channels.sms.meta">使用 Twilio 进行短信提醒和提醒 |通用机器人标准</title>
+  <meta name="description" content="通过 Twilio 或其他配置的提供商发送简洁的、选择加入的 SMS 提醒，并在假设消息到达之前检查提供商的传送状态。" data-i18n="channels.sms.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/integrations/channels/sms/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="通过 Twilio 发送短信提醒 | General Bots Standard" data-i18n="channels.sms.meta">
-  <meta property="og:description" content="向同意接收短信的顾客发送简短提醒。Twilio 短信服务独立于聊天网关，负责投递短信。" data-i18n="channels.sms.intro">
+  <meta property="og:title" content="使用 Twilio 进行短信提醒和提醒 |通用机器人标准" data-i18n="channels.sms.meta">
+  <meta property="og:description" content="通过 Twilio 或其他配置的提供商发送简洁的、选择加入的 SMS 提醒，并在假设消息到达之前检查提供商的传送状态。" data-i18n="channels.sms.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/integrations/channels/sms/">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/tickets.webp">
-  <meta property="og:image:alt" content="一名高级相机技术人员和一名同事查看相机旁边的未结维修单。" data-i18n="apppages.tickets.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-sms.webp">
+  <meta property="og:image:alt" content="现代商店中带有电话通知的客户取货订单。" data-i18n="channels.sms.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/sms/", "headline": "通过 Twilio 发送短信提醒", "name": "通过 Twilio 发送短信提醒 | General Bots Standard", "inLanguage": "zh-cn", "description": "向同意接收短信的顾客发送简短提醒。Twilio 短信服务独立于聊天网关，负责投递短信。", "image": "https://standard.generalbots.org/img/standard/apps/tickets.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/sms/", "headline": "使用 Twilio 发送短信", "name": "使用 Twilio 进行短信提醒和提醒 |通用机器人标准", "inLanguage": "zh-cn", "description": "通过 Twilio 或其他配置的提供商发送简洁的、选择加入的 SMS 提醒，并在假设消息到达之前检查提供商的传送状态。", "image": "https://standard.generalbots.org/img/standard/channel-sms.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "集成", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/"}, {"@type": "ListItem", "position": 3, "name": "消息渠道", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "使用 Twilio 发送短信", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/sms/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "我可以使用哪些短信提供商？", "acceptedAnswer": {"@type": "Answer", "text": "Twilio 是默认设置。机器人可以选择 AWS SNS、Vonage (Nexmo)、MessageBird 或配置的 Webhook 提供商；每个机器人只有一个活跃的提供商。"}}, {"@type": "Question", "name": "如何连接 Twilio？", "acceptedAnswer": {"@type": "Answer", "text": "在Integrations中，打开Twilio，输入Account SID、Auth Token和From Number，并安全保存； Auth Token 存储在 Vault 中。"}}, {"@type": "Question", "name": "排队的消息是否意味着它已送达？", "acceptedAnswer": {"@type": "Answer", "text": "不会。排队状态仅意味着提供商接受了处理；检查送货收据，切勿将其视为阅读证明。"}}, {"@type": "Question", "name": "我可以通过短信发送图像吗？", "acceptedAnswer": {"@type": "Answer", "text": "不。该路径仅包含文本；当您需要附件时，请使用具有媒体支持的消息传递通道。"}}, {"@type": "Question", "name": "我如何尊重选择退出？", "acceptedAnswer": {"@type": "Answer", "text": "跟踪短信发送呼叫之外的同意情况，在发送前排除选择退出的联系人，并保留每条消息授权者的审核跟踪。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/sms/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/sms/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/sms/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/sms/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/sms/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
-          <h1 id="guide-title" data-i18n="channels.sms.title">通过 Twilio 发送短信提醒</h1>
-          <p data-i18n="channels.sms.intro">向同意接收短信的顾客发送简短提醒。Twilio 短信服务独立于聊天网关，负责投递短信。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botchannels/src/twilio_sms/send_sms.rs"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/" data-i18n="nav.integrations">集成</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.sms.title">使用 Twilio 发送短信</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
+            <h1 id="guide-title" data-i18n="channels.sms.title">使用 Twilio 发送短信</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">贝塔</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">出境</span></span></div>
+            <p data-i18n="channels.sms.intro">通过 Twilio 或其他配置的提供商发送简洁的、选择加入的 SMS 提醒，并在假设消息到达之前检查提供商的传送状态。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/sms-providers.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-sms.webp" srcset="/img/standard/thumbs/channel-sms.webp 448w, /img/standard/channel-sms.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="现代商店中带有电话通知的客户取货订单。" data-i18n-attr="alt:channels.sms.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/tickets.webp" srcset="/img/standard/thumbs/tickets.webp 448w, /img/standard/apps/tickets.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="700" fetchpriority="high" decoding="async" alt="一名高级相机技术人员和一名同事查看相机旁边的未结维修单。" data-i18n-attr="alt:apppages.tickets.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">提供商</span></dt><dd><span data-i18n="channels.sms.provider">默认为 Twilio；可以为每个机器人配置 AWS SNS、Vonage 和 MessageBird。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="channels.sms.best_for">选择加入取件提醒、预约提醒和简短的操作通知。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="channels.sms.prereq">在集成中连接的提供商帐户（默认为 Twilio）、发件人号码以及记录的选择加入和选择退出流程。</span></dd></div><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="channels.sms.status_detail">Beta - 通过 SEND SMS 发送短信，每个机器人有一个活动提供商。</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.sms.matrix_caption">具有 Twilio 功能的 SMS 消息传递</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.sms.matrix_r1_cap">出站短信</th><td data-i18n="channels.sms.matrix_r1_val">支持 — SEND SMS 通过选定的提供商发送文本并支持优先级。</td></tr><tr><th scope="row" data-i18n="channels.sms.matrix_r2_cap">供应商</th><td data-i18n="channels.sms.matrix_r2_val">Twilio、AWS SNS、Vonage 和 MessageBird；每个机器人都有一个活跃的提供商，没有后备链。</td></tr><tr><th scope="row" data-i18n="channels.sms.matrix_r3_cap">交货状态</th><td data-i18n="channels.sms.matrix_r3_val">检查消息 ID 的提供商响应和状态；排队的消息不是阅读证明。</td></tr><tr><th scope="row" data-i18n="channels.sms.matrix_r4_cap">富媒体和入站</th><td data-i18n="channels.sms.matrix_r4_val">不属于该出站路径的一部分；使用另一个渠道进行对话和附件。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.sms.flow1">您的机器人或脚本决定客户应该收到提醒。</span></li><li><span data-i18n="channels.sms.flow2">机器人会确认电话号码、同意以及机器人配置的短信提供商。</span></li><li><span data-i18n="channels.sms.flow3">SEND SMS 使用所选优先级调用提供商 API。</span></li><li><span data-i18n="channels.sms.flow4">提供者返回消息ID；检查交货状态而不是假设到达。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.sms.setup1_t">在集成中连接 Twilio</h3><p data-i18n="channels.sms.setup1_b">打开集成，选择 Twilio，然后输入帐户 SID、身份验证令牌和发件人号码。安全保存，以便身份验证令牌进入保管库。</p></li><li><h3 data-i18n="channels.sms.setup2_t">选择提供商</h3><p data-i18n="channels.sms.setup2_b">保留 Twilio 的 sms-provider 未设置，或在机器人的配置行中将其设置为 twilio、aws、vonage 或 messagebird；可选模式选择一个提供商进行呼叫。</p></li><li><h3 data-i18n="channels.sms.setup3_t">起草消息和同意规则</h3><p data-i18n="channels.sms.setup3_b">保持消息简短，识别发件人并确认收件人选择加入。尊重选择退出和发送前的安静时间。</p></li><li><h3 data-i18n="channels.sms.setup4_t">给自己发送一个测试</h3><p data-i18n="channels.sms.setup4_b">运行发送短信到内部号码并确认提供商返回消息 ID 并且传送状态到达您的测试手机。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -89,17 +118,44 @@
             <summary><span data-i18n="channels.verify">核对要点</span></summary>
             <p data-i18n="channels.sms.answer">根据消息 ID 查询状态。排队中的短信仍在等待发送。送达回执无法说明顾客是否已读。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="channels.sms.security_body">身份验证令牌和其他提供商机密通过连接表单存储在 Vault 中。仅发送给选择加入的收件人；切勿在短信预览中添加个人或财务详细信息。限制谁可以触发发送短信。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="channels.sms.ops1">如果 SEND SMS 报告 Twilio 未配置，请检查此机器人的提供商连接是否存在，以及 sms-provider 是否命名了连接的提供商。一次有一个提供程序处于活动状态，不会自动重试另一提供程序。</p><p data-i18n="channels.sms.ops2">长消息可能会分成几部分。高优先级和紧急优先级会添加特定于提供商的标记或路由，因此请测试每个提供商如何处理它们。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.sms.faq1_q">我可以使用哪些短信提供商？</span></summary>
+            <p><span data-i18n="channels.sms.faq1_a">Twilio 是默认设置。机器人可以选择 AWS SNS、Vonage (Nexmo)、MessageBird 或配置的 Webhook 提供商；每个机器人只有一个活跃的提供商。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.sms.faq2_q">如何连接 Twilio？</span></summary>
+            <p><span data-i18n="channels.sms.faq2_a">在Integrations中，打开Twilio，输入Account SID、Auth Token和From Number，并安全保存； Auth Token 存储在 Vault 中。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.sms.faq3_q">排队的消息是否意味着它已送达？</span></summary>
+            <p><span data-i18n="channels.sms.faq3_a">不会。排队状态仅意味着提供商接受了处理；检查送货收据，切勿将其视为阅读证明。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.sms.faq4_q">我可以通过短信发送图像吗？</span></summary>
+            <p><span data-i18n="channels.sms.faq4_a">不。该路径仅包含文本；当您需要附件时，请使用具有媒体支持的消息传递通道。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.sms.faq5_q">我如何尊重选择退出？</span></summary>
+            <p><span data-i18n="channels.sms.faq5_a">跟踪短信发送呼叫之外的同意情况，在发送前排除选择退出的联系人，并保留每条消息授权者的审核跟踪。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/sms-providers.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/integrations/channels/"><span data-i18n="channels.series">消息渠道</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">消息渠道</h2>
-        <a class="st-link" href="/intl/zh-cn/integrations/channels/instagram/"><span data-i18n="channels.instagram.title">在 Instagram 上回复私信</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/zh-cn/integrations/channels/facebook-pages/"><span data-i18n="channels.facebook-pages.title">使用 Messenger 回复 Facebook 主页私信</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/channels/instagram/"><span data-i18n="channels.instagram.title">Instagram 直接消息</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/channels/facebook-pages/"><span data-i18n="channels.facebook-pages.title">Facebook 页面私人回复</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/zh-cn/integrations/channels/"><span data-i18n="channels.home.title">为团队选择合适的沟通渠道</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/zh-cn/resources/"><span data-i18n="guide.all">全部资源</span> <span aria-hidden="true">→</span></a>
       </section>

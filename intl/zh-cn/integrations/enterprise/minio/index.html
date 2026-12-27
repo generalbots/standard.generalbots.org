@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="enterprise.minio.meta">从 MinIO 复制文件到 Drive | General Bots Standard</title>
-  <meta name="description" content="迁移前先用一个文件测试。Drive 默认使用 OtterIO，存储设置中没有专门的 MinIO 选项。" data-i18n="enterprise.minio.intro">
+  <title data-i18n="enterprise.minio.meta">安全地将文件从 MinIO 移动到 Drive |通用机器人标准</title>
+  <meta name="description" content="了解 MinIO 数据的诚实路径：Drive 在 S3 兼容存储上运行，默认使用 OtterIO，本指南介绍了通过验证将文件受控迁移到私有 Drive 文件夹中。" data-i18n="enterprise.minio.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/minio/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="从 MinIO 复制文件到 Drive | General Bots Standard" data-i18n="enterprise.minio.meta">
-  <meta property="og:description" content="迁移前先用一个文件测试。Drive 默认使用 OtterIO，存储设置中没有专门的 MinIO 选项。" data-i18n="enterprise.minio.intro">
+  <meta property="og:title" content="安全地将文件从 MinIO 移动到 Drive |通用机器人标准" data-i18n="enterprise.minio.meta">
+  <meta property="og:description" content="了解 MinIO 数据的诚实路径：Drive 在 S3 兼容存储上运行，默认使用 OtterIO，本指南介绍了通过验证将文件受控迁移到私有 Drive 文件夹中。" data-i18n="enterprise.minio.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/minio/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/enterprise-minio.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/minio/", "headline": "从 MinIO 复制文件到 Drive", "name": "从 MinIO 复制文件到 Drive | General Bots Standard", "inLanguage": "zh-cn", "description": "迁移前先用一个文件测试。Drive 默认使用 OtterIO，存储设置中没有专门的 MinIO 选项。", "image": "https://standard.generalbots.org/img/standard/enterprise-minio.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/minio/", "headline": "将文件从 MinIO 移动到云端硬盘", "name": "安全地将文件从 MinIO 移动到 Drive |通用机器人标准", "inLanguage": "zh-cn", "description": "了解 MinIO 数据的诚实路径：Drive 在 S3 兼容存储上运行，默认使用 OtterIO，本指南介绍了通过验证将文件受控迁移到私有 Drive 文件夹中。", "image": "https://standard.generalbots.org/img/standard/enterprise-minio.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "集成", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/"}, {"@type": "ListItem", "position": 3, "name": "企业集成", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/"}, {"@type": "ListItem", "position": 4, "name": "将文件从 MinIO 移动到云端硬盘", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/enterprise/minio/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "是否有内置 MinIO 连接器？", "acceptedAnswer": {"@type": "Answer", "text": "未记录为专用连接器。 Drive 默认使用 OtterIO 并支持其他 S3 兼容后端，但该页面将 MinIO 迁移视为手动、经过验证的传输。"}}, {"@type": "Question", "name": "我可以将 Drive 指向 MinIO 作为其后端吗？", "acceptedAnswer": {"@type": "Answer", "text": "检查 BotBook 中您的部署的存储后端配置。 MinIO 与 S3 兼容，但在更改实时 Drive 后端之前请与管理员确认。"}}, {"@type": "Question", "name": "为什么要比较校验和？", "acceptedAnswer": {"@type": "Answer", "text": "大小可以匹配，但字节不同，并且行结束或元数据更改可以改变大小。校验和证明复制的内容匹配。"}}, {"@type": "Question", "name": "我可以立即停用 MinIO 原始版本吗？", "acceptedAnswer": {"@type": "Answer", "text": "否。保留它，直到副本经过验证并且用户确认云端硬盘文件夹按预期工作。"}}, {"@type": "Question", "name": "可以批量迁移吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的。从小型测试集开始，验证校验和和权限，然后对较大批次重复相同的过程。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/minio/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/minio/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/minio/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/minio/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/minio/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/integrations/enterprise/" data-i18n="enterprise.series">企业集成</a>
-          <h1 id="guide-title" data-i18n="enterprise.minio.title">从 MinIO 复制文件到 Drive</h1>
-          <p data-i18n="enterprise.minio.intro">迁移前先用一个文件测试。Drive 默认使用 OtterIO，存储设置中没有专门的 MinIO 选项。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botdrive/src/storage_backends.rs"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/" data-i18n="nav.integrations">集成</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/enterprise/" data-i18n="enterprise.series">企业集成</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="enterprise.minio.title">将文件从 MinIO 移动到云端硬盘</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/integrations/enterprise/" data-i18n="enterprise.series">企业集成</a>
+            <h1 id="guide-title" data-i18n="enterprise.minio.title">将文件从 MinIO 移动到云端硬盘</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.manual">手动迁移</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">出境</span></span></div>
+            <p data-i18n="enterprise.minio.intro">了解 MinIO 数据的诚实路径：Drive 在 S3 兼容存储上运行，默认使用 OtterIO，本指南介绍了通过验证将文件受控迁移到私有 Drive 文件夹中。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/otterio.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/enterprise-minio.webp" srcset="/img/standard/thumbs/enterprise-minio.webp 448w, /img/standard/enterprise-minio.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="身穿蓝色衬衫的工程师在两排服务器之间查看平板电脑。" data-i18n-attr="alt:enterprise.minio.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/enterprise-minio.webp" srcset="/img/standard/thumbs/enterprise-minio.webp 448w, /img/standard/enterprise-minio.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="身穿蓝色衬衫的工程师在两排服务器之间查看平板电脑。" data-i18n-attr="alt:enterprise.minio.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">提供商</span></dt><dd><span data-i18n="enterprise.minio.provider">将文件从 MinIO 移动到云端硬盘</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="enterprise.minio.best_for">当您需要经过验证的副本时，可以一次性或分阶段从 MinIO 迁移到 Drive。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="enterprise.minio.prereq">访问源 MinIO 存储桶或对象列表、具有私有目标文件夹的 Drive 帐户以及计算校验和的方法。</span></dd></div><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="enterprise.minio.status_detail">手动迁移——没有记录专用的 MinIO 连接器按钮；有意传输和验证文件。</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="enterprise.minio.matrix_caption">将文件从 MinIO 移动到 Drive 功能</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="enterprise.minio.matrix_r1_cap">驱动器存储后端</th><td data-i18n="enterprise.minio.matrix_r1_val">默认情况下，Drive 针对 OtterIO 运行； BotBook 还记录了 Backblaze B2 和 Cloudflare R2 后端。没有记录专用的 MinIO UI 连接器。</td></tr><tr><th scope="row" data-i18n="enterprise.minio.matrix_r2_cap">手动复制路径</th><td data-i18n="enterprise.minio.matrix_r2_val">从 MinIO 下载对象并将其上传到私人云端硬盘文件夹，或使用批准的存储工具进行相同的传输。</td></tr><tr><th scope="row" data-i18n="enterprise.minio.matrix_r3_cap">确认</th><td data-i18n="enterprise.minio.matrix_r3_val">记录传输前后的大小和校验和；仅相等大小并不能证明字节匹配。</td></tr><tr><th scope="row" data-i18n="enterprise.minio.matrix_r4_cap">切换</th><td data-i18n="enterprise.minio.matrix_r4_val">保留 MinIO 原始版本，直到副本经过验证并且用户确认新位置有效。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="enterprise.minio.flow1">列出小型测试集的对象和记录大小以及校验和。</span></li><li><span data-i18n="enterprise.minio.flow2">从 MinIO 下载测试文件并将副本上传到私人云端硬盘文件夹。</span></li><li><span data-i18n="enterprise.minio.flow3">使用授权帐户下载驱动器副本并比较校验和和字节。</span></li><li><span data-i18n="enterprise.minio.flow4">对批次重复此操作，然后仅在签核后才废弃原件。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="enterprise.minio.setup1_t">盘点源头</h3><p data-i18n="enterprise.minio.setup1_b">列出要移动的存储桶和对象，记录大小和校验和，并选择一个小的代表性测试文件。</p></li><li><h3 data-i18n="enterprise.minio.setup2_t">准备一个私人云端硬盘文件夹</h3><p data-i18n="enterprise.minio.setup2_b">在云端硬盘中创建一个目标文件夹，并确认只有目标团队可以打开它；决定文件夹权限应如何映射。</p></li><li><h3 data-i18n="enterprise.minio.setup3_t">转移样品</h3><p data-i18n="enterprise.minio.setup3_b">从 MinIO 下载测试文件，将其上传到 Drive 并重复传输以确认该过程是可重复的。</p></li><li><h3 data-i18n="enterprise.minio.setup4_t">验证并签字</h3><p data-i18n="enterprise.minio.setup4_b">将校验和、大小和权限与授权帐户进行比较。在移动下一批之前记录任何差异。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -93,17 +122,44 @@
             <summary><span data-i18n="enterprise.explain">查看解析</span></summary>
             <p data-i18n="enterprise.minio.answer">请保留原文件。副本少了 72 个字节。请重新传输，即使文件大小相同也要比较校验和。再确认哪些人可以打开副本。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="enterprise.minio.security">使用仅对源具有读取访问权限的专用 MinIO 凭据，并将其存储在秘密管理器或 Vault 中，而不是存储在脚本中。将目标云端硬盘文件夹设为私有，并在切换前查看共享情况。保留原件直至验证完成。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="enterprise.minio.ops1">大小差异并不总是意味着损坏，因为行结尾或元数据可能会发生变化；即使大小看起来相等，也要比较校验和。</p><p data-i18n="enterprise.minio.ops2">如果无法打开复制的文件，请使用授权帐户检查云端硬盘文件夹权限，然后从源对象重试。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="enterprise.minio.faq1_q">是否有内置 MinIO 连接器？</span></summary>
+            <p><span data-i18n="enterprise.minio.faq1_a">未记录为专用连接器。 Drive 默认使用 OtterIO 并支持其他 S3 兼容后端，但该页面将 MinIO 迁移视为手动、经过验证的传输。</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq2_q">我可以将 Drive 指向 MinIO 作为其后端吗？</span></summary>
+            <p><span data-i18n="enterprise.minio.faq2_a">检查 BotBook 中您的部署的存储后端配置。 MinIO 与 S3 兼容，但在更改实时 Drive 后端之前请与管理员确认。</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq3_q">为什么要比较校验和？</span></summary>
+            <p><span data-i18n="enterprise.minio.faq3_a">大小可以匹配，但字节不同，并且行结束或元数据更改可以改变大小。校验和证明复制的内容匹配。</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq4_q">我可以立即停用 MinIO 原始版本吗？</span></summary>
+            <p><span data-i18n="enterprise.minio.faq4_a">否。保留它，直到副本经过验证并且用户确认云端硬盘文件夹按预期工作。</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq5_q">可以批量迁移吗？</span></summary>
+            <p><span data-i18n="enterprise.minio.faq5_a">是的。从小型测试集开始，验证校验和和权限，然后对较大批次重复相同的过程。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/otterio.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/integrations/enterprise/"><span data-i18n="enterprise.series">企业集成</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/drive/"><span data-i18n="nav.apps.drive">Explorer</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="enterprise.series">企业集成</h2>
-        <a class="st-link" href="/intl/zh-cn/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">将 CSV 导入 SharePoint 列表</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/zh-cn/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">导入 Microsoft Project 计划</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">SharePoint 列表集成</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">Microsoft Project 计划导入</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/zh-cn/drive/"><span data-i18n="apps.drive.title">Drive</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/zh-cn/resources/"><span data-i18n="guide.all">全部资源</span> <span aria-hidden="true">→</span></a>
       </section>

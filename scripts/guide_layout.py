@@ -158,7 +158,7 @@ def guide_section(section_id, heading_key, body_keys=(), inner='', kicker_key=No
       </section>'''
 
 
-def faq_html(pairs, heading_key='guide.faq_title'):
+def faq_html(pairs, heading_key='guide.common.faq_title'):
     items = []
     for q_key, a_key in pairs:
         items.append(f'''<details>

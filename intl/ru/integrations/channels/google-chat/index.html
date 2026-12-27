@@ -4,24 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="channels.google-chat.meta">Уведомления в группах Google Chat | General Bots Standard</title>
-  <meta name="description" content="Сообщайте об изменениях расписания в Google Chat. Шлюз публикует сообщение в выбранной группе. Для чтения ответов нужна отдельная интеграция." data-i18n="channels.google-chat.intro">
+  <meta name="description" content="Публикуйте обновления расписания и операций в пространстве Google Chat через шлюз обмена сообщениями. Для чтения ответов в Google Chat требуется отдельная входящая интеграция." data-i18n="channels.google-chat.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ru/integrations/channels/google-chat/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Уведомления в группах Google Chat | General Bots Standard" data-i18n="channels.google-chat.meta">
-  <meta property="og:description" content="Сообщайте об изменениях расписания в Google Chat. Шлюз публикует сообщение в выбранной группе. Для чтения ответов нужна отдельная интеграция." data-i18n="channels.google-chat.intro">
+  <meta property="og:description" content="Публикуйте обновления расписания и операций в пространстве Google Chat через шлюз обмена сообщениями. Для чтения ответов в Google Chat требуется отдельная входящая интеграция." data-i18n="channels.google-chat.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ru/integrations/channels/google-chat/">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/calendar.webp">
-  <meta property="og:image:alt" content="Два сотрудника театра смотрят расписание репетиций на экране за кулисами." data-i18n="apppages.calendar.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-google-chat.webp">
+  <meta property="og:image:alt" content="Координатор транспорта проверяет обновленную информацию о доставке рядом с шаттлами до аэропорта." data-i18n="channels.google-chat.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/integrations/channels/google-chat/", "headline": "Уведомления в группах Google Chat", "name": "Уведомления в группах Google Chat | General Bots Standard", "inLanguage": "ru", "description": "Сообщайте об изменениях расписания в Google Chat. Шлюз публикует сообщение в выбранной группе. Для чтения ответов нужна отдельная интеграция.", "image": "https://standard.generalbots.org/img/standard/apps/calendar.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/integrations/channels/google-chat/", "headline": "Уведомления в группах Google Chat", "name": "Уведомления в группах Google Chat | General Bots Standard", "inLanguage": "ru", "description": "Публикуйте обновления расписания и операций в пространстве Google Chat через шлюз обмена сообщениями. Для чтения ответов в Google Chat требуется отдельная входящая интеграция.", "image": "https://standard.generalbots.org/img/standard/channel-google-chat.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Дом", "item": "https://standard.generalbots.org/intl/ru/"}, {"@type": "ListItem", "position": 2, "name": "Интеграции", "item": "https://standard.generalbots.org/intl/ru/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Каналы связи", "item": "https://standard.generalbots.org/intl/ru/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Уведомления в группах Google Chat", "item": "https://standard.generalbots.org/intl/ru/integrations/channels/google-chat/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Могут ли общие боты читать ответы в Google Chat?", "acceptedAnswer": {"@type": "Answer", "text": "Не через этот исходящий путь. Чтение ответов требует отдельной интеграции с собственной обработкой входящих сообщений."}}, {"@type": "Question", "name": "Что мне следует сохранить в качестве места назначения?", "acceptedAnswer": {"@type": "Answer", "text": "Идентификатор пространства Google Chat, а не просто отображаемое имя; сначала проверьте это в тестовом пространстве."}}, {"@type": "Question", "name": "Какие учетные данные Google необходимы?", "acceptedAnswer": {"@type": "Answer", "text": "Профиль шлюза использует токен доступа к Google Chat или учетную запись службы, сохраненную в записи Сейфа подключения."}}, {"@type": "Question", "name": "Будут ли ссылки и форматирование отображаться в Google Chat?", "acceptedAnswer": {"@type": "Answer", "text": "Проверьте сообщение во внутреннем пространстве и подтвердите используемый вами рендерер; делайте обновления короткими и дайте ссылки на исходные записи."}}, {"@type": "Question", "name": "Куда должны идти ответы клиентов?", "acceptedAnswer": {"@type": "Answer", "text": "Продолжайте общение с клиентами в исходном канале и используйте Google Chat для внутренней координации."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/google-chat/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/google-chat/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/google-chat/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/google-chat/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/google-chat/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Меню" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ru/integrations/channels/" data-i18n="channels.series">Каналы связи</a>
-          <h1 id="guide-title" data-i18n="channels.google-chat.title">Уведомления в группах Google Chat</h1>
-          <p data-i18n="channels.google-chat.intro">Сообщайте об изменениях расписания в Google Chat. Шлюз публикует сообщение в выбранной группе. Для чтения ответов нужна отдельная интеграция.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Посмотреть пример</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">Техническая справка</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ru/" data-i18n="nav.home">Дом</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/integrations/" data-i18n="nav.integrations">Интеграции</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/integrations/channels/" data-i18n="channels.series">Каналы связи</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.google-chat.title">Уведомления в группах Google Chat</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ru/integrations/channels/" data-i18n="channels.series">Каналы связи</a>
+            <h1 id="guide-title" data-i18n="channels.google-chat.title">Уведомления в группах Google Chat</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.outbound_only">Только исходящие</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">Исходящий</span></span></div>
+            <p data-i18n="channels.google-chat.intro">Публикуйте обновления расписания и операций в пространстве Google Chat через шлюз обмена сообщениями. Для чтения ответов в Google Chat требуется отдельная входящая интеграция.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Шаги настройки</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-google-chat.webp" srcset="/img/standard/thumbs/channel-google-chat.webp 448w, /img/standard/channel-google-chat.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Координатор транспорта проверяет обновленную информацию о доставке рядом с шаттлами до аэропорта." data-i18n-attr="alt:channels.google-chat.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/calendar.webp" srcset="/img/standard/thumbs/calendar.webp 448w, /img/standard/apps/calendar.webp 1536w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1536" height="1024" fetchpriority="high" decoding="async" alt="Два сотрудника театра смотрят расписание репетиций на экране за кулисами." data-i18n-attr="alt:apppages.calendar.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">С первого взгляда</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Поставщик</span></dt><dd><span data-i18n="channels.google-chat.provider">API Google Chat через шлюз обмена сообщениями</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Лучшее для</span></dt><dd><span data-i18n="channels.google-chat.best_for">Изменения в расписании, рассылка обновлений и внутренние уведомления команды.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Что вам нужно</span></dt><dd><span data-i18n="channels.google-chat.prereq">Токен доступа к Google Chat или учетная запись службы, идентификатор целевой области и разрешение публиковать сообщения в этой области.</span></dd></div><div><dt><span data-i18n="guide.common.status">Статус</span></dt><dd><span data-i18n="channels.google-chat.status_detail">Только исходящие сообщения — публикуйте уведомления в чате Google.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Возможности</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.google-chat.matrix_caption">Возможности уведомлений в Google Chat</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Возможность</th><th scope="col" data-i18n="guide.common.col_support">Статус / примечания</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.google-chat.matrix_r1_cap">Исходящее космическое сообщение</th><td data-i18n="channels.google-chat.matrix_r1_val">Поддерживается — шлюз отправляет сообщение в выбранное пространство Google Chat.</td></tr><tr><th scope="row" data-i18n="channels.google-chat.matrix_r2_cap">Входящие ответы в Google Chat</th><td data-i18n="channels.google-chat.matrix_r2_val">Не обрабатывается этим исходящим путем; чтение ответов требует отдельной интеграции.</td></tr><tr><th scope="row" data-i18n="channels.google-chat.matrix_r3_cap">Космический таргетинг</th><td data-i18n="channels.google-chat.matrix_r3_val">Используйте идентификатор пространства из Google Chat; проверьте это, когда два пространства имеют одинаковые имена.</td></tr><tr><th scope="row" data-i18n="channels.google-chat.matrix_r4_cap">Богатые карты и медиа</th><td data-i18n="channels.google-chat.matrix_r4_val">Прежде чем предлагать расширенные карточки или файлы, подтвердите контракт шлюза и конфигурацию приложения Google Chat.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Как это работает</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.google-chat.flow1">Бот готовит краткое обновление для внутренней команды.</span></li><li><span data-i18n="channels.google-chat.flow2">Шлюз разрешает учетные данные Google Chat из соединения.</span></li><li><span data-i18n="channels.google-chat.flow3">Он отправляет сообщение настроенному идентификатору пространства.</span></li><li><span data-i18n="channels.google-chat.flow4">Обновление появится в Google Chat, а ответы клиентов останутся в исходном канале.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Подключите и настройте</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.google-chat.setup1_t">Подготовьте соединение с Google Chat</h3><p data-i18n="channels.google-chat.setup1_b">Создайте приложение или учетную запись службы Google Chat, разрешенную вашим рабочим пространством, предоставьте доступ к публикации в целевом пространстве и сохраните токен доступа или учетные данные учетной записи службы в соединении.</p></li><li><h3 data-i18n="channels.google-chat.setup2_t">Запишите идентификатор пространства</h3><p data-i18n="channels.google-chat.setup2_b">Скопируйте идентификатор пространства из Google Chat и протестируйте его с пространством, которое вы контролируете; не полагайтесь только на отображаемое имя.</p></li><li><h3 data-i18n="channels.google-chat.setup3_t">Отправить тестовый пост</h3><p data-i18n="channels.google-chat.setup3_b">Опубликуйте тестовое обновление и убедитесь, что оно появляется в нужном месте с ожидаемым текстом и предварительным просмотром ссылок.</p></li><li><h3 data-i18n="channels.google-chat.setup4_t">Согласовать обработку ответа</h3><p data-i18n="channels.google-chat.setup4_b">Входящие ответы требуют отдельной обработки. Расскажите команде, куда реагировать и как срочные запросы доходят до человека.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Принцип работы</h2>
@@ -89,25 +118,52 @@
             <summary><span data-i18n="channels.verify">Что проверить</span></summary>
             <p data-i18n="channels.google-chat.answer">Перед отправкой сравните идентификатор назначения с идентификатором группы репетиций. Проверьте публикацию в этой группе, особенно если названия двух групп совпадают.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ru/hosting/"><span data-i18n="standard.partner_cta">Изучите варианты хостинга</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Безопасность и обработка данных</h2>
+        <p data-i18n="channels.google-chat.security_body">Храните учетные данные Google Chat в Сейфе и предоставляйте права на публикацию только в предназначенном месте. Не размещайте личные данные клиентов в общих пространствах, если это не разрешено вашей политикой.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Ограничения и устранение неполадок</h2>
+        <p data-i18n="channels.google-chat.ops1">Если публикация не удалась, убедитесь, что приложение установлено или учетная запись службы разрешена в пространстве, а также что идентификатор пространства соответствует предполагаемому месту назначения.</p><p data-i18n="channels.google-chat.ops2">Имена могут повторяться в пробелах. Сравните идентификатор пространства, прежде чем изменять расписание или отправлять уведомления большой группе.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Часто задаваемые вопросы</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.google-chat.faq1_q">Могут ли общие боты читать ответы в Google Chat?</span></summary>
+            <p><span data-i18n="channels.google-chat.faq1_a">Не через этот исходящий путь. Чтение ответов требует отдельной интеграции с собственной обработкой входящих сообщений.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.google-chat.faq2_q">Что мне следует сохранить в качестве места назначения?</span></summary>
+            <p><span data-i18n="channels.google-chat.faq2_a">Идентификатор пространства Google Chat, а не просто отображаемое имя; сначала проверьте это в тестовом пространстве.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.google-chat.faq3_q">Какие учетные данные Google необходимы?</span></summary>
+            <p><span data-i18n="channels.google-chat.faq3_a">Профиль шлюза использует токен доступа к Google Chat или учетную запись службы, сохраненную в записи Сейфа подключения.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.google-chat.faq4_q">Будут ли ссылки и форматирование отображаться в Google Chat?</span></summary>
+            <p><span data-i18n="channels.google-chat.faq4_a">Проверьте сообщение во внутреннем пространстве и подтвердите используемый вами рендерер; делайте обновления короткими и дайте ссылки на исходные записи.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.google-chat.faq5_q">Куда должны идти ответы клиентов?</span></summary>
+            <p><span data-i18n="channels.google-chat.faq5_a">Продолжайте общение с клиентами в исходном канале и используйте Google Chat для внутренней координации.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Следующие шаги</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/integrations/channels/"><span data-i18n="channels.series">Каналы связи</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Каналы связи</h2>
-        <a class="st-link" href="/intl/ru/integrations/channels/slack/"><span data-i18n="channels.slack.title">Статус отправки в ветке Slack</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/ru/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Запросы в поддержку в Microsoft Teams</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/integrations/channels/slack/"><span data-i18n="channels.slack.title">Обновления ветки Slack</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Интеграция с Microsoft Teams</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/integrations/channels/"><span data-i18n="channels.home.title">Выберите канал для команды</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/resources/"><span data-i18n="guide.all">Все материалы</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">
         <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Связанное чтение</h2>
-        <a class="st-link" href="/intl/ru/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">Оценка корпоративного стека с открытым исходным кодом</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/blog/beyond-chatbots/"><span data-i18n="standard.article_beyond_chatbots_title">Подключение разговора к бизнес-системе</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/blog/mcp-is-the-new-api/"><span data-i18n="standard.article_mcp_is_the_new_api_title">Как MCP соединяет инструменты искусственного интеллекта с существующими API</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">Оценка корпоративного стека с открытым исходным кодом</span> <span aria-hidden="true">→</span></a>
       </section>
     </div>
   </main>

@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.slack.meta">在 Slack 消息串中更新物流进度 | General Bots Standard</title>
-  <meta name="description" content="通过 chat.postMessage 在 Slack 消息串中发布物流进度。网关负责发送通知，收到的回复需要单独处理。" data-i18n="channels.slack.intro">
+  <title data-i18n="channels.slack.meta">Slack 线程通过消息网关更新 |通用机器人标准</title>
+  <meta name="description" content="通过消息传递网关将简明的发货或操作更新发布到 Slack 通道或线程中。此出站路径不处理传入的 Slack 对话。" data-i18n="channels.slack.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/integrations/channels/slack/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="在 Slack 消息串中更新物流进度 | General Bots Standard" data-i18n="channels.slack.meta">
-  <meta property="og:description" content="通过 chat.postMessage 在 Slack 消息串中发布物流进度。网关负责发送通知，收到的回复需要单独处理。" data-i18n="channels.slack.intro">
+  <meta property="og:title" content="Slack 线程通过消息网关更新 |通用机器人标准" data-i18n="channels.slack.meta">
+  <meta property="og:description" content="通过消息传递网关将简明的发货或操作更新发布到 Slack 通道或线程中。此出站路径不处理传入的 Slack 对话。" data-i18n="channels.slack.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/integrations/channels/slack/">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/delivery-review.webp">
-  <meta property="og:image:alt" content="物流经理向同事指出屏幕上标有提醒的一票货物。" data-i18n="apppages.automations.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-slack.webp">
+  <meta property="og:image:alt" content="操作团队成员在监视器上更新发货线程。" data-i18n="channels.slack.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/slack/", "headline": "在 Slack 消息串中更新物流进度", "name": "在 Slack 消息串中更新物流进度 | General Bots Standard", "inLanguage": "zh-cn", "description": "通过 chat.postMessage 在 Slack 消息串中发布物流进度。网关负责发送通知，收到的回复需要单独处理。", "image": "https://standard.generalbots.org/img/standard/delivery-review.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/slack/", "headline": "Slack 线程更新", "name": "Slack 线程通过消息网关更新 |通用机器人标准", "inLanguage": "zh-cn", "description": "通过消息传递网关将简明的发货或操作更新发布到 Slack 通道或线程中。此出站路径不处理传入的 Slack 对话。", "image": "https://standard.generalbots.org/img/standard/channel-slack.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "集成", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/"}, {"@type": "ListItem", "position": 3, "name": "消息渠道", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Slack 线程更新", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/slack/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "机器人可以读取 Slack 回复吗？", "acceptedAnswer": {"@type": "Answer", "text": "不通过此出站网关路径。传入的 Slack 对话需要单独的集成。"}}, {"@type": "Question", "name": "如何在现有线程中发帖？", "acceptedAnswer": {"@type": "Answer", "text": "将父消息时间戳作为 thread_ts 传递；省略它会在频道中启动一条新消息。"}}, {"@type": "Question", "name": "需要哪些 Slack 凭据？", "acceptedAnswer": {"@type": "Answer", "text": "Slack 配置文件需要通过连接的 Vault 条目存储的机器人令牌、签名密钥和应用程序 ID。"}}, {"@type": "Question", "name": "我可以发送文件或 Block Kit 消息吗？", "acceptedAnswer": {"@type": "Answer", "text": "在承诺附件或丰富块之前验证部署中支持的发送合同和范围；使用内部通道进行测试。"}}, {"@type": "Question", "name": "为什么消息落在线程之外？", "acceptedAnswer": {"@type": "Answer", "text": "thread_ts 可能丢失或使用了来自不同消息的时间戳。复制父消息时间戳并重试。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/slack/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/slack/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/slack/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/slack/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/slack/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
-          <h1 id="guide-title" data-i18n="channels.slack.title">在 Slack 消息串中更新物流进度</h1>
-          <p data-i18n="channels.slack.intro">通过 chat.postMessage 在 Slack 消息串中发布物流进度。网关负责发送通知，收到的回复需要单独处理。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/" data-i18n="nav.integrations">集成</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.slack.title">Slack 线程更新</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
+            <h1 id="guide-title" data-i18n="channels.slack.title">Slack 线程更新</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.outbound_only">仅限出境</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">出境</span></span></div>
+            <p data-i18n="channels.slack.intro">通过消息传递网关将简明的发货或操作更新发布到 Slack 通道或线程中。此出站路径不处理传入的 Slack 对话。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-slack.webp" srcset="/img/standard/thumbs/channel-slack.webp 448w, /img/standard/channel-slack.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="操作团队成员在监视器上更新发货线程。" data-i18n-attr="alt:channels.slack.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/delivery-review.webp" srcset="/img/standard/thumbs/delivery-review.webp 448w, /img/standard/delivery-review.webp 1152w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1152" height="768" fetchpriority="high" decoding="async" alt="物流经理向同事指出屏幕上标有提醒的一票货物。" data-i18n-attr="alt:apppages.automations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">提供商</span></dt><dd><span data-i18n="channels.slack.provider">通过消息网关的 Slack Web API</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="channels.slack.best_for">发货更新、操作警报和简洁的团队通知。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="channels.slack.prereq">安装在工作区中的 Slack 应用程序，带有机器人令牌和签名密钥、目标通道 ID 以及可选的父消息时间戳。</span></dd></div><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="channels.slack.status_detail">仅限出站 — 将更新发布到 Slack 通道或线程。</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.slack.matrix_caption">Slack 线程更新功能</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.slack.matrix_r1_cap">出站消息</th><td data-i18n="channels.slack.matrix_r1_val">支持 — 使用 Slack 机器人令牌通过网关进行 chat.postMessage。</td></tr><tr><th scope="row" data-i18n="channels.slack.matrix_r2_cap">话题回复</th><td data-i18n="channels.slack.matrix_r2_val">支持——将thread_ts设置为父消息时间戳；省略它即可开始新的频道消息。</td></tr><tr><th scope="row" data-i18n="channels.slack.matrix_r3_cap">传入 Slack 对话</th><td data-i18n="channels.slack.matrix_r3_val">不由该出站路径处理；使用单独的集成来支持双向 Slack。</td></tr><tr><th scope="row" data-i18n="channels.slack.matrix_r4_cap">文件和丰富的块</th><td data-i18n="channels.slack.matrix_r4_val">在承诺附件或 Block Kit 渲染之前确认支持的交付合同。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.slack.flow1">机器人准备简短的操作或发货更新。</span></li><li><span data-i18n="channels.slack.flow2">网关解析来自 Vault 的 Slack 工作区凭据。</span></li><li><span data-i18n="channels.slack.flow3">它使用通道 ID 和可选的 thread_ts 调用 chat.postMessage。</span></li><li><span data-i18n="channels.slack.flow4">更新将显示在选定的频道或线程中。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.slack.setup1_t">创建并安装 Slack 应用程序</h3><p data-i18n="channels.slack.setup1_b">将 Slack 应用程序添加到工作区，授予机器人发布消息所需的范围，并将机器人令牌、签名密钥和应用程序 ID 复制到 Slack 连接中。</p></li><li><h3 data-i18n="channels.slack.setup2_t">选择目的地</h3><p data-i18n="channels.slack.setup2_b">记录目的地的通道 ID。对于现有讨论，获取父消息时间戳并将其作为 thread_ts 传递。</p></li><li><h3 data-i18n="channels.slack.setup3_t">发送测试更新</h3><p data-i18n="channels.slack.setup3_b">将测试消息发布到内部频道，然后在线程中回复并确认父关系。</p></li><li><h3 data-i18n="channels.slack.setup4_t">决定如何处理收到的回复</h3><p data-i18n="channels.slack.setup4_b">传入的 Slack 回复需要单独处理；与团队达成一致，Slack 是仅通知还是通过其他集成进行连接。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -89,16 +118,43 @@
             <summary><span data-i18n="channels.verify">核对要点</span></summary>
             <p data-i18n="channels.slack.answer">打开原来的货运消息并查看回复。如果省略 thread_ts，通知会作为新消息直接发布到频道中。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="channels.slack.security_body">将 Slack 机器人令牌和签名密钥存储在 Vault 中，并仅授予发布所需的范围。如果没有明确的政策，请勿将客户个人数据转发到共享渠道。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="channels.slack.ops1">如果 Slack 拒绝呼叫，请检查应用程序是否安装在预期工作区中、通道 ID 是否正确以及机器人是否是通道的成员。</p><p data-i18n="channels.slack.ops2">没有 thread_ts 的发布会创建一条新的顶级消息。在更新活动事件或发货线程之前确认父时间戳。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.slack.faq1_q">机器人可以读取 Slack 回复吗？</span></summary>
+            <p><span data-i18n="channels.slack.faq1_a">不通过此出站网关路径。传入的 Slack 对话需要单独的集成。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq2_q">如何在现有线程中发帖？</span></summary>
+            <p><span data-i18n="channels.slack.faq2_a">将父消息时间戳作为 thread_ts 传递；省略它会在频道中启动一条新消息。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq3_q">需要哪些 Slack 凭据？</span></summary>
+            <p><span data-i18n="channels.slack.faq3_a">Slack 配置文件需要通过连接的 Vault 条目存储的机器人令牌、签名密钥和应用程序 ID。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq4_q">我可以发送文件或 Block Kit 消息吗？</span></summary>
+            <p><span data-i18n="channels.slack.faq4_a">在承诺附件或丰富块之前验证部署中支持的发送合同和范围；使用内部通道进行测试。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq5_q">为什么消息落在线程之外？</span></summary>
+            <p><span data-i18n="channels.slack.faq5_a">thread_ts 可能丢失或使用了来自不同消息的时间戳。复制父消息时间戳并重试。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/integrations/channels/"><span data-i18n="channels.series">消息渠道</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">消息渠道</h2>
-        <a class="st-link" href="/intl/zh-cn/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">在 Microsoft Teams 中提交支持请求</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">微软团队集成</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/zh-cn/integrations/channels/google-chat/"><span data-i18n="channels.google-chat.title">在 Google Chat 聊天室发布通知</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/zh-cn/integrations/channels/"><span data-i18n="channels.home.title">为团队选择合适的沟通渠道</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/zh-cn/resources/"><span data-i18n="guide.all">全部资源</span> <span aria-hidden="true">→</span></a>

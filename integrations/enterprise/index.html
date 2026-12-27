@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="enterprise.home.meta">Enterprise integrations | General Bots Standard</title>
-  <meta name="description" content="Try a small example before moving a SharePoint list, copying files from MinIO or importing a Microsoft Project schedule. Each guide shows what to check." data-i18n="enterprise.home.intro">
+  <title data-i18n="enterprise.home.meta">Enterprise integrations for SharePoint, file migration and project schedules | General Bots Standard</title>
+  <meta name="description" content="Review source-backed paths for moving lists, files and schedules into General Bots. Each guide states what is automated, what is manual and what to verify before a production transfer." data-i18n="enterprise.home.intro">
   <link rel="canonical" href="https://standard.generalbots.org/integrations/enterprise/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Enterprise integrations | General Bots Standard" data-i18n="enterprise.home.meta">
-  <meta property="og:description" content="Try a small example before moving a SharePoint list, copying files from MinIO or importing a Microsoft Project schedule. Each guide shows what to check." data-i18n="enterprise.home.intro">
+  <meta property="og:title" content="Enterprise integrations for SharePoint, file migration and project schedules | General Bots Standard" data-i18n="enterprise.home.meta">
+  <meta property="og:description" content="Review source-backed paths for moving lists, files and schedules into General Bots. Each guide states what is automated, what is manual and what to verify before a production transfer." data-i18n="enterprise.home.intro">
   <meta property="og:url" content="https://standard.generalbots.org/integrations/enterprise/">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/service-sync.webp">
@@ -19,9 +19,11 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/integrations/enterprise/", "headline": "Test a data transfer", "name": "Enterprise integrations | General Bots Standard", "inLanguage": "en", "description": "Try a small example before moving a SharePoint list, copying files from MinIO or importing a Microsoft Project schedule. Each guide shows what to check.", "image": "https://standard.generalbots.org/img/standard/service-sync.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/integrations/enterprise/", "headline": "Enterprise integrations", "name": "Enterprise integrations for SharePoint, file migration and project schedules | General Bots Standard", "inLanguage": "en", "description": "Review source-backed paths for moving lists, files and schedules into General Bots. Each guide states what is automated, what is manual and what to verify before a production transfer.", "image": "https://standard.generalbots.org/img/standard/service-sync.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://standard.generalbots.org/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Enterprise integrations", "item": "https://standard.generalbots.org/integrations/enterprise/"}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/">
@@ -34,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,43 +47,58 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/integrations/enterprise/" data-i18n="enterprise.series">Enterprise integrations</a>
-          <h1 id="guide-title" data-i18n="enterprise.home.title">Test a data transfer</h1>
-          <p data-i18n="enterprise.home.intro">Try a small example before moving a SharePoint list, copying files from MinIO or importing a Microsoft Project schedule. Each guide shows what to check.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#examples"><span data-i18n="features.browse">Browse examples</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://features.generalbots.org/apps/integrations.html"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/integrations/" data-i18n="nav.integrations">Integrations</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="enterprise.series">Enterprise integrations</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/integrations/enterprise/" data-i18n="enterprise.series">Enterprise integrations</a>
+            <h1 id="guide-title" data-i18n="enterprise.home.title">Enterprise integrations</h1>
+            <p data-i18n="enterprise.home.intro">Review source-backed paths for moving lists, files and schedules into General Bots. Each guide states what is automated, what is manual and what to verify before a production transfer.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#compare"><span data-i18n="guide.common.compare_cta">Compare channels</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="/integrations/"><span data-i18n="nav.integrations">Integrations</span> <span aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/service-sync.webp"
+               srcset="/img/standard/thumbs/service-sync.webp 448w, /img/standard/service-sync.webp 760w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="760" height="506" fetchpriority="high" decoding="async"
+               alt="An engineer checks synchronization between two services on a laptop." data-i18n-attr="alt:apppages.integrations.photo_alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/service-sync.webp"
-             srcset="/img/standard/thumbs/service-sync.webp 448w, /img/standard/service-sync.webp 760w"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="760" height="506" fetchpriority="high" decoding="async"
-             alt="An engineer checks synchronization between two services on a laptop." data-i18n-attr="alt:apppages.integrations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="compare" aria-labelledby="compare-title">
+        <h2 id="compare-title" data-i18n="enterprise.home.compare_caption">Compare enterprise integration paths</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="enterprise.home.compare_caption">Compare enterprise integration paths</caption><thead><tr><th scope="col" data-i18n="guide.common.col_channel">Channel</th><th scope="col" data-i18n="guide.common.col_status">Status</th><th scope="col" data-i18n="guide.common.col_direction">Direction</th><th scope="col" data-i18n="guide.common.col_best_for">Best for</th></tr></thead><tbody><tr><th scope="row" data-i18n="enterprise.sharepoint.title">SharePoint list integration</th><td data-i18n="guide.common.partial">Partial</td><td data-i18n="guide.common.outbound">Outbound</td><td data-i18n="enterprise.sharepoint.best_for">One-way inventory, contact or lookup imports into a SharePoint list.</td></tr><tr><th scope="row" data-i18n="enterprise.minio.title">Move files from MinIO to Drive</th><td data-i18n="guide.common.manual">Manual migration</td><td data-i18n="guide.common.outbound">Outbound</td><td data-i18n="enterprise.minio.best_for">One-time or staged migrations from MinIO into Drive when you need a verified copy.</td></tr><tr><th scope="row" data-i18n="enterprise.project.title">Microsoft Project schedule import</th><td data-i18n="guide.common.preview">Preview</td><td data-i18n="guide.common.inbound">Inbound</td><td data-i18n="enterprise.project.best_for">Bringing an existing Microsoft Project XML plan into the preview Project app for review.</td></tr></tbody></table></div>
+      </section>
     <section class="st-container feature-group" id="examples">
         <h2 data-i18n="enterprise.choose">Choose a test</h2>
         <div class="topics"><a class="topic" href="/integrations/enterprise/sharepoint/">
             <img src="/img/standard/thumbs/enterprise-sharepoint.webp" width="448" height="252"
                  loading="lazy" decoding="async" alt="">
-            <h3 data-i18n="enterprise.sharepoint.title">Import CSV into a SharePoint list</h3>
-            <p data-i18n="enterprise.sharepoint.intro">Map inventory data to a SharePoint list and catch a quantity that would fail validation. Each transfer runs once in the direction you choose.</p>
+            <h3 data-i18n="enterprise.sharepoint.title">SharePoint list integration</h3>
+            <p data-i18n="enterprise.sharepoint.intro">Map CSV rows to Microsoft Graph SharePoint columns, catch validation errors such as a quantity with units and review each one-way import before writing to the live list.</p>
             <span aria-hidden="true">→</span>
           </a><a class="topic" href="/integrations/enterprise/minio/">
             <img src="/img/standard/thumbs/enterprise-minio.webp" width="448" height="252"
                  loading="lazy" decoding="async" alt="">
-            <h3 data-i18n="enterprise.minio.title">Copy files from MinIO to Drive</h3>
-            <p data-i18n="enterprise.minio.intro">Check a sample file before a migration. Drive uses OtterIO by default. Its storage settings have no dedicated MinIO option.</p>
+            <h3 data-i18n="enterprise.minio.title">Move files from MinIO to Drive</h3>
+            <p data-i18n="enterprise.minio.intro">Understand the honest path for MinIO data: Drive runs on S3-compatible storage with OtterIO as the default, and this guide covers a controlled migration of files into a private Drive folder with verification.</p>
             <span aria-hidden="true">→</span>
           </a><a class="topic" href="/integrations/enterprise/project/">
             <img src="/img/standard/thumbs/enterprise-project.webp" width="448" height="252"
                  loading="lazy" decoding="async" alt="">
-            <h3 data-i18n="enterprise.project.title">Import a Microsoft Project schedule</h3>
-            <p data-i18n="enterprise.project.intro">Test an XML schedule in the preview version of Project. Learn why a four-hour task can appear as a full day after import.</p>
+            <h3 data-i18n="enterprise.project.title">Microsoft Project schedule import</h3>
+            <p data-i18n="enterprise.project.intro">Test a Microsoft Project XML schedule in the preview Project app and understand why a four-hour task can appear as a full day after import. Verify durations, calendars and dependencies against the source plan.</p>
             <span aria-hidden="true">→</span>
           </a></div>
+      </section>
+    <section class="st-container guide-section" id="scope" aria-labelledby="scope-title">
+        <h2 id="scope-title" data-i18n="enterprise.home.scope_title">Choose the right integration path</h2>
+        <p data-i18n="enterprise.home.scope_body">SharePoint imports list rows from CSV, MinIO is a manual file-migration path, and Microsoft Project imports XML schedules in preview. Start with a small sample in a test workspace and verify permissions, field types and checksums before moving real data.</p><p data-i18n="enterprise.home.docs_note">Each connector that is available in the Integrations app is listed in the generated connector reference; pages here do not claim a connector where only a manual path exists.</p>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

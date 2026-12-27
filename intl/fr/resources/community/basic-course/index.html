@@ -19,8 +19,11 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/fr/resources/community/basic-course/", "headline": "Écrivez votre première règle en BASIC", "name": "Cours de BASIC pour automatiser les conversations | General Bots Standard", "inLanguage": "fr", "description": "Utilisez IF et TALK pour indiquer s’il reste des places dans un atelier. Testez le cas de la dernière place avant de lancer le script dans une conversation réelle.", "image": "https://standard.generalbots.org/img/standard/guide-basic.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Maison", "item": "https://standard.generalbots.org/intl/fr/"}, {"@type": "ListItem", "position": 2, "name": "Ressources", "item": "https://standard.generalbots.org/intl/fr/resources/"}, {"@type": "ListItem", "position": 3, "name": "Communauté et partenaires", "item": "https://standard.generalbots.org/intl/fr/resources/community/"}, {"@type": "ListItem", "position": 4, "name": "Écrivez votre première règle en BASIC", "item": "https://standard.generalbots.org/intl/fr/resources/community/basic-course/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "À quoi sert cette règle BASIC ?", "acceptedAnswer": {"@type": "Answer", "text": "Il compare les sièges réservés avec la capacité et utilise TALK pour envoyer l'une des deux réponses."}}, {"@type": "Question", "name": "Puis-je prévisualiser la réponse sans l'envoyer ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Le panneau interactif montre quelle branche est sélectionnée ; il ne réserve pas de siège ni n'envoie de message à un client."}}, {"@type": "Question", "name": "Où s’applique la règle ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans une boîte de dialogue de bot configurée pour cette conversation ; testez dans une boîte de dialogue de test avant de connecter un canal en direct."}}, {"@type": "Question", "name": "Que dois-je apprendre ensuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Continuez avec la référence du mot-clé BASIC, les variables et le flux de dialogue, puis testez un bot à partir d'un modèle."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/resources/community/basic-course/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/resources/community/basic-course/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/resources/community/basic-course/">
@@ -33,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/resources/community/basic-course/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/resources/community/basic-course/">
 </head>
-<body class="standard-page workshop">
+<body class="standard-page workshop long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Passer au contenu</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -44,19 +47,32 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/fr/resources/" data-i18n="guide.series">Guides pratiques</a>
-          <h1 id="guide-title" data-i18n="guide.basic.title">Écrivez votre première règle en BASIC</h1>
-          <p data-i18n="guide.basic.intro">Utilisez IF et TALK pour indiquer s’il reste des places dans un atelier. Testez le cas de la dernière place avant de lancer le script dans une conversation réelle.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">Essayer l’exemple</span> <span aria-hidden="true">↓</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Fil d’Ariane" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/fr/" data-i18n="nav.home">Maison</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/fr/resources/" data-i18n="nav.resources">Ressources</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/fr/resources/community/" data-i18n="guide.community.title">Communauté et partenaires</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="guide.basic.title">Écrivez votre première règle en BASIC</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/fr/resources/" data-i18n="guide.series">Guides pratiques</a>
+            <h1 id="guide-title" data-i18n="guide.basic.title">Écrivez votre première règle en BASIC</h1>
+            <p data-i18n="guide.basic.intro">Utilisez IF et TALK pour indiquer s’il reste des places dans un atelier. Testez le cas de la dernière place avant de lancer le script dans une conversation réelle.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">Essayer l’exemple</span> <span aria-hidden="true">↓</span></a>
             <a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-talk.md"><span data-i18n="guide.basic.source">Référence de TALK</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/guide-basic.webp" srcset="/img/standard/thumbs/guide-basic.webp 448w, /img/standard/guide-basic.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Une développeuse en pull orange écrit un script sur son ordinateur portable." data-i18n-attr="alt:guide.basic.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/guide-basic.webp" srcset="/img/standard/thumbs/guide-basic.webp 448w, /img/standard/guide-basic.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Une développeuse en pull orange écrit un script sur son ordinateur portable." data-i18n-attr="alt:guide.basic.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">En un coup d'œil</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Statut</span></dt><dd><span data-i18n="guide.basic.status">Leçon prise en charge — une règle BASIC avec une vérification interactive.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Idéal pour</span></dt><dd><span data-i18n="guide.basic.best_for">Conditions d'apprentissage des nouveaux constructeurs et réponses aux conversations en BASIC.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Ce dont vous avez besoin</span></dt><dd><span data-i18n="guide.basic.prereq">Une boîte de dialogue de robot de test dans laquelle vous pouvez coller une courte branche BASIC sans affecter les conversations en direct.</span></dd></div></dl>
+      </section>
         <section id="exercise" class="st-container" aria-labelledby="question" data-guide="basic">
       <div class="st-section-head">
         <h2 id="question" data-i18n="guide.basic.question">Quand le groupe est-il complet ?</h2>
@@ -99,6 +115,34 @@ booked = <span data-workshop-booked>8</span>
         </div>
       </div>
     </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Sécurité et traitement des données</h2>
+        <p data-i18n="guide.basic.security">Testez les scripts dans une boîte de dialogue hors production et n'incluez pas de secrets ou de données client réelles dans les invites ou les exemples de variables.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limites et dépannage</h2>
+        <p data-i18n="guide.basic.limits">Cette leçon couvre une limite IF/ELSE. Passez à la documentation BASIC pour les boucles, la référence des mots clés et le déploiement.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Questions fréquemment posées</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="guide.basic.faq1_q">À quoi sert cette règle BASIC ?</span></summary>
+            <p><span data-i18n="guide.basic.faq1_a">Il compare les sièges réservés avec la capacité et utilise TALK pour envoyer l'une des deux réponses.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.basic.faq2_q">Puis-je prévisualiser la réponse sans l'envoyer ?</span></summary>
+            <p><span data-i18n="guide.basic.faq2_a">Oui. Le panneau interactif montre quelle branche est sélectionnée ; il ne réserve pas de siège ni n'envoie de message à un client.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.basic.faq3_q">Où s’applique la règle ?</span></summary>
+            <p><span data-i18n="guide.basic.faq3_a">Dans une boîte de dialogue de bot configurée pour cette conversation ; testez dans une boîte de dialogue de test avant de connecter un canal en direct.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.basic.faq4_q">Que dois-je apprendre ensuite ?</span></summary>
+            <p><span data-i18n="guide.basic.faq4_a">Continuez avec la référence du mot-clé BASIC, les variables et le flux de dialogue, puis testez un bot à partir d'un modèle.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Prochaines étapes</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/intl/fr/resources/"><span data-i18n="nav.resources">Ressources</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/fr/contact/"><span data-i18n="nav.contact">Contact</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/fr/features/bot-factory/"><span data-i18n="features.bot-factory.label">Création de bots</span> <span aria-hidden="true">→</span></a></div>
+      </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="guide.series">Guides pratiques</h2>

@@ -17,8 +17,10 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "General Bots Standard", "item": "https://standard.generalbots.org/intl/ru/"}, {"@type": "ListItem", "position": 2, "name": "Варианты использования", "item": "https://standard.generalbots.org/intl/ru/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Итоги дня", "item": "https://standard.generalbots.org/intl/ru/use-cases/daily-reflection/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Является ли ежедневное размышление корпоративной интеграцией?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Это дополнительный личный рабочий процесс с использованием Chat, Paper и Calendar, а не соединитель."}}, {"@type": "Question", "name": "Где хранятся заметки отражения?", "acceptedAnswer": {"@type": "Answer", "text": "В Paper — где бы на вашем рабочем месте ни хранились данные; просмотрите рабочее пространство и обработку данных модели, прежде чем писать личные заметки."}}, {"@type": "Question", "name": "Нужна ли мне конкретная модель?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Используйте модель, настроенную для вашего рабочего пространства Chat; локальная модель является вариантом, если вы управляете развертыванием."}}, {"@type": "Question", "name": "Могу ли я запланировать напоминание?", "acceptedAnswer": {"@type": "Answer", "text": "Да, добавьте короткое повторяющееся событие Календаря, если вы хотите регулярно отмечаться."}}, {"@type": "Question", "name": "Заменяет ли это профессиональную консультацию?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Это легкий дневник и подсказки, а не медицинская или терапевтическая помощь."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/use-cases/daily-reflection/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/use-cases/daily-reflection/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/use-cases/daily-reflection/">
@@ -31,7 +33,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/use-cases/daily-reflection/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/use-cases/daily-reflection/">
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -43,7 +45,7 @@
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
-        <nav class="st-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb">
           <a href="/intl/ru/">General Bots Standard</a><span aria-hidden="true">/</span>
           <a href="/intl/ru/use-cases/" data-i18n="standard.nav_workflows">Варианты использования</a><span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="standard.case_daily_reflection_label">Итоги дня</span>
@@ -98,6 +100,41 @@
           <p data-i18n="standard.case_daily_reflection_example_body">После насыщенного дня двое выбирают один вопрос для размышления. Каждый записывает свои мысли отдельно и делится только тем, что хочет обсудить.</p>
         </div>
       </section>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">С первого взгляда</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">Статус</dt><dd data-i18n="standard.case_daily_reflection_status">Дополнительный персональный рабочий процесс — не корпоративный соединитель; использует чат, бумагу и календарь.</dd></div>
+        <div><dt data-i18n="guide.common.team">Команда</dt><dd data-i18n="standard.case_daily_reflection_team">Личная практика</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">Используемые приложения</dt><dd><span class="guide-inline-links"><a href="/intl/ru/chat/">Chat</a> <a href="/intl/ru/paper/">Paper</a> <a href="/intl/ru/calendar/">Calendar</a></span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">Что вам нужно</dt><dd data-i18n="standard.case_daily_reflection_setup">Доступ к Chat и настроенной модели. Локальная модель — это вариант, если вы хотите сохранить подсказки в инфраструктуре, которой вы управляете.</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">Безопасность и обработка данных</h2>
+      <p data-i18n="standard.case_daily_reflection_security">Заметки для размышлений могут быть личными. Используйте рабочую область и модель, обработку данных которых вы принимаете, избегайте ввода конфиденциальных данных третьих лиц и сохраняйте конфиденциальность заметок.</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">Ограничения и устранение неполадок</h2>
+      <p data-i18n="standard.case_daily_reflection_limits">Это персональный шаблон подсказок и заметок, а не контролируемая служба. Доступность чата зависит от настроенной модели, а бумажные заметки остаются там, где они хранятся в вашем рабочем пространстве.</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">Часто задаваемые вопросы</h2>
+      <div data-faq-list>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_0_q">Является ли ежедневное размышление корпоративной интеграцией?</summary><p data-i18n="standard.case_daily_reflection_faq_0_a">Нет. Это дополнительный личный рабочий процесс с использованием Chat, Paper и Calendar, а не соединитель.</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_1_q">Где хранятся заметки отражения?</summary><p data-i18n="standard.case_daily_reflection_faq_1_a">В Paper — где бы на вашем рабочем месте ни хранились данные; просмотрите рабочее пространство и обработку данных модели, прежде чем писать личные заметки.</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_2_q">Нужна ли мне конкретная модель?</summary><p data-i18n="standard.case_daily_reflection_faq_2_a">Нет. Используйте модель, настроенную для вашего рабочего пространства Chat; локальная модель является вариантом, если вы управляете развертыванием.</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_3_q">Могу ли я запланировать напоминание?</summary><p data-i18n="standard.case_daily_reflection_faq_3_a">Да, добавьте короткое повторяющееся событие Календаря, если вы хотите регулярно отмечаться.</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_4_q">Заменяет ли это профессиональную консультацию?</summary><p data-i18n="standard.case_daily_reflection_faq_4_a">Нет. Это легкий дневник и подсказки, а не медицинская или терапевтическая помощь.</p></details>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Следующие шаги</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="https://docs.generalbots.org/standard/en/03-write/paper.html" hreflang="en"><span data-i18n="standard.case_daily_reflection_guide">Руководство по Paper (на английском)</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/apps/"><span data-i18n="standard.all_apps">Просмотрите каталог приложения</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="st-case-related" aria-label="Другие варианты использования" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">

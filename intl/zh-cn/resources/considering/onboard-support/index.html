@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="guide.first.meta">Chat 和 botserver 入门指南 | General Bots Standard</title>
-  <meta name="description" content="向 General Bots 提出一个能手算出答案的问题。如果自行托管系统，请在邀请团队成员前检查服务器。" data-i18n="guide.first.intro">
+  <title data-i18n="guide.first.meta">入职检查和首次聊天测试 |通用机器人标准</title>
+  <meta name="description" content="使用座位数问题来检查工作空间，确认服务可达，并使用示例数据准备入职或支持测试。" data-i18n="guide.first.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/resources/considering/onboard-support/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Chat 和 botserver 入门指南 | General Bots Standard" data-i18n="guide.first.meta">
-  <meta property="og:description" content="向 General Bots 提出一个能手算出答案的问题。如果自行托管系统，请在邀请团队成员前检查服务器。" data-i18n="guide.first.intro">
+  <meta property="og:title" content="入职检查和首次聊天测试 |通用机器人标准" data-i18n="guide.first.meta">
+  <meta property="og:description" content="使用座位数问题来检查工作空间，确认服务可达，并使用示例数据准备入职或支持测试。" data-i18n="guide.first.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/resources/considering/onboard-support/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/guide-launch.webp">
@@ -19,8 +19,11 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/resources/considering/onboard-support/", "headline": "在 Chat 中进行首次测试", "name": "Chat 和 botserver 入门指南 | General Bots Standard", "inLanguage": "zh-cn", "description": "向 General Bots 提出一个能手算出答案的问题。如果自行托管系统，请在邀请团队成员前检查服务器。", "image": "https://standard.generalbots.org/img/standard/guide-launch.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/resources/considering/onboard-support/", "headline": "入职检查：在聊天中进行首次测试", "name": "入职检查和首次聊天测试 |通用机器人标准", "inLanguage": "zh-cn", "description": "使用座位数问题来检查工作空间，确认服务可达，并使用示例数据准备入职或支持测试。", "image": "https://standard.generalbots.org/img/standard/guide-launch.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "资源", "item": "https://standard.generalbots.org/intl/zh-cn/resources/"}, {"@type": "ListItem", "position": 3, "name": "评估 General Bots", "item": "https://standard.generalbots.org/intl/zh-cn/resources/considering/"}, {"@type": "ListItem", "position": 4, "name": "入职检查：在聊天中进行首次测试", "item": "https://standard.generalbots.org/intl/zh-cn/resources/considering/onboard-support/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "此入职检查适合谁？", "acceptedAnswer": {"@type": "Answer", "text": "入职和支持团队在用户到达之前检查工作空间是否准备就绪。自托管管理员还运行服务检查。"}}, {"@type": "Question", "name": "我可以使用真实的客户数据测试 Chat 吗？", "acceptedAnswer": {"@type": "Answer", "text": "否。在测试工作区中使用座位计数问题或其他样本数据；仅在访问和隐私获得批准后才转移到真实数据。"}}, {"@type": "Question", "name": "什么命令确认服务可达？", "acceptedAnswer": {"@type": "Answer", "text": "管理员在服务器上运行记录的检查，例如在配置的端口上针对 /health 进行curl 操作。"}}, {"@type": "Question", "name": "聊天失败怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "确认模型和知识配置，并要求管理员检查服务运行状况，然后再重复座位计数问题。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/resources/considering/onboard-support/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/resources/considering/onboard-support/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/resources/considering/onboard-support/">
@@ -33,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/resources/considering/onboard-support/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/resources/considering/onboard-support/">
 </head>
-<body class="standard-page workshop">
+<body class="standard-page workshop long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -44,19 +47,32 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/resources/" data-i18n="guide.series">实践指南</a>
-          <h1 id="guide-title" data-i18n="guide.first.title">在 Chat 中进行首次测试</h1>
-          <p data-i18n="guide.first.intro">向 General Bots 提出一个能手算出答案的问题。如果自行托管系统，请在邀请团队成员前检查服务器。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">试用示例</span> <span aria-hidden="true">↓</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/resources/" data-i18n="nav.resources">资源</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/resources/considering/" data-i18n="guide.considering.title">评估 General Bots</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="guide.first.title">入职检查：在聊天中进行首次测试</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/resources/" data-i18n="guide.series">实践指南</a>
+            <h1 id="guide-title" data-i18n="guide.first.title">入职检查：在聊天中进行首次测试</h1>
+            <p data-i18n="guide.first.intro">使用座位数问题来检查工作空间，确认服务可达，并使用示例数据准备入职或支持测试。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">试用示例</span> <span aria-hidden="true">↓</span></a>
             <a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/01-getting-started/installation.md"><span data-i18n="guide.first.source">安装指南</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/guide-launch.webp" srcset="/img/standard/thumbs/guide-launch.webp 448w, /img/standard/guide-launch.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="技术负责人指导同事在笔记本电脑上完成设置。" data-i18n-attr="alt:guide.first.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/guide-launch.webp" srcset="/img/standard/thumbs/guide-launch.webp 448w, /img/standard/guide-launch.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="技术负责人指导同事在笔记本电脑上完成设置。" data-i18n-attr="alt:guide.first.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="guide.first.status">支持的指南 - 检查工作区并运行第一个聊天测试。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="guide.first.best_for">入职和支持团队验证 Chat 中的新工作区。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="guide.first.prereq">正在运行的工作区、对聊天的访问以及您可以手动验证其答案的问题。</span></dd></div></dl>
+      </section>
         <section id="exercise" class="st-container" aria-labelledby="question" data-guide="first">
       <div class="st-section-head">
         <h2 id="question" data-i18n="guide.first.question">还剩多少个座位？</h2>
@@ -79,12 +95,12 @@
         <div class="lesson">
           <section aria-labelledby="step-1">
           <h3 id="step-1" data-i18n="guide.first.step1">检查安装环境</h3>
-          <p data-i18n="guide.first.explain1">如需在自己的 Linux 服务器上部署，请参阅用 Rust 编写的 botserver 的安装指南。安装前，在代码仓库根目录下检查系统依赖项。</p>
+          <p data-i18n="guide.first.explain1">对于自托管 Linux 安装，管理员在安装任何内容之前检查主机依赖性。一旦工作区可用，入职和支持团队就可以直接进行聊天测试。</p>
           <pre><code>./PROD-DEPENDENCIES.sh --check</code></pre>
         </section>
           <section aria-labelledby="step-2">
           <h3 id="step-2" data-i18n="guide.first.step2">检查服务</h3>
-          <p data-i18n="guide.first.explain2">配置完成后，在服务器上运行以下命令。请根据需要调整端口。收到响应表明服务可以访问。请另外在 Chat 中测试模型。</p>
+          <p data-i18n="guide.first.explain2">设置完成后，管理员在服务器上运行这些检查。如果需要，调整端口，确认运行状况响应，然后单独测试聊天与座位数问题。</p>
           <pre><code>./botserver list
 curl -fsS http://localhost:8080/health</code></pre>
         </section>
@@ -96,6 +112,34 @@ curl -fsS http://localhost:8080/health</code></pre>
         </div>
       </div>
     </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="guide.first.security">入职时使用示例数据和测试工作区。不要在第一次聊天测试中使用真实的客户记录，并在邀请用户之前限制谁可以访问工作区。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="guide.first.limits">如果服务器检查失败，请确认服务正在运行且端口正确；如果 Chat 的答案与预期不同，请在将其视为入门通行证之前检查模型和知识配置。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="guide.first.faq1_q">此入职检查适合谁？</span></summary>
+            <p><span data-i18n="guide.first.faq1_a">入职和支持团队在用户到达之前检查工作空间是否准备就绪。自托管管理员还运行服务检查。</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.first.faq2_q">我可以使用真实的客户数据测试 Chat 吗？</span></summary>
+            <p><span data-i18n="guide.first.faq2_a">否。在测试工作区中使用座位计数问题或其他样本数据；仅在访问和隐私获得批准后才转移到真实数据。</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.first.faq3_q">什么命令确认服务可达？</span></summary>
+            <p><span data-i18n="guide.first.faq3_a">管理员在服务器上运行记录的检查，例如在配置的端口上针对 /health 进行curl 操作。</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.first.faq4_q">聊天失败怎么办？</span></summary>
+            <p><span data-i18n="guide.first.faq4_a">确认模型和知识配置，并要求管理员检查服务运行状况，然后再重复座位计数问题。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/intl/zh-cn/resources/"><span data-i18n="nav.resources">资源</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/"><span data-i18n="nav.contact">联系我们</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/technical/"><span data-i18n="standard.docs">技术指南</span> <span aria-hidden="true">→</span></a></div>
+      </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="guide.series">实践指南</h2>

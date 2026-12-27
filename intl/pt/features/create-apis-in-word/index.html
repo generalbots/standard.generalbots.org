@@ -11,17 +11,20 @@
   <meta property="og:description" content="Dê um nome ao endpoint HTTP de entrada em um script BASIC. Confira quais campos o sistema de pedidos envia antes de usá-los em uma automação." data-i18n="features.create-apis-in-word.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/pt/features/create-apis-in-word/">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/service-sync.webp">
-  <meta property="og:image:alt" content="Um engenheiro confere a sincronização entre dois serviços no notebook." data-i18n="apppages.integrations.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-create-apis-in-word.webp">
+  <meta property="og:image:alt" content="Um desenvolvedor conecta um endpoint de webhook de pedido em um laptop." data-i18n="features.create-apis-in-word.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/pt/features/create-apis-in-word/", "headline": "Receba pedidos por webhook", "name": "Receba pedidos por webhook | General Bots Standard", "inLanguage": "pt", "description": "Dê um nome ao endpoint HTTP de entrada em um script BASIC. Confira quais campos o sistema de pedidos envia antes de usá-los em uma automação.", "image": "https://standard.generalbots.org/img/standard/service-sync.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/pt/features/create-apis-in-word/", "headline": "Receba pedidos por webhook", "name": "Receba pedidos por webhook | General Bots Standard", "inLanguage": "pt", "description": "Dê um nome ao endpoint HTTP de entrada em um script BASIC. Confira quais campos o sistema de pedidos envia antes de usá-los em uma automação.", "image": "https://standard.generalbots.org/img/standard/feature-create-apis-in-word.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lar", "item": "https://standard.generalbots.org/intl/pt/"}, {"@type": "ListItem", "position": 2, "name": "Funcionalidades", "item": "https://standard.generalbots.org/intl/pt/features/"}, {"@type": "ListItem", "position": 3, "name": "Receba pedidos por webhook", "item": "https://standard.generalbots.org/intl/pt/features/create-apis-in-word/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O que o WEBHOOK faz?", "acceptedAnswer": {"@type": "Answer", "text": "Ele nomeia um endpoint HTTP que executa o script BASIC atual quando uma solicitação chega."}}, {"@type": "Question", "name": "Qual formato de carga útil devo usar?", "acceptedAnswer": {"@type": "Answer", "text": "Utilize os campos documentados de pedido ou parceiro para sua integração; teste com uma amostra de carga JSON e valide os campos obrigatórios."}}, {"@type": "Question", "name": "Como posso proteger o endpoint?", "acceptedAnswer": {"@type": "Answer", "text": "Restringir acesso e validar solicitações no script; não confie na obscuridade e nunca registre credenciais."}}, {"@type": "Question", "name": "Posso chamar outros sistemas a partir do script?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, através das ferramentas e ações configuradas para o bot; revise o risco e o menor privilégio antes de ativar gravações."}}, {"@type": "Question", "name": "O WEBHOOK é estável?", "acceptedAnswer": {"@type": "Answer", "text": "A palavra-chave está marcada como Beta; teste o tratamento de erros e duplicatas antes de conectar um sistema de ordem de produção."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/create-apis-in-word/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/create-apis-in-word/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/create-apis-in-word/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/create-apis-in-word/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/create-apis-in-word/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Pular para o conteúdo</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/pt/features/" data-i18n="nav.features">Funcionalidades</a>
-          <h1 id="guide-title" data-i18n="features.create-apis-in-word.title">Receba pedidos por webhook</h1>
-          <p data-i18n="features.create-apis-in-word.intro">Dê um nome ao endpoint HTTP de entrada em um script BASIC. Confira quais campos o sistema de pedidos envia antes de usá-los em uma automação.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver exemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-webhook.md"><span data-i18n="features.reference">Referência técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Caminho de navegação" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/pt/" data-i18n="nav.home">Lar</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/pt/features/" data-i18n="nav.features">Funcionalidades</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.create-apis-in-word.title">Receba pedidos por webhook</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/pt/features/" data-i18n="nav.features">Funcionalidades</a>
+            <h1 id="guide-title" data-i18n="features.create-apis-in-word.title">Receba pedidos por webhook</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Beta</span></span></div>
+            <p data-i18n="features.create-apis-in-word.intro">Dê um nome ao endpoint HTTP de entrada em um script BASIC. Confira quais campos o sistema de pedidos envia antes de usá-los em uma automação.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Etapas de configuração</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-webhook.md"><span data-i18n="guide.common.docs">Leia a documentação</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-create-apis-in-word.webp" srcset="/img/standard/thumbs/feature-create-apis-in-word.webp 448w, /img/standard/feature-create-apis-in-word.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Um desenvolvedor conecta um endpoint de webhook de pedido em um laptop." data-i18n-attr="alt:features.create-apis-in-word.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/service-sync.webp" srcset="/img/standard/thumbs/service-sync.webp 448w, /img/standard/service-sync.webp 760w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="760" height="506" fetchpriority="high" decoding="async" alt="Um engenheiro confere a sincronização entre dois serviços no notebook." data-i18n-attr="alt:apppages.integrations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">De relance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="features.create-apis-in-word.status_detail">Beta — WEBHOOK nomeia um endpoint HTTP que executa o script atual.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Melhor para</span></dt><dd><span data-i18n="features.create-apis-in-word.best_for">Receber solicitações estruturadas de um pedido ou sistema parceiro por meio de um terminal HTTP.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">O que você precisa</span></dt><dd><span data-i18n="features.create-apis-in-word.prereq">Um script BASIC usando WEBHOOK, um endpoint de servidor acessível e uma carga útil de solicitação documentada.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Aplicativo relacionado</span></dt><dd><span data-i18n="features.create-apis-in-word.related_app">Automações, integrações e BASIC</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacidades</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.create-apis-in-word.matrix_caption">Receber solicitações estruturadas de um pedido ou sistema parceiro por meio de um terminal HTTP.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacidade</th><th scope="col" data-i18n="guide.common.col_support">Status/notas</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r1_cap">Ponto de extremidade HTTP</th><td data-i18n="features.create-apis-in-word.matrix_r1_val">WEBHOOK nomeia um endpoint que executa o script BASIC atual quando uma solicitação chega.</td></tr><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r2_cap">Campos de solicitação</th><td data-i18n="features.create-apis-in-word.matrix_r2_val">Leia e valide os campos JSON que seu pedido ou sistema parceiro envia.</td></tr><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r3_cap">Validação</th><td data-i18n="features.create-apis-in-word.matrix_r3_val">Verifique os campos, tipos e duplicatas obrigatórios antes de criar registros ou enviar respostas.</td></tr><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r4_cap">Maturidade</th><td data-i18n="features.create-apis-in-word.matrix_r4_val">Palavra-chave beta; teste cargas malformadas e duplicadas antes de conectar sistemas de produção.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Como funciona</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.create-apis-in-word.flow1">Defina o nome do endpoint e os campos de solicitação no BASIC.</span></li><li><span data-i18n="features.create-apis-in-word.flow2">Envie um POST de teste com JSON de amostra.</span></li><li><span data-i18n="features.create-apis-in-word.flow3">Leia e valide os campos do script.</span></li><li><span data-i18n="features.create-apis-in-word.flow4">Verifique a resposta e os efeitos colaterais antes de conectar o remetente.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Conecte e configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.create-apis-in-word.setup1_t">Nomeie o ponto final</h3><p data-i18n="features.create-apis-in-word.setup1_b">Adicione uma palavra-chave WEBHOOK no script BASIC e documente o caminho e os campos esperados.</p></li><li><h3 data-i18n="features.create-apis-in-word.setup2_t">Envie uma carga de teste</h3><p data-i18n="features.create-apis-in-word.setup2_b">Use um exemplo de carga de pedido e verifique se o script recebe os campos esperados.</p></li><li><h3 data-i18n="features.create-apis-in-word.setup3_t">Valide antes de agir</h3><p data-i18n="features.create-apis-in-word.setup3_b">Verifique os campos, tipos e duplicatas obrigatórios antes de criar registros ou enviar respostas.</p></li><li><h3 data-i18n="features.create-apis-in-word.setup4_t">Proteja o remetente</h3><p data-i18n="features.create-apis-in-word.setup4_b">Decida como o endpoint será autenticado ou restrito e registre solicitações sem segredos.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Como funciona</h2>
@@ -88,11 +115,38 @@ order = body</code></pre>
             <summary><span data-i18n="features.check">Conferir a resposta</span></summary>
             <p data-i18n="features.create-apis-in-word.answer">A diretiva registra o endpoint. Cabe ao script validar os dados. Interrompa o processamento antes de alterar registros e trate a falta do identificador.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/pt/hosting/"><span data-i18n="standard.partner_cta">Ver opções de hospedagem</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/pt/contact/#demo"><span data-i18n="standard.book">Solicitar demonstração</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Segurança e tratamento de dados</h2>
+        <p data-i18n="features.create-apis-in-word.security">Não exponha um endpoint que aceite gravações não autenticadas sem validação. Limite campos, rejeite solicitações malformadas, evite segredos em logs e teste com dados de amostra antes de conectar um sistema de pedidos ativo.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limites e solução de problemas</h2>
+        <p data-i18n="features.create-apis-in-word.ops1">Se os campos estiverem faltando, compare o JSON do remetente com o script que os lê e registre o formato da solicitação sem valores confidenciais.</p><p data-i18n="features.create-apis-in-word.ops2">Se aparecerem pedidos duplicados, adicione uma verificação de idempotência, como o ID do pedido externo, antes de criar registros.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Perguntas frequentes</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq1_q">O que o WEBHOOK faz?</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq1_a">Ele nomeia um endpoint HTTP que executa o script BASIC atual quando uma solicitação chega.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq2_q">Qual formato de carga útil devo usar?</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq2_a">Utilize os campos documentados de pedido ou parceiro para sua integração; teste com uma amostra de carga JSON e valide os campos obrigatórios.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq3_q">Como posso proteger o endpoint?</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq3_a">Restringir acesso e validar solicitações no script; não confie na obscuridade e nunca registre credenciais.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq4_q">Posso chamar outros sistemas a partir do script?</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq4_a">Sim, através das ferramentas e ações configuradas para o bot; revise o risco e o menor privilégio antes de ativar gravações.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq5_q">O WEBHOOK é estável?</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq5_a">A palavra-chave está marcada como Beta; teste o tratamento de erros e duplicatas antes de conectar um sistema de ordem de produção.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Próximas etapas</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-webhook.md"><span data-i18n="guide.common.docs">Leia a documentação</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/pt/features/"><span data-i18n="nav.features">Funcionalidades</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/pt/use-cases/"><span data-i18n="standard.nav_workflows">Casos de uso</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/pt/contact/#demo"><span data-i18n="standard.book">Solicitar demonstração</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

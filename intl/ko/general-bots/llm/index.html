@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="general-bots.llm.meta">언어 모델 선택하기 | General Bots Standard</title>
-  <meta name="description" content="두 모델 프로필에 같은 고객 문의를 보내세요. 답변과 토큰 비용을 비교하고 첫 번째 프로필에 문제가 생기면 요청이 어디로 가는지 확인하세요." data-i18n="general-bots.llm.intro">
+  <title data-i18n="general-bots.llm.meta">언어 모델 구성 및 라우팅 상태 | 일반 봇 표준</title>
+  <meta name="description" content="채팅 차례에 응답하는 OpenAI 호환 공급자를 구성하고, 키가 어디에 있는지 이해하고, 어떤 다중 프로필 라우팅 기능이 여전히 라이브러리 전용인지 확인하세요." data-i18n="general-bots.llm.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ko/general-bots/llm/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="언어 모델 선택하기 | General Bots Standard" data-i18n="general-bots.llm.meta">
-  <meta property="og:description" content="두 모델 프로필에 같은 고객 문의를 보내세요. 답변과 토큰 비용을 비교하고 첫 번째 프로필에 문제가 생기면 요청이 어디로 가는지 확인하세요." data-i18n="general-bots.llm.intro">
+  <meta property="og:title" content="언어 모델 구성 및 라우팅 상태 | 일반 봇 표준" data-i18n="general-bots.llm.meta">
+  <meta property="og:description" content="채팅 차례에 응답하는 OpenAI 호환 공급자를 구성하고, 키가 어디에 있는지 이해하고, 어떤 다중 프로필 라우팅 기능이 여전히 라이브러리 전용인지 확인하세요." data-i18n="general-bots.llm.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ko/general-bots/llm/">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/sheet.webp">
-  <meta property="og:image:alt" content="대형 모니터에서 스프레드시트 열과 막대 차트를 비교하는 동료 두 명" data-i18n="apppages.sheet.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/general-bots-llm.webp">
+  <meta property="og:image:alt" content="관리자가 밝은 사무실에서 모델 공급자 설정을 검토합니다." data-i18n="general-bots.llm.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/general-bots/llm/", "headline": "언어 모델 선택하기", "name": "언어 모델 선택하기 | General Bots Standard", "inLanguage": "ko", "description": "두 모델 프로필에 같은 고객 문의를 보내세요. 답변과 토큰 비용을 비교하고 첫 번째 프로필에 문제가 생기면 요청이 어디로 가는지 확인하세요.", "image": "https://standard.generalbots.org/img/standard/apps/sheet.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/general-bots/llm/", "headline": "언어 모델 구성", "name": "언어 모델 구성 및 라우팅 상태 | 일반 봇 표준", "inLanguage": "ko", "description": "채팅 차례에 응답하는 OpenAI 호환 공급자를 구성하고, 키가 어디에 있는지 이해하고, 어떤 다중 프로필 라우팅 기능이 여전히 라이브러리 전용인지 확인하세요.", "image": "https://standard.generalbots.org/img/standard/general-bots-llm.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "집", "item": "https://standard.generalbots.org/intl/ko/"}, {"@type": "ListItem", "position": 2, "name": "기능", "item": "https://standard.generalbots.org/intl/ko/features/"}, {"@type": "ListItem", "position": 3, "name": "언어 모델 구성", "item": "https://standard.generalbots.org/intl/ko/general-bots/llm/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "채팅에 응답하는 제공업체는 어디인가요?", "acceptedAnswer": {"@type": "Answer", "text": "Vault에서 시작 시 구축된 단일 공급자 또는 Vault에 항목이 없는 경우 LLM_URL, LLM_MODEL 및 LLM_KEY 대체 변수입니다."}}, {"@type": "Question", "name": "다중 프로필 대체가 채팅에서 작동하나요?", "acceptedAnswer": {"@type": "Answer", "text": "오늘은 아닙니다. botllm 라우터 및 회로 차단기는 model-routing.md당 프로덕션 채팅 호출자가 없는 라이브러리 API입니다."}}, {"@type": "Question", "name": "키는 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "Vault에서 전역 비밀/gbo/llm 대체가 있는 secret/gbo/{org}/{branch}/{bot} 아래 또는 배포 환경 변수에 있습니다."}}, {"@type": "Question", "name": "서로 다른 봇이 서로 다른 모델을 사용할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "예, 봇별 구성은 해당 봇의 Vault 항목을 확인하여 봇 서버가 시작될 때 발생합니다."}}, {"@type": "Question", "name": "비용표는 실제 가격인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이는 1,000개 토큰당 가상의 비용을 사용한 가상의 작업 예입니다. 이는 공급업체 가격이 아닙니다."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/general-bots/llm/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/general-bots/llm/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/general-bots/llm/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/general-bots/llm/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/general-bots/llm/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ko/resources/" data-i18n="guide.series">실습 가이드</a>
-          <h1 id="guide-title" data-i18n="general-bots.llm.title">언어 모델 선택하기</h1>
-          <p data-i18n="general-bots.llm.intro">두 모델 프로필에 같은 고객 문의를 보내세요. 답변과 토큰 비용을 비교하고 첫 번째 프로필에 문제가 생기면 요청이 어디로 가는지 확인하세요.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">예시 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botllm/src/router.rs"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="현재 위치" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ko/" data-i18n="nav.home">집</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/features/" data-i18n="nav.features">기능</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="general-bots.llm.title">언어 모델 구성</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ko/resources/" data-i18n="guide.series">실습 가이드</a>
+            <h1 id="guide-title" data-i18n="general-bots.llm.title">언어 모델 구성</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="general-bots.llm.status">가이드.공통.지원됨</span></span></div>
+            <p data-i18n="general-bots.llm.intro">채팅 차례에 응답하는 OpenAI 호환 공급자를 구성하고, 키가 어디에 있는지 이해하고, 어떤 다중 프로필 라우팅 기능이 여전히 라이브러리 전용인지 확인하세요.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">설정 단계</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/13-ai-os/model-routing.md"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/general-bots-llm.webp" srcset="/img/standard/thumbs/general-bots-llm.webp 448w, /img/standard/general-bots-llm.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="관리자가 밝은 사무실에서 모델 공급자 설정을 검토합니다." data-i18n-attr="alt:general-bots.llm.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/sheet.webp" srcset="/img/standard/thumbs/sheet.webp 448w, /img/standard/apps/sheet.webp 1152w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1152" height="768" fetchpriority="high" decoding="async" alt="대형 모니터에서 스프레드시트 열과 막대 차트를 비교하는 동료 두 명" data-i18n-attr="alt:apppages.sheet.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">한눈에</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">상태</span></dt><dd><span data-i18n="general-bots.llm.status_detail">지원되는 구성 — 하나의 부팅 시간 공급자가 채팅 차례에 응답합니다.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">다음에 가장 적합</span></dt><dd><span data-i18n="general-bots.llm.best_for">관리자가 채팅 모델 공급자를 선택하고 구성합니다.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">필요한 것</span></dt><dd><span data-i18n="general-bots.llm.prereq">Vault 또는 배포 환경에 저장된 연결 가능한 OpenAI 호환 공급자 URL, 모델 이름 및 API 키입니다.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">관련 앱</span></dt><dd><span data-i18n="general-bots.llm.related_app">채팅, 통합 및 Vault</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">기능</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="general-bots.llm.matrix_caption">현재 모델 구성이 작동하는 방식</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">능력</th><th scope="col" data-i18n="guide.common.col_support">상태 / 메모</th></tr></thead><tbody><tr><th scope="row" data-i18n="general-bots.llm.matrix_r1_cap">부팅 시간 공급자</th><td data-i18n="general-bots.llm.matrix_r1_val">시작 시 봇서버는 Vault 또는 LLM_URL, LLM_MODEL 및 LLM_KEY 또는 OPENAI_API_KEY에서 하나의 LLM 공급자를 구축합니다.</td></tr><tr><th scope="row" data-i18n="general-bots.llm.matrix_r2_cap">제공자 유형</th><td data-i18n="general-bots.llm.matrix_r2_val">구성된 URL 패턴에서 파생됩니다. 모든 채팅 차례에는 이 공급자를 사용합니다.</td></tr><tr><th scope="row" data-i18n="general-bots.llm.matrix_r3_cap">다중 프로필 라우터</th><td data-i18n="general-bots.llm.matrix_r3_val">라이브러리 API만 해당 — botbook/src/13-ai-os/model-routing.md에는 라우터와 폴백에 프로덕션 채팅 호출자가 없다고 나와 있습니다.</td></tr><tr><th scope="row" data-i18n="general-bots.llm.matrix_r4_cap">기본 라우팅 키워드</th><td data-i18n="general-bots.llm.matrix_r4_val">USE MODEL 및 SET MODEL ROUTING은 현재 채팅 파이프라인이 읽지 않는 세션 기본 설정을 유지합니다.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">작동 원리</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="general-bots.llm.flow1">Vault 또는 환경에서 모델 URL, 모델 이름 및 키를 확인합니다.</span></li><li><span data-i18n="general-bots.llm.flow2">시작 시 채팅 차례에 사용되는 단일 공급자를 구축합니다.</span></li><li><span data-i18n="general-bots.llm.flow3">봇 파이프라인을 통해 프롬프트를 보내고 사용량을 기록합니다.</span></li><li><span data-i18n="general-bots.llm.flow4">공급자 변경 사항을 적용하려면 의도적으로 구성을 업데이트하고 다시 시작하세요.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">연결 및 구성</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="general-bots.llm.setup1_t">제공업체 및 모델을 선택하세요.</h3><p data-i18n="general-bots.llm.setup1_b">엔드포인트가 OpenAI와 호환되고 봇에 필요한 도구와 컨텍스트 크기를 지원하는지 확인하세요.</p></li><li><h3 data-i18n="general-bots.llm.setup2_t">비밀을 안전하게 저장하세요</h3><p data-i18n="general-bots.llm.setup2_b">secret/gbo/llm 대체를 사용하여 secret/gbo/{org}/{branch}/{bot}의 Vault에 URL, 모델 및 키를 넣거나 LLM_URL, LLM_MODEL 및 LLM_KEY를 설정하세요.</p></li><li><h3 data-i18n="general-bots.llm.setup3_t">실제 회전 테스트</h3><p data-i18n="general-bots.llm.setup3_b">봇 서버를 다시 시작하고 Chat에서 지원 질문을 한 다음 구성된 공급자를 사용하여 답변이 나오는지 확인하세요.</p></li><li><h3 data-i18n="general-bots.llm.setup4_t">문서 대체 현실</h3><p data-i18n="general-bots.llm.setup4_b">라이브러리 전용 대체 라우팅에 의존하지 마십시오. 대신 공급자 중단에 대한 배포 수준 복구 실행서를 정의하세요.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">작동 방식</h2>
@@ -64,26 +91,26 @@
             <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
               <use href="/img/standard/channel-flow.svg#reply"></use>
             </svg>
-            <span data-i18n="general-bots.llm.step1">같은 주문 정보를 주고 두 모델에 수령 문의 답변을 작성하도록 요청하세요.</span>
+            <span data-i18n="general-bots.llm.step1">Vault 또는 배포 환경에서 공급자 URL, 모델 및 키를 설정합니다.</span>
           </li>
           <li>
             <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
               <use href="/img/standard/channel-flow.svg#review"></use>
             </svg>
-            <span data-i18n="general-bots.llm.step2">결제 완료와 수령 준비 완료를 구분하는지 확인하세요.</span>
+            <span data-i18n="general-bots.llm.step2">Chat을 통해 테스트 지원 질문을 보내고 답변을 원본 데이터와 비교하세요.</span>
           </li>
           <li>
             <svg aria-hidden="true" viewbox="0 0 72 56" width="72" height="56">
               <use href="/img/standard/channel-flow.svg#route"></use>
             </svg>
-            <span data-i18n="general-bots.llm.step3">테스트 환경에서 기본 프로필을 비활성화하세요. 승인된 예비 프로필에만 요청이 전달되는지 확인하세요.</span>
+            <span data-i18n="general-bots.llm.step3">구성된 공급자에 대한 로그 및 토큰 사용량을 검토하고 중단에 대한 복구 런북을 문서화합니다.</span>
           </li></ol>
         </div>
         <div class="lesson">
-          <h2 id="question" data-i18n="general-bots.llm.question">어느 프로필이 더 저렴할까요?</h2>
-          <p data-i18n="general-bots.llm.context">답변 하나에 입력 토큰 2,000개와 출력 토큰 1,000개를 쓰고 추가 요금은 없다고 가정합니다.</p>
+          <h2 id="question" data-i18n="general-bots.llm.question">이 가설에서 어느 프로필의 비용이 더 저렴합니까?</h2>
+          <p data-i18n="general-bots.llm.context">이 산술 예제에서는 가상 비용으로 입력 토큰 2,000개와 출력 토큰 1,000개를 사용합니다. 이는 공급업체 가격이 아니며 자동 폴백을 설명하지 않습니다.</p>
           <table>
-            <caption data-i18n="general-bots.llm.caption">토큰 1,000개당 가상 비용</caption>
+            <caption data-i18n="general-bots.llm.caption">가상 작업 사례 — 1,000개 토큰당 가상 비용</caption>
             <thead><tr><th scope="col" data-i18n="general-bots.llm.profile">프로필</th><th scope="col" data-i18n="general-bots.llm.input">입력</th><th scope="col" data-i18n="general-bots.llm.output">출력</th></tr></thead>
             <tbody>
               <tr><th scope="row">A</th><td>1</td><td>4</td></tr>
@@ -92,20 +119,47 @@
           </table>
           <details>
             <summary><span data-i18n="features.check">정답 확인</span></summary>
-            <p data-i18n="general-bots.llm.answer">B는 5단위, A는 6단위입니다. 더 짧은 답변으로 다시 비교해 보세요. 출력 토큰이 500개면 A는 4단위, B는 4.5단위입니다.</p>
+            <p data-i18n="general-bots.llm.answer">이 가상 테이블에서 1,000개의 출력 토큰 혼합에 대해 B의 비용은 5단위이고 A의 비용은 6입니다. 산술은 가격 주장이 아닙니다. 라이브 채팅 경로는 하나의 부팅 시간 공급자를 사용합니다. 다중 프로필 라우팅은 현재 채팅에 연결되지 않은 라이브러리 API입니다.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">보안 및 데이터 처리</h2>
+        <p data-i18n="general-bots.llm.security">API 키는 Vault 또는 서버 환경 변수에 속하며 프롬프트나 소스 파일에는 속하지 않습니다. 구성된 제공업체에 대한 인프라를 떠나라는 메시지가 표시됩니다. 기밀 콘텐츠를 보내기 전에 데이터 처리 및 계약을 검토하세요.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">제한 사항 및 문제 해결</h2>
+        <p data-i18n="general-bots.llm.ops1">채팅이 응답하지 않는 경우 봇 로직을 변경하기 전에 서비스 상태, 공급자 URL, 모델 및 키, 공급자 상태를 확인하세요.</p><p data-i18n="general-bots.llm.ops2">실시간 대체를 기대하면서 GB_LLM_PROFILES를 활성화하지 마세요. model-routing.md에는 다중 프로필 라우터가 채팅에 연결되어 있지 않음이 기록되어 있습니다.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">자주 묻는 질문</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="general-bots.llm.faq1_q">채팅에 응답하는 제공업체는 어디인가요?</span></summary>
+            <p><span data-i18n="general-bots.llm.faq1_a">Vault에서 시작 시 구축된 단일 공급자 또는 Vault에 항목이 없는 경우 LLM_URL, LLM_MODEL 및 LLM_KEY 대체 변수입니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="general-bots.llm.faq2_q">다중 프로필 대체가 채팅에서 작동하나요?</span></summary>
+            <p><span data-i18n="general-bots.llm.faq2_a">오늘은 아닙니다. botllm 라우터 및 회로 차단기는 model-routing.md당 프로덕션 채팅 호출자가 없는 라이브러리 API입니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="general-bots.llm.faq3_q">키는 어디에 저장되나요?</span></summary>
+            <p><span data-i18n="general-bots.llm.faq3_a">Vault에서 전역 비밀/gbo/llm 대체가 있는 secret/gbo/{org}/{branch}/{bot} 아래 또는 배포 환경 변수에 있습니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="general-bots.llm.faq4_q">서로 다른 봇이 서로 다른 모델을 사용할 수 있나요?</span></summary>
+            <p><span data-i18n="general-bots.llm.faq4_a">예, 봇별 구성은 해당 봇의 Vault 항목을 확인하여 봇 서버가 시작될 때 발생합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="general-bots.llm.faq5_q">비용표는 실제 가격인가요?</span></summary>
+            <p><span data-i18n="general-bots.llm.faq5_a">아니요. 이는 1,000개 토큰당 가상의 비용을 사용한 가상의 작업 예입니다. 이는 공급업체 가격이 아닙니다.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">다음 단계</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/13-ai-os/model-routing.md"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/features/"><span data-i18n="nav.features">기능</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/use-cases/"><span data-i18n="standard.nav_workflows">사용 사례</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="guide.series">실습 가이드</h2>
-        <a class="st-link" href="/intl/ko/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsApp으로 주문 상품 수령 안내하기</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/ko/features/llm-tools/"><span data-i18n="features.llm-tools.title">Chat에서 가격 조회하기</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botllm/src/observability/from_config.rs"><span data-i18n="standard.source">소스 코드</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/features/llm-tools/"><span data-i18n="features.llm-tools.label">LLM 도구</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/technical/"><span data-i18n="standard.docs">기술 가이드</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/"><span data-i18n="nav.integrations">통합</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ko/resources/"><span data-i18n="guide.all">전체 자료</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">

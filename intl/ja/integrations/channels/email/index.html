@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.email.meta">メールを同じスレッドに返信する | General Bots Standard</title>
-  <meta name="description" content="Mail で返信を作成し、送信前に宛先を確認します。メールの受信には IMAP、返信の送信には SMTP を使います。" data-i18n="channels.email.intro">
+  <title data-i18n="channels.email.meta">電子メールの統合: メール用の IMAP、SMTP、OAuth |一般的なボット標準</title>
+  <meta name="description" content="Gmail、Microsoft 365、Outlook.com、または汎用 IMAP/SMTP メールボックスを General Bots Mail に接続します。会話を 1 か所にまとめながら、電子メールを読んで、返信し、整理し、自動化します。" data-i18n="channels.email.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ja/integrations/channels/email/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="メールを同じスレッドに返信する | General Bots Standard" data-i18n="channels.email.meta">
-  <meta property="og:description" content="Mail で返信を作成し、送信前に宛先を確認します。メールの受信には IMAP、返信の送信には SMTP を使います。" data-i18n="channels.email.intro">
+  <meta property="og:title" content="電子メールの統合: メール用の IMAP、SMTP、OAuth |一般的なボット標準" data-i18n="channels.email.meta">
+  <meta property="og:description" content="Gmail、Microsoft 365、Outlook.com、または汎用 IMAP/SMTP メールボックスを General Bots Mail に接続します。会話を 1 か所にまとめながら、電子メールを読んで、返信し、整理し、自動化します。" data-i18n="channels.email.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ja/integrations/channels/email/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-email.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/channels/email/", "headline": "メールを同じスレッドに返信する", "name": "メールを同じスレッドに返信する | General Bots Standard", "inLanguage": "ja", "description": "Mail で返信を作成し、送信前に宛先を確認します。メールの受信には IMAP、返信の送信には SMTP を使います。", "image": "https://standard.generalbots.org/img/standard/channel-email.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/channels/email/", "headline": "Mail の電子メール統合", "name": "電子メールの統合: メール用の IMAP、SMTP、OAuth |一般的なボット標準", "inLanguage": "ja", "description": "Gmail、Microsoft 365、Outlook.com、または汎用 IMAP/SMTP メールボックスを General Bots Mail に接続します。会話を 1 か所にまとめながら、電子メールを読んで、返信し、整理し、自動化します。", "image": "https://standard.generalbots.org/img/standard/channel-email.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "統合", "item": "https://standard.generalbots.org/intl/ja/integrations/"}, {"@type": "ListItem", "position": 3, "name": "メッセージチャネル", "item": "https://standard.generalbots.org/intl/ja/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Mail の電子メール統合", "item": "https://standard.generalbots.org/intl/ja/integrations/channels/email/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "どのメールボックスに接続できますか?", "acceptedAnswer": {"@type": "Answer", "text": "Gmail、Microsoft 365、Outlook.com、および汎用 IMAP/SMTP メールボックス。 Microsoft メールボックスにはプロバイダーのサインインが必要で、2FA を使用する Gmail ではアプリ パスワードまたは Google サインインが使用されます。"}}, {"@type": "Question", "name": "Microsoft 365 ではプロバイダーのサインインが必要なのはなぜですか?", "acceptedAnswer": {"@type": "Answer", "text": "Microsoft は IMAP/SMTP 経由のパスワードを受け付けなくなったため、Mail は Microsoft OAuth 同意を通じて接続し、バックグラウンドで更新される更新トークンを保存します。"}}, {"@type": "Question", "name": "返信は同じスレッドに保持されますか?", "acceptedAnswer": {"@type": "Answer", "text": "返信を使用します。メールは、各アカウント内の正規化された件名フォールバックを使用して、In-Reply-To ヘッダーと References ヘッダーによって会話をグループ化し、SMTP または OAuth 経由で返信を送信します。"}}, {"@type": "Question", "name": "AIトーン編集は自動的にメールを送信しますか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。トーン編集では、適用、破棄、および元に戻すの前後の比較が表示され、引用されたテキスト、リンク、アドレス、および事実の値がマスクされ、機密の下書きについては確認が必要です。"}}, {"@type": "Question", "name": "既読追跡は常にオンになっていますか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。読み取り追跡はデフォルトでオフになっており、管理者が HTTPS オリジンを使用して有効にする必要があります。これはオプションであり、プライバシー ポリシーに従う必要があります。"}}, {"@type": "Question", "name": "添付ファイルの制限は何ですか?", "acceptedAnswer": {"@type": "Answer", "text": "メールは最大 25 MB の添付ファイルをサポートします。受信した添付ファイルは MIME 部分から解析され、メッセージとともに保存されます。"}}, {"@type": "Question", "name": "複数のメールボックスをまとめて管理できますか?", "acceptedAnswer": {"@type": "Answer", "text": "はい。メールは複数のアカウントと統合された受信トレイをサポートします。アカウントはパスワードまたはプロバイダー サインインを使用でき、各アカウントは独自の同期状態を維持します。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/email/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/email/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/email/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/email/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/email/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,52 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ja/integrations/channels/" data-i18n="channels.series">メッセージチャネル</a>
-          <h1 id="guide-title" data-i18n="channels.email.title">メールを同じスレッドに返信する</h1>
-          <p data-i18n="channels.email.intro">Mail で返信を作成し、送信前に宛先を確認します。メールの受信には IMAP、返信の送信には SMTP を使います。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">例を見る</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botemail/src/handlers/messages/reply_headers.rs"><span data-i18n="features.reference">技術資料</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ja/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/integrations/" data-i18n="nav.integrations">統合</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/integrations/channels/" data-i18n="channels.series">メッセージチャネル</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.email.title">Mail の電子メール統合</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ja/integrations/channels/" data-i18n="channels.series">メッセージチャネル</a>
+            <h1 id="guide-title" data-i18n="channels.email.title">Mail の電子メール統合</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">サポートされています</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">双方向</span></span></div>
+            <p data-i18n="channels.email.intro">Gmail、Microsoft 365、Outlook.com、または汎用 IMAP/SMTP メールボックスを General Bots Mail に接続します。会話を 1 か所にまとめながら、電子メールを読んで、返信し、整理し、自動化します。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">セットアップ手順</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/07-mail/mail.html"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-email.webp" srcset="/img/standard/thumbs/channel-email.webp 448w, /img/standard/channel-email.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="色とりどりの生地を前に、繊維の専門家が同僚とノートパソコンで返信を確認しています。" data-i18n-attr="alt:channels.email.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/channel-email.webp" srcset="/img/standard/thumbs/channel-email.webp 448w, /img/standard/channel-email.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="色とりどりの生地を前に、繊維の専門家が同僚とノートパソコンで返信を確認しています。" data-i18n-attr="alt:channels.email.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目でわかる</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">プロバイダー</span></dt><dd><span data-i18n="channels.email.provider">IMAP/SMTP メールボックスとプロバイダー OAuth (Gmail、Microsoft 365、Outlook.com)</span></dd></div><div><dt><span data-i18n="guide.common.best_for">こんな方に最適</span></dt><dd><span data-i18n="channels.email.best_for">共有サービスの受信箱、販売および運用のフォローアップ、自動送信せずに AI によるサポートを必要とするチーム。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">必要なもの</span></dt><dd><span data-i18n="channels.email.prereq">メールボックス アドレスと、パスワードまたはアプリ パスワードを備えた IMAP/SMTP ホスト、または管理者が構成した Google または Microsoft の OAuth クライアント資格情報。</span></dd></div><div><dt><span data-i18n="guide.common.status">状態</span></dt><dd><span data-i18n="channels.email.status_detail">サポートされている - Mail は、電子メールの読み取り、返信、整理を行うためのサポートされている一般ボット アプリです。</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.email.matrix_caption">メール機能のための電子メールの統合</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">ステータス・注意事項</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.email.matrix_r1_cap">受信メール</th><td data-i18n="channels.email.matrix_r1_val">IMAP 同期により、メッセージがメールボックス ストアと統合受信トレイに取り込まれます。</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r2_cap">アウトバウンドメール</th><td data-i18n="channels.email.matrix_r2_val">応答と新しいメッセージは、SMTP または接続されたプロバイダーの OAuth メール スコープを通じて送信されます。</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r3_cap">スレッド化と構成</th><td data-i18n="channels.email.matrix_r3_val">会話は、In-Reply-To ヘッダーと件名フォールバックを備えた References ヘッダーによってグループ化されます。フォルダー、ラベル、ルール、検索、一括アクションが利用可能です。</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r4_cap">草案、テンプレート、署名</th><td data-i18n="channels.email.matrix_r4_val">下書きはローカルに自動保存され、To/Cc/Bcc、書式設定、テンプレート、署名用の受信者チップが使用されます。</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r5_cap">レビュー可能な AI ライティング</th><td data-i18n="channels.email.matrix_r5_val">トーン編集は、適用、破棄、および元に戻す前後で表示され、引用されたテキスト、リンク、アドレス、および実際の値がマスクされ、自動的に送信されることはありません。</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r6_cap">スレッドアシスタントとコンテキスト</th><td data-i18n="channels.email.matrix_r6_val">質問し、要約し、約束を見つけ、返答の草案を作成します。関連する連絡先、アカウント、商談、チケットの記録をリンクします。</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r7_cap">トリアージと統合</th><td data-i18n="channels.email.matrix_r7_val">電子メールのトリアージ カテゴリ、CRM パネル、リードの提案、キャンペーン アクション、スヌーズとフォローアップ。読み取り追跡はオプションであり、デフォルトではオフになっています。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="providers" aria-labelledby="providers-title">
+        <h2 id="providers-title" data-i18n="channels.email.providers_caption">メールボックスの接続方法を比較する</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.email.providers_caption">メールボックスの接続方法を比較する</caption><thead><tr><th scope="col" data-i18n="channels.email.providers_col_connection">繋がり</th><th scope="col" data-i18n="channels.email.providers_col_auth">認証</th><th scope="col" data-i18n="channels.email.providers_col_notes">知っておくべきこと</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.email.providers_r1_c1">パスワード(IMAP/SMTP)</th><td data-i18n="channels.email.providers_r1_c2">メールボックス アドレス、パスワードまたはアプリ パスワード、IMAP/SMTP ホストとポート</td><td data-i18n="channels.email.providers_r1_c3">保存する前にサーバーに対して検証されます。到達不能なホストは理由を付けて拒否されます。</td></tr><tr><th scope="row" data-i18n="channels.email.providers_r2_c1">2 段階認証を備えた Gmail</th><td data-i18n="channels.email.providers_r2_c2">IMAP/SMTP 経由の Gmail アプリのパスワード</td><td data-i18n="channels.email.providers_r2_c3">Google アカウントでアプリのパスワードを作成します。通常のパスワードは 2FA では受け入れられません。</td></tr><tr><th scope="row" data-i18n="channels.email.providers_r3_c1">Microsoft 365 または Outlook.com</th><td data-i18n="channels.email.providers_r3_c2">Microsoft OAuth 同意によるプロバイダーのサインイン</td><td data-i18n="channels.email.providers_r3_c3">Microsoft はパスワード IMAP/SMTP を受け付けなくなりました。管理者は、OAuth クライアント ID とシークレットと状態シークレットを構成します。</td></tr><tr><th scope="row" data-i18n="channels.email.providers_r4_c1">Gmail OAuth</th><td data-i18n="channels.email.providers_r4_c2">Google OAuth 同意によるプロバイダーのサインイン</td><td data-i18n="channels.email.providers_r4_c3">管理者は Google OAuth クライアントの認証情報を構成します。リフレッシュトークンはバックグラウンドで更新されます。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="interface" aria-labelledby="interface-title">
+        <h2 id="interface-title" data-i18n="app_page.interface">インターフェースガイド</h2>
+        <figure class="guide-figure"><img src="/img/standard/email-mail-screen.svg" width="960" height="600" loading="lazy" decoding="async" alt="フォルダー、メッセージ リスト、閲覧ウィンドウを表示するメール インターフェイス。" data-i18n-attr="alt:channels.email.screen_alt"><figcaption data-i18n="channels.email.screen_caption">メール インターフェイス: スイートのフォルダー、ラベル、メッセージ リスト、閲覧ウィンドウ。</figcaption></figure>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">仕組み</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.email.flow1">メールボックスプロバイダーは受信メッセージを保持します。 IMAP ポーリングまたは OAuth 同期により、それらはメール ストアに取り込まれます。</span></li><li><span data-i18n="channels.email.flow2">メールは会話をスレッドにグループ化し、フォルダー、ラベル、ルールを適用して検索可能にします。</span></li><li><span data-i18n="channels.email.flow3">チームメイトはスレッドを読み、オプションのトリアージまたは AI 支援を使用して、ドラフトと受信者をレビューします。</span></li><li><span data-i18n="channels.email.flow4">送信には SMTP またはプロバイダーの OAuth メール スコープが使用されます。スケジュールされた送信は電子メール キューで待機し、フォローアップはスレッドに残ります。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">接続して設定する</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.email.setup1_t">メールボックスの認証方法を選択します</h3><p data-i18n="channels.email.setup1_b">一般的なメールボックスのパスワードまたはアプリ パスワードを使用して IMAP/SMTP を使用し、2FA で Gmail を使用するか、プロバイダーのサインインを通じて Gmail、Microsoft 365、または Outlook.com に接続します。</p></li><li><h3 data-i18n="channels.email.setup2_t">管理者のOAuth設定を準備する</h3><p data-i18n="channels.email.setup2_b">管理者は、Google または Microsoft OAuth クライアント ID とシークレット、MAIL_OAUTH_STATE_SECRET、およびオプションで MAIL_OAUTH_REDIRECT_BASE を設定します。シークレットはサーバー環境または Vault に残り、ページのコピーには決して残りません。</p></li><li><h3 data-i18n="channels.email.setup3_t">「メール」にメールボックスを追加する</h3><p data-i18n="channels.email.setup3_b">[メール アカウント設定] を開き、メールボックス アドレスを入力し、IMAP/SMTP ホストとポートを含むパスワード パス、またはプロバイダーの [接続] ボタンを選択し、要求されたメール スコープを承認します。</p></li><li><h3 data-i18n="channels.email.setup4_t">同期の健全性を確認し、テスト メッセージを送信する</h3><p data-i18n="channels.email.setup4_b">アカウントに同期エラー バッジがないことを確認し、テスト メールボックスにメッセージを送信して返信し、In-Reply-To とスレッドがそのままであることを確認します。</p></li><li><h3 data-i18n="channels.email.setup5_t">AI、追跡、ルールを確認する</h3><p data-i18n="channels.email.setup5_b">チームが必要とする場合にのみ、トーン編集または読み取り追跡を有効にします。読み取り追跡はデフォルトでオフになっており、管理者が構成した HTTPS オリジンが必要です。サンプルメールに対してトリアージとルールを確認します。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">仕組み</h2>
@@ -89,18 +126,52 @@
             <summary><span data-i18n="channels.verify">確認のポイント</span></summary>
             <p data-i18n="channels.email.answer">「返信」を使います。テスト用メールボックスで In-Reply-To が元の Message-ID と一致するか確認します。件名が同じだけではメールは関連付けられません。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ja/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">セキュリティとデータの取り扱い</h2>
+        <p data-i18n="channels.email.security_body">アカウント資格情報、OAuth リフレッシュおよびアクセス トークンは、Vault のプラットフォーム マスター キーの下で AES-256-GCM で暗号化されます。読み取り追跡はオプションであり、デフォルトではオフになっています。トーン編集は自動的に送信されることはなく、機密性の高い下書きは確認が必要です。メールがワークスペースに保存するものとメールプロバイダーに残るものを説明し、共有受信ボックスに接続する前にアクセスを確認します。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">制限とトラブルシューティング</h2>
+        <p data-i18n="channels.email.ops1">メッセージが読み込まれない場合は、サーバーの到達可能性、資格情報、IMAP ホストとポート、および同期エラー バッジの理由を確認してください。プロバイダーのスパム フィルター、ローカル ルール、または同期の遅延が原因で、電子メールが失われる可能性があります。</p><p data-i18n="channels.email.ops2">送信に失敗した場合は、受信者のアドレス、SMTP 設定、添付ファイルのサイズ (25 MB の制限) を確認してください。テスト メールボックスを使用して、スレッド ヘッダーを検査します。 Microsoft パスワード制限と Gmail 2FA では、上記の認証パスが必要です。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">よくある質問</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.email.faq1_q">どのメールボックスに接続できますか?</span></summary>
+            <p><span data-i18n="channels.email.faq1_a">Gmail、Microsoft 365、Outlook.com、および汎用 IMAP/SMTP メールボックス。 Microsoft メールボックスにはプロバイダーのサインインが必要で、2FA を使用する Gmail ではアプリ パスワードまたは Google サインインが使用されます。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq2_q">Microsoft 365 ではプロバイダーのサインインが必要なのはなぜですか?</span></summary>
+            <p><span data-i18n="channels.email.faq2_a">Microsoft は IMAP/SMTP 経由のパスワードを受け付けなくなったため、Mail は Microsoft OAuth 同意を通じて接続し、バックグラウンドで更新される更新トークンを保存します。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq3_q">返信は同じスレッドに保持されますか?</span></summary>
+            <p><span data-i18n="channels.email.faq3_a">返信を使用します。メールは、各アカウント内の正規化された件名フォールバックを使用して、In-Reply-To ヘッダーと References ヘッダーによって会話をグループ化し、SMTP または OAuth 経由で返信を送信します。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq4_q">AIトーン編集は自動的にメールを送信しますか?</span></summary>
+            <p><span data-i18n="channels.email.faq4_a">いいえ。トーン編集では、適用、破棄、および元に戻すの前後の比較が表示され、引用されたテキスト、リンク、アドレス、および事実の値がマスクされ、機密の下書きについては確認が必要です。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq5_q">既読追跡は常にオンになっていますか?</span></summary>
+            <p><span data-i18n="channels.email.faq5_a">いいえ。読み取り追跡はデフォルトでオフになっており、管理者が HTTPS オリジンを使用して有効にする必要があります。これはオプションであり、プライバシー ポリシーに従う必要があります。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq6_q">添付ファイルの制限は何ですか?</span></summary>
+            <p><span data-i18n="channels.email.faq6_a">メールは最大 25 MB の添付ファイルをサポートします。受信した添付ファイルは MIME 部分から解析され、メッセージとともに保存されます。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq7_q">複数のメールボックスをまとめて管理できますか?</span></summary>
+            <p><span data-i18n="channels.email.faq7_a">はい。メールは複数のアカウントと統合された受信トレイをサポートします。アカウントはパスワードまたはプロバイダー サインインを使用でき、各アカウントは独自の同期状態を維持します。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">次のステップ</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/intl/ja/mail/"><span data-i18n="nav.apps.mail">Mail</span> <span aria-hidden="true">→</span></a><a class="st-link" href="https://docs.generalbots.org/standard/en/07-mail/mail.html"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/integrations/channels/"><span data-i18n="channels.series">メッセージチャネル</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">メッセージチャネル</h2>
-        <a class="st-link" href="/intl/ja/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsAppで注文品の受け取りを案内</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/ja/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">ウェブチャットで商品選びをサポート</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsAppクラウドAPI統合</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">Web サイトの Web チャット</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ja/integrations/channels/"><span data-i18n="channels.home.title">チームに合うチャネルを選ぶ</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/mail/"><span data-i18n="nav.apps.mail">Mail</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ja/resources/"><span data-i18n="guide.all">資料一覧</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">

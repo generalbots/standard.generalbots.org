@@ -1,32 +1,29 @@
 <!DOCTYPE html>
-<html lang="ja" data-page-language="ja">
+<html lang="ja" data-theme="system" data-page-language="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-i18n="integrations.virtual-assistants.chat-gpt.meta_title">ChatGPT と OpenAI API | General Bots</title>
-<meta name="description" content="アプリが OpenAI のモデルに指示を送り、回答を処理する流れを紹介します。" data-i18n="integrations.virtual-assistants.chat-gpt.meta_description">
-    <meta property="og:locale" content="ja_JP" data-i18n="common.og_locale">
-<meta property="og:title" content="ChatGPT と OpenAI API | General Bots" data-i18n="integrations.virtual-assistants.chat-gpt.meta_title">
-    <meta property="og:description" content="アプリが OpenAI のモデルに指示を送り、回答を処理する流れを紹介します。" data-i18n="integrations.virtual-assistants.chat-gpt.meta_description">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://standard.generalbots.org/intl/ja/integrations/virtual-assistants/chat-gpt/">
-    <meta property="og:image" content="https://standard.generalbots.org/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="オープンソース AI プラットフォーム General Bots" data-i18n="common.platform_alt">
-    <meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://standard.generalbots.org/intl/ja/integrations/virtual-assistants/chat-gpt/">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/svg+xml" href="/logo.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/site.min.css?v=12">
-<link rel="stylesheet" href="/css/design-system.css?v=12">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
-
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ChatGPT と OpenAI API | General Bots", "description": "アプリが OpenAI のモデルに指示を送り、回答を処理する流れを紹介します。", "url": "https://standard.generalbots.org/intl/ja/integrations/virtual-assistants/chat-gpt/", "isPartOf": {"@type": "WebSite", "name": "General Bots Standard", "url": "https://standard.generalbots.org/"}, "inLanguage": "ja"}</script>
-<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="openai.page.meta">OpenAI モデルと ChatGPT アカウントの接続 |一般的なボット標準</title>
+  <meta name="description" content="OpenAI モデルまたは ChatGPT アカウントを一般ボットに接続し、どのアカウントがリクエストに対して支払いを行うか、トークンがどこに保存されているかを理解します。" data-i18n="openai.page.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/intl/ja/integrations/virtual-assistants/chat-gpt/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="OpenAI モデルと ChatGPT アカウントの接続 |一般的なボット標準" data-i18n="openai.page.meta">
+  <meta property="og:description" content="OpenAI モデルまたは ChatGPT アカウントを一般ボットに接続し、どのアカウントがリクエストに対して支払いを行うか、トークンがどこに保存されているかを理解します。" data-i18n="openai.page.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/intl/ja/integrations/virtual-assistants/chat-gpt/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/integrations-openai.webp">
+  <meta property="og:image:alt" content="管理者は明るいオフィスで接続されたサービスをレビューします。" data-i18n="openai.page.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=12">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/virtual-assistants/chat-gpt/", "headline": "一般ボットの OpenAI および ChatGPT アカウント", "name": "OpenAI モデルと ChatGPT アカウントの接続 |一般的なボット標準", "inLanguage": "ja", "description": "OpenAI モデルまたは ChatGPT アカウントを一般ボットに接続し、どのアカウントがリクエストに対して支払いを行うか、トークンがどこに保存されているかを理解します。", "image": "https://standard.generalbots.org/img/standard/integrations-openai.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "統合", "item": "https://standard.generalbots.org/intl/ja/integrations/"}, {"@type": "ListItem", "position": 3, "name": "一般ボットの OpenAI および ChatGPT アカウント", "item": "https://standard.generalbots.org/intl/ja/integrations/virtual-assistants/chat-gpt/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ChatGPT プランは API リクエストをカバーしますか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。API キーを使用して送信されたリクエストは、ChatGPT プランとは別に API プロジェクトに請求されます。使用量と支出の制限を確認します。"}}, {"@type": "Question", "name": "OpenAI キーはどこに保存すればよいですか?", "acceptedAnswer": {"@type": "Answer", "text": "Vault またはプロバイダ接続では、チャット メッセージ、プロンプト、またはソース ファイルでは決して使用しません。"}}, {"@type": "Question", "name": "ルーティングの注意点とは何ですか?", "acceptedAnswer": {"@type": "Answer", "text": "BotBook model-routing.md によれば、マルチプロファイル ルーターとフォールバックはライブラリのみであり、チャットには接続されていません。 1 つのプロバイダーを構成するか、展開 Runbook を文書化します。"}}, {"@type": "Question", "name": "OpenAI モデルをフォールバックとして使用できますか?", "acceptedAnswer": {"@type": "Answer", "text": "現在は、配線されていないマルチプロファイル ルーターを経由することはありません。フォールバックが必要な場合は、展開構成で計画し、明示的にテストします。"}}, {"@type": "Question", "name": "このページはモデルガイドと同じですか?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI と ChatGPT アカウントの選択に焦点を当てています。 Vault パスとプロバイダー構成の詳細については、言語モデル ガイドを参照してください。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/virtual-assistants/chat-gpt/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/virtual-assistants/chat-gpt/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/virtual-assistants/chat-gpt/">
@@ -39,138 +36,103 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/virtual-assistants/chat-gpt/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/virtual-assistants/chat-gpt/">
 </head>
-<body>
-<a href="#main-content" class="sr-only skip-link" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
-
-<div hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<main id="main-content" role="main" style="padding-top:4rem">
-<section class="page-section-lg vitral-bg">
-<div class="container">
-<div class="grid-2 items-center">
-<div class="reveal">
-<div class="badge mb-4" data-i18n="integrations.virtual-assistants.chat-gpt.plugin_infrastructure">プラグインインフラストラクチャ</div>
-<h1 class="text-5xl font-bold tracking-tighter mb-6" style="line-height:1.1" data-i18n="integrations.virtual-assistants.chat-gpt.hero">ChatGPT と OpenAI API</h1>
-<p class="text-xl text-muted leading-relaxed mb-8" data-i18n="integrations.virtual-assistants.chat-gpt.hero_sub">アプリが OpenAI のモデルに指示を送り、回答を処理する流れを紹介します。</p>
-<div class="flex flex-wrap items-center gap-4">
-<a href="/intl/ja/contact/#demo" data-edition-link="/contact/#demo" class="btn btn-primary btn-lg" data-i18n="standard.book">デモを申し込む</a>
-<a href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/ai_accounts_chatgpt/mod.rs" class="btn btn-outline btn-lg" data-i18n="features.reference">技術資料</a>
-</div>
-</div>
-<div class="reveal">
-<div style="aspect-ratio:1/1;background:var(--bg-tertiary);border:1px solid var(--border-subtle);border-radius:2rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,0.06)">
-  <svg width="80%" height="80%" viewbox="0 0 400 400" fill="none">
-    <defs><pattern id="gridGPT" width="40" height="40" patternunits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,0,0,0.03)" stroke-width="1"></path></pattern></defs>
-    <rect width="400" height="400" fill="url(#gridGPT)"></rect>
-    <path d="M100 200 H300 M200 100 V300" stroke="#111" stroke-width="1" opacity="0.1"></path>
-    <path d="M150 150 L250 250 M150 250 L250 150" stroke="#059669" stroke-width="2"></path>
-    <circle cx="200" cy="200" r="40" stroke="#059669" stroke-width="2" fill="none"></circle>
-  </svg>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="page-section-lg">
-<div class="container">
-<div class="text-center mb-16 reveal">
-<h2 class="text-3xl font-bold tracking-tighter mb-4" data-i18n="integrations.virtual-assistants.chat-gpt.the_synapse_of_conversational_reach">指示と回答</h2>
-<p class="text-lg text-muted max-w-2xl mx-auto" data-i18n="integrations.virtual-assistants.chat-gpt.intro">デスクトップ版の General Bots では、OAuth で ChatGPT のプランを接続できます。費用を見積もる前に、アプリがどのようにリクエストを送信するかを確認します。</p>
-</div>
-<div class="grid-3">
-<div class="glass-card p-8 reveal">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:1rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewbox="0 0 400 225" fill="none">
-    <path d="M160 112 H240" stroke="#059669" stroke-width="2"></path>
-    <path d="M180 90 V134" stroke="#111" stroke-width="1" opacity="0.2"></path>
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.review.account">アカウント</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.chat-gpt.first">使用中のアカウントとモデルを特定します。</p>
-</div>
-<div class="glass-card p-8 reveal" style="transition-delay:0.1s">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:1rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewbox="0 0 400 225" fill="none">
-    <circle cx="200" cy="112" r="30" stroke="#111" stroke-width="2" fill="none"></circle>
-    <path d="M170 112 H230" stroke="#059669" stroke-width="2"></path>
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.review.authorization">認可</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.chat-gpt.second">ブラウザーでアクセスを許可します。General Bots はトークンを Vault に保存します。</p>
-</div>
-<div class="glass-card p-8 reveal" style="transition-delay:0.2s">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:1rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewbox="0 0 400 225" fill="none">
-    <path d="M150 112 L200 62 L250 112 L200 162 Z" stroke="#059669" stroke-width="2" fill="none"></path>
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.review.usage">使用量</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.chat-gpt.third">キーが属するプロジェクトで API の使用量を確認します。</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="page-section-lg reveal">
-<div class="container">
-<h2 class="text-3xl font-bold tracking-tighter text-center mb-12" data-i18n="integrations.review.example">例</h2>
-<div class="grid-3" style="gap:2rem">
-
-<div class="glass-card p-6 card-hover reveal">
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.virtual-assistants.chat-gpt.speaker">開発者からの質問</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.chat-gpt.message">ChatGPT のプランを接続しました。OpenAI の API キーで送信するリクエストもプランに含まれますか？</p>
-</div>
-<div class="glass-card p-6 card-hover reveal">
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.virtual-assistants.chat-gpt.question">どのアカウントに料金が請求されますか？</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.chat-gpt.answer">いいえ。API キーで送信したリクエストの料金は ChatGPT のプランとは別に請求されます。プロジェクトの使用量と支出上限を確認してください。キーをチャットに貼り付けないでください。</p>
-</div>
-<div class="glass-card p-6 card-hover reveal">
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.review.verify">検証</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.review.configuration">アクセスを許可する前にチームで設定を確認してください。</p>
-</div>
-</div>
-</div>
-</section>
-<section class="page-section-lg vitral-bg reveal">
-<div class="container text-center">
-<h2 class="text-3xl font-bold tracking-tighter mb-4" data-i18n="contact.title">General Bots チームに相談する</h2>
-<p class="text-lg text-muted max-w-2xl mx-auto mb-8" data-i18n="standard.contact_demo">チームの日常業務に合わせた General Bots Standard のデモを依頼できます。メールは送信前に編集できます。</p>
-<div class="flex items-center justify-center gap-4 flex-wrap">
-<a href="/intl/ja/contact/" data-edition-link="/contact/" class="btn btn-primary btn-lg" data-i18n="cta.contact">お問い合わせ</a>
-<a href="/intl/ja/hosting/" data-edition-link="/hosting/" class="btn btn-outline btn-lg" data-i18n="nav.hosting">ホスティング</a>
-</div>
-</div>
-</section><section class="related-posts">
-<div class="container">
-  <h2 class="section-title" data-i18n="common.related_reading">関連書籍</h2>
-  <p class="section-desc" data-i18n="common.from_the_blog">General Botsブログより</p>
-  <div class="related-posts-grid">
-<a href="/intl/ja/blog/carl-vs-wilson/" data-edition-link="/blog/carl-vs-wilson/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.carl_vs_wilson">2025</time>
-  <h3 data-i18n="standard.article_carl_vs_wilson_title">AI ワークスペースの運営者を選択する</h3>
-  <p data-i18n="standard.article_carl_vs_wilson_subtitle">元のカールとウィルソンの記事では、2 人の架空の幹部を通じて調達に関する決定が行われます。有用な比較は、各チームが所有する作業から始まります。</p>
-  <span class="read-more" data-i18n="common.read_more">さらに詳しく→</span>
-</a>
-<a href="/intl/ja/blog/llm-myths-2025/" data-edition-link="/blog/llm-myths-2025/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.llm_myths_2025">2025年3月28日</time>
-  <h3 data-i18n="standard.article_llm_myths_2025_title">エンタープライズ言語モデルについて尋ねるべき質問</h3>
-  <p data-i18n="standard.article_llm_myths_2025_subtitle">コンテキストの長さ、アクセス制御、展開場所は、購入に関するさまざまな質問に答えます。それぞれのデモンストレーションを依頼してください。</p>
-  <span class="read-more" data-i18n="common.read_more">さらに詳しく→</span>
-</a>
-<a href="/intl/ja/blog/the-economic-impact-of-us-tariffs-on-ai/" data-edition-link="/blog/the-economic-impact-of-us-tariffs-on-ai/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.the_economic_impact_of_us_tariffs_on_ai">2025</time>
-  <h3 data-i18n="standard.article_the_economic_impact_of_us_tariffs_on_ai_title">AI インフラストラクチャ予算における料金エクスポージャのモデリング</h3>
-  <p data-i18n="standard.article_the_economic_impact_of_us_tariffs_on_ai_subtitle">ハードウェアの輸入コストの変更は、導入予算に影響を与える可能性があります。その影響は品目、仕向地、タイミング、サプライヤーの条件によって異なります。</p>
-  <span class="read-more" data-i18n="common.read_more">さらに詳しく→</span>
-</a>
+<body class="standard-page workshop feature-guide long-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/intl/ja/">General Bots Standard</a>
+      <a href="/intl/ja/resources/" data-i18n="gb.nav.resources">資料・ガイド</a>
+      <a href="/intl/ja/apps/" data-i18n="nav.apps">アプリ</a>
+    </nav>
   </div>
-</div>
-</section>
-
-<!-- related-posts -->
-</main>
-<div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<script defer src="/lite/vendor/htmx.min.js"></script>
-<script defer src="/js/site.min.js?v=14"></script>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ja/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/integrations/" data-i18n="nav.integrations">統合</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="openai.page.title">一般ボットの OpenAI および ChatGPT アカウント</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ja/integrations/" data-i18n="nav.integrations">統合</a>
+            <h1 id="guide-title" data-i18n="openai.page.title">一般ボットの OpenAI および ChatGPT アカウント</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">サポートされています</span></span></div>
+            <p data-i18n="openai.page.intro">OpenAI モデルまたは ChatGPT アカウントを一般ボットに接続し、どのアカウントがリクエストに対して支払いを行うか、トークンがどこに保存されているかを理解します。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">セットアップ手順</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/llm-config.md"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <img class="st-case-photo" src="/img/standard/integrations-openai.webp" srcset="/img/standard/thumbs/integrations-openai.webp 448w, /img/standard/integrations-openai.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="管理者は明るいオフィスで接続されたサービスをレビューします。" data-i18n-attr="alt:openai.page.alt">
+        </div>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目でわかる</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">プロバイダー</span></dt><dd><span data-i18n="openai.page.provider">OpenAI API モデルと ChatGPT アカウント OAuth (デスクトップ)</span></dd></div><div><dt><span data-i18n="guide.common.best_for">こんな方に最適</span></dt><dd><span data-i18n="openai.page.best_for">チームは OpenAI モデルを選択するか、デスクトップ アプリで ChatGPT プランに接続します。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">必要なもの</span></dt><dd><span data-i18n="openai.page.prereq">デスクトップ OAuth でサポートされる OpenAI API キーまたは ChatGPT アカウント、構成されたモデル ルート、およびテスト ワークスペース。</span></dd></div><div><dt><span data-i18n="guide.common.status">状態</span></dt><dd><span data-i18n="openai.page.status_detail">注意事項付きでサポートされています — API キー モデル構成と ChatGPT アカウント OAuth が存在します。導入対象領域と請求を確認してください。</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="openai.page.matrix_caption">一般的なボット機能の OpenAI および ChatGPT アカウント</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">ステータス・注意事項</th></tr></thead><tbody><tr><th scope="row" data-i18n="openai.page.matrix_r1_cap">OpenAI API モデル</th><td data-i18n="openai.page.matrix_r1_val">OpenAI および OpenAI 互換プロバイダーは LLM プロバイダーとして構成されます。 API キー リクエストは、ChatGPT プランとは別に API プロジェクトに請求されます。</td></tr><tr><th scope="row" data-i18n="openai.page.matrix_r2_cap">ChatGPT アカウント OAuth</th><td data-i18n="openai.page.matrix_r2_val">デスクトップ サーフェスには ChatGPT アカウント OAuth 処理が含まれており、アカウント トークンを Vault に保存します。信頼する前に、範囲と現在の制限を確認してください。</td></tr><tr><th scope="row" data-i18n="openai.page.matrix_r3_cap">秘密と請求</th><td data-i18n="openai.page.matrix_r3_val">API キーとトークンは、Vault またはプロバイダー接続ストレージに属します。キーをチャット メッセージ、プロンプト、またはソース ファイルに貼り付けないでください。</td></tr><tr><th scope="row" data-i18n="openai.page.matrix_r4_cap">ルーティングに関する注意事項</th><td data-i18n="openai.page.matrix_r4_val">マルチプロファイル フォールバック ルーティングは、model-routing.md ごとのライブラリのみです。現在、チャットでの自動プロファイル フォールバックは期待できません。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">仕組み</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="openai.page.flow1">ボットが OpenAI API キーを使用するか、接続された ChatGPT アカウントを使用するかを選択します。</span></li><li><span data-i18n="openai.page.flow2">プロバイダーまたは OAuth 接続を構成し、資格情報を Vault に保存します。</span></li><li><span data-i18n="openai.page.flow3">設定されたプロバイダーを経由してチャットをルートし、使用状況を記録します。</span></li><li><span data-i18n="openai.page.flow4">所有する API プロジェクトまたは ChatGPT プランの請求を確認し、ソース データに対して回答をテストします。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">接続して設定する</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="openai.page.setup1_t">アカウントモデルを選択してください</h3><p data-i18n="openai.page.setup1_b">プロジェクト スコープの API 請求とモデル制御に API キーを使用するか、そのサーフェスが利用可能なデスクトップで ChatGPT プランに接続します。</p></li><li><h3 data-i18n="openai.page.setup2_t">プロバイダーを構成する</h3><p data-i18n="openai.page.setup2_b">統合または LLM 構成を開き、プロバイダー URL とモデルを入力し、キーまたは OAuth トークンを安全に保管します。</p></li><li><h3 data-i18n="openai.page.setup3_t">チャットに秘密を漏らさない</h3><p data-i18n="openai.page.setup3_b">API キーをプロンプトに貼り付けたり、テンプレート スクリプトに保存したりしないでください。スタッフのアクセスが変更された場合は、Vault を使用してキーをローテーションします。</p></li><li><h3 data-i18n="openai.page.setup4_t">請求のテストと検査</h3><p data-i18n="openai.page.setup4_b">テスト質問を送信し、応答と使用状況を確認し、ロールアウト前にどのアカウントまたは API プロジェクトに請求が行われるかを確認します。</p></li></ol>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">セキュリティとデータの取り扱い</h2>
+        <p data-i18n="openai.page.security">API キーと OAuth トークンは、有料モデルと場合によってはアカウント データへのアクセスを許可します。機密コンテンツを送信する前に、それらを Vault に保存し、利用可能な最も狭い範囲を許可し、プロバイダーのデータ処理を確認します。 ChatGPT プランへのアクセスと API キーの請求は別個です。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">制限とトラブルシューティング</h2>
+        <p data-i18n="openai.page.ops1">リクエストが失敗した場合は、プロバイダーの URL、モデル名、キーの有効性、およびキーを所有するプロジェクトのクォータを確認してください。</p><p data-i18n="openai.page.ops2">ChatGPT アカウント接続の有効期限が切れた場合は、再試行する前に OAuth 経由で再接続し、デスクトップ サーフェスとボールト エントリを確認してください。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">よくある質問</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="openai.page.faq1_q">ChatGPT プランは API リクエストをカバーしますか?</span></summary>
+            <p><span data-i18n="openai.page.faq1_a">いいえ。API キーを使用して送信されたリクエストは、ChatGPT プランとは別に API プロジェクトに請求されます。使用量と支出の制限を確認します。</span></p>
+          </details><details>
+            <summary><span data-i18n="openai.page.faq2_q">OpenAI キーはどこに保存すればよいですか?</span></summary>
+            <p><span data-i18n="openai.page.faq2_a">Vault またはプロバイダ接続では、チャット メッセージ、プロンプト、またはソース ファイルでは決して使用しません。</span></p>
+          </details><details>
+            <summary><span data-i18n="openai.page.faq3_q">ルーティングの注意点とは何ですか?</span></summary>
+            <p><span data-i18n="openai.page.faq3_a">BotBook model-routing.md によれば、マルチプロファイル ルーターとフォールバックはライブラリのみであり、チャットには接続されていません。 1 つのプロバイダーを構成するか、展開 Runbook を文書化します。</span></p>
+          </details><details>
+            <summary><span data-i18n="openai.page.faq4_q">OpenAI モデルをフォールバックとして使用できますか?</span></summary>
+            <p><span data-i18n="openai.page.faq4_a">現在は、配線されていないマルチプロファイル ルーターを経由することはありません。フォールバックが必要な場合は、展開構成で計画し、明示的にテストします。</span></p>
+          </details><details>
+            <summary><span data-i18n="openai.page.faq5_q">このページはモデルガイドと同じですか?</span></summary>
+            <p><span data-i18n="openai.page.faq5_a">OpenAI と ChatGPT アカウントの選択に焦点を当てています。 Vault パスとプロバイダー構成の詳細については、言語モデル ガイドを参照してください。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">次のステップ</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/intl/ja/general-bots/llm/"><span data-i18n="general-bots.llm.title">言語モデルを構成する</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/features/llm-tools/"><span data-i18n="features.llm-tools.label">LLMツール</span> <span aria-hidden="true">→</span></a><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/llm-config.md"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a></div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="nav.integrations">統合</h2>
+        <a class="st-link" href="/intl/ja/general-bots/llm/"><span data-i18n="general-bots.llm.title">言語モデルを構成する</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/features/llm-tools/"><span data-i18n="features.llm-tools.label">LLMツール</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/"><span data-i18n="nav.integrations">統合</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/resources/"><span data-i18n="guide.all">資料一覧</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">関連書籍</h2>
+        <a class="st-link" href="/intl/ja/blog/what-is-llm/"><span data-i18n="standard.article_what_is_llm_title">言語モデルがコンテキストを使用する方法</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/blog/llm-myths-2025/"><span data-i18n="standard.article_llm_myths_2025_title">エンタープライズ言語モデルについて尋ねるべき質問</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/blog/llm-boom-is-over/"><span data-i18n="standard.article_llm_boom_is_over_title">パイロット後のモデルの評価</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=14"></script>
 </body>
 </html>

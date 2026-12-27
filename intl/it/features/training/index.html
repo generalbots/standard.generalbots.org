@@ -11,17 +11,20 @@
   <meta property="og:description" content="Collega una raccolta alla sessione con USE KB. Controlla quale edizione del manuale recupera il bot dopo l’aggiornamento." data-i18n="features.training.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/it/features/training/">
   <meta property="og:locale" content="it_IT">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/drive.webp">
-  <meta property="og:image:alt" content="Un archivista e un collega esaminano le cartelle del progetto in un archivio digitale." data-i18n="apppages.drive.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-training.webp">
+  <meta property="og:image:alt" content="Un membro del team aggiorna una raccolta di conoscenze accanto a un laptop." data-i18n="features.training.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/it/features/training/", "headline": "Aggiorna il manuale consultato dal bot", "name": "Aggiorna il manuale consultato dal bot | General Bots Standard", "inLanguage": "it", "description": "Collega una raccolta alla sessione con USE KB. Controlla quale edizione del manuale recupera il bot dopo l’aggiornamento.", "image": "https://standard.generalbots.org/img/standard/apps/drive.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/it/features/training/", "headline": "Aggiorna il manuale consultato dal bot", "name": "Aggiorna il manuale consultato dal bot | General Bots Standard", "inLanguage": "it", "description": "Collega una raccolta alla sessione con USE KB. Controlla quale edizione del manuale recupera il bot dopo l’aggiornamento.", "image": "https://standard.generalbots.org/img/standard/feature-training.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Casa", "item": "https://standard.generalbots.org/intl/it/"}, {"@type": "ListItem", "position": 2, "name": "Funzionalità", "item": "https://standard.generalbots.org/intl/it/features/"}, {"@type": "ListItem", "position": 3, "name": "Aggiorna il manuale consultato dal bot", "item": "https://standard.generalbots.org/intl/it/features/training/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Come allego una raccolta?", "acceptedAnswer": {"@type": "Answer", "text": "Utilizza USE KB con il nome della raccolta nello script o nella sessione del bot; questo seleziona quali documenti recupera il bot."}}, {"@type": "Question", "name": "Perché viene ancora citato il vecchio manuale?", "acceptedAnswer": {"@type": "Answer", "text": "Il file sostituito potrebbe essere ancora indicizzato. Rimuovilo o archivialo dalla raccolta e reindicizzalo."}}, {"@type": "Question", "name": "Devo riqualificare il modello?", "acceptedAnswer": {"@type": "Answer", "text": "No. Il recupero utilizza la tua raccolta; l'aggiornamento dei documenti e dell'indice è il passaggio principale."}}, {"@type": "Question", "name": "USE KB è stabile?", "acceptedAnswer": {"@type": "Answer", "text": "La parola chiave è contrassegnata come Beta; verificare il recupero rispetto ai documenti correnti prima di utilizzarlo per le risposte dei clienti."}}, {"@type": "Question", "name": "Bot diversi possono utilizzare raccolte diverse?", "acceptedAnswer": {"@type": "Answer", "text": "SÌ. Seleziona la raccolta appropriata per ciascun bot o sessione e rivedi le autorizzazioni del documento."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/training/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/training/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/training/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/training/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/training/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Vai al contenuto</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/it/features/" data-i18n="nav.features">Funzionalità</a>
-          <h1 id="guide-title" data-i18n="features.training.title">Aggiorna il manuale consultato dal bot</h1>
-          <p data-i18n="features.training.intro">Collega una raccolta alla sessione con USE KB. Controlla quale edizione del manuale recupera il bot dopo l’aggiornamento.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Vedi l’esempio</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-kb.md"><span data-i18n="features.reference">Riferimento tecnico</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Percorso di navigazione" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/it/" data-i18n="nav.home">Casa</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/it/features/" data-i18n="nav.features">Funzionalità</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.training.title">Aggiorna il manuale consultato dal bot</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/it/features/" data-i18n="nav.features">Funzionalità</a>
+            <h1 id="guide-title" data-i18n="features.training.title">Aggiorna il manuale consultato dal bot</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Beta</span></span></div>
+            <p data-i18n="features.training.intro">Collega una raccolta alla sessione con USE KB. Controlla quale edizione del manuale recupera il bot dopo l’aggiornamento.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Passaggi di configurazione</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-kb.md"><span data-i18n="guide.common.docs">Leggi la documentazione</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-training.webp" srcset="/img/standard/thumbs/feature-training.webp 448w, /img/standard/feature-training.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Un membro del team aggiorna una raccolta di conoscenze accanto a un laptop." data-i18n-attr="alt:features.training.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/drive.webp" srcset="/img/standard/thumbs/drive.webp 448w, /img/standard/apps/drive.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="700" fetchpriority="high" decoding="async" alt="Un archivista e un collega esaminano le cartelle del progetto in un archivio digitale." data-i18n-attr="alt:apppages.drive.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">A colpo d'occhio</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Stato</span></dt><dd><span data-i18n="features.training.status_detail">Beta: USE KB allega una raccolta alla sessione corrente.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Meglio per</span></dt><dd><span data-i18n="features.training.best_for">Aggiornamento e test dei documenti di conoscenza che un bot recupera dopo le modifiche al documento.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Di cosa hai bisogno</span></dt><dd><span data-i18n="features.training.prereq">Una raccolta di knowledge base con documenti indicizzati e una sessione bot che utilizza USE KB.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Applicazione correlata</span></dt><dd><span data-i18n="features.training.related_app">Drive, raccolte di conoscenze e chat</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacità</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.training.matrix_caption">Aggiornamento e test dei documenti di conoscenza che un bot recupera dopo le modifiche al documento.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacità</th><th scope="col" data-i18n="guide.common.col_support">Stato/note</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.training.matrix_r1_cap">Selezione della collezione</th><td data-i18n="features.training.matrix_r1_val">USE KB allega una raccolta di conoscenze denominata alla sessione corrente.</td></tr><tr><th scope="row" data-i18n="features.training.matrix_r2_cap">Indicizzazione</th><td data-i18n="features.training.matrix_r2_val">I documenti devono essere aggiunti alla raccolta e indicizzati prima che le domande possano recuperarli.</td></tr><tr><th scope="row" data-i18n="features.training.matrix_r3_cap">Controlli dell'edizione</th><td data-i18n="features.training.matrix_r3_val">Chiedi informazioni sulle sezioni modificate e controlla il passaggio citato per confermare l'edizione corrente.</td></tr><tr><th scope="row" data-i18n="features.training.matrix_r4_cap">Scadenza</th><td data-i18n="features.training.matrix_r4_val">Parola chiave beta; verificare il recupero rispetto ai documenti correnti prima di fare affidamento su di esso per ottenere risposte.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Come funziona</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.training.flow1">Carica il manuale o la policy approvata nella raccolta.</span></li><li><span data-i18n="features.training.flow2">Conferma l'indicizzazione e seleziona la raccolta con USE KB.</span></li><li><span data-i18n="features.training.flow3">Fai domande sulle sezioni modificate.</span></li><li><span data-i18n="features.training.flow4">Controlla che la risposta citi l'edizione corrente.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connetti e configura</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.training.setup1_t">Indicizzare la fonte approvata</h3><p data-i18n="features.training.setup1_b">Inserisci l'edizione corrente nella raccolta e attendi il completamento dell'indicizzazione.</p></li><li><h3 data-i18n="features.training.setup2_t">Allega la raccolta</h3><p data-i18n="features.training.setup2_b">Utilizza USE KB nel bot o nella sessione in modo che le domande cerchino la raccolta prevista.</p></li><li><h3 data-i18n="features.training.setup3_t">Testare le sezioni modificate</h3><p data-i18n="features.training.setup3_b">Chiedi informazioni su un dettaglio che è cambiato tra le edizioni e esamina il passaggio citato.</p></li><li><h3 data-i18n="features.training.setup4_t">Aggiorna sugli aggiornamenti</h3><p data-i18n="features.training.setup4_b">Reindicizza dopo le modifiche al documento e rimuovi o archivia i file sostituiti dalla raccolta.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Come funziona</h2>
@@ -87,11 +114,38 @@
             <summary><span data-i18n="features.check">Verifica la risposta</span></summary>
             <p data-i18n="features.training.answer">USE KB seleziona la raccolta per le domande successive. Chiedi un dettaglio che è cambiato e confronta la risposta con il manuale attuale.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/it/hosting/"><span data-i18n="standard.partner_cta">Esplora le opzioni di hosting</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/it/contact/#demo"><span data-i18n="standard.book">Richiedi una demo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Sicurezza e gestione dei dati</h2>
+        <p data-i18n="features.training.security">Indicizza solo i documenti che il bot può recuperare. Rimuovi le vecchie edizioni dalla raccolta quando non dovrebbero essere citate e controlla chi può porre domande su quella raccolta.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limiti e risoluzione dei problemi</h2>
+        <p data-i18n="features.training.ops1">Se il bot cita una vecchia edizione, controlla se il vecchio file è ancora nella raccolta e archivialo prima di reindicizzarlo.</p><p data-i18n="features.training.ops2">Se USE KB non restituisce risultati, conferma il nome della raccolta e che l'indicizzazione è terminata.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Domande frequenti</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.training.faq1_q">Come allego una raccolta?</span></summary>
+            <p><span data-i18n="features.training.faq1_a">Utilizza USE KB con il nome della raccolta nello script o nella sessione del bot; questo seleziona quali documenti recupera il bot.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.training.faq2_q">Perché viene ancora citato il vecchio manuale?</span></summary>
+            <p><span data-i18n="features.training.faq2_a">Il file sostituito potrebbe essere ancora indicizzato. Rimuovilo o archivialo dalla raccolta e reindicizzalo.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.training.faq3_q">Devo riqualificare il modello?</span></summary>
+            <p><span data-i18n="features.training.faq3_a">No. Il recupero utilizza la tua raccolta; l'aggiornamento dei documenti e dell'indice è il passaggio principale.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.training.faq4_q">USE KB è stabile?</span></summary>
+            <p><span data-i18n="features.training.faq4_a">La parola chiave è contrassegnata come Beta; verificare il recupero rispetto ai documenti correnti prima di utilizzarlo per le risposte dei clienti.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.training.faq5_q">Bot diversi possono utilizzare raccolte diverse?</span></summary>
+            <p><span data-i18n="features.training.faq5_a">SÌ. Seleziona la raccolta appropriata per ciascun bot o sessione e rivedi le autorizzazioni del documento.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Prossimi passi</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-kb.md"><span data-i18n="guide.common.docs">Leggi la documentazione</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/it/features/"><span data-i18n="nav.features">Funzionalità</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/it/use-cases/"><span data-i18n="standard.nav_workflows">Casi d'uso</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/it/contact/#demo"><span data-i18n="standard.book">Richiedi una demo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

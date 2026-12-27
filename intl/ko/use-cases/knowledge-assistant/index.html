@@ -17,8 +17,10 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "General Bots Standard", "item": "https://standard.generalbots.org/intl/ko/"}, {"@type": "ListItem", "position": 2, "name": "사용 사례", "item": "https://standard.generalbots.org/intl/ko/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "사내 지식 검색 도우미", "item": "https://standard.generalbots.org/intl/ko/use-cases/knowledge-assistant/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "지식 도우미에는 어떤 앱이 필요합니까?", "acceptedAnswer": {"@type": "Answer", "text": "참조 문서용 Drive, 검색용 AI 검색, 대화 창으로서의 Chat."}}, {"@type": "Question", "name": "어떤 문서에서든 답변이 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "봇용으로 구성된 컬렉션에서만 가능합니다. 사용자를 초대하기 전에 인덱싱 및 권한을 확인하세요."}}, {"@type": "Question", "name": "어시스턴트를 어떻게 테스트하나요?", "acceptedAnswer": {"@type": "Answer", "text": "문서에 답이 있는 질문을 하고, 인용된 구절을 열고, 명확한 답이 없는 질문을 테스트해 보세요."}}, {"@type": "Question", "name": "AI 검색이 최종인가요?", "acceptedAnswer": {"@type": "Answer", "text": "AI 검색 템플릿은 베타입니다. 현재 문서에 의존하기 전에 검색 결과와 답변을 확인하세요."}}, {"@type": "Question", "name": "보험 소유자를 대체할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 자료를 찾고 요약하는 데 도움이 됩니다. 사람들은 정책 해석과 예외에 대한 책임을 집니다."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/use-cases/knowledge-assistant/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/use-cases/knowledge-assistant/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/use-cases/knowledge-assistant/">
@@ -31,7 +33,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/use-cases/knowledge-assistant/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/use-cases/knowledge-assistant/">
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -43,7 +45,7 @@
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
-        <nav class="st-breadcrumb" aria-label="현재 위치" data-i18n-attr="aria-label:standard.case_breadcrumb">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="현재 위치" data-i18n-attr="aria-label:standard.case_breadcrumb">
           <a href="/intl/ko/">General Bots Standard</a><span aria-hidden="true">/</span>
           <a href="/intl/ko/use-cases/" data-i18n="standard.nav_workflows">사용 사례</a><span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="standard.case_knowledge_assistant_label">사내 지식 검색 도우미</span>
@@ -98,6 +100,41 @@
           <p data-i18n="standard.case_knowledge_assistant_example_body">신입 직원이 사전 승인이 필요한 출장비 항목을 묻습니다. 도우미가 규정을 요약하고 해당 조항을 알려 줍니다. 인사팀은 원문을 확인한 뒤 예외를 인정할지 결정합니다.</p>
         </div>
       </section>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">한눈에</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">상태</dt><dd data-i18n="standard.case_knowledge_assistant_status">지원되는 패턴 — 드라이브, AI 검색(베타 템플릿) 및 채팅 색인 및 인용을 확인합니다.</dd></div>
+        <div><dt data-i18n="guide.common.team">팀</dt><dd data-i18n="standard.case_knowledge_assistant_team">IT 및 지식 관리</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">사용된 앱</dt><dd><span class="guide-inline-links"><a href="/intl/ko/drive/">Drive</a> <a href="/intl/ko/features/ai-search/" data-i18n="feature.ai-search">AI 검색</a> <a href="/intl/ko/chat/">Chat</a></span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">필요한 것</dt><dd data-i18n="standard.case_knowledge_assistant_setup">구성된 모델, 올바른 문서 컬렉션이 포함된 기술 자료 및 적절한 권한. 각 컬렉션에 액세스할 수 있는 팀과 로컬 또는 호스팅 모델을 사용할지 여부를 결정하세요.</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">보안 및 데이터 처리</h2>
+      <p data-i18n="standard.case_knowledge_assistant_security">해당 팀이 읽을 수 있는 색인 문서만 있습니다. 정책 질문에 답하기 전에 원본 구절과 권한을 검토하세요. AI 검색은 소유자의 결정을 대체하지 않습니다.</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">제한 사항 및 문제 해결</h2>
+      <p data-i18n="standard.case_knowledge_assistant_limits">답변에 새 정책이 누락된 경우 문서가 색인화되어 있고 올바른 컬렉션이 첨부되었는지 확인하세요. 업데이트 전후에 생성된 문제로 다시 테스트해 보세요.</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">자주 묻는 질문</h2>
+      <div data-faq-list>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_0_q">지식 도우미에는 어떤 앱이 필요합니까?</summary><p data-i18n="standard.case_knowledge_assistant_faq_0_a">참조 문서용 Drive, 검색용 AI 검색, 대화 창으로서의 Chat.</p></details>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_1_q">어떤 문서에서든 답변이 되나요?</summary><p data-i18n="standard.case_knowledge_assistant_faq_1_a">봇용으로 구성된 컬렉션에서만 가능합니다. 사용자를 초대하기 전에 인덱싱 및 권한을 확인하세요.</p></details>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_2_q">어시스턴트를 어떻게 테스트하나요?</summary><p data-i18n="standard.case_knowledge_assistant_faq_2_a">문서에 답이 있는 질문을 하고, 인용된 구절을 열고, 명확한 답이 없는 질문을 테스트해 보세요.</p></details>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_3_q">AI 검색이 최종인가요?</summary><p data-i18n="standard.case_knowledge_assistant_faq_3_a">AI 검색 템플릿은 베타입니다. 현재 문서에 의존하기 전에 검색 결과와 답변을 확인하세요.</p></details>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_4_q">보험 소유자를 대체할 수 있나요?</summary><p data-i18n="standard.case_knowledge_assistant_faq_4_a">아니요. 자료를 찾고 요약하는 데 도움이 됩니다. 사람들은 정책 해석과 예외에 대한 책임을 집니다.</p></details>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">다음 단계</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="https://docs.generalbots.org/standard/en/02-talk/chat.html" hreflang="en"><span data-i18n="standard.case_knowledge_assistant_guide">Chat 가이드(영어)</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/apps/"><span data-i18n="standard.all_apps">앱 디렉토리 찾아보기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="st-case-related" aria-label="기타 사용 사례" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">

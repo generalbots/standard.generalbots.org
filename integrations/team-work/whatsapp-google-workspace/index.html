@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="teamwork.workspace.meta">WhatsApp alerts in Google Workspace | General Bots Standard</title>
-  <meta name="description" content="A shuttle driver reports a delay on WhatsApp. Share the revised departure in the dispatch team’s Google Chat space without forwarding passenger details." data-i18n="teamwork.workspace.intro">
+  <title data-i18n="teamwork.workspace.meta">WhatsApp alerts in Google Chat for dispatch teams | General Bots Standard</title>
+  <meta name="description" content="A shuttle driver reports a delay on WhatsApp. Share the revised departure in the dispatch team&#x27;s Google Chat space without forwarding passenger lists or private details." data-i18n="teamwork.workspace.intro">
   <link rel="canonical" href="https://standard.generalbots.org/integrations/team-work/whatsapp-google-workspace/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="WhatsApp alerts in Google Workspace | General Bots Standard" data-i18n="teamwork.workspace.meta">
-  <meta property="og:description" content="A shuttle driver reports a delay on WhatsApp. Share the revised departure in the dispatch team’s Google Chat space without forwarding passenger details." data-i18n="teamwork.workspace.intro">
+  <meta property="og:title" content="WhatsApp alerts in Google Chat for dispatch teams | General Bots Standard" data-i18n="teamwork.workspace.meta">
+  <meta property="og:description" content="A shuttle driver reports a delay on WhatsApp. Share the revised departure in the dispatch team&#x27;s Google Chat space without forwarding passenger lists or private details." data-i18n="teamwork.workspace.intro">
   <meta property="og:url" content="https://standard.generalbots.org/integrations/team-work/whatsapp-google-workspace/">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/team-shuttle.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/integrations/team-work/whatsapp-google-workspace/", "headline": "WhatsApp alerts in Google Workspace", "name": "WhatsApp alerts in Google Workspace | General Bots Standard", "inLanguage": "en", "description": "A shuttle driver reports a delay on WhatsApp. Share the revised departure in the dispatch team’s Google Chat space without forwarding passenger details.", "image": "https://standard.generalbots.org/img/standard/team-shuttle.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/integrations/team-work/whatsapp-google-workspace/", "headline": "WhatsApp alerts in Google Chat", "name": "WhatsApp alerts in Google Chat for dispatch teams | General Bots Standard", "inLanguage": "en", "description": "A shuttle driver reports a delay on WhatsApp. Share the revised departure in the dispatch team's Google Chat space without forwarding passenger lists or private details.", "image": "https://standard.generalbots.org/img/standard/team-shuttle.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://standard.generalbots.org/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Team messaging", "item": "https://standard.generalbots.org/integrations/team-work/"}, {"@type": "ListItem", "position": 4, "name": "WhatsApp alerts in Google Chat", "item": "https://standard.generalbots.org/integrations/team-work/whatsapp-google-workspace/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can the bot read Google Chat replies?", "acceptedAnswer": {"@type": "Answer", "text": "Not through this outbound path. Use the original WhatsApp conversation or another inbound integration for confirmations."}}, {"@type": "Question", "name": "Why is the page called Google Chat rather than Google Workspace?", "acceptedAnswer": {"@type": "Answer", "text": "The documented destination is a Google Chat space; it does not manage Google Workspace admin settings or other Workspace apps."}}, {"@type": "Question", "name": "What information should the dispatch post contain?", "acceptedAnswer": {"@type": "Answer", "text": "The route, delay and revised departure time. Leave passenger names, phone numbers and lists out of the space."}}, {"@type": "Question", "name": "How do I choose the destination space?", "acceptedAnswer": {"@type": "Answer", "text": "Copy the space identifier from Google Chat, store it in the connection and verify it with a test post before using it for live dispatch."}}, {"@type": "Question", "name": "Is this workflow Beta?", "acceptedAnswer": {"@type": "Answer", "text": "It relies on the WhatsApp and Google Chat channel profiles; check their current statuses and test with internal users before relying on it for live operations."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/team-work/whatsapp-google-workspace/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/team-work/whatsapp-google-workspace/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/team-work/whatsapp-google-workspace/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/team-work/whatsapp-google-workspace/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/team-work/whatsapp-google-workspace/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,22 +48,48 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/integrations/team-work/" data-i18n="teamwork.series">Team messaging</a>
-          <h1 id="guide-title" data-i18n="teamwork.workspace.title">WhatsApp alerts in Google Workspace</h1>
-          <p data-i18n="teamwork.workspace.intro">A shuttle driver reports a delay on WhatsApp. Share the revised departure in the dispatch team’s Google Chat space without forwarding passenger details.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Explore the example</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/integrations/" data-i18n="nav.integrations">Integrations</a>
+          <span aria-hidden="true">/</span>
+          <a href="/integrations/team-work/" data-i18n="teamwork.series">Team messaging</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="teamwork.workspace.title">WhatsApp alerts in Google Chat</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/integrations/team-work/" data-i18n="teamwork.series">Team messaging</a>
+            <h1 id="guide-title" data-i18n="teamwork.workspace.title">WhatsApp alerts in Google Chat</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">Supported</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">Two-way</span></span></div>
+            <p data-i18n="teamwork.workspace.intro">A shuttle driver reports a delay on WhatsApp. Share the revised departure in the dispatch team&#x27;s Google Chat space without forwarding passenger lists or private details.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Setup steps</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/team-shuttle.webp"
+               srcset="/img/standard/thumbs/team-shuttle.webp 448w, /img/standard/team-shuttle.webp 944w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="944" height="531" fetchpriority="high" decoding="async"
+               alt="A transport coordinator reads his phone beside a row of purple airport shuttles." data-i18n-attr="alt:teamwork.workspace.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/team-shuttle.webp"
-             srcset="/img/standard/thumbs/team-shuttle.webp 448w, /img/standard/team-shuttle.webp 944w"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="944" height="531" fetchpriority="high" decoding="async"
-             alt="A transport coordinator reads his phone beside a row of purple airport shuttles." data-i18n-attr="alt:teamwork.workspace.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">At a glance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Provider</span></dt><dd><span data-i18n="teamwork.workspace.provider">WhatsApp Cloud API and Google Chat API</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Best for</span></dt><dd><span data-i18n="teamwork.workspace.best_for">Operations and dispatch teams that share concise schedule changes in a Google Chat space.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">What you need</span></dt><dd><span data-i18n="teamwork.workspace.prereq">A WhatsApp Cloud API connection, a Google Chat connection with access to the target space and an agreed list of what information may be shared internally.</span></dd></div><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="teamwork.workspace.status_detail">Supported workflow — Google Chat posting is outbound only; reading Google Chat replies needs a separate integration.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capabilities</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="teamwork.workspace.matrix_caption">WhatsApp alerts in Google Chat capabilities</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capability</th><th scope="col" data-i18n="guide.common.col_support">Status / notes</th></tr></thead><tbody><tr><th scope="row" data-i18n="teamwork.workspace.matrix_r1_cap">Inbound driver message</th><td data-i18n="teamwork.workspace.matrix_r1_val">WhatsApp Cloud API receives the driver&#x27;s message through the signed webhook.</td></tr><tr><th scope="row" data-i18n="teamwork.workspace.matrix_r2_cap">Internal Google Chat post</th><td data-i18n="teamwork.workspace.matrix_r2_val">The gateway posts a concise update to a specific Google Chat space identifier.</td></tr><tr><th scope="row" data-i18n="teamwork.workspace.matrix_r3_cap">Incoming Google Chat replies</th><td data-i18n="teamwork.workspace.matrix_r3_val">Not handled by this outbound post path; the team must confirm in the agreed channel or another integration.</td></tr><tr><th scope="row" data-i18n="teamwork.workspace.matrix_r4_cap">Private passenger data</th><td data-i18n="teamwork.workspace.matrix_r4_val">Do not post passenger names or lists in the space; share only the route, delay and new departure time.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">How it works</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="teamwork.workspace.flow1">The driver reports a delay on WhatsApp.</span></li><li><span data-i18n="teamwork.workspace.flow2">The bot confirms the route and departure time with the driver.</span></li><li><span data-i18n="teamwork.workspace.flow3">The gateway posts the updated departure to the Google Chat dispatch space.</span></li><li><span data-i18n="teamwork.workspace.flow4">The team follows the update; affected passengers are contacted privately in their own conversation.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connect and configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="teamwork.workspace.setup1_t">Connect WhatsApp</h3><p data-i18n="teamwork.workspace.setup1_b">Configure the WhatsApp Business connection and signed webhook so driver messages reach the bot reliably.</p></li><li><h3 data-i18n="teamwork.workspace.setup2_t">Prepare the Google Chat space</h3><p data-i18n="teamwork.workspace.setup2_b">Store the Google Chat access token or service account in the connection and record the target space identifier from a test space.</p></li><li><h3 data-i18n="teamwork.workspace.setup3_t">Agree on the update format</h3><p data-i18n="teamwork.workspace.setup3_b">Decide which fields belong in the dispatch post, such as route and departure time, and explicitly exclude passenger details.</p></li><li><h3 data-i18n="teamwork.workspace.setup4_t">Test end to end</h3><p data-i18n="teamwork.workspace.setup4_b">Send a test driver message, confirm the Google Chat post lands in the right space, and verify passengers still receive private replies only.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">How it works</h2>
@@ -97,19 +126,45 @@
           </figure>
             <p data-i18n="teamwork.workspace.answer">The team needs the route and the new time. Keep the passenger list private. The gateway sends to a specific space. Reading replies requires a separate integration.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Security and data handling</h2>
+        <p data-i18n="teamwork.workspace.security">Keep WhatsApp and Google Chat credentials in Vault. Validate WhatsApp signatures and grant posting rights only to the intended space. Passenger lists and personal data stay out of shared team channels unless your policy explicitly allows them.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limits and troubleshooting</h2>
+        <p data-i18n="teamwork.workspace.ops1">If the post appears in the wrong space, compare the stored space identifier with the intended space; names can repeat across team spaces.</p><p data-i18n="teamwork.workspace.ops2">If the Google Chat post succeeds but no one replies there, remember this path is outbound only; reading replies requires a separate integration.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Frequently asked questions</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="teamwork.workspace.faq1_q">Can the bot read Google Chat replies?</span></summary>
+            <p><span data-i18n="teamwork.workspace.faq1_a">Not through this outbound path. Use the original WhatsApp conversation or another inbound integration for confirmations.</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.workspace.faq2_q">Why is the page called Google Chat rather than Google Workspace?</span></summary>
+            <p><span data-i18n="teamwork.workspace.faq2_a">The documented destination is a Google Chat space; it does not manage Google Workspace admin settings or other Workspace apps.</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.workspace.faq3_q">What information should the dispatch post contain?</span></summary>
+            <p><span data-i18n="teamwork.workspace.faq3_a">The route, delay and revised departure time. Leave passenger names, phone numbers and lists out of the space.</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.workspace.faq4_q">How do I choose the destination space?</span></summary>
+            <p><span data-i18n="teamwork.workspace.faq4_a">Copy the space identifier from Google Chat, store it in the connection and verify it with a test post before using it for live dispatch.</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.workspace.faq5_q">Is this workflow Beta?</span></summary>
+            <p><span data-i18n="teamwork.workspace.faq5_a">It relies on the WhatsApp and Google Chat channel profiles; check their current statuses and test with internal users before relying on it for live operations.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Next steps</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/integrations/team-work/"><span data-i18n="teamwork.series">Team messaging</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/integrations/channels/"><span data-i18n="channels.series">Messaging channels</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="teamwork.series">Team messaging</h2>
-        <a class="st-link" href="/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsApp pickup requests</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsApp Cloud API integration</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/integrations/channels/google-chat/"><span data-i18n="channels.google-chat.title">Google Chat space notifications</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/integrations/team-work/whatsapp-microsoft-teams/"><span data-i18n="teamwork.teams.title">Repair updates in WhatsApp and Microsoft Teams</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/integrations/team-work/whatsapp-facebook-workplace/"><span data-i18n="teamwork.workplace.title">Shift alerts after Workplace from Meta</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/team-work/whatsapp-microsoft-teams/"><span data-i18n="teamwork.teams.title">WhatsApp and Microsoft Teams repair updates</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/resources/"><span data-i18n="guide.all">All resources</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">

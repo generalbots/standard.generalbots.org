@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.email.meta">Email replies that stay together | General Bots Standard</title>
-  <meta name="description" content="Reply from Mail and review the recipients before sending. IMAP brings messages into the mailbox and SMTP delivers the reply." data-i18n="channels.email.intro">
+  <title data-i18n="channels.email.meta">Email integration: IMAP, SMTP and OAuth for Mail | General Bots Standard</title>
+  <meta name="description" content="Connect Gmail, Microsoft 365, Outlook.com or a generic IMAP/SMTP mailbox to General Bots Mail. Read, reply, organize and automate email while keeping conversations in one place." data-i18n="channels.email.intro">
   <link rel="canonical" href="https://standard.generalbots.org/integrations/channels/email/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Email replies that stay together | General Bots Standard" data-i18n="channels.email.meta">
-  <meta property="og:description" content="Reply from Mail and review the recipients before sending. IMAP brings messages into the mailbox and SMTP delivers the reply." data-i18n="channels.email.intro">
+  <meta property="og:title" content="Email integration: IMAP, SMTP and OAuth for Mail | General Bots Standard" data-i18n="channels.email.meta">
+  <meta property="og:description" content="Connect Gmail, Microsoft 365, Outlook.com or a generic IMAP/SMTP mailbox to General Bots Mail. Read, reply, organize and automate email while keeping conversations in one place." data-i18n="channels.email.intro">
   <meta property="og:url" content="https://standard.generalbots.org/integrations/channels/email/">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-email.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/integrations/channels/email/", "headline": "Email replies that stay together", "name": "Email replies that stay together | General Bots Standard", "inLanguage": "en", "description": "Reply from Mail and review the recipients before sending. IMAP brings messages into the mailbox and SMTP delivers the reply.", "image": "https://standard.generalbots.org/img/standard/channel-email.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/integrations/channels/email/", "headline": "Email integration for Mail", "name": "Email integration: IMAP, SMTP and OAuth for Mail | General Bots Standard", "inLanguage": "en", "description": "Connect Gmail, Microsoft 365, Outlook.com or a generic IMAP/SMTP mailbox to General Bots Mail. Read, reply, organize and automate email while keeping conversations in one place.", "image": "https://standard.generalbots.org/img/standard/channel-email.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://standard.generalbots.org/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Messaging channels", "item": "https://standard.generalbots.org/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Email integration for Mail", "item": "https://standard.generalbots.org/integrations/channels/email/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which mailboxes can I connect?", "acceptedAnswer": {"@type": "Answer", "text": "Gmail, Microsoft 365, Outlook.com and generic IMAP/SMTP mailboxes. Microsoft mailboxes require provider sign-in, and Gmail with 2FA uses an app password or Google sign-in."}}, {"@type": "Question", "name": "Why does Microsoft 365 require provider sign-in?", "acceptedAnswer": {"@type": "Answer", "text": "Microsoft no longer accepts passwords over IMAP/SMTP, so Mail connects through Microsoft OAuth consent and stores a refresh token that renews in the background."}}, {"@type": "Question", "name": "Are replies kept in the same thread?", "acceptedAnswer": {"@type": "Answer", "text": "Use Reply; Mail groups conversations by the In-Reply-To and References headers with a normalized-subject fallback within each account, and sends the reply through SMTP or OAuth."}}, {"@type": "Question", "name": "Do AI tone edits send email automatically?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tone edits show a before and after comparison with Apply, Discard and Undo, mask quoted text, links, addresses and factual values, and require confirmation for sensitive drafts."}}, {"@type": "Question", "name": "Is read tracking always on?", "acceptedAnswer": {"@type": "Answer", "text": "No. Read tracking is off by default and must be enabled by an administrator with an HTTPS origin; it is optional and should follow your privacy policy."}}, {"@type": "Question", "name": "What is the attachment limit?", "acceptedAnswer": {"@type": "Answer", "text": "Mail supports attachments up to 25 MB; received attachments are parsed from MIME parts and stored with the message."}}, {"@type": "Question", "name": "Can I manage several mailboxes together?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Mail supports multiple accounts and a unified inbox; accounts can use password or provider sign-in, and each account keeps its own sync state."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/email/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/email/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/email/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/email/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/email/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,22 +48,56 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/integrations/channels/" data-i18n="channels.series">Messaging channels</a>
-          <h1 id="guide-title" data-i18n="channels.email.title">Email replies that stay together</h1>
-          <p data-i18n="channels.email.intro">Reply from Mail and review the recipients before sending. IMAP brings messages into the mailbox and SMTP delivers the reply.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Explore the example</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botemail/src/handlers/messages/reply_headers.rs"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/integrations/" data-i18n="nav.integrations">Integrations</a>
+          <span aria-hidden="true">/</span>
+          <a href="/integrations/channels/" data-i18n="channels.series">Messaging channels</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.email.title">Email integration for Mail</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/integrations/channels/" data-i18n="channels.series">Messaging channels</a>
+            <h1 id="guide-title" data-i18n="channels.email.title">Email integration for Mail</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">Supported</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">Two-way</span></span></div>
+            <p data-i18n="channels.email.intro">Connect Gmail, Microsoft 365, Outlook.com or a generic IMAP/SMTP mailbox to General Bots Mail. Read, reply, organize and automate email while keeping conversations in one place.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Setup steps</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/07-mail/mail.html"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-email.webp"
+               srcset="/img/standard/thumbs/channel-email.webp 448w, /img/standard/channel-email.webp 944w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="944" height="531" fetchpriority="high" decoding="async"
+               alt="A textile specialist reviews a reply with a colleague at a laptop in front of colorful fabrics." data-i18n-attr="alt:channels.email.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/channel-email.webp"
-             srcset="/img/standard/thumbs/channel-email.webp 448w, /img/standard/channel-email.webp 944w"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="944" height="531" fetchpriority="high" decoding="async"
-             alt="A textile specialist reviews a reply with a colleague at a laptop in front of colorful fabrics." data-i18n-attr="alt:channels.email.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">At a glance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Provider</span></dt><dd><span data-i18n="channels.email.provider">IMAP/SMTP mailboxes and provider OAuth (Gmail, Microsoft 365, Outlook.com)</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Best for</span></dt><dd><span data-i18n="channels.email.best_for">Shared service inboxes, sales and operations follow-up, and teams that want AI help without sending automatically.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">What you need</span></dt><dd><span data-i18n="channels.email.prereq">A mailbox address and either IMAP/SMTP hosts with a password or app password, or administrator-configured OAuth client credentials for Google or Microsoft.</span></dd></div><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="channels.email.status_detail">Supported — Mail is a supported General Bots app for reading, replying and organizing email.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capabilities</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.email.matrix_caption">Email integration for Mail capabilities</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capability</th><th scope="col" data-i18n="guide.common.col_support">Status / notes</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.email.matrix_r1_cap">Inbound mail</th><td data-i18n="channels.email.matrix_r1_val">IMAP sync brings messages into the mailbox store and unified inbox.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r2_cap">Outbound mail</th><td data-i18n="channels.email.matrix_r2_val">Replies and new messages send through SMTP or the connected provider&#x27;s OAuth mail scopes.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r3_cap">Threading and organization</th><td data-i18n="channels.email.matrix_r3_val">Conversations group by In-Reply-To and References headers with subject fallback; folders, labels, rules, search and bulk actions are available.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r4_cap">Drafts, templates and signatures</th><td data-i18n="channels.email.matrix_r4_val">Drafts auto-save locally, with recipient chips for To/Cc/Bcc, formatting, templates and signatures.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r5_cap">Reviewable AI writing</th><td data-i18n="channels.email.matrix_r5_val">Tone edits show before and after with Apply, Discard and Undo, mask quoted text, links, addresses and factual values, and never send automatically.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r6_cap">Thread assistant and context</th><td data-i18n="channels.email.matrix_r6_val">Ask, summarize, find commitments and draft replies; link related contact, account, opportunity and ticket records.</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r7_cap">Triage and integrations</th><td data-i18n="channels.email.matrix_r7_val">Email triage categories, CRM panel, lead suggestions, campaign actions, snooze and follow-up; read tracking is optional and off by default.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="providers" aria-labelledby="providers-title">
+        <h2 id="providers-title" data-i18n="channels.email.providers_caption">Compare mailbox connection methods</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.email.providers_caption">Compare mailbox connection methods</caption><thead><tr><th scope="col" data-i18n="channels.email.providers_col_connection">Connection</th><th scope="col" data-i18n="channels.email.providers_col_auth">Authentication</th><th scope="col" data-i18n="channels.email.providers_col_notes">What to know</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.email.providers_r1_c1">Password (IMAP/SMTP)</th><td data-i18n="channels.email.providers_r1_c2">Mailbox address, password or app password, IMAP/SMTP hosts and ports</td><td data-i18n="channels.email.providers_r1_c3">Verified against the server before saving; unreachable hosts are rejected with the reason.</td></tr><tr><th scope="row" data-i18n="channels.email.providers_r2_c1">Gmail with 2-step verification</th><td data-i18n="channels.email.providers_r2_c2">Gmail app password over IMAP/SMTP</td><td data-i18n="channels.email.providers_r2_c3">Create an app password in the Google account; regular passwords are not accepted with 2FA.</td></tr><tr><th scope="row" data-i18n="channels.email.providers_r3_c1">Microsoft 365 or Outlook.com</th><td data-i18n="channels.email.providers_r3_c2">Provider sign-in through Microsoft OAuth consent</td><td data-i18n="channels.email.providers_r3_c3">Microsoft no longer accepts password IMAP/SMTP. An administrator configures the OAuth client ID and secret plus state secret.</td></tr><tr><th scope="row" data-i18n="channels.email.providers_r4_c1">Gmail OAuth</th><td data-i18n="channels.email.providers_r4_c2">Provider sign-in through Google OAuth consent</td><td data-i18n="channels.email.providers_r4_c3">An administrator configures Google OAuth client credentials; the refresh token is renewed in the background.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="interface" aria-labelledby="interface-title">
+        <h2 id="interface-title" data-i18n="app_page.interface">Interface guide</h2>
+        <figure class="guide-figure"><img src="/img/standard/email-mail-screen.svg" width="960" height="600" loading="lazy" decoding="async" alt="Mail interface showing folders, the message list and the reading pane." data-i18n-attr="alt:channels.email.screen_alt"><figcaption data-i18n="channels.email.screen_caption">Mail interface: folders, labels, message list and reading pane from the suite.</figcaption></figure>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">How it works</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.email.flow1">The mailbox provider holds incoming messages; IMAP polling or OAuth sync pulls them into the Mail store.</span></li><li><span data-i18n="channels.email.flow2">Mail groups conversations into threads, applies folders, labels and rules, and makes them searchable.</span></li><li><span data-i18n="channels.email.flow3">A teammate reads a thread, uses optional triage or AI assistance, and reviews the draft and recipients.</span></li><li><span data-i18n="channels.email.flow4">Sending uses SMTP or the provider&#x27;s OAuth mail scopes; scheduled sends wait in the email queue and follow-up stays with the thread.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connect and configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.email.setup1_t">Choose how the mailbox authenticates</h3><p data-i18n="channels.email.setup1_b">Use IMAP/SMTP with a password or app password for generic mailboxes and Gmail with 2FA, or connect Gmail, Microsoft 365 or Outlook.com through provider sign-in.</p></li><li><h3 data-i18n="channels.email.setup2_t">Prepare administrator OAuth settings</h3><p data-i18n="channels.email.setup2_b">An administrator sets the Google or Microsoft OAuth client ID and secret, MAIL_OAUTH_STATE_SECRET and optionally MAIL_OAUTH_REDIRECT_BASE. Secrets stay in the server environment or Vault, never in page copy.</p></li><li><h3 data-i18n="channels.email.setup3_t">Add the mailbox in Mail</h3><p data-i18n="channels.email.setup3_b">Open Mail account settings, enter the mailbox address, then choose the password path with IMAP/SMTP hosts and ports or the provider&#x27;s Connect button and approve the requested mail scopes.</p></li><li><h3 data-i18n="channels.email.setup4_t">Verify sync health and send a test message</h3><p data-i18n="channels.email.setup4_b">Confirm the account has no Sync error badge, send a message to a test mailbox and reply to confirm In-Reply-To and threading stay intact.</p></li><li><h3 data-i18n="channels.email.setup5_t">Review AI, tracking and rules</h3><p data-i18n="channels.email.setup5_b">Enable tone edits or read tracking only if your team needs them; read tracking is off by default and requires an administrator-configured HTTPS origin. Check triage and rules against sample mail.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">How it works</h2>
@@ -93,18 +130,52 @@
             <summary><span data-i18n="channels.verify">What to verify</span></summary>
             <p data-i18n="channels.email.answer">Use Reply. In the test mailbox, check that In-Reply-To matches the original Message-ID. A matching subject alone does not link the messages.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Security and data handling</h2>
+        <p data-i18n="channels.email.security_body">Account credentials and OAuth refresh and access tokens are encrypted with AES-256-GCM under the platform master key in Vault. Read tracking is optional and off by default; tone edits never send automatically and sensitive drafts require confirmation. Explain what Mail stores in the workspace versus what remains with the mail provider, and review access before connecting shared inboxes.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limits and troubleshooting</h2>
+        <p data-i18n="channels.email.ops1">If messages do not load, check server reachability, credentials, IMAP host and port and the Sync error badge reason. Emails can be missing because of provider spam filters, local rules or sync delay.</p><p data-i18n="channels.email.ops2">If sending fails, check recipient addresses, SMTP settings and attachment size (25 MB limit). Use a test mailbox and inspect the thread headers. Microsoft password restrictions and Gmail 2FA require the authentication paths above.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Frequently asked questions</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.email.faq1_q">Which mailboxes can I connect?</span></summary>
+            <p><span data-i18n="channels.email.faq1_a">Gmail, Microsoft 365, Outlook.com and generic IMAP/SMTP mailboxes. Microsoft mailboxes require provider sign-in, and Gmail with 2FA uses an app password or Google sign-in.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq2_q">Why does Microsoft 365 require provider sign-in?</span></summary>
+            <p><span data-i18n="channels.email.faq2_a">Microsoft no longer accepts passwords over IMAP/SMTP, so Mail connects through Microsoft OAuth consent and stores a refresh token that renews in the background.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq3_q">Are replies kept in the same thread?</span></summary>
+            <p><span data-i18n="channels.email.faq3_a">Use Reply; Mail groups conversations by the In-Reply-To and References headers with a normalized-subject fallback within each account, and sends the reply through SMTP or OAuth.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq4_q">Do AI tone edits send email automatically?</span></summary>
+            <p><span data-i18n="channels.email.faq4_a">No. Tone edits show a before and after comparison with Apply, Discard and Undo, mask quoted text, links, addresses and factual values, and require confirmation for sensitive drafts.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq5_q">Is read tracking always on?</span></summary>
+            <p><span data-i18n="channels.email.faq5_a">No. Read tracking is off by default and must be enabled by an administrator with an HTTPS origin; it is optional and should follow your privacy policy.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq6_q">What is the attachment limit?</span></summary>
+            <p><span data-i18n="channels.email.faq6_a">Mail supports attachments up to 25 MB; received attachments are parsed from MIME parts and stored with the message.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq7_q">Can I manage several mailboxes together?</span></summary>
+            <p><span data-i18n="channels.email.faq7_a">Yes. Mail supports multiple accounts and a unified inbox; accounts can use password or provider sign-in, and each account keeps its own sync state.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Next steps</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/mail/"><span data-i18n="nav.apps.mail">Mail</span> <span aria-hidden="true">→</span></a><a class="st-link" href="https://docs.generalbots.org/standard/en/07-mail/mail.html"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/integrations/channels/"><span data-i18n="channels.series">Messaging channels</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Messaging channels</h2>
-        <a class="st-link" href="/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsApp pickup requests</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">Web chat for product advice</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsApp Cloud API integration</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">Web chat for your website</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/integrations/channels/"><span data-i18n="channels.home.title">Choose a channel for your team</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/mail/"><span data-i18n="nav.apps.mail">Mail</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/resources/"><span data-i18n="guide.all">All resources</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">

@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/features/ai-search/", "headline": "AI로 사내 규정 검색하기", "name": "AI로 사내 규정 검색하기 | General Bots Standard", "inLanguage": "ko", "description": "베타 버전의 AI Search 템플릿으로 지식 베이스에서 절차를 찾아보세요. Chat에서 답하기 전에 해당 문구와 시행일을 확인하세요.", "image": "https://standard.generalbots.org/img/standard/feature-ai-search.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "집", "item": "https://standard.generalbots.org/intl/ko/"}, {"@type": "ListItem", "position": 2, "name": "기능", "item": "https://standard.generalbots.org/intl/ko/features/"}, {"@type": "ListItem", "position": 3, "name": "AI로 사내 규정 검색하기", "item": "https://standard.generalbots.org/intl/ko/features/ai-search/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AI Search는 어떤 소스를 사용하나요?", "acceptedAnswer": {"@type": "Answer", "text": "봇에 대해 구성된 지식 기반 컬렉션에서 구절을 검색합니다. 봇에 웹 소스도 없으면 공개 웹을 검색하지 않습니다."}}, {"@type": "Question", "name": "AI Search는 프로덕션 기능인가요?", "acceptedAnswer": {"@type": "Answer", "text": "템플릿이 베타로 표시되어 있습니다. 현재 문서를 결정에 사용하기 전에 검색 및 인용을 검증하십시오."}}, {"@type": "Question", "name": "새 문서에서 답변할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "예, 문서가 컬렉션에 추가되고 인덱싱이 완료된 후입니다. 변경된 섹션에 대한 질문을 다시 테스트합니다."}}, {"@type": "Question", "name": "답변이 어디서 왔는지 표시됩니까?", "acceptedAnswer": {"@type": "Answer", "text": "검색된 구절에서 답변의 근거를 찾습니다. 검토자는 인용문을 열어서 발효일을 확인해야 합니다."}}, {"@type": "Question", "name": "팀별로 서로 다른 컬렉션을 사용할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "예, 봇 또는 세션별로 컬렉션을 구성하고 각 기술 자료에 액세스할 수 있는 사람을 검토하세요."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/ai-search/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/ai-search/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/ai-search/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/ai-search/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/ai-search/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ko/features/" data-i18n="nav.features">기능</a>
-          <h1 id="guide-title" data-i18n="features.ai-search.title">AI로 사내 규정 검색하기</h1>
-          <p data-i18n="features.ai-search.intro">베타 버전의 AI Search 템플릿으로 지식 베이스에서 절차를 찾아보세요. Chat에서 답하기 전에 해당 문구와 시행일을 확인하세요.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">예시 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/ai-search.md"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="현재 위치" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ko/" data-i18n="nav.home">집</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/features/" data-i18n="nav.features">기능</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.ai-search.title">AI로 사내 규정 검색하기</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ko/features/" data-i18n="nav.features">기능</a>
+            <h1 id="guide-title" data-i18n="features.ai-search.title">AI로 사내 규정 검색하기</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">베타</span></span></div>
+            <p data-i18n="features.ai-search.intro">베타 버전의 AI Search 템플릿으로 지식 베이스에서 절차를 찾아보세요. Chat에서 답하기 전에 해당 문구와 시행일을 확인하세요.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">설정 단계</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/ai-search.md"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-ai-search.webp" srcset="/img/standard/thumbs/feature-ai-search.webp 448w, /img/standard/feature-ai-search.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="운영 책임자가 검색 결과에서 강조된 부분을 동료에게 보여 줍니다." data-i18n-attr="alt:features.ai-search.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/feature-ai-search.webp" srcset="/img/standard/thumbs/feature-ai-search.webp 448w, /img/standard/feature-ai-search.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="운영 책임자가 검색 결과에서 강조된 부분을 동료에게 보여 줍니다." data-i18n-attr="alt:features.ai-search.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">한눈에</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">상태</span></dt><dd><span data-i18n="features.ai-search.status_detail">베타 — 근거 있는 문서 답변을 위한 AI 검색 템플릿입니다.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">다음에 가장 적합</span></dt><dd><span data-i18n="features.ai-search.best_for">승인된 문서의 정책 및 수동 질문에 팀이 답변합니다.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">필요한 것</span></dt><dd><span data-i18n="features.ai-search.prereq">AI 검색 템플릿을 사용하는 색인화된 지식 기반 컬렉션 및 채팅 봇입니다.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">관련 앱</span></dt><dd><span data-i18n="features.ai-search.related_app">채팅, 드라이브, 지식 컬렉션</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">기능</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.ai-search.matrix_caption">승인된 문서의 정책 및 수동 질문에 팀이 답변합니다.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">능력</th><th scope="col" data-i18n="guide.common.col_support">상태 / 메모</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.ai-search.matrix_r1_cap">문서 검색</th><td data-i18n="features.ai-search.matrix_r1_val">선택한 컬렉션에 대해 하이브리드 키워드 및 벡터 검색을 사용합니다.</td></tr><tr><th scope="row" data-i18n="features.ai-search.matrix_r2_cap">근거 있는 답변</th><td data-i18n="features.ai-search.matrix_r2_val">검색된 구절을 기반으로 답변을 반환합니다. 검토자는 인용된 구절과 발효일을 확인합니다.</td></tr><tr><th scope="row" data-i18n="features.ai-search.matrix_r3_cap">범위 및 권한</th><td data-i18n="features.ai-search.matrix_r3_val">봇은 세션에 연결된 컬렉션이나 구성된 지식 소스만 읽을 수 있습니다.</td></tr><tr><th scope="row" data-i18n="features.ai-search.matrix_r4_cap">성숙함</th><td data-i18n="features.ai-search.matrix_r4_val">베타 템플릿; 고객이나 직원에게 응답하기 전에 현재 정책 버전과 비교하여 검증하십시오.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">작동 원리</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.ai-search.flow1">승인된 문서를 지식 기반 컬렉션으로 색인화합니다.</span></li><li><span data-i18n="features.ai-search.flow2">USE KB 또는 템플릿을 사용하여 컬렉션을 봇에 연결합니다.</span></li><li><span data-i18n="features.ai-search.flow3">Chat에서 질문하고 일치하는 문구를 검색하세요.</span></li><li><span data-i18n="features.ai-search.flow4">답변을 공유하기 전에 인용된 구절과 발효일을 확인하세요.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">연결 및 구성</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.ai-search.setup1_t">컬렉션 만들기</h3><p data-i18n="features.ai-search.setup1_b">현재 정책이나 수동 파일을 지식 기반 컬렉션에 추가하고 인덱싱을 완료하세요.</p></li><li><h3 data-i18n="features.ai-search.setup2_t">템플릿에서 시작</h3><p data-i18n="features.ai-search.setup2_b">AI Search .gbai 템플릿을 사용하거나 USE KB로 컬렉션을 연결하는 봇을 구성하세요.</p></li><li><h3 data-i18n="features.ai-search.setup3_t">알려진 답변으로 테스트</h3><p data-i18n="features.ai-search.setup3_b">답변이 출처에 있는 질문을 하고 인용된 구절이 현재 버전과 일치하는지 확인하세요.</p></li><li><h3 data-i18n="features.ai-search.setup4_t">액세스 및 업데이트 검토</h3><p data-i18n="features.ai-search.setup4_b">원본 문서가 변경되면 질문하고 다시 색인을 생성할 수 있는 사람을 결정하세요.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">작동 방식</h2>
@@ -87,11 +114,38 @@
             <summary><span data-i18n="features.check">정답 확인</span></summary>
             <p data-i18n="features.ai-search.answer">기한은 목요일 정오입니다. 안내를 받은 시점부터 계산합니다. 직접 시험할 때는 템플릿의 sheetlib을 해당 규정이 있는 컬렉션 이름으로 바꾸세요.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">보안 및 데이터 처리</h2>
+        <p data-i18n="features.ai-search.security">의도하지 않은 봇이 사용하는 컬렉션에서 기밀 문서를 보관하세요. 인용 및 유효 날짜를 검토하고 검색된 문구를 소유자의 승인 없이 법률 또는 정책 조언으로 취급하지 마십시오.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">제한 사항 및 문제 해결</h2>
+        <p data-i18n="features.ai-search.ops1">답변에서 업데이트된 정책이 누락된 경우 새 문서가 색인화되었는지, 질문이 올바른 컬렉션을 선택했는지 확인하세요.</p><p data-i18n="features.ai-search.ops2">답변에 인용이 부족한 경우 검색 단계를 테스트하고 봇이 근거 없는 산문이 아닌 지식 수집을 사용하고 있는지 확인하세요.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">자주 묻는 질문</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.ai-search.faq1_q">AI Search는 어떤 소스를 사용하나요?</span></summary>
+            <p><span data-i18n="features.ai-search.faq1_a">봇에 대해 구성된 지식 기반 컬렉션에서 구절을 검색합니다. 봇에 웹 소스도 없으면 공개 웹을 검색하지 않습니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq2_q">AI Search는 프로덕션 기능인가요?</span></summary>
+            <p><span data-i18n="features.ai-search.faq2_a">템플릿이 베타로 표시되어 있습니다. 현재 문서를 결정에 사용하기 전에 검색 및 인용을 검증하십시오.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq3_q">새 문서에서 답변할 수 있나요?</span></summary>
+            <p><span data-i18n="features.ai-search.faq3_a">예, 문서가 컬렉션에 추가되고 인덱싱이 완료된 후입니다. 변경된 섹션에 대한 질문을 다시 테스트합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq4_q">답변이 어디서 왔는지 표시됩니까?</span></summary>
+            <p><span data-i18n="features.ai-search.faq4_a">검색된 구절에서 답변의 근거를 찾습니다. 검토자는 인용문을 열어서 발효일을 확인해야 합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq5_q">팀별로 서로 다른 컬렉션을 사용할 수 있나요?</span></summary>
+            <p><span data-i18n="features.ai-search.faq5_a">예, 봇 또는 세션별로 컬렉션을 구성하고 각 기술 자료에 액세스할 수 있는 사람을 검토하세요.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">다음 단계</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/ai-search.md"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/features/"><span data-i18n="nav.features">기능</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/use-cases/"><span data-i18n="standard.nav_workflows">사용 사례</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

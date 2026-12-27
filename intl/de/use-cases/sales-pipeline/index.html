@@ -17,8 +17,10 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "General Bots Standard", "item": "https://standard.generalbots.org/intl/de/"}, {"@type": "ListItem", "position": 2, "name": "Anwendungsfälle", "item": "https://standard.generalbots.org/intl/de/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Vertrieb und Rechnungsstellung", "item": "https://standard.generalbots.org/intl/de/use-cases/sales-pipeline/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Aus welchen Apps besteht dieser Workflow?", "acceptedAnswer": {"@type": "Answer", "text": "CRM für Konten und Opportunities, Kalender zur Nachverfolgung, Abrechnung für Angebote und Rechnungen und Produkte für den Katalog."}}, {"@type": "Question", "name": "Kann ich eine Rechnung aus einer Zusammenfassung versenden?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Überprüfen Sie vor dem Senden den Kunden, die Einzelposten, die Mengen und die Gesamtbeträge in der Abrechnung. Die automatisierte Ausgabe ist ein Entwurf."}}, {"@type": "Question", "name": "Wo erfasse ich eine Zahlung?", "acceptedAnswer": {"@type": "Answer", "text": "In der Abrechnung, nachdem der Kunde bezahlt hat, und die Opportunity-Phase im CRM auf dem neuesten Stand halten."}}, {"@type": "Question", "name": "Wer soll Zugriff haben?", "acceptedAnswer": {"@type": "Answer", "text": "Weisen Sie Vertrieb und Finanzen die engsten Rollen zu, die sie für ihren Teil des Arbeitsablaufs benötigen."}}, {"@type": "Question", "name": "Was sollte ich vor einem Angebot prüfen?", "acceptedAnswer": {"@type": "Answer", "text": "Bestätigen Sie Umfang, Preise, Produktverfügbarkeit und wer das endgültige Angebot oder die endgültige Rechnung genehmigt."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/use-cases/sales-pipeline/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/use-cases/sales-pipeline/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/use-cases/sales-pipeline/">
@@ -31,7 +33,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/use-cases/sales-pipeline/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/use-cases/sales-pipeline/">
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Zum Inhalt springen</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -43,7 +45,7 @@
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
-        <nav class="st-breadcrumb" aria-label="Navigationspfad" data-i18n-attr="aria-label:standard.case_breadcrumb">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Navigationspfad" data-i18n-attr="aria-label:standard.case_breadcrumb">
           <a href="/intl/de/">General Bots Standard</a><span aria-hidden="true">/</span>
           <a href="/intl/de/use-cases/" data-i18n="standard.nav_workflows">Anwendungsfälle</a><span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="standard.case_sales_pipeline_label">Vertrieb und Rechnungsstellung</span>
@@ -98,6 +100,41 @@
           <p data-i18n="standard.case_sales_pipeline_example_body">Ein Kunde bittet um ein geändertes Angebot. Der Vertrieb aktualisiert die Verkaufschance und vereinbart einen Gesprächstermin. Sobald Umfang und Preis feststehen, erstellt die Buchhaltung in Billing die Rechnung und erfasst später den Zahlungseingang.</p>
         </div>
       </section>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">Auf einen Blick</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">Status</dt><dd data-i18n="standard.case_sales_pipeline_status">Unterstütztes Muster – CRM, Kalender, Abrechnung und Produkte; Überprüfen Sie Berechtigungen und Rechnungssummen.</dd></div>
+        <div><dt data-i18n="guide.common.team">Team</dt><dd data-i18n="standard.case_sales_pipeline_team">Vertrieb und Finanzen</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">Verwendete Apps</dt><dd><span class="guide-inline-links"><a href="/intl/de/crm/">CRM</a> <a href="/intl/de/calendar/">Calendar</a> <a href="/intl/de/billing/">Billing</a></span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">Was Sie brauchen</dt><dd data-i18n="standard.case_sales_pipeline_setup">Geben Sie Vertrieb und Finanzabteilung Zugriff auf CRM und Billing. Legen Sie einen Produkt- oder Leistungskatalog an. Falls im App-Menü XRM steht, finden Sie dort die Vertriebspipeline.</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">Sicherheit und Datenverarbeitung</h2>
+      <p data-i18n="standard.case_sales_pipeline_security">Geben Sie Vertrieb und Finanzen nur den Zugriff auf CRM, Abrechnung und Produkte, den sie benötigen. Überprüfen Sie Kunden, Einzelposten und Gesamtbeträge, bevor Sie ein Angebot oder eine Rechnung senden.</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">Grenzen und Fehlerbehebung</h2>
+      <p data-i18n="standard.case_sales_pipeline_limits">Wenn die Rechnung unerwartete Summen aufweist, überprüfen Sie die Preise und Einzelposten im Produktkatalog. Sehen Sie sich Aktionen in der Vorschau an und überprüfen Sie sie, bevor Sie etwas an einen Kunden senden.</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">Häufig gestellte Fragen</h2>
+      <div data-faq-list>
+        <details><summary data-i18n="standard.case_sales_pipeline_faq_0_q">Aus welchen Apps besteht dieser Workflow?</summary><p data-i18n="standard.case_sales_pipeline_faq_0_a">CRM für Konten und Opportunities, Kalender zur Nachverfolgung, Abrechnung für Angebote und Rechnungen und Produkte für den Katalog.</p></details>
+        <details><summary data-i18n="standard.case_sales_pipeline_faq_1_q">Kann ich eine Rechnung aus einer Zusammenfassung versenden?</summary><p data-i18n="standard.case_sales_pipeline_faq_1_a">Nein. Überprüfen Sie vor dem Senden den Kunden, die Einzelposten, die Mengen und die Gesamtbeträge in der Abrechnung. Die automatisierte Ausgabe ist ein Entwurf.</p></details>
+        <details><summary data-i18n="standard.case_sales_pipeline_faq_2_q">Wo erfasse ich eine Zahlung?</summary><p data-i18n="standard.case_sales_pipeline_faq_2_a">In der Abrechnung, nachdem der Kunde bezahlt hat, und die Opportunity-Phase im CRM auf dem neuesten Stand halten.</p></details>
+        <details><summary data-i18n="standard.case_sales_pipeline_faq_3_q">Wer soll Zugriff haben?</summary><p data-i18n="standard.case_sales_pipeline_faq_3_a">Weisen Sie Vertrieb und Finanzen die engsten Rollen zu, die sie für ihren Teil des Arbeitsablaufs benötigen.</p></details>
+        <details><summary data-i18n="standard.case_sales_pipeline_faq_4_q">Was sollte ich vor einem Angebot prüfen?</summary><p data-i18n="standard.case_sales_pipeline_faq_4_a">Bestätigen Sie Umfang, Preise, Produktverfügbarkeit und wer das endgültige Angebot oder die endgültige Rechnung genehmigt.</p></details>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Nächste Schritte</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="https://docs.generalbots.org/standard/en/06-business/people-crm.html" hreflang="en"><span data-i18n="standard.case_sales_pipeline_guide">Anleitung für CRM (Englisch)</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/de/apps/"><span data-i18n="standard.all_apps">Durchsuchen Sie das App-Verzeichnis</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/de/contact/#demo"><span data-i18n="standard.book">Demo anfragen</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="st-case-related" aria-label="Andere Anwendungsfälle" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">

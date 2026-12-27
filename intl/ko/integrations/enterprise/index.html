@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="enterprise.home.meta">기업용 연동 | General Bots Standard</title>
-  <meta name="description" content="SharePoint 목록을 전송하거나 MinIO 파일을 복사하거나 Microsoft Project 일정을 가져오기 전에 무엇을 확인해야 하는지 예제로 알아보세요." data-i18n="enterprise.home.intro">
+  <title data-i18n="enterprise.home.meta">SharePoint, 파일 마이그레이션 및 프로젝트 일정을 위한 엔터프라이즈 통합 | 일반 봇 표준</title>
+  <meta name="description" content="목록, 파일 및 일정을 일반 봇으로 이동하기 위한 소스 지원 경로를 검토하세요. 각 가이드에는 무엇이 자동화되었는지, 무엇이 수동인지, 프로덕션 이전 전에 확인해야 할 사항이 나와 있습니다." data-i18n="enterprise.home.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ko/integrations/enterprise/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="기업용 연동 | General Bots Standard" data-i18n="enterprise.home.meta">
-  <meta property="og:description" content="SharePoint 목록을 전송하거나 MinIO 파일을 복사하거나 Microsoft Project 일정을 가져오기 전에 무엇을 확인해야 하는지 예제로 알아보세요." data-i18n="enterprise.home.intro">
+  <meta property="og:title" content="SharePoint, 파일 마이그레이션 및 프로젝트 일정을 위한 엔터프라이즈 통합 | 일반 봇 표준" data-i18n="enterprise.home.meta">
+  <meta property="og:description" content="목록, 파일 및 일정을 일반 봇으로 이동하기 위한 소스 지원 경로를 검토하세요. 각 가이드에는 무엇이 자동화되었는지, 무엇이 수동인지, 프로덕션 이전 전에 확인해야 할 사항이 나와 있습니다." data-i18n="enterprise.home.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ko/integrations/enterprise/">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/service-sync.webp">
@@ -19,9 +19,11 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/intl/ko/integrations/enterprise/", "headline": "데이터 전송 테스트", "name": "기업용 연동 | General Bots Standard", "inLanguage": "ko", "description": "SharePoint 목록을 전송하거나 MinIO 파일을 복사하거나 Microsoft Project 일정을 가져오기 전에 무엇을 확인해야 하는지 예제로 알아보세요.", "image": "https://standard.generalbots.org/img/standard/service-sync.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/intl/ko/integrations/enterprise/", "headline": "엔터프라이즈 통합", "name": "SharePoint, 파일 마이그레이션 및 프로젝트 일정을 위한 엔터프라이즈 통합 | 일반 봇 표준", "inLanguage": "ko", "description": "목록, 파일 및 일정을 일반 봇으로 이동하기 위한 소스 지원 경로를 검토하세요. 각 가이드에는 무엇이 자동화되었는지, 무엇이 수동인지, 프로덕션 이전 전에 확인해야 할 사항이 나와 있습니다.", "image": "https://standard.generalbots.org/img/standard/service-sync.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "집", "item": "https://standard.generalbots.org/intl/ko/"}, {"@type": "ListItem", "position": 2, "name": "통합", "item": "https://standard.generalbots.org/intl/ko/integrations/"}, {"@type": "ListItem", "position": 3, "name": "기업용 연동", "item": "https://standard.generalbots.org/intl/ko/integrations/enterprise/"}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/">
@@ -34,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,36 +47,51 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ko/integrations/enterprise/" data-i18n="enterprise.series">기업용 연동</a>
-          <h1 id="guide-title" data-i18n="enterprise.home.title">데이터 전송 테스트</h1>
-          <p data-i18n="enterprise.home.intro">SharePoint 목록을 전송하거나 MinIO 파일을 복사하거나 Microsoft Project 일정을 가져오기 전에 무엇을 확인해야 하는지 예제로 알아보세요.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#examples"><span data-i18n="features.browse">활용 사례 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://features.generalbots.org/apps/integrations.html"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="현재 위치" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ko/" data-i18n="nav.home">집</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/integrations/" data-i18n="nav.integrations">통합</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="enterprise.series">기업용 연동</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ko/integrations/enterprise/" data-i18n="enterprise.series">기업용 연동</a>
+            <h1 id="guide-title" data-i18n="enterprise.home.title">엔터프라이즈 통합</h1>
+            <p data-i18n="enterprise.home.intro">목록, 파일 및 일정을 일반 봇으로 이동하기 위한 소스 지원 경로를 검토하세요. 각 가이드에는 무엇이 자동화되었는지, 무엇이 수동인지, 프로덕션 이전 전에 확인해야 할 사항이 나와 있습니다.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#compare"><span data-i18n="guide.common.compare_cta">채널 비교</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="/intl/ko/integrations/"><span data-i18n="nav.integrations">통합</span> <span aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/service-sync.webp" srcset="/img/standard/thumbs/service-sync.webp 448w, /img/standard/service-sync.webp 760w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="760" height="506" fetchpriority="high" decoding="async" alt="엔지니어가 노트북으로 두 서비스 간의 동기화 상태를 확인합니다." data-i18n-attr="alt:apppages.integrations.photo_alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/service-sync.webp" srcset="/img/standard/thumbs/service-sync.webp 448w, /img/standard/service-sync.webp 760w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="760" height="506" fetchpriority="high" decoding="async" alt="엔지니어가 노트북으로 두 서비스 간의 동기화 상태를 확인합니다." data-i18n-attr="alt:apppages.integrations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="compare" aria-labelledby="compare-title">
+        <h2 id="compare-title" data-i18n="enterprise.home.compare_caption">엔터프라이즈 통합 경로 비교</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="enterprise.home.compare_caption">엔터프라이즈 통합 경로 비교</caption><thead><tr><th scope="col" data-i18n="guide.common.col_channel">채널</th><th scope="col" data-i18n="guide.common.col_status">상태</th><th scope="col" data-i18n="guide.common.col_direction">방향</th><th scope="col" data-i18n="guide.common.col_best_for">다음에 가장 적합</th></tr></thead><tbody><tr><th scope="row" data-i18n="enterprise.sharepoint.title">SharePoint 목록 통합</th><td data-i18n="guide.common.partial">부분</td><td data-i18n="guide.common.outbound">배 밖으로</td><td data-i18n="enterprise.sharepoint.best_for">단방향 재고, 연락처 또는 조회를 SharePoint 목록으로 가져옵니다.</td></tr><tr><th scope="row" data-i18n="enterprise.minio.title">MinIO에서 Drive로 파일 이동</th><td data-i18n="guide.common.manual">수동 마이그레이션</td><td data-i18n="guide.common.outbound">배 밖으로</td><td data-i18n="enterprise.minio.best_for">확인된 사본이 필요한 경우 MinIO에서 Drive로 일회성 또는 단계적 마이그레이션이 가능합니다.</td></tr><tr><th scope="row" data-i18n="enterprise.project.title">Microsoft Project 일정 가져오기</th><td data-i18n="guide.common.preview">시사</td><td data-i18n="guide.common.inbound">인바운드</td><td data-i18n="enterprise.project.best_for">검토를 위해 기존 Microsoft Project XML 계획을 미리 보기 Project 앱으로 가져옵니다.</td></tr></tbody></table></div>
+      </section>
     <section class="st-container feature-group" id="examples">
         <h2 data-i18n="enterprise.choose">테스트 선택</h2>
         <div class="topics"><a class="topic" href="/intl/ko/integrations/enterprise/sharepoint/">
             <img src="/img/standard/thumbs/enterprise-sharepoint.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
-            <h3 data-i18n="enterprise.sharepoint.title">SharePoint 목록으로 CSV 가져오기</h3>
-            <p data-i18n="enterprise.sharepoint.intro">재고 데이터를 SharePoint 열에 연결하고 유효성 검사에서 오류가 발생할 수량을 찾아보세요. 전송은 선택한 방향으로 한 번만 실행됩니다.</p>
+            <h3 data-i18n="enterprise.sharepoint.title">SharePoint 목록 통합</h3>
+            <p data-i18n="enterprise.sharepoint.intro">CSV 행을 Microsoft Graph SharePoint 열에 매핑하고, 단위가 포함된 수량과 같은 유효성 검사 오류를 포착하고, 실시간 목록에 쓰기 전에 각각의 단방향 가져오기를 검토하세요.</p>
             <span aria-hidden="true">→</span>
           </a><a class="topic" href="/intl/ko/integrations/enterprise/minio/">
             <img src="/img/standard/thumbs/enterprise-minio.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
-            <h3 data-i18n="enterprise.minio.title">MinIO에서 Drive로 파일 복사하기</h3>
-            <p data-i18n="enterprise.minio.intro">이전하기 전에 파일 하나를 복사해 보세요. Drive의 기본 저장소는 OtterIO이며 저장소 설정에는 MinIO 전용 옵션이 없습니다.</p>
+            <h3 data-i18n="enterprise.minio.title">MinIO에서 Drive로 파일 이동</h3>
+            <p data-i18n="enterprise.minio.intro">MinIO 데이터의 정직한 경로 이해: 드라이브는 OtterIO를 기본값으로 사용하여 S3 호환 스토리지에서 실행되며, 이 가이드에서는 확인을 통해 개인 드라이브 폴더로 파일을 제어된 방식으로 마이그레이션하는 방법을 다룹니다.</p>
             <span aria-hidden="true">→</span>
           </a><a class="topic" href="/intl/ko/integrations/enterprise/project/">
             <img src="/img/standard/thumbs/enterprise-project.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
             <h3 data-i18n="enterprise.project.title">Microsoft Project 일정 가져오기</h3>
-            <p data-i18n="enterprise.project.intro">Project 미리 보기 버전에서 XML 일정을 테스트해 보세요. 4시간짜리 작업을 가져온 후 기간이 하루로 표시되는 이유를 알아봅니다.</p>
+            <p data-i18n="enterprise.project.intro">미리 보기 Project 앱에서 Microsoft Project XML 일정을 테스트하고 가져온 후 4시간짜리 작업이 하루 종일 표시될 수 있는 이유를 알아보세요. 소스 계획에 대한 기간, 일정 및 종속성을 확인합니다.</p>
             <span aria-hidden="true">→</span>
           </a></div>
+      </section>
+    <section class="st-container guide-section" id="scope" aria-labelledby="scope-title">
+        <h2 id="scope-title" data-i18n="enterprise.home.scope_title">올바른 통합 경로 선택</h2>
+        <p data-i18n="enterprise.home.scope_body">SharePoint는 CSV에서 목록 행을 가져오고, MinIO는 수동 파일 마이그레이션 경로이며, Microsoft Project는 미리 보기에서 XML 일정을 가져옵니다. 테스트 작업 공간에서 작은 샘플로 시작하여 실제 데이터를 이동하기 전에 권한, 필드 유형 및 체크섬을 확인하세요.</p><p data-i18n="enterprise.home.docs_note">통합 앱에서 사용할 수 있는 각 커넥터는 생성된 커넥터 참조에 나열됩니다. 여기 페이지에서는 수동 경로만 존재하는 커넥터를 요구하지 않습니다.</p>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

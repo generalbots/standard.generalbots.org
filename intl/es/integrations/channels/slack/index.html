@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.slack.meta">Actualizaciones en hilos de Slack | General Bots Standard</title>
-  <meta name="description" content="Publica novedades de un envío en un hilo de Slack con chat.postMessage. La pasarela envía el aviso. Las respuestas se gestionan por separado." data-i18n="channels.slack.intro">
+  <title data-i18n="channels.slack.meta">Actualizaciones de hilos de Slack a través de la puerta de enlace de mensajería | Estándar general de robots</title>
+  <meta name="description" content="Publique actualizaciones concisas de envíos u operaciones en un canal de Slack o hilo a través de la puerta de enlace de mensajería. Esta ruta saliente no maneja las conversaciones entrantes de Slack." data-i18n="channels.slack.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/es/integrations/channels/slack/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Actualizaciones en hilos de Slack | General Bots Standard" data-i18n="channels.slack.meta">
-  <meta property="og:description" content="Publica novedades de un envío en un hilo de Slack con chat.postMessage. La pasarela envía el aviso. Las respuestas se gestionan por separado." data-i18n="channels.slack.intro">
+  <meta property="og:title" content="Actualizaciones de hilos de Slack a través de la puerta de enlace de mensajería | Estándar general de robots" data-i18n="channels.slack.meta">
+  <meta property="og:description" content="Publique actualizaciones concisas de envíos u operaciones en un canal de Slack o hilo a través de la puerta de enlace de mensajería. Esta ruta saliente no maneja las conversaciones entrantes de Slack." data-i18n="channels.slack.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/es/integrations/channels/slack/">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/delivery-review.webp">
-  <meta property="og:image:alt" content="Una responsable de logística muestra a un compañero un envío marcado en la pantalla." data-i18n="apppages.automations.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-slack.webp">
+  <meta property="og:image:alt" content="Un miembro del equipo de operaciones actualiza un hilo de envío en un monitor." data-i18n="channels.slack.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/es/integrations/channels/slack/", "headline": "Actualizaciones en hilos de Slack", "name": "Actualizaciones en hilos de Slack | General Bots Standard", "inLanguage": "es", "description": "Publica novedades de un envío en un hilo de Slack con chat.postMessage. La pasarela envía el aviso. Las respuestas se gestionan por separado.", "image": "https://standard.generalbots.org/img/standard/delivery-review.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/es/integrations/channels/slack/", "headline": "Actualizaciones de hilos flojos", "name": "Actualizaciones de hilos de Slack a través de la puerta de enlace de mensajería | Estándar general de robots", "inLanguage": "es", "description": "Publique actualizaciones concisas de envíos u operaciones en un canal de Slack o hilo a través de la puerta de enlace de mensajería. Esta ruta saliente no maneja las conversaciones entrantes de Slack.", "image": "https://standard.generalbots.org/img/standard/channel-slack.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hogar", "item": "https://standard.generalbots.org/intl/es/"}, {"@type": "ListItem", "position": 2, "name": "Integraciones", "item": "https://standard.generalbots.org/intl/es/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Canales de comunicación", "item": "https://standard.generalbots.org/intl/es/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Actualizaciones de hilos flojos", "item": "https://standard.generalbots.org/intl/es/integrations/channels/slack/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Puede el bot leer las respuestas de Slack?", "acceptedAnswer": {"@type": "Answer", "text": "No a través de esta ruta de puerta de enlace de salida. Las conversaciones entrantes de Slack requieren una integración separada."}}, {"@type": "Question", "name": "¿Cómo publico en un hilo existente?", "acceptedAnswer": {"@type": "Answer", "text": "Pase la marca de tiempo del mensaje principal como thread_ts; omitiéndolo se inicia un nuevo mensaje en el canal."}}, {"@type": "Question", "name": "¿Qué credenciales de Slack se requieren?", "acceptedAnswer": {"@type": "Answer", "text": "El perfil de Slack espera un token de bot, un secreto de firma y un ID de aplicación, almacenados a través de la entrada de Vault de la conexión."}}, {"@type": "Question", "name": "¿Puedo enviar archivos o mensajes del Block Kit?", "acceptedAnswer": {"@type": "Answer", "text": "Verifique el contrato de envío admitido y los alcances en su implementación antes de prometer archivos adjuntos o bloques enriquecidos; prueba con un canal interno."}}, {"@type": "Question", "name": "¿Por qué llegó un mensaje fuera del hilo?", "acceptedAnswer": {"@type": "Answer", "text": "Probablemente faltaba thread_ts o se usó una marca de tiempo de un mensaje diferente. Copie la marca de tiempo del mensaje principal y vuelva a intentarlo."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/slack/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/slack/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/slack/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/slack/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/slack/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Saltar al contenido</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menú" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/es/integrations/channels/" data-i18n="channels.series">Canales de comunicación</a>
-          <h1 id="guide-title" data-i18n="channels.slack.title">Actualizaciones en hilos de Slack</h1>
-          <p data-i18n="channels.slack.intro">Publica novedades de un envío en un hilo de Slack con chat.postMessage. La pasarela envía el aviso. Las respuestas se gestionan por separado.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver ejemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">Referencia técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Ruta de navegación" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/es/" data-i18n="nav.home">Hogar</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/es/integrations/" data-i18n="nav.integrations">Integraciones</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/es/integrations/channels/" data-i18n="channels.series">Canales de comunicación</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.slack.title">Actualizaciones de hilos flojos</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/es/integrations/channels/" data-i18n="channels.series">Canales de comunicación</a>
+            <h1 id="guide-title" data-i18n="channels.slack.title">Actualizaciones de hilos flojos</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.outbound_only">Sólo salida</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">saliente</span></span></div>
+            <p data-i18n="channels.slack.intro">Publique actualizaciones concisas de envíos u operaciones en un canal de Slack o hilo a través de la puerta de enlace de mensajería. Esta ruta saliente no maneja las conversaciones entrantes de Slack.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Pasos de configuración</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Leer la documentación</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-slack.webp" srcset="/img/standard/thumbs/channel-slack.webp 448w, /img/standard/channel-slack.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Un miembro del equipo de operaciones actualiza un hilo de envío en un monitor." data-i18n-attr="alt:channels.slack.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/delivery-review.webp" srcset="/img/standard/thumbs/delivery-review.webp 448w, /img/standard/delivery-review.webp 1152w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1152" height="768" fetchpriority="high" decoding="async" alt="Una responsable de logística muestra a un compañero un envío marcado en la pantalla." data-i18n-attr="alt:apppages.automations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">De un vistazo</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Proveedor</span></dt><dd><span data-i18n="channels.slack.provider">API web de Slack a través de puerta de enlace de mensajería</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Lo mejor para</span></dt><dd><span data-i18n="channels.slack.best_for">Actualizaciones de envíos, alertas de operaciones y notificaciones concisas del equipo.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">lo que necesitas</span></dt><dd><span data-i18n="channels.slack.prereq">Una aplicación de Slack instalada en el espacio de trabajo con un token de bot y un secreto de firma, el ID del canal de destino y, opcionalmente, una marca de tiempo del mensaje principal.</span></dd></div><div><dt><span data-i18n="guide.common.status">Estado</span></dt><dd><span data-i18n="channels.slack.status_detail">Solo saliente: publique actualizaciones en un canal o hilo de Slack.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacidades</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.slack.matrix_caption">Capacidades de actualización de subprocesos flojos</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacidad</th><th scope="col" data-i18n="guide.common.col_support">Estado / notas</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.slack.matrix_r1_cap">mensaje saliente</th><td data-i18n="channels.slack.matrix_r1_val">Compatible: chat.postMessage a través de la puerta de enlace utilizando el token del bot de Slack.</td></tr><tr><th scope="row" data-i18n="channels.slack.matrix_r2_cap">Respuestas del hilo</th><td data-i18n="channels.slack.matrix_r2_val">Compatible: establezca thread_ts en la marca de tiempo del mensaje principal; omítalo para iniciar un nuevo mensaje de canal.</td></tr><tr><th scope="row" data-i18n="channels.slack.matrix_r3_cap">Conversaciones entrantes de Slack</th><td data-i18n="channels.slack.matrix_r3_val">No manejado por esta ruta de salida; utilice una integración separada para soporte bidireccional de Slack.</td></tr><tr><th scope="row" data-i18n="channels.slack.matrix_r4_cap">Archivos y bloques enriquecidos</th><td data-i18n="channels.slack.matrix_r4_val">Confirme el contrato de entrega admitido antes de prometer archivos adjuntos o renderizar el kit de bloques.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">como funciona</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.slack.flow1">El bot prepara una breve actualización de operaciones o envío.</span></li><li><span data-i18n="channels.slack.flow2">La puerta de enlace resuelve las credenciales del espacio de trabajo de Slack desde Vault.</span></li><li><span data-i18n="channels.slack.flow3">Llama a chat.postMessage con el ID del canal y thread_ts opcionales.</span></li><li><span data-i18n="channels.slack.flow4">La actualización aparece en el canal o hilo seleccionado.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Conectar y configurar</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.slack.setup1_t">Crea e instala la aplicación Slack</h3><p data-i18n="channels.slack.setup1_b">Agregue una aplicación de Slack al espacio de trabajo, otorgue al bot los alcances necesarios para publicar mensajes y copie el token del bot, el secreto de firma y el ID de la aplicación en la conexión de Slack.</p></li><li><h3 data-i18n="channels.slack.setup2_t">Elige el destino</h3><p data-i18n="channels.slack.setup2_b">Registre el ID del canal para el destino. Para una discusión existente, obtenga la marca de tiempo del mensaje principal y pásela como thread_ts.</p></li><li><h3 data-i18n="channels.slack.setup3_t">Enviar una actualización de prueba</h3><p data-i18n="channels.slack.setup3_b">Publique un mensaje de prueba en un canal interno, luego responda en el hilo y confirme la relación principal.</p></li><li><h3 data-i18n="channels.slack.setup4_t">Decidir cómo se manejan las respuestas entrantes</h3><p data-i18n="channels.slack.setup4_b">Las respuestas entrantes de Slack necesitan un manejo separado; Acuerde con el equipo si Slack es solo para notificaciones o está conectado a través de otra integración.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Cómo funciona</h2>
@@ -89,16 +118,43 @@
             <summary><span data-i18n="channels.verify">Qué comprobar</span></summary>
             <p data-i18n="channels.slack.answer">Abre el mensaje original del envío y revisa sus respuestas. Si omites thread_ts, el aviso aparece como un mensaje nuevo en el canal.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/es/hosting/"><span data-i18n="standard.partner_cta">Explora las opciones de alojamiento</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Seguridad y manejo de datos</h2>
+        <p data-i18n="channels.slack.security_body">Almacene el token del bot de Slack y el secreto de firma en Vault y otorgue solo los alcances necesarios para la publicación. No envíe datos personales de clientes a canales compartidos sin una política clara.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Límites y solución de problemas</h2>
+        <p data-i18n="channels.slack.ops1">Si Slack rechaza la llamada, verifique que la aplicación esté instalada en el espacio de trabajo previsto, que el ID del canal sea correcto y que el bot sea miembro del canal.</p><p data-i18n="channels.slack.ops2">Publicar sin thread_ts crea un nuevo mensaje de nivel superior. Confirme la marca de tiempo principal antes de actualizar un incidente activo o un hilo de envío.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Preguntas frecuentes</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.slack.faq1_q">¿Puede el bot leer las respuestas de Slack?</span></summary>
+            <p><span data-i18n="channels.slack.faq1_a">No a través de esta ruta de puerta de enlace de salida. Las conversaciones entrantes de Slack requieren una integración separada.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq2_q">¿Cómo publico en un hilo existente?</span></summary>
+            <p><span data-i18n="channels.slack.faq2_a">Pase la marca de tiempo del mensaje principal como thread_ts; omitiéndolo se inicia un nuevo mensaje en el canal.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq3_q">¿Qué credenciales de Slack se requieren?</span></summary>
+            <p><span data-i18n="channels.slack.faq3_a">El perfil de Slack espera un token de bot, un secreto de firma y un ID de aplicación, almacenados a través de la entrada de Vault de la conexión.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq4_q">¿Puedo enviar archivos o mensajes del Block Kit?</span></summary>
+            <p><span data-i18n="channels.slack.faq4_a">Verifique el contrato de envío admitido y los alcances en su implementación antes de prometer archivos adjuntos o bloques enriquecidos; prueba con un canal interno.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.slack.faq5_q">¿Por qué llegó un mensaje fuera del hilo?</span></summary>
+            <p><span data-i18n="channels.slack.faq5_a">Probablemente faltaba thread_ts o se usó una marca de tiempo de un mensaje diferente. Copie la marca de tiempo del mensaje principal y vuelva a intentarlo.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Próximos pasos</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Leer la documentación</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/integrations/channels/"><span data-i18n="channels.series">Canales de comunicación</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Canales de comunicación</h2>
-        <a class="st-link" href="/intl/es/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Solicitudes de ayuda en Microsoft Teams</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Integración de equipos de Microsoft</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/es/integrations/channels/google-chat/"><span data-i18n="channels.google-chat.title">Avisos en espacios de Google Chat</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/es/integrations/channels/"><span data-i18n="channels.home.title">Elige un canal para tu equipo</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/es/resources/"><span data-i18n="guide.all">Todos los recursos</span> <span aria-hidden="true">→</span></a>

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="enterprise.sharepoint.meta">SharePoint リストに CSV を取り込む | General Bots Standard</title>
-  <meta name="description" content="在庫データを SharePoint の列に対応付け、検証でエラーになる数量を見つけましょう。転送は指定した方向に一度だけ行われます。" data-i18n="enterprise.sharepoint.intro">
+  <title data-i18n="enterprise.sharepoint.meta">CSV 行を SharePoint リストにインポートする |一般的なボット標準</title>
+  <meta name="description" content="CSV 行を Microsoft Graph SharePoint 列にマップし、単位付き数量などの検証エラーを検出し、ライブ リストに書き込む前に各一方向インポートを確認します。" data-i18n="enterprise.sharepoint.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ja/integrations/enterprise/sharepoint/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="SharePoint リストに CSV を取り込む | General Bots Standard" data-i18n="enterprise.sharepoint.meta">
-  <meta property="og:description" content="在庫データを SharePoint の列に対応付け、検証でエラーになる数量を見つけましょう。転送は指定した方向に一度だけ行われます。" data-i18n="enterprise.sharepoint.intro">
+  <meta property="og:title" content="CSV 行を SharePoint リストにインポートする |一般的なボット標準" data-i18n="enterprise.sharepoint.meta">
+  <meta property="og:description" content="CSV 行を Microsoft Graph SharePoint 列にマップし、単位付き数量などの検証エラーを検出し、ライブ リストに書き込む前に各一方向インポートを確認します。" data-i18n="enterprise.sharepoint.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ja/integrations/enterprise/sharepoint/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/enterprise-sharepoint.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/enterprise/sharepoint/", "headline": "SharePoint リストに CSV を取り込む", "name": "SharePoint リストに CSV を取り込む | General Bots Standard", "inLanguage": "ja", "description": "在庫データを SharePoint の列に対応付け、検証でエラーになる数量を見つけましょう。転送は指定した方向に一度だけ行われます。", "image": "https://standard.generalbots.org/img/standard/enterprise-sharepoint.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/enterprise/sharepoint/", "headline": "SharePointリストの統合", "name": "CSV 行を SharePoint リストにインポートする |一般的なボット標準", "inLanguage": "ja", "description": "CSV 行を Microsoft Graph SharePoint 列にマップし、単位付き数量などの検証エラーを検出し、ライブ リストに書き込む前に各一方向インポートを確認します。", "image": "https://standard.generalbots.org/img/standard/enterprise-sharepoint.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "統合", "item": "https://standard.generalbots.org/intl/ja/integrations/"}, {"@type": "ListItem", "position": 3, "name": "企業向け連携", "item": "https://standard.generalbots.org/intl/ja/integrations/enterprise/"}, {"@type": "ListItem", "position": 4, "name": "SharePointリストの統合", "item": "https://standard.generalbots.org/intl/ja/integrations/enterprise/sharepoint/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "これは SharePoint を双方向で同期しますか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。文書化されたインポートは、CSV から SharePoint リストへの一方向で実行されます。継続的な双方向同期が必要な場合は、別のプロセスを計画してください。"}}, {"@type": "Question", "name": "どのような権限が必要ですか?", "acceptedAnswer": {"@type": "Answer", "text": "インポートする行の書き込みを許可する最も狭いアクセス許可を使用して、ターゲット サイトおよびリストにアクセスできる Microsoft Graph 接続。"}}, {"@type": "Question", "name": "行が拒否されたのはなぜですか?", "acceptedAnswer": {"@type": "Answer", "text": "必須フィールドが空でしたか、列名が内部名と一致しないか、値の型が間違っていました (数値列のテキストなど)。"}}, {"@type": "Question", "name": "実際のリストに書き込む前にテストできますか?", "acceptedAnswer": {"@type": "Answer", "text": "はい。テスト用 SharePoint リストと小さな CSV サンプルを使用し、実稼働データに対して実行する前にマッピングを確認し、結果を検証します。"}}, {"@type": "Question", "name": "ソースファイルはどこに保管すればよいですか?", "acceptedAnswer": {"@type": "Answer", "text": "元の CSV は、インポートした行と比較するまで保管してください。インポートされたリストはソース ファイルのバックアップではありません。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/sharepoint/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/sharepoint/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/sharepoint/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/sharepoint/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/sharepoint/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ja/integrations/enterprise/" data-i18n="enterprise.series">企業向け連携</a>
-          <h1 id="guide-title" data-i18n="enterprise.sharepoint.title">SharePoint リストに CSV を取り込む</h1>
-          <p data-i18n="enterprise.sharepoint.intro">在庫データを SharePoint の列に対応付け、検証でエラーになる数量を見つけましょう。転送は指定した方向に一度だけ行われます。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">例を見る</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botdrive/src/external/sharepoint/columns.rs"><span data-i18n="features.reference">技術資料</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ja/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/integrations/" data-i18n="nav.integrations">統合</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/integrations/enterprise/" data-i18n="enterprise.series">企業向け連携</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="enterprise.sharepoint.title">SharePointリストの統合</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ja/integrations/enterprise/" data-i18n="enterprise.series">企業向け連携</a>
+            <h1 id="guide-title" data-i18n="enterprise.sharepoint.title">SharePointリストの統合</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.partial">部分的</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">アウトバウンド</span></span></div>
+            <p data-i18n="enterprise.sharepoint.intro">CSV 行を Microsoft Graph SharePoint 列にマップし、単位付き数量などの検証エラーを検出し、ライブ リストに書き込む前に各一方向インポートを確認します。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">セットアップ手順</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://learn.microsoft.com/graph/api/resources/sharepoint"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/enterprise-sharepoint.webp" srcset="/img/standard/thumbs/enterprise-sharepoint.webp 448w, /img/standard/enterprise-sharepoint.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="部品のショールームで、在庫管理責任者がモニターの項目を指して同僚に説明している。" data-i18n-attr="alt:enterprise.sharepoint.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/enterprise-sharepoint.webp" srcset="/img/standard/thumbs/enterprise-sharepoint.webp 448w, /img/standard/enterprise-sharepoint.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="部品のショールームで、在庫管理責任者がモニターの項目を指して同僚に説明している。" data-i18n-attr="alt:enterprise.sharepoint.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目でわかる</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">プロバイダー</span></dt><dd><span data-i18n="enterprise.sharepoint.provider">SharePointリストの統合</span></dd></div><div><dt><span data-i18n="guide.common.best_for">こんな方に最適</span></dt><dd><span data-i18n="enterprise.sharepoint.best_for">一方向の在庫、連絡先、または検索を SharePoint リストにインポートします。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">必要なもの</span></dt><dd><span data-i18n="enterprise.sharepoint.prereq">SharePoint サイトとリスト、Microsoft Graph アクセス許可を備えた Azure アプリまたは接続、および列名が一致する小さな CSV サンプル。</span></dd></div><div><dt><span data-i18n="guide.common.status">状態</span></dt><dd><span data-i18n="enterprise.sharepoint.status_detail">部分的 — CSV インポートと列検証が文書化されています。テナントの SharePoint 接続と Graph 権限を確認します。</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="enterprise.sharepoint.matrix_caption">SharePoint リスト統合機能</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">ステータス・注意事項</th></tr></thead><tbody><tr><th scope="row" data-i18n="enterprise.sharepoint.matrix_r1_cap">CSV から SharePoint リストへ</th><td data-i18n="enterprise.sharepoint.matrix_r1_val">一方向インポートでは、CSV ヘッダーを内部リスト列名にマップし、行が書き込まれる前に型を検証します。</td></tr><tr><th scope="row" data-i18n="enterprise.sharepoint.matrix_r2_cap">列のマッピング</th><td data-i18n="enterprise.sharepoint.matrix_r2_val">数値、テキスト、および必須の列がチェックされます。 pcs などの単位は別のテキスト列に属します。</td></tr><tr><th scope="row" data-i18n="enterprise.sharepoint.matrix_r3_cap">モデルの実行</th><td data-i18n="enterprise.sharepoint.matrix_r3_val">各転送は、選択した方向に 1 回実行されます。このページのパスには継続的な双方向同期がありません。</td></tr><tr><th scope="row" data-i18n="enterprise.sharepoint.matrix_r4_cap">権限</th><td data-i18n="enterprise.sharepoint.matrix_r4_val">Microsoft Graph 接続を使用します。書き込む前に、サイトへのアクセスと最小限の権限の委任されたアクセス許可を確認してください。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">仕組み</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="enterprise.sharepoint.flow1">小さな CSV とテスト用 SharePoint リストを準備します。</span></li><li><span data-i18n="enterprise.sharepoint.flow2">Microsoft Graph に接続し、接続がリストに書き込めることを確認します。</span></li><li><span data-i18n="enterprise.sharepoint.flow3">CSV ヘッダーを内部列名にマップし、値のタイプと必須フィールドを確認します。</span></li><li><span data-i18n="enterprise.sharepoint.flow4">インポートを 1 回実行し、書き込まれた行を確認し、CSV をソース コピーとして保持します。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">接続して設定する</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="enterprise.sharepoint.setup1_t">リストとサンプルCSVを準備する</h3><p data-i18n="enterprise.sharepoint.setup1_b">テスト リストを選択し、接続で書き込みできることを確認し、マップする予定のリスト列とヘッダーが一致する小さな CSV を収集します。</p></li><li><h3 data-i18n="enterprise.sharepoint.setup2_t">Microsoft Graph に接続する</h3><p data-i18n="enterprise.sharepoint.setup2_b">SharePoint と Microsoft Graph の統合を、テナントに適切な資格情報と管理者の同意で構成します。クライアントの秘密を Vault に保管します。</p></li><li><h3 data-i18n="enterprise.sharepoint.setup3_t">列をマッピングして検証する</h3><p data-i18n="enterprise.sharepoint.setup3_b">各 CSV ヘッダーをリスト列の内部名と照合し、必須フィールドをチェックして、数値列内の文字などの無効な値を検出します。</p></li><li><h3 data-i18n="enterprise.sharepoint.setup4_t">実行して比較する</h3><p data-i18n="enterprise.sharepoint.setup4_b">転送を 1 回実行し、SharePoint でリストを開き、インポートされた行を CSV と比較してから、何も削除しません。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">仕組み</h2>
@@ -93,17 +122,44 @@
             <summary><span data-i18n="enterprise.explain">解説を見る</span></summary>
             <p data-i18n="enterprise.sharepoint.answer">BX-04 の数量には 12 と入力し、単位は別のテキスト列に入れます。数値列には文字を入力できません。取り込み後に両方の項目を CSV と照合します。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ja/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">セキュリティとデータの取り扱い</h2>
+        <p data-i18n="enterprise.sharepoint.security">最小特権の Microsoft Graph アクセス許可を使用し、クライアント シークレットを Vault に保持します。インポートは特定のサイトとリストに書き込むため、実際のビジネス データを移動する前に、宛先を確認し、合成行でテストしてください。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">制限とトラブルシューティング</h2>
+        <p data-i18n="enterprise.sharepoint.ops1">行の検証に失敗した場合は、CSV ヘッダーと値を SharePoint 内部の列名と型と比較します。別のテキスト列を使用しない限り、数値フィールドでは単位が拒否されます。</p><p data-i18n="enterprise.sharepoint.ops2">一方向の実行では、後でレコードは更新されません。修正した CSV を使用して再実行し、保存された行を確認するまで元のファイルを保持します。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">よくある質問</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="enterprise.sharepoint.faq1_q">これは SharePoint を双方向で同期しますか?</span></summary>
+            <p><span data-i18n="enterprise.sharepoint.faq1_a">いいえ。文書化されたインポートは、CSV から SharePoint リストへの一方向で実行されます。継続的な双方向同期が必要な場合は、別のプロセスを計画してください。</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.sharepoint.faq2_q">どのような権限が必要ですか?</span></summary>
+            <p><span data-i18n="enterprise.sharepoint.faq2_a">インポートする行の書き込みを許可する最も狭いアクセス許可を使用して、ターゲット サイトおよびリストにアクセスできる Microsoft Graph 接続。</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.sharepoint.faq3_q">行が拒否されたのはなぜですか?</span></summary>
+            <p><span data-i18n="enterprise.sharepoint.faq3_a">必須フィールドが空でしたか、列名が内部名と一致しないか、値の型が間違っていました (数値列のテキストなど)。</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.sharepoint.faq4_q">実際のリストに書き込む前にテストできますか?</span></summary>
+            <p><span data-i18n="enterprise.sharepoint.faq4_a">はい。テスト用 SharePoint リストと小さな CSV サンプルを使用し、実稼働データに対して実行する前にマッピングを確認し、結果を検証します。</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.sharepoint.faq5_q">ソースファイルはどこに保管すればよいですか?</span></summary>
+            <p><span data-i18n="enterprise.sharepoint.faq5_a">元の CSV は、インポートした行と比較するまで保管してください。インポートされたリストはソース ファイルのバックアップではありません。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">次のステップ</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://learn.microsoft.com/graph/api/resources/sharepoint"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/integrations/enterprise/"><span data-i18n="enterprise.series">企業向け連携</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/integrations/"><span data-i18n="nav.integrations">統合</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="enterprise.series">企業向け連携</h2>
-        <a class="st-link" href="/intl/ja/integrations/enterprise/minio/"><span data-i18n="enterprise.minio.title">MinIO から Drive にファイルをコピーする</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/ja/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">Microsoft Project の予定を取り込む</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/enterprise/minio/"><span data-i18n="enterprise.minio.title">ファイルを MinIO からドライブに移動する</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">Microsoft Project スケジュールのインポート</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ja/integrations/"><span data-i18n="apps.integrations.title">Integrations</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ja/resources/"><span data-i18n="guide.all">資料一覧</span> <span aria-hidden="true">→</span></a>
       </section>

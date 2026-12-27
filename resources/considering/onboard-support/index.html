@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="guide.first.meta">Getting started with Chat and botserver | General Bots Standard</title>
-  <meta name="description" content="Check a General Bots workspace with a question you can answer by hand. If you host it yourself, check the server before inviting your team." data-i18n="guide.first.intro">
+  <title data-i18n="guide.first.meta">Onboarding check and first Chat test | General Bots Standard</title>
+  <meta name="description" content="Use a seat-count question to check a workspace, confirm the service is reachable and prepare an onboarding or support test with sample data." data-i18n="guide.first.intro">
   <link rel="canonical" href="https://standard.generalbots.org/resources/considering/onboard-support/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Getting started with Chat and botserver | General Bots Standard" data-i18n="guide.first.meta">
-  <meta property="og:description" content="Check a General Bots workspace with a question you can answer by hand. If you host it yourself, check the server before inviting your team." data-i18n="guide.first.intro">
+  <meta property="og:title" content="Onboarding check and first Chat test | General Bots Standard" data-i18n="guide.first.meta">
+  <meta property="og:description" content="Use a seat-count question to check a workspace, confirm the service is reachable and prepare an onboarding or support test with sample data." data-i18n="guide.first.intro">
   <meta property="og:url" content="https://standard.generalbots.org/resources/considering/onboard-support/">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/guide-launch.webp">
@@ -19,8 +19,11 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/resources/considering/onboard-support/", "headline": "Your first test in Chat", "name": "Getting started with Chat and botserver | General Bots Standard", "inLanguage": "en", "description": "Check a General Bots workspace with a question you can answer by hand. If you host it yourself, check the server before inviting your team.", "image": "https://standard.generalbots.org/img/standard/guide-launch.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/resources/considering/onboard-support/", "headline": "Onboarding check: first test in Chat", "name": "Onboarding check and first Chat test | General Bots Standard", "inLanguage": "en", "description": "Use a seat-count question to check a workspace, confirm the service is reachable and prepare an onboarding or support test with sample data.", "image": "https://standard.generalbots.org/img/standard/guide-launch.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://standard.generalbots.org/resources/"}, {"@type": "ListItem", "position": 3, "name": "Evaluate General Bots", "item": "https://standard.generalbots.org/resources/considering/"}, {"@type": "ListItem", "position": 4, "name": "Onboarding check: first test in Chat", "item": "https://standard.generalbots.org/resources/considering/onboard-support/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is this onboarding check for?", "acceptedAnswer": {"@type": "Answer", "text": "Onboarding and support teams checking that a workspace is ready before users arrive. Self-hosted administrators also run the service checks."}}, {"@type": "Question", "name": "Can I test Chat with real customer data?", "acceptedAnswer": {"@type": "Answer", "text": "No. Use a seat-count question or other sample data in a test workspace; move to real data only after access and privacy are approved."}}, {"@type": "Question", "name": "What command confirms the service is reachable?", "acceptedAnswer": {"@type": "Answer", "text": "The administrator runs the documented check on the server, such as curl against /health on the configured port."}}, {"@type": "Question", "name": "What should I do if Chat fails?", "acceptedAnswer": {"@type": "Answer", "text": "Confirm the model and knowledge configuration and ask the administrator to check the service health before repeating the seat-count question."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/resources/considering/onboard-support/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/resources/considering/onboard-support/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/resources/considering/onboard-support/">
@@ -33,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/resources/considering/onboard-support/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/resources/considering/onboard-support/">
 </head>
-<body class="standard-page workshop">
+<body class="standard-page workshop long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -44,23 +47,36 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/resources/" data-i18n="guide.series">Practical guides</a>
-          <h1 id="guide-title" data-i18n="guide.first.title">Your first test in Chat</h1>
-          <p data-i18n="guide.first.intro">Check a General Bots workspace with a question you can answer by hand. If you host it yourself, check the server before inviting your team.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">Try the example</span> <span aria-hidden="true">↓</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/resources/" data-i18n="nav.resources">Resources</a>
+          <span aria-hidden="true">/</span>
+          <a href="/resources/considering/" data-i18n="guide.considering.title">Evaluate General Bots</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="guide.first.title">Onboarding check: first test in Chat</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/resources/" data-i18n="guide.series">Practical guides</a>
+            <h1 id="guide-title" data-i18n="guide.first.title">Onboarding check: first test in Chat</h1>
+            <p data-i18n="guide.first.intro">Use a seat-count question to check a workspace, confirm the service is reachable and prepare an onboarding or support test with sample data.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">Try the example</span> <span aria-hidden="true">↓</span></a>
             <a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/01-getting-started/installation.md"><span data-i18n="guide.first.source">Installation guide</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/guide-launch.webp"
+               srcset="/img/standard/thumbs/guide-launch.webp 448w, /img/standard/guide-launch.webp 944w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="944" height="531" fetchpriority="high" decoding="async"
+               alt="A technical lead guides a colleague through setup on a laptop." data-i18n-attr="alt:guide.first.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/guide-launch.webp"
-             srcset="/img/standard/thumbs/guide-launch.webp 448w, /img/standard/guide-launch.webp 944w"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="944" height="531" fetchpriority="high" decoding="async"
-             alt="A technical lead guides a colleague through setup on a laptop." data-i18n-attr="alt:guide.first.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">At a glance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="guide.first.status">Supported guide — check a workspace and run a first Chat test.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Best for</span></dt><dd><span data-i18n="guide.first.best_for">Onboarding and support teams validating a new workspace in Chat.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">What you need</span></dt><dd><span data-i18n="guide.first.prereq">A running workspace, access to Chat and a question whose answer you can verify by hand.</span></dd></div></dl>
+      </section>
         <section id="exercise" class="st-container" aria-labelledby="question" data-guide="first">
       <div class="st-section-head">
         <h2 id="question" data-i18n="guide.first.question">How many seats are left?</h2>
@@ -83,12 +99,12 @@
         <div class="lesson">
           <section aria-labelledby="step-1">
           <h3 id="step-1" data-i18n="guide.first.step1">Check the installation</h3>
-          <p data-i18n="guide.first.explain1">For a self-hosted Linux installation, follow the Rust botserver guide. From the repository root, check the host dependencies before installing anything.</p>
+          <p data-i18n="guide.first.explain1">For a self-hosted Linux installation, an administrator checks host dependencies before installing anything. Onboarding and support teams can go straight to the Chat test once the workspace is available.</p>
           <pre><code>./PROD-DEPENDENCIES.sh --check</code></pre>
         </section>
           <section aria-labelledby="step-2">
           <h3 id="step-2" data-i18n="guide.first.step2">Check the service</h3>
-          <p data-i18n="guide.first.explain2">After setup, run these checks on the server. Adjust the port if needed. A health response confirms the service is reachable. Test Chat separately to check the model.</p>
+          <p data-i18n="guide.first.explain2">After setup, an administrator runs these checks on the server. Adjust the port if needed, confirm the health response, then test Chat with the seat-count question separately.</p>
           <pre><code>./botserver list
 curl -fsS http://localhost:8080/health</code></pre>
         </section>
@@ -100,6 +116,34 @@ curl -fsS http://localhost:8080/health</code></pre>
         </div>
       </div>
     </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Security and data handling</h2>
+        <p data-i18n="guide.first.security">Use sample data and a test workspace while onboarding. Do not use real customer records in a first Chat test, and limit who can access the workspace before inviting users.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limits and troubleshooting</h2>
+        <p data-i18n="guide.first.limits">If the server check fails, confirm the service is running and the port is correct; if Chat answers differently from expected, review the model and knowledge configuration before treating it as an onboarding pass.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Frequently asked questions</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="guide.first.faq1_q">Who is this onboarding check for?</span></summary>
+            <p><span data-i18n="guide.first.faq1_a">Onboarding and support teams checking that a workspace is ready before users arrive. Self-hosted administrators also run the service checks.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.first.faq2_q">Can I test Chat with real customer data?</span></summary>
+            <p><span data-i18n="guide.first.faq2_a">No. Use a seat-count question or other sample data in a test workspace; move to real data only after access and privacy are approved.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.first.faq3_q">What command confirms the service is reachable?</span></summary>
+            <p><span data-i18n="guide.first.faq3_a">The administrator runs the documented check on the server, such as curl against /health on the configured port.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.first.faq4_q">What should I do if Chat fails?</span></summary>
+            <p><span data-i18n="guide.first.faq4_a">Confirm the model and knowledge configuration and ask the administrator to check the service health before repeating the seat-count question.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Next steps</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/resources/"><span data-i18n="nav.resources">Resources</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/contact/"><span data-i18n="nav.contact">Contact</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/technical/"><span data-i18n="standard.docs">Technical companion</span> <span aria-hidden="true">→</span></a></div>
+      </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="guide.series">Practical guides</h2>

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="guide.science.meta">Sheets 데이터 분석: 예약률 계산 | General Bots Standard</title>
+  <title data-i18n="guide.science.meta">시트에서 점유율 계산 | 일반 봇 표준</title>
   <meta name="description" content="정원이 다른 두 반의 전체 좌석 중 예약된 좌석의 비율을 계산하세요. 보고서에 비율을 넣기 전에 합계를 확인하세요." data-i18n="guide.science.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ko/resources/already-using/data-science/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Sheets 데이터 분석: 예약률 계산 | General Bots Standard" data-i18n="guide.science.meta">
+  <meta property="og:title" content="시트에서 점유율 계산 | 일반 봇 표준" data-i18n="guide.science.meta">
   <meta property="og:description" content="정원이 다른 두 반의 전체 좌석 중 예약된 좌석의 비율을 계산하세요. 보고서에 비율을 넣기 전에 합계를 확인하세요." data-i18n="guide.science.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ko/resources/already-using/data-science/">
   <meta property="og:locale" content="ko_KR">
@@ -19,8 +19,11 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/resources/already-using/data-science/", "headline": "Sheets로 예약률 계산하기", "name": "Sheets 데이터 분석: 예약률 계산 | General Bots Standard", "inLanguage": "ko", "description": "정원이 다른 두 반의 전체 좌석 중 예약된 좌석의 비율을 계산하세요. 보고서에 비율을 넣기 전에 합계를 확인하세요.", "image": "https://standard.generalbots.org/img/standard/guide-analysis.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/resources/already-using/data-science/", "headline": "Sheets에서 점유율 계산", "name": "시트에서 점유율 계산 | 일반 봇 표준", "inLanguage": "ko", "description": "정원이 다른 두 반의 전체 좌석 중 예약된 좌석의 비율을 계산하세요. 보고서에 비율을 넣기 전에 합계를 확인하세요.", "image": "https://standard.generalbots.org/img/standard/guide-analysis.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "집", "item": "https://standard.generalbots.org/intl/ko/"}, {"@type": "ListItem", "position": 2, "name": "자원", "item": "https://standard.generalbots.org/intl/ko/resources/"}, {"@type": "ListItem", "position": 3, "name": "운영 가이드", "item": "https://standard.generalbots.org/intl/ko/resources/already-using/"}, {"@type": "ListItem", "position": 4, "name": "Sheets에서 점유율 계산", "item": "https://standard.generalbots.org/intl/ko/resources/already-using/data-science/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "평균 백분율 대신 SUM/SUM을 사용하는 이유는 무엇입니까?", "acceptedAnswer": {"@type": "Answer", "text": "두 그룹의 용량이 다르기 때문에 결합된 요금은 각 그룹의 용량을 기준으로 가중치를 부여해야 합니다."}}, {"@type": "Question", "name": "예제가 시트를 변경합니까?", "acceptedAnswer": {"@type": "Answer", "text": "대화형 패널은 계산을 보여줍니다. 테스트 시트에 직접 수식을 입력합니다."}}, {"@type": "Question", "name": "어떤 앱이 사용되나요?", "acceptedAnswer": {"@type": "Answer", "text": "General Bots Standard의 미리보기 스프레드시트 앱인 Sheets입니다."}}, {"@type": "Question", "name": "결과는 어떻게 확인해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "예약과 수용 인원을 직접 추가하고 예약된 총 인원을 총 수용 인원으로 나눈 비율이 일치하는지 확인하세요."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/resources/already-using/data-science/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/resources/already-using/data-science/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/resources/already-using/data-science/">
@@ -33,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/resources/already-using/data-science/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/resources/already-using/data-science/">
 </head>
-<body class="standard-page workshop">
+<body class="standard-page workshop long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
@@ -44,19 +47,32 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ko/resources/" data-i18n="guide.series">실습 가이드</a>
-          <h1 id="guide-title" data-i18n="guide.science.title">Sheets로 예약률 계산하기</h1>
-          <p data-i18n="guide.science.intro">정원이 다른 두 반의 전체 좌석 중 예약된 좌석의 비율을 계산하세요. 보고서에 비율을 넣기 전에 합계를 확인하세요.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">예시 체험하기</span> <span aria-hidden="true">↓</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="현재 위치" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ko/" data-i18n="nav.home">집</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/resources/" data-i18n="nav.resources">자원</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/resources/already-using/" data-i18n="guide.already-using.title">운영 가이드</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="guide.science.title">Sheets에서 점유율 계산</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ko/resources/" data-i18n="guide.series">실습 가이드</a>
+            <h1 id="guide-title" data-i18n="guide.science.title">Sheets에서 점유율 계산</h1>
+            <p data-i18n="guide.science.intro">정원이 다른 두 반의 전체 좌석 중 예약된 좌석의 비율을 계산하세요. 보고서에 비율을 넣기 전에 합계를 확인하세요.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">예시 체험하기</span> <span aria-hidden="true">↓</span></a>
             <a class="st-button st-button-outline" href="https://features.generalbots.org/apps/sheet.html"><span data-i18n="guide.science.source">Sheets 기능</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/guide-analysis.webp" srcset="/img/standard/thumbs/guide-analysis.webp 448w, /img/standard/guide-analysis.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="보라색 셔츠를 입은 분석가가 대형 화면에서 그래프의 추세를 가리키고 있습니다." data-i18n-attr="alt:guide.science.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/guide-analysis.webp" srcset="/img/standard/thumbs/guide-analysis.webp 448w, /img/standard/guide-analysis.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="보라색 셔츠를 입은 분석가가 대형 화면에서 그래프의 추세를 가리키고 있습니다." data-i18n-attr="alt:guide.science.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">한눈에</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">상태</span></dt><dd><span data-i18n="guide.science.status">지원되는 가이드 — 가중치 적용 공식이 포함된 시트 미리보기 예시입니다.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">다음에 가장 적합</span></dt><dd><span data-i18n="guide.science.best_for">운영팀은 다양한 규모의 그룹에 걸쳐 요율을 계산합니다.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">필요한 것</span></dt><dd><span data-i18n="guide.science.prereq">직접 확인할 수 있는 예약 및 용량 값이 포함된 Sheets 작업공간과 두 개의 그룹입니다.</span></dd></div></dl>
+      </section>
         <section id="exercise" class="st-container" aria-labelledby="question" data-guide="science">
       <div class="st-section-head">
         <h2 id="question" data-i18n="guide.science.question">전체 좌석의 몇 퍼센트가 예약되었나요?</h2>
@@ -98,6 +114,34 @@
         </div>
       </div>
     </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">보안 및 데이터 처리</h2>
+        <p data-i18n="guide.science.security">공유 예시의 샘플 점유 데이터를 사용하고 실제 예약을 추가하기 전에 누가 시트를 열 수 있는지 확인하세요.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">제한 사항 및 문제 해결</h2>
+        <p data-i18n="guide.science.limits">시트에는 미리보기가 표시되어 있습니다. 보고서에서 계산을 사용하기 전에 형식과 수식을 확인하고, 동일하지 않은 그룹 크기에 대한 평균 백분율을 계산하지 마십시오.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">자주 묻는 질문</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="guide.science.faq1_q">평균 백분율 대신 SUM/SUM을 사용하는 이유는 무엇입니까?</span></summary>
+            <p><span data-i18n="guide.science.faq1_a">두 그룹의 용량이 다르기 때문에 결합된 요금은 각 그룹의 용량을 기준으로 가중치를 부여해야 합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.science.faq2_q">예제가 시트를 변경합니까?</span></summary>
+            <p><span data-i18n="guide.science.faq2_a">대화형 패널은 계산을 보여줍니다. 테스트 시트에 직접 수식을 입력합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.science.faq3_q">어떤 앱이 사용되나요?</span></summary>
+            <p><span data-i18n="guide.science.faq3_a">General Bots Standard의 미리보기 스프레드시트 앱인 Sheets입니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.science.faq4_q">결과는 어떻게 확인해야 하나요?</span></summary>
+            <p><span data-i18n="guide.science.faq4_a">예약과 수용 인원을 직접 추가하고 예약된 총 인원을 총 수용 인원으로 나눈 비율이 일치하는지 확인하세요.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">다음 단계</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/intl/ko/resources/"><span data-i18n="nav.resources">자원</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/contact/"><span data-i18n="nav.contact">문의</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/sheet/"><span data-i18n="nav.apps.sheet">시트</span> <span aria-hidden="true">→</span></a></div>
+      </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="guide.series">실습 가이드</h2>

@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.microsoft-teams.meta">Microsoft Teamsでサポートを依頼 | General Bots Standard</title>
-  <meta name="description" content="Teams アダプター経由で問い合わせを振り分けます。チームで会話をテストする前にアプリとテナントの設定を確認します。" data-i18n="channels.microsoft-teams.intro">
+  <title data-i18n="channels.microsoft-teams.meta">Microsoft Teams ボットの統合 |一般的なボット標準</title>
+  <meta name="description" content="Azure Bot 登録を通じて Microsoft Teams ボットに接続し、一般ボットを通じてサポート会話をルーティングし、Teams に返信を送ります。" data-i18n="channels.microsoft-teams.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ja/integrations/channels/microsoft-teams/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Microsoft Teamsでサポートを依頼 | General Bots Standard" data-i18n="channels.microsoft-teams.meta">
-  <meta property="og:description" content="Teams アダプター経由で問い合わせを振り分けます。チームで会話をテストする前にアプリとテナントの設定を確認します。" data-i18n="channels.microsoft-teams.intro">
+  <meta property="og:title" content="Microsoft Teams ボットの統合 |一般的なボット標準" data-i18n="channels.microsoft-teams.meta">
+  <meta property="og:description" content="Azure Bot 登録を通じて Microsoft Teams ボットに接続し、一般ボットを通じてサポート会話をルーティングし、Teams に返信を送ります。" data-i18n="channels.microsoft-teams.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ja/integrations/channels/microsoft-teams/">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/meet.webp">
-  <meta property="og:image:alt" content="同僚は、画面上でリモートのチームメイトとハイブリッド会議に参加します。" data-i18n="apppages.meet.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-microsoft-teams.webp">
+  <meta property="og:image:alt" content="明るい作業場で整備士に相談するサービスマネージャー。" data-i18n="channels.microsoft-teams.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/channels/microsoft-teams/", "headline": "Microsoft Teamsでサポートを依頼", "name": "Microsoft Teamsでサポートを依頼 | General Bots Standard", "inLanguage": "ja", "description": "Teams アダプター経由で問い合わせを振り分けます。チームで会話をテストする前にアプリとテナントの設定を確認します。", "image": "https://standard.generalbots.org/img/standard/apps/meet.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/integrations/channels/microsoft-teams/", "headline": "Microsoft Teams の統合", "name": "Microsoft Teams ボットの統合 |一般的なボット標準", "inLanguage": "ja", "description": "Azure Bot 登録を通じて Microsoft Teams ボットに接続し、一般ボットを通じてサポート会話をルーティングし、Teams に返信を送ります。", "image": "https://standard.generalbots.org/img/standard/channel-microsoft-teams.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "統合", "item": "https://standard.generalbots.org/intl/ja/integrations/"}, {"@type": "ListItem", "position": 3, "name": "メッセージチャネル", "item": "https://standard.generalbots.org/intl/ja/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Microsoft Teams の統合", "item": "https://standard.generalbots.org/intl/ja/integrations/channels/microsoft-teams/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Teams には Azure Bot の登録が必要ですか?", "acceptedAnswer": {"@type": "Answer", "text": "はい。 Azure Bot リソースを作成し、そのメッセージング エンドポイントを /api/msteams/messages に指定し、パッケージ化されたアプリを Teams にインストールします。"}}, {"@type": "Question", "name": "Teams の受信メッセージはどのように認証されますか?", "acceptedAnswer": {"@type": "Answer", "text": "ハンドラーは、アプリ ID を対象者として使用して、OpenID キー セットに対して Bot Framework JWT を検証します。送信 Webhook では、セキュリティ トークンを使用して HMAC を使用できます。"}}, {"@type": "Question", "name": "返信が送信されないのはなぜですか?", "acceptedAnswer": {"@type": "Answer", "text": "アダプターにはアプリ ID とクライアント シークレットが必要です。どちらかが欠けている場合は、Teams アダプターが構成されていないことがログに記録され、認証されていない送信が拒否されます。"}}, {"@type": "Question", "name": "シングルテナントの Teams を使用できますか?", "acceptedAnswer": {"@type": "Answer", "text": "はい。接続にテナント ID を設定します。マルチテナント登録の場合は空のままにします。"}}, {"@type": "Question", "name": "Microsoft Teams は安定していますか?", "acceptedAnswer": {"@type": "Answer", "text": "Teams の統合はベータ版としてマークされています。大規模なチームに展開する前に、テナントとアプリ パッケージでテストしてください。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/microsoft-teams/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/microsoft-teams/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/microsoft-teams/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/microsoft-teams/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/microsoft-teams/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ja/integrations/channels/" data-i18n="channels.series">メッセージチャネル</a>
-          <h1 id="guide-title" data-i18n="channels.microsoft-teams.title">Microsoft Teamsでサポートを依頼</h1>
-          <p data-i18n="channels.microsoft-teams.intro">Teams アダプター経由で問い合わせを振り分けます。チームで会話をテストする前にアプリとテナントの設定を確認します。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">例を見る</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botmsteams/src/webhook.rs"><span data-i18n="features.reference">技術資料</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ja/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/integrations/" data-i18n="nav.integrations">統合</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/integrations/channels/" data-i18n="channels.series">メッセージチャネル</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.microsoft-teams.title">Microsoft Teams の統合</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ja/integrations/channels/" data-i18n="channels.series">メッセージチャネル</a>
+            <h1 id="guide-title" data-i18n="channels.microsoft-teams.title">Microsoft Teams の統合</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">ベータ</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">双方向</span></span></div>
+            <p data-i18n="channels.microsoft-teams.intro">Azure Bot 登録を通じて Microsoft Teams ボットに接続し、一般ボットを通じてサポート会話をルーティングし、Teams に返信を送ります。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">セットアップ手順</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/10-channels/microsoft-teams.html"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-microsoft-teams.webp" srcset="/img/standard/thumbs/channel-microsoft-teams.webp 448w, /img/standard/channel-microsoft-teams.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="明るい作業場で整備士に相談するサービスマネージャー。" data-i18n-attr="alt:channels.microsoft-teams.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/meet.webp" srcset="/img/standard/thumbs/meet.webp 448w, /img/standard/apps/meet.webp 1536w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1536" height="1024" fetchpriority="high" decoding="async" alt="同僚は、画面上でリモートのチームメイトとハイブリッド会議に参加します。" data-i18n-attr="alt:apppages.meet.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目でわかる</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">プロバイダー</span></dt><dd><span data-i18n="channels.microsoft-teams.provider">Azure Bot Service と Microsoft Teams (ボット フレームワーク)</span></dd></div><div><dt><span data-i18n="guide.common.best_for">こんな方に最適</span></dt><dd><span data-i18n="channels.microsoft-teams.best_for">チーム サポート リクエスト、引き継ぎ、Microsoft Teams 内の内部支援。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">必要なもの</span></dt><dd><span data-i18n="channels.microsoft-teams.prereq">アプリ ID とクライアント シークレットを使用した Azure Bot 登録、Teams 接続フィールド、メッセージング エンドポイント、およびテナントにインストールされた Teams アプリ パッケージ。</span></dd></div><div><dt><span data-i18n="guide.common.status">状態</span></dt><dd><span data-i18n="channels.microsoft-teams.status_detail">ベータ — 署名された受信 Webhook と Teams 応答を使用した Bot Framework アクティビティ。</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.microsoft-teams.matrix_caption">Microsoft Teams の統合機能</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">ステータス・注意事項</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.microsoft-teams.matrix_r1_cap">受信メッセージ</th><td data-i18n="channels.microsoft-teams.matrix_r1_val">サポートされています — Bot Framework アクティビティは /api/msteams/messages にポストされ、ボット パイプラインに入ります。</td></tr><tr><th scope="row" data-i18n="channels.microsoft-teams.matrix_r2_cap">アウトバウンド返信</th><td data-i18n="channels.microsoft-teams.matrix_r2_val">サポートされている - アダプターの構成時に、応答がアクティビティとしてサービス URL にポストされます。</td></tr><tr><th scope="row" data-i18n="channels.microsoft-teams.matrix_r3_cap">添付ファイルとリッチチャット</th><td data-i18n="channels.microsoft-teams.matrix_r3_val">リッチ チャット プラットフォーム マトリックスは、メディア、ファイル、スレッドをカバーします。 Teams アプリの機能と範囲を確認します。</td></tr><tr><th scope="row" data-i18n="channels.microsoft-teams.matrix_r4_cap">認証</th><td data-i18n="channels.microsoft-teams.matrix_r4_val">Bot Framework JWT は受信アクティビティに対して検証されています。送信 Webhook は、設定されている場合は HMAC を使用します。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">仕組み</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.microsoft-teams.flow1">チームメイトがメッセージを送信するか、Teams でボットを呼び出します。</span></li><li><span data-i18n="channels.microsoft-teams.flow2">Azure Bot Service はアクティビティを /api/msteams/messages に投稿します。</span></li><li><span data-i18n="channels.microsoft-teams.flow3">ハンドラーは Bot Framework JWT または発信 Webhook HMAC を検証し、会話を解決します。</span></li><li><span data-i18n="channels.microsoft-teams.flow4">ボットは通常のパイプラインを実行し、応答を Teams サービス URL にポストバックします。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">接続して設定する</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.microsoft-teams.setup1_t">Azure ボットを登録する</h3><p data-i18n="channels.microsoft-teams.setup1_b">Azure Bot リソースを作成し、Microsoft アプリ ID とクライアント シークレットをメモし、メッセージング エンドポイントを https://your-host/api/msteams/messages に設定します。</p></li><li><h3 data-i18n="channels.microsoft-teams.setup2_t">Teams 接続を埋める</h3><p data-i18n="channels.microsoft-teams.setup2_b">ボットの Teams 接続にアプリ ID、クライアント シークレット、オプションのテナント ID、オプションのボット ID、サービス URL を入力します。クライアントの秘密を Vault に保管します。</p></li><li><h3 data-i18n="channels.microsoft-teams.setup3_t">Teams アプリ パッケージをインストールする</h3><p data-i18n="channels.microsoft-teams.setup3_b">同じアプリ ID、個人/チーム/グループチャット スコープ、およびエンドポイント ホストを validDomains に指定してマニフェストをパッケージ化し、テナントでサイドロードまたは公開します。</p></li><li><h3 data-i18n="channels.microsoft-teams.setup4_t">チームでテストする</h3><p data-i18n="channels.microsoft-teams.setup4_b">ボットにメッセージを送信し、ハンドオフを使用する場合はテスト会話を割り当て、ボットの 2 番目の応答なしで応答が到着することを確認します。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">仕組み</h2>
@@ -90,16 +119,43 @@
             <summary><span data-i18n="channels.verify">確認のポイント</span></summary>
             <p data-i18n="channels.microsoft-teams.answer">テスト用の会話を担当者に割り当て、続けてメッセージを送ります。担当者に届き、ボットが重複して返信しないことを確認します。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ja/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">セキュリティとデータの取り扱い</h2>
+        <p data-i18n="channels.microsoft-teams.security_body">受信アクティビティは、セッションが作成される前に、Bot Framework JWT (発行者、対象者、および署名キー) でチェックされます。有効な証拠のない要求は拒否されます。クライアント シークレットは接続 Vault エントリに残り、アプリ ID またはシークレットが欠落している場合、アダプターは送信を拒否します。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">制限とトラブルシューティング</h2>
+        <p data-i18n="channels.microsoft-teams.ops1">アクティビティが到着しない場合は、Azure メッセージング エンドポイント、登録、およびボットがテナントにインストールされていることを確認します。シングルテナント アプリのテナント ID を確認します。</p><p data-i18n="channels.microsoft-teams.ops2">ログに Teams アダプターが構成されていないことが示されている場合は、Teams 接続にアプリ ID を設定し、Vault エントリにクライアント シークレットを設定します。 Azure からサービス URL に到達できることを確認します。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">よくある質問</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.microsoft-teams.faq1_q">Teams には Azure Bot の登録が必要ですか?</span></summary>
+            <p><span data-i18n="channels.microsoft-teams.faq1_a">はい。 Azure Bot リソースを作成し、そのメッセージング エンドポイントを /api/msteams/messages に指定し、パッケージ化されたアプリを Teams にインストールします。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.microsoft-teams.faq2_q">Teams の受信メッセージはどのように認証されますか?</span></summary>
+            <p><span data-i18n="channels.microsoft-teams.faq2_a">ハンドラーは、アプリ ID を対象者として使用して、OpenID キー セットに対して Bot Framework JWT を検証します。送信 Webhook では、セキュリティ トークンを使用して HMAC を使用できます。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.microsoft-teams.faq3_q">返信が送信されないのはなぜですか?</span></summary>
+            <p><span data-i18n="channels.microsoft-teams.faq3_a">アダプターにはアプリ ID とクライアント シークレットが必要です。どちらかが欠けている場合は、Teams アダプターが構成されていないことがログに記録され、認証されていない送信が拒否されます。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.microsoft-teams.faq4_q">シングルテナントの Teams を使用できますか?</span></summary>
+            <p><span data-i18n="channels.microsoft-teams.faq4_a">はい。接続にテナント ID を設定します。マルチテナント登録の場合は空のままにします。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.microsoft-teams.faq5_q">Microsoft Teams は安定していますか?</span></summary>
+            <p><span data-i18n="channels.microsoft-teams.faq5_a">Teams の統合はベータ版としてマークされています。大規模なチームに展開する前に、テナントとアプリ パッケージでテストしてください。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">次のステップ</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/10-channels/microsoft-teams.html"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/integrations/channels/"><span data-i18n="channels.series">メッセージチャネル</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">メッセージチャネル</h2>
-        <a class="st-link" href="/intl/ja/integrations/channels/slack/"><span data-i18n="channels.slack.title">Slackのスレッドに配送状況を投稿</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ja/integrations/channels/slack/"><span data-i18n="channels.slack.title">Slack スレッドの更新</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ja/integrations/channels/google-chat/"><span data-i18n="channels.google-chat.title">Google Chatのスペースに通知</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ja/integrations/channels/"><span data-i18n="channels.home.title">チームに合うチャネルを選ぶ</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ja/resources/"><span data-i18n="guide.all">資料一覧</span> <span aria-hidden="true">→</span></a>

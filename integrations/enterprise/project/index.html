@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="enterprise.project.meta">Import a Microsoft Project schedule | General Bots Standard</title>
-  <meta name="description" content="Test an XML schedule in the preview version of Project. Learn why a four-hour task can appear as a full day after import." data-i18n="enterprise.project.intro">
+  <title data-i18n="enterprise.project.meta">Import Microsoft Project XML schedules in preview | General Bots Standard</title>
+  <meta name="description" content="Test a Microsoft Project XML schedule in the preview Project app and understand why a four-hour task can appear as a full day after import. Verify durations, calendars and dependencies against the source plan." data-i18n="enterprise.project.intro">
   <link rel="canonical" href="https://standard.generalbots.org/integrations/enterprise/project/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Import a Microsoft Project schedule | General Bots Standard" data-i18n="enterprise.project.meta">
-  <meta property="og:description" content="Test an XML schedule in the preview version of Project. Learn why a four-hour task can appear as a full day after import." data-i18n="enterprise.project.intro">
+  <meta property="og:title" content="Import Microsoft Project XML schedules in preview | General Bots Standard" data-i18n="enterprise.project.meta">
+  <meta property="og:description" content="Test a Microsoft Project XML schedule in the preview Project app and understand why a four-hour task can appear as a full day after import. Verify durations, calendars and dependencies against the source plan." data-i18n="enterprise.project.intro">
   <meta property="og:url" content="https://standard.generalbots.org/integrations/enterprise/project/">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/enterprise-project.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/integrations/enterprise/project/", "headline": "Import a Microsoft Project schedule", "name": "Import a Microsoft Project schedule | General Bots Standard", "inLanguage": "en", "description": "Test an XML schedule in the preview version of Project. Learn why a four-hour task can appear as a full day after import.", "image": "https://standard.generalbots.org/img/standard/enterprise-project.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/integrations/enterprise/project/", "headline": "Microsoft Project schedule import", "name": "Import Microsoft Project XML schedules in preview | General Bots Standard", "inLanguage": "en", "description": "Test a Microsoft Project XML schedule in the preview Project app and understand why a four-hour task can appear as a full day after import. Verify durations, calendars and dependencies against the source plan.", "image": "https://standard.generalbots.org/img/standard/enterprise-project.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://standard.generalbots.org/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Enterprise integrations", "item": "https://standard.generalbots.org/integrations/enterprise/"}, {"@type": "ListItem", "position": 4, "name": "Microsoft Project schedule import", "item": "https://standard.generalbots.org/integrations/enterprise/project/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Microsoft Project sync available?", "acceptedAnswer": {"@type": "Answer", "text": "No. The documented path is a preview XML import; it is not two-way sync with Microsoft Project."}}, {"@type": "Question", "name": "Why does a four-hour task show as one day?", "acceptedAnswer": {"@type": "Answer", "text": "Day views round durations for display while the XML stores exact minutes; check the detailed duration before concluding time was lost."}}, {"@type": "Question", "name": "Which fields should I verify after import?", "acceptedAnswer": {"@type": "Answer", "text": "Task hours, dependencies, working calendars, milestones and any warnings the importer reports."}}, {"@type": "Question", "name": "Is Project import stable?", "acceptedAnswer": {"@type": "Answer", "text": "The app is marked Preview. Test a copy of a real plan and review warnings before relying on it for delivery commitments."}}, {"@type": "Question", "name": "What about BASIC project keywords?", "acceptedAnswer": {"@type": "Answer", "text": "They are not registered in the current runtime; use the documented Goals and projects features and this import path."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/project/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/project/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/project/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/project/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/project/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,22 +48,48 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/integrations/enterprise/" data-i18n="enterprise.series">Enterprise integrations</a>
-          <h1 id="guide-title" data-i18n="enterprise.project.title">Import a Microsoft Project schedule</h1>
-          <p data-i18n="enterprise.project.intro">Test an XML schedule in the preview version of Project. Learn why a four-hour task can appear as a full day after import.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Explore the example</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botproject/src/import/import_xml_fidelity.rs"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/integrations/" data-i18n="nav.integrations">Integrations</a>
+          <span aria-hidden="true">/</span>
+          <a href="/integrations/enterprise/" data-i18n="enterprise.series">Enterprise integrations</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="enterprise.project.title">Microsoft Project schedule import</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/integrations/enterprise/" data-i18n="enterprise.series">Enterprise integrations</a>
+            <h1 id="guide-title" data-i18n="enterprise.project.title">Microsoft Project schedule import</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.preview">Preview</span></span><span class="guide-chip"><span data-i18n="guide.common.inbound">Inbound</span></span></div>
+            <p data-i18n="enterprise.project.intro">Test a Microsoft Project XML schedule in the preview Project app and understand why a four-hour task can appear as a full day after import. Verify durations, calendars and dependencies against the source plan.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Setup steps</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/05-plan/goals-projects.html"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/enterprise-project.webp"
+               srcset="/img/standard/thumbs/enterprise-project.webp 448w, /img/standard/enterprise-project.webp 944w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="944" height="531" fetchpriority="high" decoding="async"
+               alt="A planner points to a task on a digital Gantt chart while a colleague follows the schedule." data-i18n-attr="alt:enterprise.project.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/enterprise-project.webp"
-             srcset="/img/standard/thumbs/enterprise-project.webp 448w, /img/standard/enterprise-project.webp 944w"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="944" height="531" fetchpriority="high" decoding="async"
-             alt="A planner points to a task on a digital Gantt chart while a colleague follows the schedule." data-i18n-attr="alt:enterprise.project.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">At a glance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Provider</span></dt><dd><span data-i18n="enterprise.project.provider">Microsoft Project schedule import</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Best for</span></dt><dd><span data-i18n="enterprise.project.best_for">Bringing an existing Microsoft Project XML plan into the preview Project app for review.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">What you need</span></dt><dd><span data-i18n="enterprise.project.prereq">A copy of the source plan saved as XML from Microsoft Project and access to the preview Project app in a test workspace.</span></dd></div><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="enterprise.project.status_detail">Preview — XML schedule import with duration and calendar checks; review warnings before relying on the plan.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capabilities</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="enterprise.project.matrix_caption">Microsoft Project schedule import capabilities</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capability</th><th scope="col" data-i18n="guide.common.col_support">Status / notes</th></tr></thead><tbody><tr><th scope="row" data-i18n="enterprise.project.matrix_r1_cap">XML schedule import</th><td data-i18n="enterprise.project.matrix_r1_val">Preview — import an XML copy of a Microsoft Project plan and review warnings about durations and calendars.</td></tr><tr><th scope="row" data-i18n="enterprise.project.matrix_r2_cap">Duration and calendar fidelity</th><td data-i18n="enterprise.project.matrix_r2_val">Project keeps exact minutes for export, while day views can round a four-hour task up to one day.</td></tr><tr><th scope="row" data-i18n="enterprise.project.matrix_r3_cap">Dependencies and working hours</th><td data-i18n="enterprise.project.matrix_r3_val">Compare task dependencies and working calendars with the source plan after import.</td></tr><tr><th scope="row" data-i18n="enterprise.project.matrix_r4_cap">Scope</th><td data-i18n="enterprise.project.matrix_r4_val">Do not assume two-way sync with Microsoft Project or BASIC project keywords; the maintained Project guide documents Goals and projects.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">How it works</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="enterprise.project.flow1">Save a copy of the Microsoft Project plan as XML.</span></li><li><span data-i18n="enterprise.project.flow2">Import the XML into the preview Project app and read warnings about durations and calendars.</span></li><li><span data-i18n="enterprise.project.flow3">Compare tasks, dependencies and working hours with the original plan.</span></li><li><span data-i18n="enterprise.project.flow4">Adjust expectations or the plan before sharing it with a delivery team.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connect and configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="enterprise.project.setup1_t">Export from Microsoft Project</h3><p data-i18n="enterprise.project.setup1_b">Open a copy of the plan and save it as XML. Keep the original file unchanged so you can compare it after import.</p></li><li><h3 data-i18n="enterprise.project.setup2_t">Import into preview Project</h3><p data-i18n="enterprise.project.setup2_b">Use the preview Project app to import the XML and review every warning about durations, calendars and unsupported fields.</p></li><li><h3 data-i18n="enterprise.project.setup3_t">Compare the critical fields</h3><p data-i18n="enterprise.project.setup3_b">Check task hours, dependencies, working calendars and milestones against the source plan, especially same-day tasks.</p></li><li><h3 data-i18n="enterprise.project.setup4_t">Review before sharing</h3><p data-i18n="enterprise.project.setup4_b">Decide whether the imported schedule is accurate enough for the team or needs adjustment, and document any rounding differences.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">How it works</h2>
@@ -97,17 +126,44 @@
             <summary><span data-i18n="enterprise.explain">Show the explanation</span></summary>
             <p data-i18n="enterprise.project.answer">The tasks add up to six hours. The day view rounds each duration up to one day. Project keeps the exact minutes for export. Check the sequence before changing any dates.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Security and data handling</h2>
+        <p data-i18n="enterprise.project.security">Project schedules can reveal customers, staff or delivery plans. Import test data first, limit workspace access to the project team, and avoid attaching confidential source files unless your policy allows it.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limits and troubleshooting</h2>
+        <p data-i18n="enterprise.project.ops1">A four-hour task may appear as a full day in a day view even though the XML contains exact hours. Check the task duration in detail and compare with the export.</p><p data-i18n="enterprise.project.ops2">If dependencies or calendars look wrong after import, compare the XML values and import warnings instead of editing the imported plan blindly.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Frequently asked questions</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="enterprise.project.faq1_q">Is Microsoft Project sync available?</span></summary>
+            <p><span data-i18n="enterprise.project.faq1_a">No. The documented path is a preview XML import; it is not two-way sync with Microsoft Project.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.project.faq2_q">Why does a four-hour task show as one day?</span></summary>
+            <p><span data-i18n="enterprise.project.faq2_a">Day views round durations for display while the XML stores exact minutes; check the detailed duration before concluding time was lost.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.project.faq3_q">Which fields should I verify after import?</span></summary>
+            <p><span data-i18n="enterprise.project.faq3_a">Task hours, dependencies, working calendars, milestones and any warnings the importer reports.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.project.faq4_q">Is Project import stable?</span></summary>
+            <p><span data-i18n="enterprise.project.faq4_a">The app is marked Preview. Test a copy of a real plan and review warnings before relying on it for delivery commitments.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.project.faq5_q">What about BASIC project keywords?</span></summary>
+            <p><span data-i18n="enterprise.project.faq5_a">They are not registered in the current runtime; use the documented Goals and projects features and this import path.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Next steps</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/05-plan/goals-projects.html"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/integrations/enterprise/"><span data-i18n="enterprise.series">Enterprise integrations</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/apps/"><span data-i18n="standard.all_apps">Browse the app directory</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="enterprise.series">Enterprise integrations</h2>
-        <a class="st-link" href="/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">Import CSV into a SharePoint list</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/integrations/enterprise/minio/"><span data-i18n="enterprise.minio.title">Copy files from MinIO to Drive</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">SharePoint list integration</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/enterprise/minio/"><span data-i18n="enterprise.minio.title">Move files from MinIO to Drive</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="https://features.generalbots.org/apps/project.html"><span data-i18n="apps.project.title">Project</span> <span class="st-diag" aria-hidden="true">→</span></a>
         <a class="st-link" href="/resources/"><span data-i18n="guide.all">All resources</span> <span aria-hidden="true">→</span></a>
       </section>

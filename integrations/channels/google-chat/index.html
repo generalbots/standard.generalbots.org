@@ -4,24 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="channels.google-chat.meta">Google Chat space notifications | General Bots Standard</title>
-  <meta name="description" content="Send schedule changes to a Google Chat space. The gateway posts to the selected space. Reading replies needs a separate integration." data-i18n="channels.google-chat.intro">
+  <meta name="description" content="Post schedule and operations updates to a Google Chat space through the messaging gateway. Reading replies in Google Chat needs a separate inbound integration." data-i18n="channels.google-chat.intro">
   <link rel="canonical" href="https://standard.generalbots.org/integrations/channels/google-chat/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Google Chat space notifications | General Bots Standard" data-i18n="channels.google-chat.meta">
-  <meta property="og:description" content="Send schedule changes to a Google Chat space. The gateway posts to the selected space. Reading replies needs a separate integration." data-i18n="channels.google-chat.intro">
+  <meta property="og:description" content="Post schedule and operations updates to a Google Chat space through the messaging gateway. Reading replies in Google Chat needs a separate inbound integration." data-i18n="channels.google-chat.intro">
   <meta property="og:url" content="https://standard.generalbots.org/integrations/channels/google-chat/">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/calendar.webp">
-  <meta property="og:image:alt" content="Two theater coordinators review the rehearsal schedule backstage." data-i18n="apppages.calendar.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-google-chat.webp">
+  <meta property="og:image:alt" content="A transport coordinator checks a dispatch update beside airport shuttles." data-i18n="channels.google-chat.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/integrations/channels/google-chat/", "headline": "Google Chat space notifications", "name": "Google Chat space notifications | General Bots Standard", "inLanguage": "en", "description": "Send schedule changes to a Google Chat space. The gateway posts to the selected space. Reading replies needs a separate integration.", "image": "https://standard.generalbots.org/img/standard/apps/calendar.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/integrations/channels/google-chat/", "headline": "Google Chat space notifications", "name": "Google Chat space notifications | General Bots Standard", "inLanguage": "en", "description": "Post schedule and operations updates to a Google Chat space through the messaging gateway. Reading replies in Google Chat needs a separate inbound integration.", "image": "https://standard.generalbots.org/img/standard/channel-google-chat.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://standard.generalbots.org/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Messaging channels", "item": "https://standard.generalbots.org/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Google Chat space notifications", "item": "https://standard.generalbots.org/integrations/channels/google-chat/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can General Bots read Google Chat replies?", "acceptedAnswer": {"@type": "Answer", "text": "Not through this outbound path. Reading replies needs a separate integration with its own inbound handling."}}, {"@type": "Question", "name": "What should I store as the destination?", "acceptedAnswer": {"@type": "Answer", "text": "The Google Chat space identifier, not just the display name; verify it in a test space first."}}, {"@type": "Question", "name": "Which Google credentials are needed?", "acceptedAnswer": {"@type": "Answer", "text": "The gateway profile uses a Google Chat access token or service account, saved through the connection's Vault entry."}}, {"@type": "Question", "name": "Will links and formatting render in Google Chat?", "acceptedAnswer": {"@type": "Answer", "text": "Test a message in an internal space and confirm the renderer you use; keep updates short and link to source records."}}, {"@type": "Question", "name": "Where should customer replies go?", "acceptedAnswer": {"@type": "Answer", "text": "Keep customer conversations in their original channel and use Google Chat for internal coordination."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/google-chat/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/google-chat/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/google-chat/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/google-chat/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/google-chat/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,22 +48,48 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/integrations/channels/" data-i18n="channels.series">Messaging channels</a>
-          <h1 id="guide-title" data-i18n="channels.google-chat.title">Google Chat space notifications</h1>
-          <p data-i18n="channels.google-chat.intro">Send schedule changes to a Google Chat space. The gateway posts to the selected space. Reading replies needs a separate integration.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Explore the example</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/integrations/" data-i18n="nav.integrations">Integrations</a>
+          <span aria-hidden="true">/</span>
+          <a href="/integrations/channels/" data-i18n="channels.series">Messaging channels</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.google-chat.title">Google Chat space notifications</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/integrations/channels/" data-i18n="channels.series">Messaging channels</a>
+            <h1 id="guide-title" data-i18n="channels.google-chat.title">Google Chat space notifications</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.outbound_only">Outbound only</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">Outbound</span></span></div>
+            <p data-i18n="channels.google-chat.intro">Post schedule and operations updates to a Google Chat space through the messaging gateway. Reading replies in Google Chat needs a separate inbound integration.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Setup steps</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-google-chat.webp"
+               srcset="/img/standard/thumbs/channel-google-chat.webp 448w, /img/standard/channel-google-chat.webp 944w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="944" height="531" fetchpriority="high" decoding="async"
+               alt="A transport coordinator checks a dispatch update beside airport shuttles." data-i18n-attr="alt:channels.google-chat.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/calendar.webp"
-             srcset="/img/standard/thumbs/calendar.webp 448w, /img/standard/apps/calendar.webp 1536w"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="1536" height="1024" fetchpriority="high" decoding="async"
-             alt="Two theater coordinators review the rehearsal schedule backstage." data-i18n-attr="alt:apppages.calendar.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">At a glance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Provider</span></dt><dd><span data-i18n="channels.google-chat.provider">Google Chat API via messaging gateway</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Best for</span></dt><dd><span data-i18n="channels.google-chat.best_for">Schedule changes, dispatch updates and internal team notices.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">What you need</span></dt><dd><span data-i18n="channels.google-chat.prereq">A Google Chat access token or service account, the target space identifier and permission to post in that space.</span></dd></div><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="channels.google-chat.status_detail">Outbound only — post notifications to a Google Chat space.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capabilities</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.google-chat.matrix_caption">Google Chat space notifications capabilities</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capability</th><th scope="col" data-i18n="guide.common.col_support">Status / notes</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.google-chat.matrix_r1_cap">Outbound space message</th><td data-i18n="channels.google-chat.matrix_r1_val">Supported — the gateway sends a message to the selected Google Chat space.</td></tr><tr><th scope="row" data-i18n="channels.google-chat.matrix_r2_cap">Incoming Google Chat replies</th><td data-i18n="channels.google-chat.matrix_r2_val">Not handled by this outbound path; reading replies requires a separate integration.</td></tr><tr><th scope="row" data-i18n="channels.google-chat.matrix_r3_cap">Space targeting</th><td data-i18n="channels.google-chat.matrix_r3_val">Use the space identifier from Google Chat; verify it when two spaces have similar names.</td></tr><tr><th scope="row" data-i18n="channels.google-chat.matrix_r4_cap">Rich cards and media</th><td data-i18n="channels.google-chat.matrix_r4_val">Confirm the gateway contract and Google Chat app configuration before promising rich cards or files.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">How it works</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.google-chat.flow1">The bot prepares a concise update for the internal team.</span></li><li><span data-i18n="channels.google-chat.flow2">The gateway resolves Google Chat credentials from the connection.</span></li><li><span data-i18n="channels.google-chat.flow3">It posts the message to the configured space identifier.</span></li><li><span data-i18n="channels.google-chat.flow4">The update appears in Google Chat while customer replies remain in the original channel.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connect and configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.google-chat.setup1_t">Prepare the Google Chat connection</h3><p data-i18n="channels.google-chat.setup1_b">Create the Google Chat app or service account your workspace allows, grant access to post in the target space, and store the access token or service-account credentials in the connection.</p></li><li><h3 data-i18n="channels.google-chat.setup2_t">Record the space ID</h3><p data-i18n="channels.google-chat.setup2_b">Copy the space identifier from Google Chat and test with a space you control; do not rely on a display name alone.</p></li><li><h3 data-i18n="channels.google-chat.setup3_t">Send a test post</h3><p data-i18n="channels.google-chat.setup3_b">Post a test update and confirm it appears in the right space with the expected text and link previews.</p></li><li><h3 data-i18n="channels.google-chat.setup4_t">Agree on reply handling</h3><p data-i18n="channels.google-chat.setup4_b">Incoming replies need separate handling. Tell the team where to respond and how urgent requests reach a human.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">How it works</h2>
@@ -93,25 +122,52 @@
             <summary><span data-i18n="channels.verify">What to verify</span></summary>
             <p data-i18n="channels.google-chat.answer">Compare the destination ID with the rehearsal space ID before sending. Confirm the update in that space, especially if two groups share a name.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Security and data handling</h2>
+        <p data-i18n="channels.google-chat.security_body">Keep Google Chat credentials in Vault and grant posting rights only to the intended space. Do not paste customer personal details into shared spaces unless your policy allows it.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limits and troubleshooting</h2>
+        <p data-i18n="channels.google-chat.ops1">If posting fails, confirm the app is installed or the service account is allowed in the space, and that the space ID matches the intended destination.</p><p data-i18n="channels.google-chat.ops2">Names can repeat across spaces. Compare the space identifier before changing a schedule or routing notices to a large group.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Frequently asked questions</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.google-chat.faq1_q">Can General Bots read Google Chat replies?</span></summary>
+            <p><span data-i18n="channels.google-chat.faq1_a">Not through this outbound path. Reading replies needs a separate integration with its own inbound handling.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.google-chat.faq2_q">What should I store as the destination?</span></summary>
+            <p><span data-i18n="channels.google-chat.faq2_a">The Google Chat space identifier, not just the display name; verify it in a test space first.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.google-chat.faq3_q">Which Google credentials are needed?</span></summary>
+            <p><span data-i18n="channels.google-chat.faq3_a">The gateway profile uses a Google Chat access token or service account, saved through the connection&#x27;s Vault entry.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.google-chat.faq4_q">Will links and formatting render in Google Chat?</span></summary>
+            <p><span data-i18n="channels.google-chat.faq4_a">Test a message in an internal space and confirm the renderer you use; keep updates short and link to source records.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.google-chat.faq5_q">Where should customer replies go?</span></summary>
+            <p><span data-i18n="channels.google-chat.faq5_a">Keep customer conversations in their original channel and use Google Chat for internal coordination.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Next steps</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/integrations/channels/"><span data-i18n="channels.series">Messaging channels</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Messaging channels</h2>
-        <a class="st-link" href="/integrations/channels/slack/"><span data-i18n="channels.slack.title">Slack updates in a thread</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Microsoft Teams support requests</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/channels/slack/"><span data-i18n="channels.slack.title">Slack thread updates</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">Microsoft Teams integration</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/integrations/channels/"><span data-i18n="channels.home.title">Choose a channel for your team</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/resources/"><span data-i18n="guide.all">All resources</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">
         <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Related Reading</h2>
-        <a class="st-link" href="/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">Assessing an open-source enterprise stack</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/blog/beyond-chatbots/"><span data-i18n="standard.article_beyond_chatbots_title">Connecting a conversation to a business system</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/blog/mcp-is-the-new-api/"><span data-i18n="standard.article_mcp_is_the_new_api_title">How MCP connects AI tools to existing APIs</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">Assessing an open-source enterprise stack</span> <span aria-hidden="true">→</span></a>
       </section>
     </div>
   </main>

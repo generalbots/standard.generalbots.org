@@ -160,6 +160,51 @@ def check_long_guide(doc, route, errors):
         errors.append(f'{route} has an image without width/height')
 
 
+def check_redirect(doc, route, errors, redirect_routes):
+    nodes = doc.xpath('//meta[@http-equiv="refresh"]/@content')
+    if not nodes:
+        return
+    match = re.match(r'^0;\s*url=(.+)$', nodes[0].strip(), re.I)
+    if not match:
+        errors.append(f'{route} has a malformed meta refresh target')
+        return
+    target = match.group(1).strip()
+    canonical = doc.xpath('//link[@rel="canonical"]/@href')
+    if not canonical:
+        errors.append(f'{route} redirect needs a canonical target')
+    if re.search(r'github\.com/[^/]+/[^/]+/(?:blob|tree)/[0-9a-f]{7,}', target):
+        errors.append(f'{route} redirects to a pinned-commit GitHub source URL')
+    if target.startswith('/'):
+        expected = 'https://' + HOST + target
+    else:
+        parts = urlsplit(target)
+        expected = target
+        if parts.hostname == HOST:
+            expected = 'https://' + HOST + parts.path
+        elif parts.hostname != HOST:
+            if route == '/pricing/':
+                errors.append(f'{route} must redirect to the Standard hosting page')
+            if not parts.scheme.startswith('http'):
+                errors.append(f'{route} redirect target is not a web URL')
+    if canonical:
+        canon = canonical[0]
+        if canon.startswith('/'):
+            canon = 'https://' + HOST + canon
+        if canon != expected:
+            errors.append(f'{route} redirect canonical differs from its target')
+    if target.startswith('/'):
+        target_file = ROOT / target.lstrip('/') / 'index.html'
+        if not target_file.is_file():
+            errors.append(f'{route} redirects to missing internal route {target}')
+        elif target.strip('/') in redirect_routes:
+            errors.append(f'{route} redirects to another redirect stub')
+    if route != '/pricing/' and route not in ('/banking/','/minutes/','/templates/','/plan/','/vision/','/events/') and not target.startswith('https://features.generalbots.org/apps/'):
+        # legacy app redirects either use a live feature page or a Standard route
+        pass
+    if route == '/pricing/' and target != '/hosting/':
+        errors.append(f'{route} should redirect to /hosting/')
+
+
 def check():
     known_ids = {}
     references = []
@@ -179,6 +224,13 @@ def check():
             if isinstance(value, str) and '\u200b\u200b' in value:
                 errors.append(f'{catalog.relative_to(ROOT)} has repeated zero-width spaces in {key}')
     files = sorted(ROOT.rglob('index.html')) + [ROOT / '404.html', *ROOT.glob('partials/*.html')]
+    redirect_routes = set()
+    for file in files:
+        if file.name != 'index.html':
+            continue
+        probe = html.fromstring(file.read_text())
+        if probe.xpath('//meta[@http-equiv="refresh"]'):
+            redirect_routes.add('/' + file.relative_to(ROOT).as_posix().removesuffix('index.html').strip('/') + '/' if file.relative_to(ROOT).as_posix() != 'index.html' else '/')
     for file in files:
         route = '/' + file.relative_to(ROOT).as_posix().removesuffix('index.html')
         doc = html.fromstring(file.read_text())
@@ -234,6 +286,7 @@ def check():
         canonical = doc.xpath('//link[@rel="canonical"]/@href')
         if len(canonical) != 1:
             errors.append(f'{route} requires one canonical URL')
+        check_redirect(doc, route, errors, redirect_routes)
         if doc.xpath('//meta[@http-equiv="refresh"]'):
             continue
         if file.name == 'index.html' and not doc.xpath('//meta[contains(@content,"noindex")]'):
@@ -371,6 +424,23 @@ def check():
                 known_ids[target] = set(etree.parse(str(target)).xpath('//*[@id]/@id'))
             if target in known_ids and unquote(url.fragment) not in known_ids[target]:
                 errors.append(f'{file.relative_to(ROOT)} links to missing fragment {ref}')
+    for file, ref in references:
+        if file.name != 'index.html':
+            continue
+        probe = html.fromstring(file.read_text())
+        if probe.xpath('//meta[@http-equiv="refresh"]'):
+            continue
+        parts = urlsplit(ref)
+        if parts.netloc and parts.netloc != HOST:
+            continue
+        path = parts.path
+        if not path.startswith('/'):
+            continue
+        route = '/' + file.relative_to(ROOT).as_posix().removesuffix('index.html').strip('/') + '/' if file.relative_to(ROOT).as_posix() != 'index.html' else '/'
+        if route.startswith('/intl/'):
+            path = re.sub(r'^/intl/[^/]+', '', path) or '/'
+        if path in redirect_routes and route != path:
+            errors.append(f'{route} links to redirect route {path}; use the final destination')
     for route, targets in alternates.items():
         for url in targets.values():
             if alternates.get(urlsplit(url).path) != targets:

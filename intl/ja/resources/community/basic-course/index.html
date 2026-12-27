@@ -19,8 +19,11 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/resources/community/basic-course/", "headline": "BASIC で最初のルールを書く", "name": "会話を自動化する BASIC 講座 | General Bots Standard", "inLanguage": "ja", "description": "IF と TALK を使って、講座に空きがあるかを伝えます。実際の会話にスクリプトを使う前に、残り 1 席の場合を試しましょう。", "image": "https://standard.generalbots.org/img/standard/guide-basic.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "リソース", "item": "https://standard.generalbots.org/intl/ja/resources/"}, {"@type": "ListItem", "position": 3, "name": "コミュニティとパートナー", "item": "https://standard.generalbots.org/intl/ja/resources/community/"}, {"@type": "ListItem", "position": 4, "name": "BASIC で最初のルールを書く", "item": "https://standard.generalbots.org/intl/ja/resources/community/basic-course/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "この BASIC ルールは何をするのでしょうか?", "acceptedAnswer": {"@type": "Answer", "text": "予約された座席と収容人数を比較し、TALK を使用して 2 つの応答のうちの 1 つを送信します。"}}, {"@type": "Question", "name": "送信せずに返信をプレビューすることはできますか?", "acceptedAnswer": {"@type": "Answer", "text": "はい。対話型パネルには、どのブランチが選択されているかが表示されます。席を予約したり、顧客にメッセージを送信したりすることはありません。"}}, {"@type": "Question", "name": "ルールはどこで実行されますか?", "acceptedAnswer": {"@type": "Answer", "text": "その会話用に構成されたボット ダイアログ内。ライブ チャネルに接続する前に、テスト ダイアログでテストしてください。"}}, {"@type": "Question", "name": "次に何を学べばよいでしょうか?", "acceptedAnswer": {"@type": "Answer", "text": "BASIC キーワード リファレンス、変数、ダイアログ フローを続けて、テンプレートからボットをテストします。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/resources/community/basic-course/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/resources/community/basic-course/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/resources/community/basic-course/">
@@ -33,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/resources/community/basic-course/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/resources/community/basic-course/">
 </head>
-<body class="standard-page workshop">
+<body class="standard-page workshop long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
@@ -44,19 +47,32 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ja/resources/" data-i18n="guide.series">実践ガイド</a>
-          <h1 id="guide-title" data-i18n="guide.basic.title">BASIC で最初のルールを書く</h1>
-          <p data-i18n="guide.basic.intro">IF と TALK を使って、講座に空きがあるかを伝えます。実際の会話にスクリプトを使う前に、残り 1 席の場合を試しましょう。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">例を試す</span> <span aria-hidden="true">↓</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ja/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/resources/" data-i18n="nav.resources">リソース</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/resources/community/" data-i18n="guide.community.title">コミュニティとパートナー</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="guide.basic.title">BASIC で最初のルールを書く</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ja/resources/" data-i18n="guide.series">実践ガイド</a>
+            <h1 id="guide-title" data-i18n="guide.basic.title">BASIC で最初のルールを書く</h1>
+            <p data-i18n="guide.basic.intro">IF と TALK を使って、講座に空きがあるかを伝えます。実際の会話にスクリプトを使う前に、残り 1 席の場合を試しましょう。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#exercise"><span data-i18n="guide.exercise">例を試す</span> <span aria-hidden="true">↓</span></a>
             <a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-talk.md"><span data-i18n="guide.basic.source">TALK のリファレンス</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/guide-basic.webp" srcset="/img/standard/thumbs/guide-basic.webp 448w, /img/standard/guide-basic.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="オレンジ色のセーターを着た開発者がノートパソコンでスクリプトを書いている様子。" data-i18n-attr="alt:guide.basic.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/guide-basic.webp" srcset="/img/standard/thumbs/guide-basic.webp 448w, /img/standard/guide-basic.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="オレンジ色のセーターを着た開発者がノートパソコンでスクリプトを書いている様子。" data-i18n-attr="alt:guide.basic.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目でわかる</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">状態</span></dt><dd><span data-i18n="guide.basic.status">サポートされているレッスン — インタラクティブなチェックを備えた 1 つの BASIC ルール。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">こんな方に最適</span></dt><dd><span data-i18n="guide.basic.best_for">新しいビルダーは、BASIC での条件と会話の応答を学習します。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">必要なもの</span></dt><dd><span data-i18n="guide.basic.prereq">ライブ会話に影響を与えることなく短い BASIC ブランチを貼り付けることができるテスト ボット ダイアログ。</span></dd></div></dl>
+      </section>
         <section id="exercise" class="st-container" aria-labelledby="question" data-guide="basic">
       <div class="st-section-head">
         <h2 id="question" data-i18n="guide.basic.question">いつ満席になりますか？</h2>
@@ -99,6 +115,34 @@ booked = <span data-workshop-booked>8</span>
         </div>
       </div>
     </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">セキュリティとデータの取り扱い</h2>
+        <p data-i18n="guide.basic.security">非運用ダイアログでスクリプトをテストし、プロンプトやサンプル変数にシークレットや実際の顧客データを含めないでください。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">制限とトラブルシューティング</h2>
+        <p data-i18n="guide.basic.limits">このレッスンでは、1 つの IF/ELSE 境界について説明します。ループ、キーワードのリファレンス、展開については BASIC ドキュメントに進みます。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">よくある質問</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="guide.basic.faq1_q">この BASIC ルールは何をするのでしょうか?</span></summary>
+            <p><span data-i18n="guide.basic.faq1_a">予約された座席と収容人数を比較し、TALK を使用して 2 つの応答のうちの 1 つを送信します。</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.basic.faq2_q">送信せずに返信をプレビューすることはできますか?</span></summary>
+            <p><span data-i18n="guide.basic.faq2_a">はい。対話型パネルには、どのブランチが選択されているかが表示されます。席を予約したり、顧客にメッセージを送信したりすることはありません。</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.basic.faq3_q">ルールはどこで実行されますか?</span></summary>
+            <p><span data-i18n="guide.basic.faq3_a">その会話用に構成されたボット ダイアログ内。ライブ チャネルに接続する前に、テスト ダイアログでテストしてください。</span></p>
+          </details><details>
+            <summary><span data-i18n="guide.basic.faq4_q">次に何を学べばよいでしょうか?</span></summary>
+            <p><span data-i18n="guide.basic.faq4_a">BASIC キーワード リファレンス、変数、ダイアログ フローを続けて、テンプレートからボットをテストします。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">次のステップ</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/intl/ja/resources/"><span data-i18n="nav.resources">リソース</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/contact/"><span data-i18n="nav.contact">お問い合わせ</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/features/bot-factory/"><span data-i18n="features.bot-factory.label">ボット作成</span> <span aria-hidden="true">→</span></a></div>
+      </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="guide.series">実践ガイド</h2>

@@ -17,8 +17,10 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "General Bots Standard", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "使用案例", "item": "https://standard.generalbots.org/intl/zh-cn/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "企业知识库 AI 助手", "item": "https://standard.generalbots.org/intl/zh-cn/use-cases/knowledge-assistant/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "知识助手需要哪些应用？", "acceptedAnswer": {"@type": "Answer", "text": "驱动参考文档、人工智能搜索检索和聊天作为对话界面。"}}, {"@type": "Question", "name": "它是否从任何文档中得到答案？", "acceptedAnswer": {"@type": "Answer", "text": "仅来自为机器人配置的集合；在邀请用户之前检查索引和权限。"}}, {"@type": "Question", "name": "如何测试助手？", "acceptedAnswer": {"@type": "Answer", "text": "提出问题并在文档中找到答案，打开引用的段落并测试没有明确答案的问题。"}}, {"@type": "Question", "name": "AI 搜索是最终版本吗？", "acceptedAnswer": {"@type": "Answer", "text": "AI搜索模板为Beta版；在依赖当前文档之前验证检索和答案。"}}, {"@type": "Question", "name": "它可以取代保单持有人吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。它有助于查找和总结材料；人们仍然对政策解释和例外负责。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/use-cases/knowledge-assistant/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/use-cases/knowledge-assistant/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/use-cases/knowledge-assistant/">
@@ -31,7 +33,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/use-cases/knowledge-assistant/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/use-cases/knowledge-assistant/">
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -43,7 +45,7 @@
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
-        <nav class="st-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb">
           <a href="/intl/zh-cn/">General Bots Standard</a><span aria-hidden="true">/</span>
           <a href="/intl/zh-cn/use-cases/" data-i18n="standard.nav_workflows">使用案例</a><span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="standard.case_knowledge_assistant_label">企业知识库 AI 助手</span>
@@ -98,6 +100,41 @@
           <p data-i18n="standard.case_knowledge_assistant_example_body">新员工询问哪些差旅费需要事先审批。助手概述规定并标出原文出处。人力资源部门可查阅同一条款，判断特殊情况该如何处理。</p>
         </div>
       </section>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">地位</dt><dd data-i18n="standard.case_knowledge_assistant_status">支持的模式——Drive、AI Search（Beta 模板）和 Chat；验证索引和引用。</dd></div>
+        <div><dt data-i18n="guide.common.team">团队</dt><dd data-i18n="standard.case_knowledge_assistant_team">IT 和知识管理</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">使用的应用程序</dt><dd><span class="guide-inline-links"><a href="/intl/zh-cn/drive/">Drive</a> <a href="/intl/zh-cn/features/ai-search/" data-i18n="feature.ai-search">AI 搜索</a> <a href="/intl/zh-cn/chat/">Chat</a></span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">你需要什么</dt><dd data-i18n="standard.case_knowledge_assistant_setup">配置好的模型、具有正确文档集合的知识库以及适当的权限。决定哪些团队可以访问每个集合以及是使用本地模型还是托管模型。</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">安全和数据处理</h2>
+      <p data-i18n="standard.case_knowledge_assistant_security">仅索引目标团队可以阅读的文档。在回答政策问题之前查看来源段落和权限；人工智能搜索不会取代业主的决定。</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+      <p data-i18n="standard.case_knowledge_assistant_limits">如果答案错过了新策略，请确认该文档已编入索引并附加了正确的集合；使用更新之前和之后创建的问题重新测试。</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+      <div data-faq-list>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_0_q">知识助手需要哪些应用？</summary><p data-i18n="standard.case_knowledge_assistant_faq_0_a">驱动参考文档、人工智能搜索检索和聊天作为对话界面。</p></details>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_1_q">它是否从任何文档中得到答案？</summary><p data-i18n="standard.case_knowledge_assistant_faq_1_a">仅来自为机器人配置的集合；在邀请用户之前检查索引和权限。</p></details>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_2_q">如何测试助手？</summary><p data-i18n="standard.case_knowledge_assistant_faq_2_a">提出问题并在文档中找到答案，打开引用的段落并测试没有明确答案的问题。</p></details>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_3_q">AI 搜索是最终版本吗？</summary><p data-i18n="standard.case_knowledge_assistant_faq_3_a">AI搜索模板为Beta版；在依赖当前文档之前验证检索和答案。</p></details>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_4_q">它可以取代保单持有人吗？</summary><p data-i18n="standard.case_knowledge_assistant_faq_4_a">不会。它有助于查找和总结材料；人们仍然对政策解释和例外负责。</p></details>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="https://docs.generalbots.org/standard/en/02-talk/chat.html" hreflang="en"><span data-i18n="standard.case_knowledge_assistant_guide">Chat 使用指南（英文）</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/apps/"><span data-i18n="standard.all_apps">浏览应用程序目录</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="st-case-related" aria-label="其他用例" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">

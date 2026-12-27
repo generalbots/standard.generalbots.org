@@ -11,17 +11,20 @@
   <meta property="og:description" content="Ask Chat for a customer update, save a working copy in Drive and review the wording before publication." data-i18n="features.content-generation.intro">
   <meta property="og:url" content="https://standard.generalbots.org/features/content-generation/">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/paper.webp">
-  <meta property="og:image:alt" content="A writer revises a draft on a laptop in a quiet theater." data-i18n="apppages.paper.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-content-generation.webp">
+  <meta property="og:image:alt" content="A writer reviews a draft at a tidy desk in a bright office." data-i18n="features.content-generation.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/features/content-generation/", "headline": "Turn a brief into a draft", "name": "Turn a brief into a draft | General Bots Standard", "inLanguage": "en", "description": "Ask Chat for a customer update, save a working copy in Drive and review the wording before publication.", "image": "https://standard.generalbots.org/img/standard/apps/paper.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/features/content-generation/", "headline": "Turn a brief into a draft", "name": "Turn a brief into a draft | General Bots Standard", "inLanguage": "en", "description": "Ask Chat for a customer update, save a working copy in Drive and review the wording before publication.", "image": "https://standard.generalbots.org/img/standard/feature-content-generation.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://standard.generalbots.org/features/"}, {"@type": "ListItem", "position": 3, "name": "Turn a brief into a draft", "item": "https://standard.generalbots.org/features/content-generation/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it publish automatically?", "acceptedAnswer": {"@type": "Answer", "text": "No. It produces a draft; a person reviews and publishes through the appropriate app."}}, {"@type": "Question", "name": "Where is the draft saved?", "acceptedAnswer": {"@type": "Answer", "text": "WRITE stores the text as an object in the bot's Drive path you specify."}}, {"@type": "Question", "name": "Can it use my source documents?", "acceptedAnswer": {"@type": "Answer", "text": "Attach approved context or provide the facts in the prompt; do not assume the model has read your documents unless the bot is grounded."}}, {"@type": "Question", "name": "Is content generation Beta?", "acceptedAnswer": {"@type": "Answer", "text": "The WRITE keyword and template pattern are marked Beta; test the workflow before relying on it for routine publishing."}}, {"@type": "Question", "name": "How do I avoid invented facts?", "acceptedAnswer": {"@type": "Answer", "text": "Provide source facts, ask for citations or unknowns, and review every claim before publishing."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/content-generation/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/content-generation/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/content-generation/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/content-generation/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/content-generation/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,22 +48,46 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/features/" data-i18n="nav.features">Features</a>
-          <h1 id="guide-title" data-i18n="features.content-generation.title">Turn a brief into a draft</h1>
-          <p data-i18n="features.content-generation.intro">Ask Chat for a customer update, save a working copy in Drive and review the wording before publication.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Explore the example</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-write.md"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/features/" data-i18n="nav.features">Features</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.content-generation.title">Turn a brief into a draft</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/features/" data-i18n="nav.features">Features</a>
+            <h1 id="guide-title" data-i18n="features.content-generation.title">Turn a brief into a draft</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Beta</span></span></div>
+            <p data-i18n="features.content-generation.intro">Ask Chat for a customer update, save a working copy in Drive and review the wording before publication.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Setup steps</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-write.md"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-content-generation.webp"
+               srcset="/img/standard/thumbs/feature-content-generation.webp 448w, /img/standard/feature-content-generation.webp 944w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="944" height="531" fetchpriority="high" decoding="async"
+               alt="A writer reviews a draft at a tidy desk in a bright office." data-i18n-attr="alt:features.content-generation.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/paper.webp"
-             srcset="/img/standard/thumbs/paper.webp 448w, /img/standard/apps/paper.webp 1400w"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="1400" height="933" fetchpriority="high" decoding="async"
-             alt="A writer revises a draft on a laptop in a quiet theater." data-i18n-attr="alt:apppages.paper.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">At a glance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="features.content-generation.status_detail">Beta — WRITE stores generated text in Drive for review.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Best for</span></dt><dd><span data-i18n="features.content-generation.best_for">Drafting customer updates, internal notes and first versions with a human review step.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">What you need</span></dt><dd><span data-i18n="features.content-generation.prereq">A configured model in Chat, access to Drive and an approved review workflow.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Related app</span></dt><dd><span data-i18n="features.content-generation.related_app">Chat, Paper and Drive</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capabilities</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.content-generation.matrix_caption">Drafting customer updates, internal notes and first versions with a human review step.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capability</th><th scope="col" data-i18n="guide.common.col_support">Status / notes</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.content-generation.matrix_r1_cap">Drafting</th><td data-i18n="features.content-generation.matrix_r1_val">Chat produces a draft from a brief, source facts and constraints.</td></tr><tr><th scope="row" data-i18n="features.content-generation.matrix_r2_cap">Saving</th><td data-i18n="features.content-generation.matrix_r2_val">WRITE stores the text as an object in the bot&#x27;s Drive path.</td></tr><tr><th scope="row" data-i18n="features.content-generation.matrix_r3_cap">Review</th><td data-i18n="features.content-generation.matrix_r3_val">A person checks facts, links, tone and approvals before publishing through another app.</td></tr><tr><th scope="row" data-i18n="features.content-generation.matrix_r4_cap">Maturity</th><td data-i18n="features.content-generation.matrix_r4_val">Beta keyword and template pattern; test prompts and storage paths before routine use.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">How it works</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.content-generation.flow1">Give Chat a brief with audience, source facts and constraints.</span></li><li><span data-i18n="features.content-generation.flow2">Ask for a draft and iterate on tone or structure.</span></li><li><span data-i18n="features.content-generation.flow3">Save the working copy to Drive with WRITE.</span></li><li><span data-i18n="features.content-generation.flow4">Review facts, links and wording before publishing or sending.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connect and configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.content-generation.setup1_t">Prepare source facts</h3><p data-i18n="features.content-generation.setup1_b">Gather approved details the draft must use and tell the model what it must not invent.</p></li><li><h3 data-i18n="features.content-generation.setup2_t">Generate a working copy</h3><p data-i18n="features.content-generation.setup2_b">Ask Chat for a draft and save it to a Drive path with the WRITE keyword.</p></li><li><h3 data-i18n="features.content-generation.setup3_t">Review and edit</h3><p data-i18n="features.content-generation.setup3_b">Open the saved file, check facts and tone, and edit before sharing; keep source notes with the draft.</p></li><li><h3 data-i18n="features.content-generation.setup4_t">Publish through the right app</h3><p data-i18n="features.content-generation.setup4_b">Move approved copy into Paper, Mail or another app and record who approved the final version.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">How it works</h2>
@@ -91,11 +118,38 @@
             <summary><span data-i18n="features.check">Check your answer</span></summary>
             <p data-i18n="features.content-generation.answer">Replace the arrival promise with the confirmed shipping date. WRITE stores a copy in Drive. Sending the message is a separate decision.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Security and data handling</h2>
+        <p data-i18n="features.content-generation.security">Models can invent details. Do not paste secrets or unnecessary personal data into a prompt, and require a human review before publishing customer-facing or regulated content.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limits and troubleshooting</h2>
+        <p data-i18n="features.content-generation.ops1">If the draft ignores constraints, restate the audience, required facts and prohibited claims in the prompt.</p><p data-i18n="features.content-generation.ops2">If WRITE fails, check the Drive path and that the bot has write permission to that folder.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Frequently asked questions</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.content-generation.faq1_q">Does it publish automatically?</span></summary>
+            <p><span data-i18n="features.content-generation.faq1_a">No. It produces a draft; a person reviews and publishes through the appropriate app.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.content-generation.faq2_q">Where is the draft saved?</span></summary>
+            <p><span data-i18n="features.content-generation.faq2_a">WRITE stores the text as an object in the bot&#x27;s Drive path you specify.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.content-generation.faq3_q">Can it use my source documents?</span></summary>
+            <p><span data-i18n="features.content-generation.faq3_a">Attach approved context or provide the facts in the prompt; do not assume the model has read your documents unless the bot is grounded.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.content-generation.faq4_q">Is content generation Beta?</span></summary>
+            <p><span data-i18n="features.content-generation.faq4_a">The WRITE keyword and template pattern are marked Beta; test the workflow before relying on it for routine publishing.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.content-generation.faq5_q">How do I avoid invented facts?</span></summary>
+            <p><span data-i18n="features.content-generation.faq5_a">Provide source facts, ask for citations or unknowns, and review every claim before publishing.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Next steps</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-write.md"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/features/"><span data-i18n="nav.features">Features</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/use-cases/"><span data-i18n="standard.nav_workflows">Use cases</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

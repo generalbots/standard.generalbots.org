@@ -17,8 +17,10 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "General Bots Standard", "item": "https://standard.generalbots.org/intl/es/"}, {"@type": "ListItem", "position": 2, "name": "Casos de uso", "item": "https://standard.generalbots.org/intl/es/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Automatización de tareas con IA", "item": "https://standard.generalbots.org/intl/es/use-cases/workflow-automation/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Las automatizaciones son estables?", "acceptedAnswer": {"@type": "Answer", "text": "Las automatizaciones están marcadas como Vista previa; Pruebe un programa pequeño e inspeccione las ejecuciones antes de confiar en él para trabajos críticos."}}, {"@type": "Question", "name": "¿Qué herramientas necesita el agente?", "acceptedAnswer": {"@type": "Answer", "text": "Sólo las fuentes de datos y acciones requeridas para la revisión semanal; eliminar habilidades y secretos innecesarios."}}, {"@type": "Question", "name": "¿Cómo inspecciono una ejecución?", "acceptedAnswer": {"@type": "Answer", "text": "Abra el panel de ejecución de Automatizaciones, compare los resultados con las cifras de origen y observe las fallas o excepciones."}}, {"@type": "Question", "name": "¿Puede actuar sin revisión?", "acceptedAnswer": {"@type": "Answer", "text": "Mantener una revisión humana para las decisiones y el seguimiento; inspeccionar los planes propuestos antes de su ejecución."}}, {"@type": "Question", "name": "¿Qué pasa si el cronograma falla?", "acceptedAnswer": {"@type": "Answer", "text": "Verifique el historial de ejecución, el acceso a los datos y la disponibilidad del modelo, luego vuelva a ejecutar la prueba con datos de muestra antes de reprogramarla."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/use-cases/workflow-automation/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/use-cases/workflow-automation/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/use-cases/workflow-automation/">
@@ -31,7 +33,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/use-cases/workflow-automation/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/use-cases/workflow-automation/">
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Saltar al contenido</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -43,7 +45,7 @@
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
-        <nav class="st-breadcrumb" aria-label="Ruta de navegación" data-i18n-attr="aria-label:standard.case_breadcrumb">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Ruta de navegación" data-i18n-attr="aria-label:standard.case_breadcrumb">
           <a href="/intl/es/">General Bots Standard</a><span aria-hidden="true">/</span>
           <a href="/intl/es/use-cases/" data-i18n="standard.nav_workflows">Casos de uso</a><span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="standard.case_workflow_automation_label">Automatización de tareas con IA</span>
@@ -98,6 +100,41 @@
           <p data-i18n="standard.case_workflow_automation_example_body">Cada lunes, el agente prepara una lista de pedidos con retraso. La responsable de operaciones contrasta los datos con la hoja de cálculo y decide qué entregas debe consultar con el transportista.</p>
         </div>
       </section>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">De un vistazo</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">Estado</dt><dd data-i18n="standard.case_workflow_automation_status">Patrón de vista previa: las automatizaciones son Vista previa; revise el historial de ejecución y las excepciones antes de confiar en los cronogramas.</dd></div>
+        <div><dt data-i18n="guide.common.team">Equipo</dt><dd data-i18n="standard.case_workflow_automation_team">Operaciones y entrega</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">Aplicaciones utilizadas</dt><dd><span class="guide-inline-links"><a href="/intl/es/sheet/">Sheets</a> <a href="/intl/es/automations/">Automations</a> <a href="/intl/es/tasks/">Tasks</a></span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">lo que necesitas</dt><dd data-i18n="standard.case_workflow_automation_setup">Activa el modo Preview para usar Automations. Da al agente acceso al modelo y a las herramientas de consulta de datos. Prueba con una muestra y comprueba el resultado en el panel de ejecuciones.</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">Seguridad y manejo de datos</h2>
+      <p data-i18n="standard.case_workflow_automation_security">Los agentes pueden leer y actuar sobre los datos conectados. Limite las herramientas y el alcance de los datos, pruebe el cronograma con datos de muestra y mantenga un paso de revisión humana para detectar excepciones.</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">Límites y solución de problemas</h2>
+      <p data-i18n="standard.case_workflow_automation_limits">Las automatizaciones son Vista previa. Verifique el panel de ejecución en busca de fallas, confirme que los tokens de acceso y las herramientas aún funcionan y no dé por sentado que una ejecución programada se completó hasta que la inspeccione.</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">Preguntas frecuentes</h2>
+      <div data-faq-list>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_0_q">¿Las automatizaciones son estables?</summary><p data-i18n="standard.case_workflow_automation_faq_0_a">Las automatizaciones están marcadas como Vista previa; Pruebe un programa pequeño e inspeccione las ejecuciones antes de confiar en él para trabajos críticos.</p></details>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_1_q">¿Qué herramientas necesita el agente?</summary><p data-i18n="standard.case_workflow_automation_faq_1_a">Sólo las fuentes de datos y acciones requeridas para la revisión semanal; eliminar habilidades y secretos innecesarios.</p></details>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_2_q">¿Cómo inspecciono una ejecución?</summary><p data-i18n="standard.case_workflow_automation_faq_2_a">Abra el panel de ejecución de Automatizaciones, compare los resultados con las cifras de origen y observe las fallas o excepciones.</p></details>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_3_q">¿Puede actuar sin revisión?</summary><p data-i18n="standard.case_workflow_automation_faq_3_a">Mantener una revisión humana para las decisiones y el seguimiento; inspeccionar los planes propuestos antes de su ejecución.</p></details>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_4_q">¿Qué pasa si el cronograma falla?</summary><p data-i18n="standard.case_workflow_automation_faq_4_a">Verifique el historial de ejecución, el acceso a los datos y la disponibilidad del modelo, luego vuelva a ejecutar la prueba con datos de muestra antes de reprogramarla.</p></details>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Próximos pasos</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/automations.html" hreflang="en"><span data-i18n="standard.case_workflow_automation_guide">Guía de Automations (en inglés)</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/apps/"><span data-i18n="standard.all_apps">Explorar el directorio de aplicaciones</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="st-case-related" aria-label="Otros casos de uso" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">

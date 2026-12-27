@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="teamwork.teams.meta">通过 WhatsApp 和 Microsoft Teams 跟进维修 | General Bots Standard</title>
-  <meta name="description" content="客户询问维修进度。先在 Teams 中向维修人员确认，再回到原来的 WhatsApp 对话中回复。两个会话彼此独立。" data-i18n="teamwork.teams.intro">
+  <title data-i18n="teamwork.teams.meta">WhatsApp 和 Microsoft Teams 修复更新 |通用机器人标准</title>
+  <meta name="description" content="一位顾客在 WhatsApp 上询问维修事宜。验证维修号码，在 Microsoft Teams 中询问维修中心，并在机械师确认后通过 WhatsApp 回复客户。" data-i18n="teamwork.teams.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/integrations/team-work/whatsapp-microsoft-teams/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="通过 WhatsApp 和 Microsoft Teams 跟进维修 | General Bots Standard" data-i18n="teamwork.teams.meta">
-  <meta property="og:description" content="客户询问维修进度。先在 Teams 中向维修人员确认，再回到原来的 WhatsApp 对话中回复。两个会话彼此独立。" data-i18n="teamwork.teams.intro">
+  <meta property="og:title" content="WhatsApp 和 Microsoft Teams 修复更新 |通用机器人标准" data-i18n="teamwork.teams.meta">
+  <meta property="og:description" content="一位顾客在 WhatsApp 上询问维修事宜。验证维修号码，在 Microsoft Teams 中询问维修中心，并在机械师确认后通过 WhatsApp 回复客户。" data-i18n="teamwork.teams.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/integrations/team-work/whatsapp-microsoft-teams/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/team-repair.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/team-work/whatsapp-microsoft-teams/", "headline": "通过 WhatsApp 和 Microsoft Teams 跟进维修", "name": "通过 WhatsApp 和 Microsoft Teams 跟进维修 | General Bots Standard", "inLanguage": "zh-cn", "description": "客户询问维修进度。先在 Teams 中向维修人员确认，再回到原来的 WhatsApp 对话中回复。两个会话彼此独立。", "image": "https://standard.generalbots.org/img/standard/team-repair.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/team-work/whatsapp-microsoft-teams/", "headline": "WhatsApp 和 Microsoft Teams 修复更新", "name": "WhatsApp 和 Microsoft Teams 修复更新 |通用机器人标准", "inLanguage": "zh-cn", "description": "一位顾客在 WhatsApp 上询问维修事宜。验证维修号码，在 Microsoft Teams 中询问维修中心，并在机械师确认后通过 WhatsApp 回复客户。", "image": "https://standard.generalbots.org/img/standard/team-repair.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "集成", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/"}, {"@type": "ListItem", "position": 3, "name": "团队沟通", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/team-work/"}, {"@type": "ListItem", "position": 4, "name": "WhatsApp 和 Microsoft Teams 修复更新", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/team-work/whatsapp-microsoft-teams/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "这是 WhatsApp 到 Teams 的直接连接器吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。机器人在 WhatsApp 上接收客户消息，并向 Teams 发布单独的内部注释；两个对话保持分开。"}}, {"@type": "Question", "name": "我应该在 Teams 备注中添加什么内容？", "acceptedAnswer": {"@type": "Answer", "text": "仅车间需要回答的内容，通常是维修案例编号和问题。留下客户姓名、电话号码和付款详细信息。"}}, {"@type": "Question", "name": "Microsoft Teams 是否需要 Azure Bot 注册？", "acceptedAnswer": {"@type": "Answer", "text": "是的。 Teams 端需要 Azure Bot 资源、消息传递终结点、连接凭据以及租户中安装的打包 Teams 应用程序。"}}, {"@type": "Question", "name": "这个工作流程稳定吗？", "acceptedAnswer": {"@type": "Answer", "text": "这两个通道路径都依赖于 WhatsApp 和 Microsoft Teams 适配器，这些适配器被标记为 Beta。在与客户一起使用之前先使用内部帐户进行测试。"}}, {"@type": "Question", "name": "为什么客户收到两次回复？", "acceptedAnswer": {"@type": "Answer", "text": "检查机器人逻辑和移交规则，以便机械师的确认是 WhatsApp 回复的唯一触发因素。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/team-work/whatsapp-microsoft-teams/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/team-work/whatsapp-microsoft-teams/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/team-work/whatsapp-microsoft-teams/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/team-work/whatsapp-microsoft-teams/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/team-work/whatsapp-microsoft-teams/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/integrations/team-work/" data-i18n="teamwork.series">团队沟通</a>
-          <h1 id="guide-title" data-i18n="teamwork.teams.title">通过 WhatsApp 和 Microsoft Teams 跟进维修</h1>
-          <p data-i18n="teamwork.teams.intro">客户询问维修进度。先在 Teams 中向维修人员确认，再回到原来的 WhatsApp 对话中回复。两个会话彼此独立。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botmsteams/src/webhook.rs"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/" data-i18n="nav.integrations">集成</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/team-work/" data-i18n="teamwork.series">团队沟通</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="teamwork.teams.title">WhatsApp 和 Microsoft Teams 修复更新</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/integrations/team-work/" data-i18n="teamwork.series">团队沟通</a>
+            <h1 id="guide-title" data-i18n="teamwork.teams.title">WhatsApp 和 Microsoft Teams 修复更新</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">贝塔</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">双向</span></span></div>
+            <p data-i18n="teamwork.teams.intro">一位顾客在 WhatsApp 上询问维修事宜。验证维修号码，在 Microsoft Teams 中询问维修中心，并在机械师确认后通过 WhatsApp 回复客户。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/team-repair.webp" srcset="/img/standard/thumbs/team-repair.webp 448w, /img/standard/team-repair.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="客服主管手持手机，在自行车前轮刹车旁与维修人员商量。" data-i18n-attr="alt:teamwork.teams.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/team-repair.webp" srcset="/img/standard/thumbs/team-repair.webp 448w, /img/standard/team-repair.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="客服主管手持手机，在自行车前轮刹车旁与维修人员商量。" data-i18n-attr="alt:teamwork.teams.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">提供商</span></dt><dd><span data-i18n="teamwork.teams.provider">WhatsApp Cloud API 和 Microsoft Teams Bot 框架</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="teamwork.teams.best_for">服务团队在 Teams 中协调客户问题，而无需在 WhatsApp 上留下客户对话。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="teamwork.teams.prereq">WhatsApp Cloud API 连接、Microsoft Teams 机器人连接和配置为路由两个对话而不转发客户 PII 的机器人。</span></dd></div><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="teamwork.teams.status_detail">Beta——通过机器人会话连接的两个独立的频道对话；不是 WhatsApp 到 Teams 的直接桥梁。</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="teamwork.teams.matrix_caption">WhatsApp 和 Microsoft Teams 修复更新功能</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="teamwork.teams.matrix_r1_cap">入站客户留言</th><td data-i18n="teamwork.teams.matrix_r1_val">WhatsApp Cloud API 接收客户消息并启动或恢复会话。</td></tr><tr><th scope="row" data-i18n="teamwork.teams.matrix_r2_cap">内部注释</th><td data-i18n="teamwork.teams.matrix_r2_val">Teams 适配器通过 Azure Bot 注册将技工的问题发布到 Teams 对话。</td></tr><tr><th scope="row" data-i18n="teamwork.teams.matrix_r3_cap">客户回复</th><td data-i18n="teamwork.teams.matrix_r3_val">机械师确认后，机器人会在原始聊天中发送纯文本 WhatsApp 回复。</td></tr><tr><th scope="row" data-i18n="teamwork.teams.matrix_r4_cap">数据分离</th><td data-i18n="teamwork.teams.matrix_r4_val">在团队备注中留下姓名和电话号码；仅检查维修案例编号和问题。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="teamwork.teams.flow1">客户通过 WhatsApp 发送维修问题。</span></li><li><span data-i18n="teamwork.teams.flow2">机器人会与客户验证维修编号并打开相关会话。</span></li><li><span data-i18n="teamwork.teams.flow3">该机器人仅向 Microsoft Teams 中的研讨会询问案例编号和问题。</span></li><li><span data-i18n="teamwork.teams.flow4">机械师确认后，机器人会在 WhatsApp 上回复，并将两个线程分开。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="teamwork.teams.setup1_t">连接 WhatsApp 云 API</h3><p data-i18n="teamwork.teams.setup1_b">使用电话号码 ID、访问令牌、验证令牌和应用程序密钥配置 WhatsApp Business 连接，并注册签名的 Webhook。</p></li><li><h3 data-i18n="teamwork.teams.setup2_t">连接 Microsoft Teams 机器人</h3><p data-i18n="teamwork.teams.setup2_b">创建 Azure Bot 注册，将消息传递终结点设置为 /api/msteams/messages，填充 Teams 连接并在 Teams 中安装应用程序包。</p></li><li><h3 data-i18n="teamwork.teams.setup3_t">设计内部注释</h3><p data-i18n="teamwork.teams.setup3_b">确定团队注释可能包含哪些案例字段。测试前排除客户姓名、电话号码和私人详细信息。</p></li><li><h3 data-i18n="teamwork.teams.setup4_t">测试两侧</h3><p data-i18n="teamwork.teams.setup4_b">发送测试客户消息，确认 Teams 注释已送达，让队友确认，并验证 WhatsApp 回复是否显示在原始聊天中。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -78,7 +107,6 @@
             </svg>
             <span data-i18n="teamwork.teams.step3">等维修人员确认后，再通过 WhatsApp 回复客户。</span>
           </li></ol>
-          <p class="channel-beta" data-i18n="teamwork.beta">请使用测试账号完成此练习。WhatsApp 和 Microsoft Teams 适配器目前处于测试阶段。</p>
         </div>
         <div class="lesson" id="gridTeamsB">
           <h2 id="question" data-i18n="teamwork.teams.question">维修人员需要知道什么？</h2>
@@ -94,19 +122,45 @@
           </figure>
             <p data-i18n="teamwork.teams.answer">请省略客户的姓名和电话号码。Teams 适配器通过对话 ID 查找会话。将会话分配给客服人员不会自动向客户发送回复。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="teamwork.teams.security">WhatsApp 令牌和 Teams 客户端密钥保留在 Vault 中。入站团队活动使用 Bot Framework JWT 进行验证。这两个对话是单独的会话，因此请检查机器人复制到团队渠道中的内容，并将客户 PII 排除在外。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="teamwork.teams.ops1">如果未显示 Teams 注释，请检查 Azure 消息传递终结点、Teams 中的机器人安装以及 Teams 连接状态。如果客户没有收到回复，请单独检查 WhatsApp。</p><p data-i18n="teamwork.teams.ops2">避免将客户姓名或电话号码放入 Teams 笔记中。如果团队成员需要更多背景信息，请在 WhatsApp 上询问客户并首先确认案例编号。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="teamwork.teams.faq1_q">这是 WhatsApp 到 Teams 的直接连接器吗？</span></summary>
+            <p><span data-i18n="teamwork.teams.faq1_a">不会。机器人在 WhatsApp 上接收客户消息，并向 Teams 发布单独的内部注释；两个对话保持分开。</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.teams.faq2_q">我应该在 Teams 备注中添加什么内容？</span></summary>
+            <p><span data-i18n="teamwork.teams.faq2_a">仅车间需要回答的内容，通常是维修案例编号和问题。留下客户姓名、电话号码和付款详细信息。</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.teams.faq3_q">Microsoft Teams 是否需要 Azure Bot 注册？</span></summary>
+            <p><span data-i18n="teamwork.teams.faq3_a">是的。 Teams 端需要 Azure Bot 资源、消息传递终结点、连接凭据以及租户中安装的打包 Teams 应用程序。</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.teams.faq4_q">这个工作流程稳定吗？</span></summary>
+            <p><span data-i18n="teamwork.teams.faq4_a">这两个通道路径都依赖于 WhatsApp 和 Microsoft Teams 适配器，这些适配器被标记为 Beta。在与客户一起使用之前先使用内部帐户进行测试。</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.teams.faq5_q">为什么客户收到两次回复？</span></summary>
+            <p><span data-i18n="teamwork.teams.faq5_a">检查机器人逻辑和移交规则，以便机械师的确认是 WhatsApp 回复的唯一触发因素。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/integrations/team-work/"><span data-i18n="teamwork.series">团队沟通</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/integrations/channels/"><span data-i18n="channels.series">消息渠道</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="teamwork.series">团队沟通</h2>
-        <a class="st-link" href="/intl/zh-cn/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">通过 WhatsApp 解答自提问题</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/zh-cn/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">在 Microsoft Teams 中提交支持请求</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/zh-cn/integrations/team-work/whatsapp-google-workspace/"><span data-i18n="teamwork.workspace.title">在 Google Workspace 中分享 WhatsApp 通知</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/zh-cn/integrations/team-work/whatsapp-facebook-workplace/"><span data-i18n="teamwork.workplace.title">Workplace 停用后如何发送交接班通知</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsApp 云 API 集成</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/channels/microsoft-teams/"><span data-i18n="channels.microsoft-teams.title">微软团队集成</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/team-work/whatsapp-google-workspace/"><span data-i18n="teamwork.workspace.title">Google Chat 中的 WhatsApp 提醒</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/zh-cn/resources/"><span data-i18n="guide.all">全部资源</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">

@@ -3,7 +3,8 @@
 from hashlib import sha256
 from html import escape
 
-from guide_layout import ROOT, TEXT, app_cover, cover, label, layout, link, write_page
+from guide_layout import (ROOT, TEXT, breadcrumb_schema, cover, faq_html, faq_schema, glance_html,
+                          guide_section, label, layout, link, simple_steps, write_page)
 
 EXAMPLE = '/js/workshop.js'
 VERSION = sha256((ROOT / EXAMPLE[1:]).read_bytes()).hexdigest()[:12]
@@ -49,6 +50,72 @@ REFERENCES = {
     'issues': ('https://github.com/generalbots/generalbots/issues', 'standard.issue_tracker'),
     'cases': ('/use-cases/', 'standard.nav_workflows'),
 }
+
+
+IMAGE_STEM = {
+    'first': 'guide-launch', 'basic': 'guide-basic', 'science': 'guide-analysis',
+    'considering': 'guide-considering', 'customers': 'guide-customers',
+    'ai-powered-org': 'guide-ai-powered-org', 'case-studies': 'guide-case-studies',
+    'community': 'guide-community', 'become-a-partner': 'guide-become-a-partner',
+    'already-using': 'guide-already-using', 'essential-resources': 'guide-essential-resources',
+}
+PARENT = {child: hub for hub, (_, children, _) in HUBS.items() for child in children}
+EXTRA_LINKS = {
+    'first': [('/technical/', 'standard.docs')],
+    'basic': [('/features/bot-factory/', 'features.bot-factory.label')],
+    'science': [('/sheet/', 'nav.apps.sheet')],
+    'considering': [('/hosting/', 'standard.partner_cta'), ('/security/', 'security.headline')],
+    'ai-powered-org': [('/use-cases/', 'standard.nav_workflows')],
+    'case-studies': [('/use-cases/', 'standard.nav_workflows')],
+    'customers': [('/use-cases/', 'standard.nav_workflows')],
+    'community': [('https://github.com/generalbots', 'resources.github_community')],
+    'become-a-partner': [('/hosting/', 'standard.partner_cta')],
+    'already-using': [('https://docs.generalbots.org/standard/en/', 'resources.core_documentation')],
+    'essential-resources': [('https://docs.generalbots.org/standard/en/', 'resources.core_documentation'),
+                            ('https://github.com/generalbots/generalbots/issues', 'standard.issue_tracker'),
+                            ('/apps/', 'standard.all_apps')],
+}
+
+
+def parent_of(name):
+    if name in GUIDES:
+        return GUIDES[name][0].split('/')[0]
+    return PARENT.get(name)
+
+
+def crumbs(name):
+    result = [('nav.home', '/'), ('nav.resources', '/resources/')]
+    parent = parent_of(name)
+    if parent:
+        result.append((f'guide.{parent}.title', path(parent)))
+    if name in HUBS:
+        result[-1] = ('nav.resources', None) if False else result[-1]
+        result.append((f'guide.{name}.title', None))
+    else:
+        result.append((f'guide.{name}.title', None))
+    if name in HUBS:
+        # Replace the resources link with current page: Home / Resources / Hub
+        result = [('nav.home', '/'), ('nav.resources', '/resources/'), (f'guide.{name}.title', None)]
+    return result
+
+
+def long_sections(name):
+    base = 'guide.' + name + '.'
+    pairs = [(base + f'faq{i}_q', base + f'faq{i}_a') for i in range(1, 5)]
+    overview = guide_section('overview', 'guide.common.at_a_glance', inner=glance_html([
+        ('guide.common.status', base + 'status'),
+        ('guide.common.best_for', base + 'best_for'),
+        ('guide.common.prerequisites', base + 'prereq'),
+    ]))
+    security = guide_section('security', 'guide.common.security', body_keys=[base + 'security'])
+    limits = guide_section('operations', 'guide.common.operations', body_keys=[base + 'limits'])
+    faq = faq_html(pairs)
+    links = [link('/resources/', 'nav.resources'), link('/contact/', 'nav.contact')]
+    links.extend(link(href, key) for href, key in EXTRA_LINKS.get(name, []))
+    nexts = guide_section('next-steps', 'guide.common.next_steps',
+                          inner='<div class="guide-inline-links">' + ''.join(links) + '</div>')
+    return overview, '\n    '.join([security, limits, faq, nexts]), pairs
+
 
 
 def path(name):
@@ -181,24 +248,28 @@ def overview(name, children):
 def render(name):
     base = 'guide.' + name + '.'
     script = ''
+    overview_section, closing, pairs = long_sections(name)
     if name in GUIDES:
-        _, photo, source, posts = GUIDES[name]
-        photo = cover('guide-' + photo, base + 'alt')
+        _, photo_name, source, posts = GUIDES[name]
+        photo = cover(IMAGE_STEM[name], base + 'alt')
         buttons = (link('#exercise', 'guide.exercise', 'st-button st-button-primary') + '\n            ' +
                    link(source, base + 'source', 'st-button st-button-outline'))
-        content = workshop(name, source)
+        body = workshop(name, source)
         script = f'<script defer src="{EXAMPLE}?v={VERSION}"></script>'
         related = [g for g in GUIDES if g != name]
     else:
         app, children, posts = (HUBS if name in HUBS else TOPICS)[name]
-        photo = app_cover(app)
+        photo = cover(IMAGE_STEM[name], base + 'alt')
         buttons = (link(path('first'), 'guide.first.label', 'st-button st-button-primary') + '\n            ' +
                    link('/contact/', 'nav.contact', 'st-button st-button-outline'))
-        content = overview(name, children)
-        related = [g for g in HUBS if g != name]
+        body = overview(name, children)
+        related = [g for g in GUIDES if g != name] if name in TOPICS else [g for g in HUBS if g != name]
+    content = overview_section + '\n    ' + body + '\n    ' + closing
+    bcs = crumbs(name)
     return layout(base=base, route=path(name), photo=photo, content=content, buttons=buttons,
                   posts=posts, related=[reference(g) for g in related], collection=name in HUBS,
-                  script=script)
+                  script=script, extra_class=' long-guide', breadcrumbs=bcs,
+                  extra_schema=[breadcrumb_schema(bcs, path(name)), faq_schema(pairs)])
 
 
 if __name__ == '__main__':

@@ -3,25 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.home.meta">Choose a channel for your team | General Bots Standard</title>
-  <meta name="description" content="Compare nine ways to reach customers and colleagues. See which channels handle conversations, which send updates and what to test before launch." data-i18n="channels.home.intro">
+  <title data-i18n="channels.home.meta">Messaging and channel integrations | General Bots Standard</title>
+  <meta name="description" content="Compare supported channels, direction, status and setup requirements before connecting customers or your team." data-i18n="channels.home.intro">
   <link rel="canonical" href="https://standard.generalbots.org/integrations/channels/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Choose a channel for your team | General Bots Standard" data-i18n="channels.home.meta">
-  <meta property="og:description" content="Compare nine ways to reach customers and colleagues. See which channels handle conversations, which send updates and what to test before launch." data-i18n="channels.home.intro">
+  <meta property="og:title" content="Messaging and channel integrations | General Bots Standard" data-i18n="channels.home.meta">
+  <meta property="og:description" content="Compare supported channels, direction, status and setup requirements before connecting customers or your team." data-i18n="channels.home.intro">
   <meta property="og:url" content="https://standard.generalbots.org/integrations/channels/">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/handoff.webp">
-  <meta property="og:image:alt" content="A support lead guides a colleague through the transfer of a customer conversation." data-i18n="apppages.handoff.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-directory.webp">
+  <meta property="og:image:alt" content="Colleagues reviewing a product and service workflow around a laptop." data-i18n="channels.home.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/integrations/channels/", "headline": "Choose a channel for your team", "name": "Choose a channel for your team | General Bots Standard", "inLanguage": "en", "description": "Compare nine ways to reach customers and colleagues. See which channels handle conversations, which send updates and what to test before launch.", "image": "https://standard.generalbots.org/img/standard/apps/handoff.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/integrations/channels/", "headline": "Choose a channel for your team", "name": "Messaging and channel integrations | General Bots Standard", "inLanguage": "en", "description": "Compare supported channels, direction, status and setup requirements before connecting customers or your team.", "image": "https://standard.generalbots.org/img/standard/channel-directory.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://standard.generalbots.org/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Messaging channels", "item": "https://standard.generalbots.org/integrations/channels/"}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/">
@@ -34,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,70 +47,87 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/integrations/channels/" data-i18n="channels.series">Messaging channels</a>
-          <h1 id="guide-title" data-i18n="channels.home.title">Choose a channel for your team</h1>
-          <p data-i18n="channels.home.intro">Compare nine ways to reach customers and colleagues. See which channels handle conversations, which send updates and what to test before launch.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#service"><span data-i18n="features.browse">Browse examples</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/roster.rs"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/integrations/" data-i18n="nav.integrations">Integrations</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.series">Messaging channels</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/integrations/channels/" data-i18n="channels.series">Messaging channels</a>
+            <h1 id="guide-title" data-i18n="channels.home.title">Choose a channel for your team</h1>
+            <p data-i18n="channels.home.intro">Compare supported channels, direction, status and setup requirements before connecting customers or your team.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#compare"><span data-i18n="guide.common.compare_cta">Compare channels</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="/integrations/"><span data-i18n="nav.integrations">Integrations</span> <span aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-directory.webp"
+               srcset="/img/standard/thumbs/channel-directory.webp 448w, /img/standard/channel-directory.webp 944w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="944" height="531" fetchpriority="high" decoding="async"
+               alt="Colleagues reviewing a product and service workflow around a laptop." data-i18n-attr="alt:channels.home.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/handoff.webp"
-             srcset="/img/standard/thumbs/handoff.webp 448w, /img/standard/apps/handoff.webp 1400w"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="1400" height="700" fetchpriority="high" decoding="async"
-             alt="A support lead guides a colleague through the transfer of a customer conversation." data-i18n-attr="alt:apppages.handoff.photo_alt">
       </div>
     </section>
+    <section class="st-container st-container guide-section guide-directory-section" id="compare" aria-labelledby="compare-title">
+        <h2 id="compare-title" data-i18n="guide.common.channel_compare_caption">Compare supported channels</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="guide.common.channel_compare_caption">Compare supported channels</caption><thead><tr><th scope="col" data-i18n="guide.common.col_channel">Channel</th><th scope="col" data-i18n="guide.common.col_status">Status</th><th scope="col" data-i18n="guide.common.col_direction">Direction</th><th scope="col" data-i18n="guide.common.col_best_for">Best for</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.whatsapp.title">WhatsApp Cloud API integration</th><td data-i18n="guide.common.beta">Beta</td><td data-i18n="guide.common.two_way">Two-way</td><td data-i18n="channels.whatsapp.best_for">Pickup questions, order updates and customer support where WhatsApp is the main channel.</td></tr><tr><th scope="row" data-i18n="channels.web-chat.title">Web chat for your website</th><td data-i18n="guide.common.supported">Supported</td><td data-i18n="guide.common.two_way">Two-way</td><td data-i18n="channels.web-chat.best_for">Product advice, pre-sales questions and support on your own website.</td></tr><tr><th scope="row" data-i18n="channels.email.title">Email integration for Mail</th><td data-i18n="guide.common.supported">Supported</td><td data-i18n="guide.common.two_way">Two-way</td><td data-i18n="channels.email.best_for">Shared service inboxes, sales and operations follow-up, and teams that want AI help without sending automatically.</td></tr><tr><th scope="row" data-i18n="channels.instagram.title">Instagram direct messages</th><td data-i18n="guide.common.supported">Supported</td><td data-i18n="guide.common.two_way">Two-way</td><td data-i18n="channels.instagram.best_for">Answering product questions and sending private replies from an Instagram professional account.</td></tr><tr><th scope="row" data-i18n="channels.sms.title">SMS messaging with Twilio</th><td data-i18n="guide.common.beta">Beta</td><td data-i18n="guide.common.outbound">Outbound</td><td data-i18n="channels.sms.best_for">Opted-in pickup reminders, appointment alerts and short operational notifications.</td></tr><tr><th scope="row" data-i18n="channels.facebook-pages.title">Facebook Page private replies</th><td data-i18n="guide.common.outbound_only">Outbound only</td><td data-i18n="guide.common.outbound">Outbound</td><td data-i18n="channels.facebook-pages.best_for">Private replies to Page inquiries and proactive Page updates.</td></tr><tr><th scope="row" data-i18n="channels.slack.title">Slack thread updates</th><td data-i18n="guide.common.outbound_only">Outbound only</td><td data-i18n="guide.common.outbound">Outbound</td><td data-i18n="channels.slack.best_for">Shipment updates, operations alerts and concise team notifications.</td></tr><tr><th scope="row" data-i18n="channels.microsoft-teams.title">Microsoft Teams integration</th><td data-i18n="guide.common.beta">Beta</td><td data-i18n="guide.common.two_way">Two-way</td><td data-i18n="channels.microsoft-teams.best_for">Team support requests, handoff and internal assistance inside Microsoft Teams.</td></tr><tr><th scope="row" data-i18n="channels.google-chat.title">Google Chat space notifications</th><td data-i18n="guide.common.outbound_only">Outbound only</td><td data-i18n="guide.common.outbound">Outbound</td><td data-i18n="channels.google-chat.best_for">Schedule changes, dispatch updates and internal team notices.</td></tr></tbody></table></div>
+      </section>
     <section class="st-container feature-group" id="service">
           <h2 data-i18n="channels.service">Customer service</h2>
           <div class="topics"><a class="topic" href="/integrations/channels/whatsapp/">
-              <img src="/img/standard/thumbs/channel-whatsapp.webp" alt="" width="448" height="252" loading="lazy" decoding="async">
-              <h3 data-i18n="channels.whatsapp.title">WhatsApp pickup requests</h3>
-              <p data-i18n="channels.whatsapp.intro">Use the WhatsApp Cloud API to answer pickup questions. Verify the webhook and check the order before promising a time.</p>
+              <img src="/img/standard/thumbs/channel-whatsapp.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
+              <h3 data-i18n="channels.whatsapp.title">WhatsApp Cloud API integration</h3>
+              <p data-i18n="channels.whatsapp.intro">Connect a WhatsApp Business number through Meta&#x27;s Cloud API to answer customer messages, receive photos and files, and hand complex requests to your team.</p>
               <span aria-hidden="true">→</span>
             </a><a class="topic" href="/integrations/channels/web-chat/">
-              <img src="/img/standard/thumbs/channel-web-chat.webp" alt="" width="448" height="252" loading="lazy" decoding="async">
-              <h3 data-i18n="channels.web-chat.title">Web chat for product advice</h3>
-              <p data-i18n="channels.web-chat.intro">Help shoppers compare products on your site. The built-in web chat sends replies back over the browser’s open WebSocket connection.</p>
+              <img src="/img/standard/thumbs/channel-web-chat.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
+              <h3 data-i18n="channels.web-chat.title">Web chat for your website</h3>
+              <p data-i18n="channels.web-chat.intro">Answer visitors in a live chat on your website. Messages travel over the browser&#x27;s socket to your bot, and replies appear in the same conversation.</p>
               <span aria-hidden="true">→</span>
             </a><a class="topic" href="/integrations/channels/email/">
-              <img src="/img/standard/thumbs/channel-email.webp" alt="" width="448" height="252" loading="lazy" decoding="async">
-              <h3 data-i18n="channels.email.title">Email replies that stay together</h3>
-              <p data-i18n="channels.email.intro">Reply from Mail and review the recipients before sending. IMAP brings messages into the mailbox and SMTP delivers the reply.</p>
+              <img src="/img/standard/thumbs/channel-email.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
+              <h3 data-i18n="channels.email.title">Email integration for Mail</h3>
+              <p data-i18n="channels.email.intro">Connect Gmail, Microsoft 365, Outlook.com or a generic IMAP/SMTP mailbox to General Bots Mail. Read, reply, organize and automate email while keeping conversations in one place.</p>
               <span aria-hidden="true">→</span>
             </a></div>
         </section>
-<section class="st-container feature-group" id="social">
+    <section class="st-container feature-group" id="social">
           <h2 data-i18n="channels.social">Social messages and reminders</h2>
           <div class="topics"><a class="topic" href="/integrations/channels/instagram/">
-              <h3 data-i18n="channels.instagram.title">Private messages on Instagram</h3>
-              <p data-i18n="channels.instagram.intro">Answer product questions by direct message. The Instagram adapter receives text through a webhook and replies to the sender.</p>
+              <img src="/img/standard/thumbs/channel-instagram.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
+              <h3 data-i18n="channels.instagram.title">Instagram direct messages</h3>
+              <p data-i18n="channels.instagram.intro">Receive customer questions as Instagram direct messages through a signed Meta webhook and send private replies from your bot.</p>
               <span aria-hidden="true">→</span>
             </a><a class="topic" href="/integrations/channels/sms/">
-              <h3 data-i18n="channels.sms.title">SMS reminders with Twilio</h3>
-              <p data-i18n="channels.sms.intro">Send a short reminder to a customer who opted in. The Twilio SMS provider handles delivery separately from the chat gateway.</p>
+              <img src="/img/standard/thumbs/channel-sms.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
+              <h3 data-i18n="channels.sms.title">SMS messaging with Twilio</h3>
+              <p data-i18n="channels.sms.intro">Send concise, opted-in SMS reminders through Twilio or another configured provider, and check provider delivery status before assuming a message arrived.</p>
               <span aria-hidden="true">→</span>
             </a><a class="topic" href="/integrations/channels/facebook-pages/">
-              <h3 data-i18n="channels.facebook-pages.title">Messenger for Facebook Pages</h3>
-              <p data-i18n="channels.facebook-pages.intro">Send a private response from a Facebook Page. The Messenger gateway supports outbound messages. Receiving questions requires a separate integration.</p>
+              <img src="/img/standard/thumbs/channel-facebook-pages.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
+              <h3 data-i18n="channels.facebook-pages.title">Facebook Page private replies</h3>
+              <p data-i18n="channels.facebook-pages.intro">Send a private Messenger reply from a Facebook Page through the messaging gateway. Incoming Page conversations need a separate inbox integration.</p>
               <span aria-hidden="true">→</span>
             </a></div>
         </section>
-<section class="st-container feature-group" id="team">
+    <section class="st-container feature-group" id="team">
           <h2 data-i18n="channels.team">Team updates</h2>
           <div class="topics"><a class="topic" href="/integrations/channels/slack/">
-              <h3 data-i18n="channels.slack.title">Slack updates in a thread</h3>
-              <p data-i18n="channels.slack.intro">Post a shipment update to a Slack thread with chat.postMessage. The gateway sends the update. Incoming replies need separate handling.</p>
+              <img src="/img/standard/thumbs/channel-slack.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
+              <h3 data-i18n="channels.slack.title">Slack thread updates</h3>
+              <p data-i18n="channels.slack.intro">Post concise shipment or operations updates into a Slack channel or thread through the messaging gateway. Incoming Slack conversations are not handled by this outbound path.</p>
               <span aria-hidden="true">→</span>
             </a><a class="topic" href="/integrations/channels/microsoft-teams/">
-              <h3 data-i18n="channels.microsoft-teams.title">Microsoft Teams support requests</h3>
-              <p data-i18n="channels.microsoft-teams.intro">Route support requests through the Teams adapter. Check the app and tenant configuration before testing a conversation with your team.</p>
+              <img src="/img/standard/thumbs/channel-microsoft-teams.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
+              <h3 data-i18n="channels.microsoft-teams.title">Microsoft Teams integration</h3>
+              <p data-i18n="channels.microsoft-teams.intro">Connect a Microsoft Teams bot through Azure Bot registration to route support conversations through General Bots and post replies back to Teams.</p>
               <span aria-hidden="true">→</span>
             </a><a class="topic" href="/integrations/channels/google-chat/">
+              <img src="/img/standard/thumbs/channel-google-chat.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
               <h3 data-i18n="channels.google-chat.title">Google Chat space notifications</h3>
-              <p data-i18n="channels.google-chat.intro">Send schedule changes to a Google Chat space. The gateway posts to the selected space. Reading replies needs a separate integration.</p>
+              <p data-i18n="channels.google-chat.intro">Post schedule and operations updates to a Google Chat space through the messaging gateway. Reading replies in Google Chat needs a separate inbound integration.</p>
               <span aria-hidden="true">→</span>
             </a></div>
         </section>

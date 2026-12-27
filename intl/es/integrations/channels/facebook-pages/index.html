@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.facebook-pages.meta">Messenger para páginas de Facebook | General Bots Standard</title>
-  <meta name="description" content="Responde en privado desde una página de Facebook. La pasarela de Messenger envía mensajes. Para recibir preguntas necesitas otra integración." data-i18n="channels.facebook-pages.intro">
+  <title data-i18n="channels.facebook-pages.meta">Respuestas privadas de la página de Facebook a través de Messenger | Estándar general de robots</title>
+  <meta name="description" content="Envíe una respuesta privada de Messenger desde una página de Facebook a través del portal de mensajería. Las conversaciones entrantes de la página necesitan una integración de bandeja de entrada separada." data-i18n="channels.facebook-pages.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/es/integrations/channels/facebook-pages/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Messenger para páginas de Facebook | General Bots Standard" data-i18n="channels.facebook-pages.meta">
-  <meta property="og:description" content="Responde en privado desde una página de Facebook. La pasarela de Messenger envía mensajes. Para recibir preguntas necesitas otra integración." data-i18n="channels.facebook-pages.intro">
+  <meta property="og:title" content="Respuestas privadas de la página de Facebook a través de Messenger | Estándar general de robots" data-i18n="channels.facebook-pages.meta">
+  <meta property="og:description" content="Envíe una respuesta privada de Messenger desde una página de Facebook a través del portal de mensajería. Las conversaciones entrantes de la página necesitan una integración de bandeja de entrada separada." data-i18n="channels.facebook-pages.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/es/integrations/channels/facebook-pages/">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/crm.webp">
-  <meta property="og:image:alt" content="Una responsable de cuentas y la dueña del taller analizan una oportunidad en un tablero digital de ventas." data-i18n="apppages.crm.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-facebook-pages.webp">
+  <meta property="og:image:alt" content="Un especialista de soporte responde en privado desde un escritorio ordenado." data-i18n="channels.facebook-pages.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/es/integrations/channels/facebook-pages/", "headline": "Messenger para páginas de Facebook", "name": "Messenger para páginas de Facebook | General Bots Standard", "inLanguage": "es", "description": "Responde en privado desde una página de Facebook. La pasarela de Messenger envía mensajes. Para recibir preguntas necesitas otra integración.", "image": "https://standard.generalbots.org/img/standard/apps/crm.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/es/integrations/channels/facebook-pages/", "headline": "Respuestas privadas de la página de Facebook", "name": "Respuestas privadas de la página de Facebook a través de Messenger | Estándar general de robots", "inLanguage": "es", "description": "Envíe una respuesta privada de Messenger desde una página de Facebook a través del portal de mensajería. Las conversaciones entrantes de la página necesitan una integración de bandeja de entrada separada.", "image": "https://standard.generalbots.org/img/standard/channel-facebook-pages.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hogar", "item": "https://standard.generalbots.org/intl/es/"}, {"@type": "ListItem", "position": 2, "name": "Integraciones", "item": "https://standard.generalbots.org/intl/es/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Canales de comunicación", "item": "https://standard.generalbots.org/intl/es/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Respuestas privadas de la página de Facebook", "item": "https://standard.generalbots.org/intl/es/integrations/channels/facebook-pages/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Puede el bot leer los mensajes de la página de Facebook?", "acceptedAnswer": {"@type": "Answer", "text": "No a través de este camino de salida. Recibir preguntas de la página requiere una integración separada con su propio webhook y permisos."}}, {"@type": "Question", "name": "¿La respuesta aparecerá como comentario?", "acceptedAnswer": {"@type": "Answer", "text": "No. La puerta de enlace envía una respuesta privada de Messenger al ID del destinatario; no publica en la Página pública."}}, {"@type": "Question", "name": "¿Dónde encuentro el ID del destinatario?", "acceptedAnswer": {"@type": "Answer", "text": "Es el ID de ámbito de página asociado con la conversación o evento de prueba; asegúrese de que pertenezca a la misma página que el token."}}, {"@type": "Question", "name": "¿Puedo enviar archivos adjuntos?", "acceptedAnswer": {"@type": "Answer", "text": "Confirme el soporte de medios en su contrato de puerta de enlace y los permisos de la página antes de depender de los archivos adjuntos; Pruebe primero con un contacto interno."}}, {"@type": "Question", "name": "¿Cómo se protegen los tokens?", "acceptedAnswer": {"@type": "Answer", "text": "Los secretos se almacenan en Vault y la puerta de enlace los utiliza; rotarlos cuando cambien los permisos de la página o el acceso del personal."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/facebook-pages/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/facebook-pages/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/facebook-pages/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/facebook-pages/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/facebook-pages/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Saltar al contenido</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menú" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/es/integrations/channels/" data-i18n="channels.series">Canales de comunicación</a>
-          <h1 id="guide-title" data-i18n="channels.facebook-pages.title">Messenger para páginas de Facebook</h1>
-          <p data-i18n="channels.facebook-pages.intro">Responde en privado desde una página de Facebook. La pasarela de Messenger envía mensajes. Para recibir preguntas necesitas otra integración.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver ejemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">Referencia técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Ruta de navegación" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/es/" data-i18n="nav.home">Hogar</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/es/integrations/" data-i18n="nav.integrations">Integraciones</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/es/integrations/channels/" data-i18n="channels.series">Canales de comunicación</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.facebook-pages.title">Respuestas privadas de la página de Facebook</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/es/integrations/channels/" data-i18n="channels.series">Canales de comunicación</a>
+            <h1 id="guide-title" data-i18n="channels.facebook-pages.title">Respuestas privadas de la página de Facebook</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.outbound_only">Sólo salida</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">saliente</span></span></div>
+            <p data-i18n="channels.facebook-pages.intro">Envíe una respuesta privada de Messenger desde una página de Facebook a través del portal de mensajería. Las conversaciones entrantes de la página necesitan una integración de bandeja de entrada separada.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Pasos de configuración</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Leer la documentación</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-facebook-pages.webp" srcset="/img/standard/thumbs/channel-facebook-pages.webp 448w, /img/standard/channel-facebook-pages.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Un especialista de soporte responde en privado desde un escritorio ordenado." data-i18n-attr="alt:channels.facebook-pages.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/crm.webp" srcset="/img/standard/thumbs/crm.webp 448w, /img/standard/apps/crm.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="933" fetchpriority="high" decoding="async" alt="Una responsable de cuentas y la dueña del taller analizan una oportunidad en un tablero digital de ventas." data-i18n-attr="alt:apppages.crm.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">De un vistazo</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Proveedor</span></dt><dd><span data-i18n="channels.facebook-pages.provider">API de envío de Meta Messenger a través de la puerta de enlace de mensajería</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Lo mejor para</span></dt><dd><span data-i18n="channels.facebook-pages.best_for">Respuestas privadas a consultas de la página y actualizaciones proactivas de la página.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">lo que necesitas</span></dt><dd><span data-i18n="channels.facebook-pages.prereq">Una página de Facebook conectada a Meta, un token de acceso, un secreto de aplicación, un token de verificación y el ID de la página del destinatario.</span></dd></div><div><dt><span data-i18n="guide.common.status">Estado</span></dt><dd><span data-i18n="channels.facebook-pages.status_detail">Solo saliente: respuestas de página privada; Las conversaciones entrantes de la página necesitan una integración separada.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacidades</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.facebook-pages.matrix_caption">Capacidades de respuestas privadas de la página de Facebook</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacidad</th><th scope="col" data-i18n="guide.common.col_support">Estado / notas</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.facebook-pages.matrix_r1_cap">Respuesta privada saliente</th><td data-i18n="channels.facebook-pages.matrix_r1_val">Compatible: Messenger envía el contrato a través de la puerta de enlace utilizando el token de acceso a la página.</td></tr><tr><th scope="row" data-i18n="channels.facebook-pages.matrix_r2_cap">Conversaciones entrantes</th><td data-i18n="channels.facebook-pages.matrix_r2_val">No manejado por esta ruta de envío saliente; use una integración de bandeja de entrada separada si necesita mensajes entrantes de la página.</td></tr><tr><th scope="row" data-i18n="channels.facebook-pages.matrix_r3_cap">Tipos de mensajes</th><td data-i18n="channels.facebook-pages.matrix_r3_val">Respuestas de texto a través del contrato de envío de Messenger documentado; Confirme el apoyo de los medios antes de prometer archivos adjuntos.</td></tr><tr><th scope="row" data-i18n="channels.facebook-pages.matrix_r4_cap">Publicaciones de páginas públicas</th><td data-i18n="channels.facebook-pages.matrix_r4_val">Sin cambios: esta ruta no se publica en el feed público de la página.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">como funciona</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.facebook-pages.flow1">Un equipo o bot decide que un contacto de la página necesita una respuesta privada de Messenger.</span></li><li><span data-i18n="channels.facebook-pages.flow2">La puerta de enlace crea una solicitud de envío de Messenger con el ID del destinatario en el ámbito de la página.</span></li><li><span data-i18n="channels.facebook-pages.flow3">El contrato se publica en el punto final de mensajes de Meta Graph con el token de página.</span></li><li><span data-i18n="channels.facebook-pages.flow4">La respuesta aparece en Messenger; Las respuestas entrantes aún necesitan su propio manejo.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Conectar y configurar</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.facebook-pages.setup1_t">Conecte las credenciales de la página</h3><p data-i18n="channels.facebook-pages.setup1_b">Almacene el token de acceso a la página, el secreto de la aplicación y el token de verificación en la entrada del Vault de la conexión y registre la identidad de la página que utiliza su espacio de trabajo.</p></li><li><h3 data-i18n="channels.facebook-pages.setup2_t">Recoge el ID del destinatario</h3><p data-i18n="channels.facebook-pages.setup2_b">Utilice el ID del destinatario en el ámbito de la página de la conversación o carga útil de prueba; no utilice una identificación de perfil personal de otra aplicación.</p></li><li><h3 data-i18n="channels.facebook-pages.setup3_t">Enviar una respuesta de prueba</h3><p data-i18n="channels.facebook-pages.setup3_b">Envía un mensaje de prueba a un contacto interno de la página y confirma que aparece como una respuesta privada de Messenger, no como un comentario público.</p></li><li><h3 data-i18n="channels.facebook-pages.setup4_t">Planificar mensajes entrantes</h3><p data-i18n="channels.facebook-pages.setup4_b">Decida dónde deben llegar las respuestas de los clientes; Si necesita conversaciones bidireccionales, conecte una integración entrante y pruebe la transferencia.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Cómo funciona</h2>
@@ -89,17 +118,44 @@
             <summary><span data-i18n="channels.verify">Qué comprobar</span></summary>
             <p data-i18n="channels.facebook-pages.answer">Haz una prueba. Comprueba que la respuesta llegue a la cuenta correcta de Messenger y que no aparezca ninguna publicación en la página.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/es/hosting/"><span data-i18n="standard.partner_cta">Explora las opciones de alojamiento</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Seguridad y manejo de datos</h2>
+        <p data-i18n="channels.facebook-pages.security_body">El token de acceso a la página y el secreto de la aplicación pertenecen a Vault y nunca deben exponerse en chats ni registros. No publique información privada públicamente; Verifique el destinatario y la identidad de la página antes de enviar.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Límites y solución de problemas</h2>
+        <p data-i18n="channels.facebook-pages.ops1">Si la respuesta falla, confirme que el ID del destinatario pertenece a la misma página y que el token es válido. Los tokens de Messenger pueden caducar o revocarse cuando cambian los permisos de la página.</p><p data-i18n="channels.facebook-pages.ops2">Si un cliente responde, verifique si su integración de bandeja de entrada separada realmente recibe eventos de la página; No asuma que esta ruta de salida lee las respuestas.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Preguntas frecuentes</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.facebook-pages.faq1_q">¿Puede el bot leer los mensajes de la página de Facebook?</span></summary>
+            <p><span data-i18n="channels.facebook-pages.faq1_a">No a través de este camino de salida. Recibir preguntas de la página requiere una integración separada con su propio webhook y permisos.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.facebook-pages.faq2_q">¿La respuesta aparecerá como comentario?</span></summary>
+            <p><span data-i18n="channels.facebook-pages.faq2_a">No. La puerta de enlace envía una respuesta privada de Messenger al ID del destinatario; no publica en la Página pública.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.facebook-pages.faq3_q">¿Dónde encuentro el ID del destinatario?</span></summary>
+            <p><span data-i18n="channels.facebook-pages.faq3_a">Es el ID de ámbito de página asociado con la conversación o evento de prueba; asegúrese de que pertenezca a la misma página que el token.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.facebook-pages.faq4_q">¿Puedo enviar archivos adjuntos?</span></summary>
+            <p><span data-i18n="channels.facebook-pages.faq4_a">Confirme el soporte de medios en su contrato de puerta de enlace y los permisos de la página antes de depender de los archivos adjuntos; Pruebe primero con un contacto interno.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.facebook-pages.faq5_q">¿Cómo se protegen los tokens?</span></summary>
+            <p><span data-i18n="channels.facebook-pages.faq5_a">Los secretos se almacenan en Vault y la puerta de enlace los utiliza; rotarlos cuando cambien los permisos de la página o el acceso del personal.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Próximos pasos</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">Leer la documentación</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/integrations/channels/"><span data-i18n="channels.series">Canales de comunicación</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Canales de comunicación</h2>
-        <a class="st-link" href="/intl/es/integrations/channels/instagram/"><span data-i18n="channels.instagram.title">Mensajes privados en Instagram</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/es/integrations/channels/sms/"><span data-i18n="channels.sms.title">Recordatorios por SMS con Twilio</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/integrations/channels/instagram/"><span data-i18n="channels.instagram.title">mensajes directos de instagram</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/es/integrations/channels/sms/"><span data-i18n="channels.sms.title">Mensajería SMS con Twilio</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/es/integrations/channels/"><span data-i18n="channels.home.title">Elige un canal para tu equipo</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/es/resources/"><span data-i18n="guide.all">Todos los recursos</span> <span aria-hidden="true">→</span></a>
       </section>

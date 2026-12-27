@@ -11,17 +11,20 @@
   <meta property="og:description" content="Задайте имя точки входа HTTP в скрипте BASIC. Проверьте поля, которые передаёт система заказов, прежде чем использовать их в автоматизации." data-i18n="features.create-apis-in-word.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ru/features/create-apis-in-word/">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/service-sync.webp">
-  <meta property="og:image:alt" content="Инженер проверяет синхронизацию двух сервисов на ноутбуке." data-i18n="apppages.integrations.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-create-apis-in-word.webp">
+  <meta property="og:image:alt" content="Разработчик подключает конечную точку веб-перехватчика заказов на ноутбуке." data-i18n="features.create-apis-in-word.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/features/create-apis-in-word/", "headline": "Как получать заказы через вебхук", "name": "Как получать заказы через вебхук | General Bots Standard", "inLanguage": "ru", "description": "Задайте имя точки входа HTTP в скрипте BASIC. Проверьте поля, которые передаёт система заказов, прежде чем использовать их в автоматизации.", "image": "https://standard.generalbots.org/img/standard/service-sync.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/features/create-apis-in-word/", "headline": "Как получать заказы через вебхук", "name": "Как получать заказы через вебхук | General Bots Standard", "inLanguage": "ru", "description": "Задайте имя точки входа HTTP в скрипте BASIC. Проверьте поля, которые передаёт система заказов, прежде чем использовать их в автоматизации.", "image": "https://standard.generalbots.org/img/standard/feature-create-apis-in-word.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Дом", "item": "https://standard.generalbots.org/intl/ru/"}, {"@type": "ListItem", "position": 2, "name": "Возможности", "item": "https://standard.generalbots.org/intl/ru/features/"}, {"@type": "ListItem", "position": 3, "name": "Как получать заказы через вебхук", "item": "https://standard.generalbots.org/intl/ru/features/create-apis-in-word/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что делает ВЕБХУК?", "acceptedAnswer": {"@type": "Answer", "text": "Он называет конечную точку HTTP, которая запускает текущий сценарий BASIC при поступлении запроса."}}, {"@type": "Question", "name": "Какой формат полезной нагрузки мне следует использовать?", "acceptedAnswer": {"@type": "Answer", "text": "Используйте для интеграции поля документированного заказа или партнера; протестируйте образец полезной нагрузки JSON и проверьте обязательные поля."}}, {"@type": "Question", "name": "Как защитить конечную точку?", "acceptedAnswer": {"@type": "Answer", "text": "Ограничивать доступ и проверять запросы в скрипте; не полагайтесь на неизвестность и никогда не регистрируйте учетные данные."}}, {"@type": "Question", "name": "Могу ли я вызвать другие системы из скрипта?", "acceptedAnswer": {"@type": "Answer", "text": "Да, через настроенные для бота инструменты и действия; Прежде чем разрешить запись, проверьте риск и минимальные привилегии."}}, {"@type": "Question", "name": "WEBHOOK стабилен?", "acceptedAnswer": {"@type": "Answer", "text": "Ключевое слово отмечено бета-версией; протестируйте обработку ошибок и дубликатов перед подключением системы производственных заказов."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/create-apis-in-word/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/create-apis-in-word/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/create-apis-in-word/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/create-apis-in-word/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/create-apis-in-word/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Меню" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
-          <h1 id="guide-title" data-i18n="features.create-apis-in-word.title">Как получать заказы через вебхук</h1>
-          <p data-i18n="features.create-apis-in-word.intro">Задайте имя точки входа HTTP в скрипте BASIC. Проверьте поля, которые передаёт система заказов, прежде чем использовать их в автоматизации.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Посмотреть пример</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-webhook.md"><span data-i18n="features.reference">Техническая справка</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ru/" data-i18n="nav.home">Дом</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.create-apis-in-word.title">Как получать заказы через вебхук</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
+            <h1 id="guide-title" data-i18n="features.create-apis-in-word.title">Как получать заказы через вебхук</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Бета</span></span></div>
+            <p data-i18n="features.create-apis-in-word.intro">Задайте имя точки входа HTTP в скрипте BASIC. Проверьте поля, которые передаёт система заказов, прежде чем использовать их в автоматизации.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Шаги настройки</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-webhook.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-create-apis-in-word.webp" srcset="/img/standard/thumbs/feature-create-apis-in-word.webp 448w, /img/standard/feature-create-apis-in-word.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Разработчик подключает конечную точку веб-перехватчика заказов на ноутбуке." data-i18n-attr="alt:features.create-apis-in-word.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/service-sync.webp" srcset="/img/standard/thumbs/service-sync.webp 448w, /img/standard/service-sync.webp 760w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="760" height="506" fetchpriority="high" decoding="async" alt="Инженер проверяет синхронизацию двух сервисов на ноутбуке." data-i18n-attr="alt:apppages.integrations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">С первого взгляда</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Статус</span></dt><dd><span data-i18n="features.create-apis-in-word.status_detail">Бета-версия — WEBHOOK называет конечную точку HTTP, которая запускает текущий скрипт.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Лучшее для</span></dt><dd><span data-i18n="features.create-apis-in-word.best_for">Получение структурированных запросов от системы заказа или партнера через HTTP-конечную точку.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Что вам нужно</span></dt><dd><span data-i18n="features.create-apis-in-word.prereq">Сценарий BASIC, использующий WEBHOOK, доступную конечную точку сервера и документированную полезную нагрузку запроса.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Связанное приложение</span></dt><dd><span data-i18n="features.create-apis-in-word.related_app">Автоматизация, интеграция и BASIC</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Возможности</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.create-apis-in-word.matrix_caption">Получение структурированных запросов от системы заказа или партнера через HTTP-конечную точку.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Возможность</th><th scope="col" data-i18n="guide.common.col_support">Статус / примечания</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r1_cap">Конечная точка HTTP</th><td data-i18n="features.create-apis-in-word.matrix_r1_val">WEBHOOK называет конечную точку, которая запускает текущий сценарий BASIC при поступлении запроса.</td></tr><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r2_cap">Поля запроса</th><td data-i18n="features.create-apis-in-word.matrix_r2_val">Прочтите и проверьте поля JSON, которые отправляет ваш заказ или партнерская система.</td></tr><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r3_cap">Валидация</th><td data-i18n="features.create-apis-in-word.matrix_r3_val">Проверьте обязательные поля, типы и дубликаты перед созданием записей или отправкой ответов.</td></tr><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r4_cap">Зрелость</th><td data-i18n="features.create-apis-in-word.matrix_r4_val">Ключевое слово бета; тестируйте некорректные и дублированные полезные нагрузки перед подключением производственных систем.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Как это работает</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.create-apis-in-word.flow1">Определите имя конечной точки и поля запроса в BASIC.</span></li><li><span data-i18n="features.create-apis-in-word.flow2">Отправьте тестовый POST с образцом JSON.</span></li><li><span data-i18n="features.create-apis-in-word.flow3">Прочтите и проверьте поля в скрипте.</span></li><li><span data-i18n="features.create-apis-in-word.flow4">Прежде чем подключать отправителя, проверьте ответ и побочные эффекты.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Подключите и настройте</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.create-apis-in-word.setup1_t">Назовите конечную точку</h3><p data-i18n="features.create-apis-in-word.setup1_b">Добавьте ключевое слово WEBHOOK в сценарий BASIC и задокументируйте путь и ожидаемые поля.</p></li><li><h3 data-i18n="features.create-apis-in-word.setup2_t">Отправьте тестовую полезную нагрузку</h3><p data-i18n="features.create-apis-in-word.setup2_b">Используйте образец полезных данных заказа и убедитесь, что скрипт получает ожидаемые поля.</p></li><li><h3 data-i18n="features.create-apis-in-word.setup3_t">Прежде чем действовать, проверьте</h3><p data-i18n="features.create-apis-in-word.setup3_b">Проверьте обязательные поля, типы и дубликаты перед созданием записей или отправкой ответов.</p></li><li><h3 data-i18n="features.create-apis-in-word.setup4_t">Защитите отправителя</h3><p data-i18n="features.create-apis-in-word.setup4_b">Решите, как конечная точка будет аутентифицирована или ограничена, и регистрируйте запросы без секретов.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Принцип работы</h2>
@@ -88,11 +115,38 @@ order = body</code></pre>
             <summary><span data-i18n="features.check">Проверить ответ</span></summary>
             <p data-i18n="features.create-apis-in-word.answer">Директива регистрирует точку входа. Проверку данных выполняет скрипт. Остановите обработку до изменения записей и явно обработайте отсутствие идентификатора.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ru/hosting/"><span data-i18n="standard.partner_cta">Изучите варианты хостинга</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Безопасность и обработка данных</h2>
+        <p data-i18n="features.create-apis-in-word.security">Не предоставляйте конечную точку, которая принимает записи без проверки подлинности без проверки. Ограничивайте поля, отклоняйте некорректные запросы, избегайте секретных данных в журналах и проверяйте образцы данных перед подключением активной системы заказов.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Ограничения и устранение неполадок</h2>
+        <p data-i18n="features.create-apis-in-word.ops1">Если поля отсутствуют, сравните JSON отправителя со скриптом, читающим их, и запишите форму запроса без конфиденциальных значений.</p><p data-i18n="features.create-apis-in-word.ops2">Если появляются повторяющиеся заказы, перед созданием записей добавьте проверку идемпотентности, например идентификатор внешнего заказа.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Часто задаваемые вопросы</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq1_q">Что делает ВЕБХУК?</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq1_a">Он называет конечную точку HTTP, которая запускает текущий сценарий BASIC при поступлении запроса.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq2_q">Какой формат полезной нагрузки мне следует использовать?</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq2_a">Используйте для интеграции поля документированного заказа или партнера; протестируйте образец полезной нагрузки JSON и проверьте обязательные поля.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq3_q">Как защитить конечную точку?</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq3_a">Ограничивать доступ и проверять запросы в скрипте; не полагайтесь на неизвестность и никогда не регистрируйте учетные данные.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq4_q">Могу ли я вызвать другие системы из скрипта?</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq4_a">Да, через настроенные для бота инструменты и действия; Прежде чем разрешить запись, проверьте риск и минимальные привилегии.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq5_q">WEBHOOK стабилен?</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq5_a">Ключевое слово отмечено бета-версией; протестируйте обработку ошибок и дубликатов перед подключением системы производственных заказов.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Следующие шаги</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-webhook.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/features/"><span data-i18n="nav.features">Возможности</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/use-cases/"><span data-i18n="standard.nav_workflows">Варианты использования</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

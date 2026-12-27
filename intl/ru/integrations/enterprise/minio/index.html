@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="enterprise.minio.meta">Копирование файлов из MinIO в Drive | General Bots Standard</title>
-  <meta name="description" content="Перед миграцией проверьте копию одного файла. По умолчанию Drive использует OtterIO. Отдельного варианта для MinIO в настройках хранилища нет." data-i18n="enterprise.minio.intro">
+  <title data-i18n="enterprise.minio.meta">Безопасное перемещение файлов с MinIO на Диск | Общий стандарт ботов</title>
+  <meta name="description" content="Поймите честный путь для данных MinIO: Диск работает в S3-совместимом хранилище с OtterIO по умолчанию, и в этом руководстве рассматривается контролируемый перенос файлов в частную папку Диска с проверкой." data-i18n="enterprise.minio.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/minio/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Копирование файлов из MinIO в Drive | General Bots Standard" data-i18n="enterprise.minio.meta">
-  <meta property="og:description" content="Перед миграцией проверьте копию одного файла. По умолчанию Drive использует OtterIO. Отдельного варианта для MinIO в настройках хранилища нет." data-i18n="enterprise.minio.intro">
+  <meta property="og:title" content="Безопасное перемещение файлов с MinIO на Диск | Общий стандарт ботов" data-i18n="enterprise.minio.meta">
+  <meta property="og:description" content="Поймите честный путь для данных MinIO: Диск работает в S3-совместимом хранилище с OtterIO по умолчанию, и в этом руководстве рассматривается контролируемый перенос файлов в частную папку Диска с проверкой." data-i18n="enterprise.minio.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ru/integrations/enterprise/minio/">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/enterprise-minio.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/integrations/enterprise/minio/", "headline": "Копирование файлов из MinIO в Drive", "name": "Копирование файлов из MinIO в Drive | General Bots Standard", "inLanguage": "ru", "description": "Перед миграцией проверьте копию одного файла. По умолчанию Drive использует OtterIO. Отдельного варианта для MinIO в настройках хранилища нет.", "image": "https://standard.generalbots.org/img/standard/enterprise-minio.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/integrations/enterprise/minio/", "headline": "Переместите файлы с MinIO на Диск", "name": "Безопасное перемещение файлов с MinIO на Диск | Общий стандарт ботов", "inLanguage": "ru", "description": "Поймите честный путь для данных MinIO: Диск работает в S3-совместимом хранилище с OtterIO по умолчанию, и в этом руководстве рассматривается контролируемый перенос файлов в частную папку Диска с проверкой.", "image": "https://standard.generalbots.org/img/standard/enterprise-minio.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Дом", "item": "https://standard.generalbots.org/intl/ru/"}, {"@type": "ListItem", "position": 2, "name": "Интеграции", "item": "https://standard.generalbots.org/intl/ru/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Корпоративные интеграции", "item": "https://standard.generalbots.org/intl/ru/integrations/enterprise/"}, {"@type": "ListItem", "position": 4, "name": "Переместите файлы с MinIO на Диск", "item": "https://standard.generalbots.org/intl/ru/integrations/enterprise/minio/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Есть ли встроенный разъем MinIO?", "acceptedAnswer": {"@type": "Answer", "text": "Не задокументирован как выделенный разъем. Диск по умолчанию использует OtterIO и поддерживает другие S3-совместимые серверные части, но на странице миграция MinIO рассматривается как проверенная передача вручную."}}, {"@type": "Question", "name": "Могу ли я указать Drive на MinIO в качестве серверной части?", "acceptedAnswer": {"@type": "Answer", "text": "Проверьте конфигурацию серверной части хранилища в BotBook для вашего развертывания. MinIO совместим с S3, но прежде чем менять действующую серверную часть Диска, обратитесь к своему администратору."}}, {"@type": "Question", "name": "Зачем сравнивать контрольные суммы?", "acceptedAnswer": {"@type": "Answer", "text": "Размеры могут совпадать, тогда как байты различаются, а изменение конца строки или метаданных может изменить размер. Контрольная сумма подтверждает совпадение скопированного содержимого."}}, {"@type": "Question", "name": "Могу ли я сразу удалить оригинал MinIO?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Сохраняйте его до тех пор, пока копия не будет проверена и пользователи не подтвердят, что папка Диска работает должным образом."}}, {"@type": "Question", "name": "Могу ли я мигрировать партиями?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Начните с небольшого тестового набора, проверьте контрольные суммы и разрешения, затем повторите тот же процесс для более крупных пакетов."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/minio/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/minio/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/minio/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/minio/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/minio/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Меню" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ru/integrations/enterprise/" data-i18n="enterprise.series">Корпоративные интеграции</a>
-          <h1 id="guide-title" data-i18n="enterprise.minio.title">Копирование файлов из MinIO в Drive</h1>
-          <p data-i18n="enterprise.minio.intro">Перед миграцией проверьте копию одного файла. По умолчанию Drive использует OtterIO. Отдельного варианта для MinIO в настройках хранилища нет.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Посмотреть пример</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botdrive/src/storage_backends.rs"><span data-i18n="features.reference">Техническая справка</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ru/" data-i18n="nav.home">Дом</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/integrations/" data-i18n="nav.integrations">Интеграции</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/integrations/enterprise/" data-i18n="enterprise.series">Корпоративные интеграции</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="enterprise.minio.title">Переместите файлы с MinIO на Диск</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ru/integrations/enterprise/" data-i18n="enterprise.series">Корпоративные интеграции</a>
+            <h1 id="guide-title" data-i18n="enterprise.minio.title">Переместите файлы с MinIO на Диск</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.manual">Ручная миграция</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">Исходящий</span></span></div>
+            <p data-i18n="enterprise.minio.intro">Поймите честный путь для данных MinIO: Диск работает в S3-совместимом хранилище с OtterIO по умолчанию, и в этом руководстве рассматривается контролируемый перенос файлов в частную папку Диска с проверкой.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Шаги настройки</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/otterio.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/enterprise-minio.webp" srcset="/img/standard/thumbs/enterprise-minio.webp 448w, /img/standard/enterprise-minio.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Инженер в синей рубашке проверяет данные на планшете между рядами серверов." data-i18n-attr="alt:enterprise.minio.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/enterprise-minio.webp" srcset="/img/standard/thumbs/enterprise-minio.webp 448w, /img/standard/enterprise-minio.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Инженер в синей рубашке проверяет данные на планшете между рядами серверов." data-i18n-attr="alt:enterprise.minio.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">С первого взгляда</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Поставщик</span></dt><dd><span data-i18n="enterprise.minio.provider">Переместите файлы с MinIO на Диск</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Лучшее для</span></dt><dd><span data-i18n="enterprise.minio.best_for">Одноразовый или поэтапный перенос с MinIO на Диск, когда вам нужна проверенная копия.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Что вам нужно</span></dt><dd><span data-i18n="enterprise.minio.prereq">Доступ к исходному контейнеру MinIO или списку объектов, учетной записи Диска с частной папкой назначения и способ вычисления контрольной суммы.</span></dd></div><div><dt><span data-i18n="guide.common.status">Статус</span></dt><dd><span data-i18n="enterprise.minio.status_detail">Миграция вручную — специальная кнопка разъема MinIO не задокументирована; намеренно передавать и проверять файлы.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Возможности</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="enterprise.minio.matrix_caption">Перемещение файлов из MinIO в возможности Диска</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Возможность</th><th scope="col" data-i18n="guide.common.col_support">Статус / примечания</th></tr></thead><tbody><tr><th scope="row" data-i18n="enterprise.minio.matrix_r1_cap">Серверное хранилище Диска</th><td data-i18n="enterprise.minio.matrix_r1_val">По умолчанию диск работает с OtterIO; BotBook также документирует серверные части Backblaze B2 и Cloudflare R2. Специальный разъем пользовательского интерфейса MinIO не документирован.</td></tr><tr><th scope="row" data-i18n="enterprise.minio.matrix_r2_cap">Путь копирования вручную</th><td data-i18n="enterprise.minio.matrix_r2_val">Загрузите объекты из MinIO и загрузите их в личную папку на Диске или используйте утвержденный инструмент хранения для той же передачи.</td></tr><tr><th scope="row" data-i18n="enterprise.minio.matrix_r3_cap">Проверка</th><td data-i18n="enterprise.minio.matrix_r3_val">Записывайте размеры и контрольные суммы до и после передачи; сами по себе одинаковые размеры не доказывают совпадение байтов.</td></tr><tr><th scope="row" data-i18n="enterprise.minio.matrix_r4_cap">переключение</th><td data-i18n="enterprise.minio.matrix_r4_val">Сохраняйте оригинал MinIO до тех пор, пока копия не будет проверена и пользователи не подтвердят, что новое местоположение работает.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Как это работает</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="enterprise.minio.flow1">Перечислите объекты и запишите размер и контрольную сумму для небольшого тестового набора.</span></li><li><span data-i18n="enterprise.minio.flow2">Загрузите тестовый файл с MinIO и загрузите копию в личную папку на Диске.</span></li><li><span data-i18n="enterprise.minio.flow3">Загрузите копию Диска с авторизованной учетной записью и сравните контрольные суммы и байты.</span></li><li><span data-i18n="enterprise.minio.flow4">Повторите эти действия для пакетов, а затем удалите оригинал только после подписания.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Подключите и настройте</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="enterprise.minio.setup1_t">Инвентаризация источника</h3><p data-i18n="enterprise.minio.setup1_b">Составьте список сегментов и объектов, которые нужно переместить, запишите размеры и контрольные суммы и выберите небольшой репрезентативный тестовый файл.</p></li><li><h3 data-i18n="enterprise.minio.setup2_t">Подготовьте личную папку на Диске</h3><p data-i18n="enterprise.minio.setup2_b">Создайте папку назначения на Диске и убедитесь, что ее может открыть только выбранная команда; решить, как должны отображаться разрешения для папок.</p></li><li><h3 data-i18n="enterprise.minio.setup3_t">Передача образца</h3><p data-i18n="enterprise.minio.setup3_b">Загрузите тестовый файл с MinIO, загрузите его на Диск и повторите передачу, чтобы убедиться, что процесс повторяется.</p></li><li><h3 data-i18n="enterprise.minio.setup4_t">Подтвердите и отпишитесь</h3><p data-i18n="enterprise.minio.setup4_b">Сравните контрольные суммы, размеры и разрешения с авторизованной учетной записью. Задокументируйте любые различия перед перемещением следующей партии.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Принцип работы</h2>
@@ -93,17 +122,44 @@
             <summary><span data-i18n="enterprise.explain">Показать объяснение</span></summary>
             <p data-i18n="enterprise.minio.answer">Сохраните оригинал. Копия меньше на 72 байта. Повторите перенос и сравните контрольные суммы, даже если размеры совпадают. Проверьте, кто может открыть копию.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ru/hosting/"><span data-i18n="standard.partner_cta">Изучите варианты хостинга</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Безопасность и обработка данных</h2>
+        <p data-i18n="enterprise.minio.security">Используйте выделенные учетные данные MinIO с доступом только для чтения к источнику и храните их в секретном менеджере или хранилище, а не в сценариях. Сохраняйте конфиденциальность целевых папок на Диске и проверяйте общий доступ перед переключением. Сохраните оригиналы до завершения проверки.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Ограничения и устранение неполадок</h2>
+        <p data-i18n="enterprise.minio.ops1">Разница в размерах не всегда означает повреждение, поскольку могут измениться окончания строк или метаданные; сравнивайте контрольные суммы, даже если размеры кажутся равными.</p><p data-i18n="enterprise.minio.ops2">Если скопированный файл не открывается, проверьте разрешения папки Диска с авторизованной учетной записью и повторите попытку из исходного объекта.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Часто задаваемые вопросы</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="enterprise.minio.faq1_q">Есть ли встроенный разъем MinIO?</span></summary>
+            <p><span data-i18n="enterprise.minio.faq1_a">Не задокументирован как выделенный разъем. Диск по умолчанию использует OtterIO и поддерживает другие S3-совместимые серверные части, но на странице миграция MinIO рассматривается как проверенная передача вручную.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq2_q">Могу ли я указать Drive на MinIO в качестве серверной части?</span></summary>
+            <p><span data-i18n="enterprise.minio.faq2_a">Проверьте конфигурацию серверной части хранилища в BotBook для вашего развертывания. MinIO совместим с S3, но прежде чем менять действующую серверную часть Диска, обратитесь к своему администратору.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq3_q">Зачем сравнивать контрольные суммы?</span></summary>
+            <p><span data-i18n="enterprise.minio.faq3_a">Размеры могут совпадать, тогда как байты различаются, а изменение конца строки или метаданных может изменить размер. Контрольная сумма подтверждает совпадение скопированного содержимого.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq4_q">Могу ли я сразу удалить оригинал MinIO?</span></summary>
+            <p><span data-i18n="enterprise.minio.faq4_a">Нет. Сохраняйте его до тех пор, пока копия не будет проверена и пользователи не подтвердят, что папка Диска работает должным образом.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq5_q">Могу ли я мигрировать партиями?</span></summary>
+            <p><span data-i18n="enterprise.minio.faq5_a">Да. Начните с небольшого тестового набора, проверьте контрольные суммы и разрешения, затем повторите тот же процесс для более крупных пакетов.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Следующие шаги</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/otterio.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/integrations/enterprise/"><span data-i18n="enterprise.series">Корпоративные интеграции</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/drive/"><span data-i18n="nav.apps.drive">Drive</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="enterprise.series">Корпоративные интеграции</h2>
-        <a class="st-link" href="/intl/ru/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">Импорт CSV в список SharePoint</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/ru/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">Импорт плана из Microsoft Project</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">Интеграция списка SharePoint</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">Импорт расписания Microsoft Project</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/drive/"><span data-i18n="apps.drive.title">Drive</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/resources/"><span data-i18n="guide.all">Все материалы</span> <span aria-hidden="true">→</span></a>
       </section>

@@ -3,25 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.home.meta">为团队选择合适的沟通渠道 | General Bots Standard</title>
-  <meta name="description" content="比较九种联系客户和同事的方式。了解哪些渠道支持对话，哪些适合发送通知，以及上线前需要验证的事项。" data-i18n="channels.home.intro">
+  <title data-i18n="channels.home.meta">消息传递和渠道集成|通用机器人标准</title>
+  <meta name="description" content="在连接客户或您的团队之前，比较支持的渠道、方向、状态和设置要求。" data-i18n="channels.home.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/integrations/channels/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="为团队选择合适的沟通渠道 | General Bots Standard" data-i18n="channels.home.meta">
-  <meta property="og:description" content="比较九种联系客户和同事的方式。了解哪些渠道支持对话，哪些适合发送通知，以及上线前需要验证的事项。" data-i18n="channels.home.intro">
+  <meta property="og:title" content="消息传递和渠道集成|通用机器人标准" data-i18n="channels.home.meta">
+  <meta property="og:description" content="在连接客户或您的团队之前，比较支持的渠道、方向、状态和设置要求。" data-i18n="channels.home.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/integrations/channels/">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/handoff.webp">
-  <meta property="og:image:alt" content="支持主管指导同事完成客户对话的转接。" data-i18n="apppages.handoff.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-directory.webp">
+  <meta property="og:image:alt" content="同事们围绕笔记本电脑审查产品和服务工作流程。" data-i18n="channels.home.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/", "headline": "为团队选择合适的沟通渠道", "name": "为团队选择合适的沟通渠道 | General Bots Standard", "inLanguage": "zh-cn", "description": "比较九种联系客户和同事的方式。了解哪些渠道支持对话，哪些适合发送通知，以及上线前需要验证的事项。", "image": "https://standard.generalbots.org/img/standard/apps/handoff.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/", "headline": "为团队选择合适的沟通渠道", "name": "消息传递和渠道集成|通用机器人标准", "inLanguage": "zh-cn", "description": "在连接客户或您的团队之前，比较支持的渠道、方向、状态和设置要求。", "image": "https://standard.generalbots.org/img/standard/channel-directory.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "集成", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/"}, {"@type": "ListItem", "position": 3, "name": "消息渠道", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/"}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/">
@@ -34,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,66 +47,83 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
-          <h1 id="guide-title" data-i18n="channels.home.title">为团队选择合适的沟通渠道</h1>
-          <p data-i18n="channels.home.intro">比较九种联系客户和同事的方式。了解哪些渠道支持对话，哪些适合发送通知，以及上线前需要验证的事项。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#service"><span data-i18n="features.browse">浏览示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/roster.rs"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/" data-i18n="nav.integrations">集成</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.series">消息渠道</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
+            <h1 id="guide-title" data-i18n="channels.home.title">为团队选择合适的沟通渠道</h1>
+            <p data-i18n="channels.home.intro">在连接客户或您的团队之前，比较支持的渠道、方向、状态和设置要求。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#compare"><span data-i18n="guide.common.compare_cta">比较频道</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="/intl/zh-cn/integrations/"><span data-i18n="nav.integrations">集成</span> <span aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-directory.webp" srcset="/img/standard/thumbs/channel-directory.webp 448w, /img/standard/channel-directory.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="同事们围绕笔记本电脑审查产品和服务工作流程。" data-i18n-attr="alt:channels.home.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/handoff.webp" srcset="/img/standard/thumbs/handoff.webp 448w, /img/standard/apps/handoff.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="700" fetchpriority="high" decoding="async" alt="支持主管指导同事完成客户对话的转接。" data-i18n-attr="alt:apppages.handoff.photo_alt">
       </div>
     </section>
+    <section class="st-container st-container guide-section guide-directory-section" id="compare" aria-labelledby="compare-title">
+        <h2 id="compare-title" data-i18n="guide.common.channel_compare_caption">比较支持的频道</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="guide.common.channel_compare_caption">比较支持的频道</caption><thead><tr><th scope="col" data-i18n="guide.common.col_channel">渠道</th><th scope="col" data-i18n="guide.common.col_status">地位</th><th scope="col" data-i18n="guide.common.col_direction">方向</th><th scope="col" data-i18n="guide.common.col_best_for">最适合</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.whatsapp.title">WhatsApp 云 API 集成</th><td data-i18n="guide.common.beta">贝塔</td><td data-i18n="guide.common.two_way">双向</td><td data-i18n="channels.whatsapp.best_for">提货问题、订单更新和客户支持，其中 WhatsApp 是主要渠道。</td></tr><tr><th scope="row" data-i18n="channels.web-chat.title">您网站的网络聊天</th><td data-i18n="guide.common.supported">支持</td><td data-i18n="guide.common.two_way">双向</td><td data-i18n="channels.web-chat.best_for">在您自己的网站上提供产品建议、售前问题和支持。</td></tr><tr><th scope="row" data-i18n="channels.email.title">Mail 的电子邮件集成</th><td data-i18n="guide.common.supported">支持</td><td data-i18n="guide.common.two_way">双向</td><td data-i18n="channels.email.best_for">共享服务收件箱、销售和运营跟进，以及需要人工智能帮助而不自动发送的团队。</td></tr><tr><th scope="row" data-i18n="channels.instagram.title">Instagram 直接消息</th><td data-i18n="guide.common.supported">支持</td><td data-i18n="guide.common.two_way">双向</td><td data-i18n="channels.instagram.best_for">通过 Instagram 专业帐户回答产品问题并发送私人回复。</td></tr><tr><th scope="row" data-i18n="channels.sms.title">使用 Twilio 发送短信</th><td data-i18n="guide.common.beta">贝塔</td><td data-i18n="guide.common.outbound">出境</td><td data-i18n="channels.sms.best_for">选择加入取件提醒、预约提醒和简短的操作通知。</td></tr><tr><th scope="row" data-i18n="channels.facebook-pages.title">Facebook 页面私人回复</th><td data-i18n="guide.common.outbound_only">仅限出境</td><td data-i18n="guide.common.outbound">出境</td><td data-i18n="channels.facebook-pages.best_for">对主页查询的私人回复和主动主页更新。</td></tr><tr><th scope="row" data-i18n="channels.slack.title">Slack 线程更新</th><td data-i18n="guide.common.outbound_only">仅限出境</td><td data-i18n="guide.common.outbound">出境</td><td data-i18n="channels.slack.best_for">发货更新、操作警报和简洁的团队通知。</td></tr><tr><th scope="row" data-i18n="channels.microsoft-teams.title">微软团队集成</th><td data-i18n="guide.common.beta">贝塔</td><td data-i18n="guide.common.two_way">双向</td><td data-i18n="channels.microsoft-teams.best_for">Microsoft Teams 内的团队支持请求、移交和内部协助。</td></tr><tr><th scope="row" data-i18n="channels.google-chat.title">在 Google Chat 聊天室发布通知</th><td data-i18n="guide.common.outbound_only">仅限出境</td><td data-i18n="guide.common.outbound">出境</td><td data-i18n="channels.google-chat.best_for">时间表变更、调度更新和内部团队通知。</td></tr></tbody></table></div>
+      </section>
     <section class="st-container feature-group" id="service">
           <h2 data-i18n="channels.service">客户服务</h2>
           <div class="topics"><a class="topic" href="/intl/zh-cn/integrations/channels/whatsapp/">
-              <img src="/img/standard/thumbs/channel-whatsapp.webp" alt="" width="448" height="252" loading="lazy" decoding="async">
-              <h3 data-i18n="channels.whatsapp.title">通过 WhatsApp 解答自提问题</h3>
-              <p data-i18n="channels.whatsapp.intro">使用 WhatsApp Cloud API 回答到店自提问题。向客户承诺取货时间前，先验证 Webhook 并核实订单状态。</p>
+              <img src="/img/standard/thumbs/channel-whatsapp.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
+              <h3 data-i18n="channels.whatsapp.title">WhatsApp 云 API 集成</h3>
+              <p data-i18n="channels.whatsapp.intro">通过 Meta 的云 API 连接 WhatsApp Business 号码，以回复客户消息、接收照片和文件，并向您的团队提交复杂的请求。</p>
               <span aria-hidden="true">→</span>
             </a><a class="topic" href="/intl/zh-cn/integrations/channels/web-chat/">
-              <img src="/img/standard/thumbs/channel-web-chat.webp" alt="" width="448" height="252" loading="lazy" decoding="async">
-              <h3 data-i18n="channels.web-chat.title">通过网站聊天帮助顾客选购</h3>
-              <p data-i18n="channels.web-chat.intro">帮助顾客在网站上比较商品。内置聊天功能通过浏览器已建立的 WebSocket 连接发送回复。</p>
+              <img src="/img/standard/thumbs/channel-web-chat.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
+              <h3 data-i18n="channels.web-chat.title">您网站的网络聊天</h3>
+              <p data-i18n="channels.web-chat.intro">在您网站上的实时聊天中回答访客。消息通过浏览器的套接字传输到您的机器人，并且回复出现在同一个对话中。</p>
               <span aria-hidden="true">→</span>
             </a><a class="topic" href="/intl/zh-cn/integrations/channels/email/">
-              <img src="/img/standard/thumbs/channel-email.webp" alt="" width="448" height="252" loading="lazy" decoding="async">
-              <h3 data-i18n="channels.email.title">让邮件回复保留在同一会话中</h3>
-              <p data-i18n="channels.email.intro">在 Mail 中撰写回复，发送前核对收件人。系统使用 IMAP 收取邮件，使用 SMTP 发送回复。</p>
+              <img src="/img/standard/thumbs/channel-email.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
+              <h3 data-i18n="channels.email.title">Mail 的电子邮件集成</h3>
+              <p data-i18n="channels.email.intro">将 Gmail、Microsoft 365、Outlook.com 或通用 IMAP/SMTP 邮箱连接到常规机器人邮件。阅读、回复、组织和自动化电子邮件，同时将对话保留在一处。</p>
               <span aria-hidden="true">→</span>
             </a></div>
         </section>
-<section class="st-container feature-group" id="social">
+    <section class="st-container feature-group" id="social">
           <h2 data-i18n="channels.social">社交消息与提醒</h2>
           <div class="topics"><a class="topic" href="/intl/zh-cn/integrations/channels/instagram/">
-              <h3 data-i18n="channels.instagram.title">在 Instagram 上回复私信</h3>
-              <p data-i18n="channels.instagram.intro">通过私信回答商品问题。Instagram 适配器通过 Webhook 接收文本并回复发件人。</p>
+              <img src="/img/standard/thumbs/channel-instagram.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
+              <h3 data-i18n="channels.instagram.title">Instagram 直接消息</h3>
+              <p data-i18n="channels.instagram.intro">通过签名的 Meta webhook 以 Instagram 直接消息的形式接收客户问题，并从您的机器人发送私人回复。</p>
               <span aria-hidden="true">→</span>
             </a><a class="topic" href="/intl/zh-cn/integrations/channels/sms/">
-              <h3 data-i18n="channels.sms.title">通过 Twilio 发送短信提醒</h3>
-              <p data-i18n="channels.sms.intro">向同意接收短信的顾客发送简短提醒。Twilio 短信服务独立于聊天网关，负责投递短信。</p>
+              <img src="/img/standard/thumbs/channel-sms.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
+              <h3 data-i18n="channels.sms.title">使用 Twilio 发送短信</h3>
+              <p data-i18n="channels.sms.intro">通过 Twilio 或其他配置的提供商发送简洁的、选择加入的 SMS 提醒，并在假设消息到达之前检查提供商的传送状态。</p>
               <span aria-hidden="true">→</span>
             </a><a class="topic" href="/intl/zh-cn/integrations/channels/facebook-pages/">
-              <h3 data-i18n="channels.facebook-pages.title">使用 Messenger 回复 Facebook 主页私信</h3>
-              <p data-i18n="channels.facebook-pages.intro">以 Facebook 主页的身份私下回复。Messenger 网关负责发送消息。接收提问需要单独配置集成。</p>
+              <img src="/img/standard/thumbs/channel-facebook-pages.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
+              <h3 data-i18n="channels.facebook-pages.title">Facebook 页面私人回复</h3>
+              <p data-i18n="channels.facebook-pages.intro">通过消息网关从 Facebook 页面发送私人 Messenger 回复。传入页面对话需要单独的收件箱集成。</p>
               <span aria-hidden="true">→</span>
             </a></div>
         </section>
-<section class="st-container feature-group" id="team">
+    <section class="st-container feature-group" id="team">
           <h2 data-i18n="channels.team">团队通知</h2>
           <div class="topics"><a class="topic" href="/intl/zh-cn/integrations/channels/slack/">
-              <h3 data-i18n="channels.slack.title">在 Slack 消息串中更新物流进度</h3>
-              <p data-i18n="channels.slack.intro">通过 chat.postMessage 在 Slack 消息串中发布物流进度。网关负责发送通知，收到的回复需要单独处理。</p>
+              <img src="/img/standard/thumbs/channel-slack.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
+              <h3 data-i18n="channels.slack.title">Slack 线程更新</h3>
+              <p data-i18n="channels.slack.intro">通过消息传递网关将简明的发货或操作更新发布到 Slack 通道或线程中。此出站路径不处理传入的 Slack 对话。</p>
               <span aria-hidden="true">→</span>
             </a><a class="topic" href="/intl/zh-cn/integrations/channels/microsoft-teams/">
-              <h3 data-i18n="channels.microsoft-teams.title">在 Microsoft Teams 中提交支持请求</h3>
-              <p data-i18n="channels.microsoft-teams.intro">通过 Teams 适配器转交支持请求。与团队测试对话前，请核对应用和租户配置。</p>
+              <img src="/img/standard/thumbs/channel-microsoft-teams.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
+              <h3 data-i18n="channels.microsoft-teams.title">微软团队集成</h3>
+              <p data-i18n="channels.microsoft-teams.intro">通过 Azure Bot 注册连接 Microsoft Teams 机器人，以通过常规机器人路由支持对话并将回复发布回 Teams。</p>
               <span aria-hidden="true">→</span>
             </a><a class="topic" href="/intl/zh-cn/integrations/channels/google-chat/">
+              <img src="/img/standard/thumbs/channel-google-chat.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
               <h3 data-i18n="channels.google-chat.title">在 Google Chat 聊天室发布通知</h3>
-              <p data-i18n="channels.google-chat.intro">在 Google Chat 中通知大家日程变更。网关将消息发布到指定聊天室。读取回复需要单独配置集成。</p>
+              <p data-i18n="channels.google-chat.intro">通过消息传递网关将日程安排和运营更新发布到 Google Chat 空间。阅读 Google Chat 中的回复需要单独的入站集成。</p>
               <span aria-hidden="true">→</span>
             </a></div>
         </section>

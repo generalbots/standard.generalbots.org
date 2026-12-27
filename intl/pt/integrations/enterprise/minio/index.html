@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="enterprise.minio.meta">Copie arquivos do MinIO para o Drive | General Bots Standard</title>
-  <meta name="description" content="Teste uma cópia antes da migração. O Drive usa o OtterIO por padrão e não oferece uma opção específica para o MinIO nas configurações de armazenamento." data-i18n="enterprise.minio.intro">
+  <title data-i18n="enterprise.minio.meta">Mova arquivos do MinIO para o Drive com segurança | Padrão Geral de Bots</title>
+  <meta name="description" content="Entenda o caminho honesto para dados MinIO: o Drive é executado em armazenamento compatível com S3 com OtterIO como padrão, e este guia cobre uma migração controlada de arquivos para uma pasta privada do Drive com verificação." data-i18n="enterprise.minio.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/minio/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Copie arquivos do MinIO para o Drive | General Bots Standard" data-i18n="enterprise.minio.meta">
-  <meta property="og:description" content="Teste uma cópia antes da migração. O Drive usa o OtterIO por padrão e não oferece uma opção específica para o MinIO nas configurações de armazenamento." data-i18n="enterprise.minio.intro">
+  <meta property="og:title" content="Mova arquivos do MinIO para o Drive com segurança | Padrão Geral de Bots" data-i18n="enterprise.minio.meta">
+  <meta property="og:description" content="Entenda o caminho honesto para dados MinIO: o Drive é executado em armazenamento compatível com S3 com OtterIO como padrão, e este guia cobre uma migração controlada de arquivos para uma pasta privada do Drive com verificação." data-i18n="enterprise.minio.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/pt/integrations/enterprise/minio/">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/enterprise-minio.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/pt/integrations/enterprise/minio/", "headline": "Copie arquivos do MinIO para o Drive", "name": "Copie arquivos do MinIO para o Drive | General Bots Standard", "inLanguage": "pt", "description": "Teste uma cópia antes da migração. O Drive usa o OtterIO por padrão e não oferece uma opção específica para o MinIO nas configurações de armazenamento.", "image": "https://standard.generalbots.org/img/standard/enterprise-minio.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/pt/integrations/enterprise/minio/", "headline": "Mover arquivos do MinIO para o Drive", "name": "Mova arquivos do MinIO para o Drive com segurança | Padrão Geral de Bots", "inLanguage": "pt", "description": "Entenda o caminho honesto para dados MinIO: o Drive é executado em armazenamento compatível com S3 com OtterIO como padrão, e este guia cobre uma migração controlada de arquivos para uma pasta privada do Drive com verificação.", "image": "https://standard.generalbots.org/img/standard/enterprise-minio.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lar", "item": "https://standard.generalbots.org/intl/pt/"}, {"@type": "ListItem", "position": 2, "name": "Integrações", "item": "https://standard.generalbots.org/intl/pt/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Integrações empresariais", "item": "https://standard.generalbots.org/intl/pt/integrations/enterprise/"}, {"@type": "ListItem", "position": 4, "name": "Mover arquivos do MinIO para o Drive", "item": "https://standard.generalbots.org/intl/pt/integrations/enterprise/minio/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Existe um conector MinIO integrado?", "acceptedAnswer": {"@type": "Answer", "text": "Não documentado como um conector dedicado. O Drive usa OtterIO por padrão e oferece suporte a outros back-ends compatíveis com S3, mas a página trata a migração MinIO como uma transferência manual verificada."}}, {"@type": "Question", "name": "Posso apontar o Drive no MinIO como backend?", "acceptedAnswer": {"@type": "Answer", "text": "Verifique a configuração de back-end de armazenamento no BotBook para sua implantação. MinIO é compatível com S3, mas confirme com seu administrador antes de alterar um back-end ativo do Drive."}}, {"@type": "Question", "name": "Por que comparar somas de verificação?", "acceptedAnswer": {"@type": "Answer", "text": "Os tamanhos podem corresponder, enquanto os bytes são diferentes, e alterações no final de linha ou nos metadados podem alterar o tamanho. Uma soma de verificação prova que o conteúdo copiado corresponde."}}, {"@type": "Question", "name": "Posso aposentar o MinIO original imediatamente?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Guarde-o até que a cópia seja verificada e os usuários confirmem que a pasta do Drive funciona conforme o esperado."}}, {"@type": "Question", "name": "Posso migrar em lotes?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Comece com um pequeno conjunto de testes, verifique as somas de verificação e as permissões e repita o mesmo processo para lotes maiores."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/minio/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/minio/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/minio/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/minio/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/minio/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Pular para o conteúdo</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/pt/integrations/enterprise/" data-i18n="enterprise.series">Integrações empresariais</a>
-          <h1 id="guide-title" data-i18n="enterprise.minio.title">Copie arquivos do MinIO para o Drive</h1>
-          <p data-i18n="enterprise.minio.intro">Teste uma cópia antes da migração. O Drive usa o OtterIO por padrão e não oferece uma opção específica para o MinIO nas configurações de armazenamento.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver exemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botdrive/src/storage_backends.rs"><span data-i18n="features.reference">Referência técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Caminho de navegação" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/pt/" data-i18n="nav.home">Lar</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/pt/integrations/" data-i18n="nav.integrations">Integrações</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/pt/integrations/enterprise/" data-i18n="enterprise.series">Integrações empresariais</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="enterprise.minio.title">Mover arquivos do MinIO para o Drive</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/pt/integrations/enterprise/" data-i18n="enterprise.series">Integrações empresariais</a>
+            <h1 id="guide-title" data-i18n="enterprise.minio.title">Mover arquivos do MinIO para o Drive</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.manual">Migração manual</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">Saída</span></span></div>
+            <p data-i18n="enterprise.minio.intro">Entenda o caminho honesto para dados MinIO: o Drive é executado em armazenamento compatível com S3 com OtterIO como padrão, e este guia cobre uma migração controlada de arquivos para uma pasta privada do Drive com verificação.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Etapas de configuração</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/otterio.md"><span data-i18n="guide.common.docs">Leia a documentação</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/enterprise-minio.webp" srcset="/img/standard/thumbs/enterprise-minio.webp 448w, /img/standard/enterprise-minio.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Um engenheiro de azul consulta um tablet entre duas fileiras de servidores." data-i18n-attr="alt:enterprise.minio.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/enterprise-minio.webp" srcset="/img/standard/thumbs/enterprise-minio.webp 448w, /img/standard/enterprise-minio.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Um engenheiro de azul consulta um tablet entre duas fileiras de servidores." data-i18n-attr="alt:enterprise.minio.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">De relance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Provedor</span></dt><dd><span data-i18n="enterprise.minio.provider">Mover arquivos do MinIO para o Drive</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Melhor para</span></dt><dd><span data-i18n="enterprise.minio.best_for">Migrações únicas ou em etapas do MinIO para o Drive quando você precisar de uma cópia verificada.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">O que você precisa</span></dt><dd><span data-i18n="enterprise.minio.prereq">Acesso ao bucket MinIO de origem ou lista de objetos, uma conta do Drive com uma pasta de destino privada e uma forma de calcular uma soma de verificação.</span></dd></div><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="enterprise.minio.status_detail">Migração manual – nenhum botão de conector MinIO dedicado está documentado; transferir e verificar arquivos deliberadamente.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacidades</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="enterprise.minio.matrix_caption">Mova arquivos do MinIO para os recursos do Drive</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacidade</th><th scope="col" data-i18n="guide.common.col_support">Status/notas</th></tr></thead><tbody><tr><th scope="row" data-i18n="enterprise.minio.matrix_r1_cap">Drive de back-end de armazenamento</th><td data-i18n="enterprise.minio.matrix_r1_val">O Drive é executado no OtterIO por padrão; O BotBook também documenta back-ends Backblaze B2 e Cloudflare R2. Um conector MinIO UI dedicado não está documentado.</td></tr><tr><th scope="row" data-i18n="enterprise.minio.matrix_r2_cap">Caminho de cópia manual</th><td data-i18n="enterprise.minio.matrix_r2_val">Baixe objetos do MinIO e carregue-os em uma pasta privada do Drive ou use uma ferramenta de armazenamento aprovada para a mesma transferência.</td></tr><tr><th scope="row" data-i18n="enterprise.minio.matrix_r3_cap">Verificação</th><td data-i18n="enterprise.minio.matrix_r3_val">Registrar tamanhos e somas de verificação antes e depois da transferência; tamanhos iguais por si só não provam que os bytes correspondem.</td></tr><tr><th scope="row" data-i18n="enterprise.minio.matrix_r4_cap">Corte</th><td data-i18n="enterprise.minio.matrix_r4_val">Mantenha o MinIO original até que a cópia seja verificada e os usuários confirmem que o novo local funciona.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Como funciona</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="enterprise.minio.flow1">Liste os objetos e registre o tamanho e a soma de verificação para um pequeno conjunto de testes.</span></li><li><span data-i18n="enterprise.minio.flow2">Baixe um arquivo de teste do MinIO e carregue uma cópia para uma pasta privada do Drive.</span></li><li><span data-i18n="enterprise.minio.flow3">Baixe a cópia do Drive com uma conta autorizada e compare somas de verificação e bytes.</span></li><li><span data-i18n="enterprise.minio.flow4">Repita para lotes e retire o original somente após a aprovação.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Conecte e configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="enterprise.minio.setup1_t">Faça um inventário da fonte</h3><p data-i18n="enterprise.minio.setup1_b">Liste os buckets e objetos a serem movidos, registre tamanhos e somas de verificação e escolha um pequeno arquivo de teste representativo.</p></li><li><h3 data-i18n="enterprise.minio.setup2_t">Prepare uma pasta privada do Drive</h3><p data-i18n="enterprise.minio.setup2_b">Crie uma pasta de destino no Drive e confirme que apenas a equipe pretendida pode abri-la; decida como as permissões de pasta devem ser mapeadas.</p></li><li><h3 data-i18n="enterprise.minio.setup3_t">Transferir uma amostra</h3><p data-i18n="enterprise.minio.setup3_b">Baixe o arquivo de teste do MinIO, carregue-o no Drive e repita a transferência para confirmar que o processo pode ser repetido.</p></li><li><h3 data-i18n="enterprise.minio.setup4_t">Verifique e assine</h3><p data-i18n="enterprise.minio.setup4_b">Compare somas de verificação, tamanhos e permissões com uma conta autorizada. Documente quaisquer diferenças antes de mover o próximo lote.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Como funciona</h2>
@@ -93,17 +122,44 @@
             <summary><span data-i18n="enterprise.explain">Ver explicação</span></summary>
             <p data-i18n="enterprise.minio.answer">Mantenha o original. A cópia tem 72 bytes a menos. Repita a transferência e compare as somas de verificação mesmo que os tamanhos coincidam. Confira quem pode abrir a cópia.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/pt/hosting/"><span data-i18n="standard.partner_cta">Ver opções de hospedagem</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/pt/contact/#demo"><span data-i18n="standard.book">Solicitar demonstração</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Segurança e tratamento de dados</h2>
+        <p data-i18n="enterprise.minio.security">Use credenciais MinIO dedicadas com acesso de leitura somente à fonte e armazene-as em um gerenciador secreto ou Vault em vez de scripts. Mantenha as pastas de destino do Drive privadas e revise o compartilhamento antes da transição. Preservar os originais até que a verificação seja concluída.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limites e solução de problemas</h2>
+        <p data-i18n="enterprise.minio.ops1">Uma diferença de tamanho nem sempre significa corrupção porque os finais de linha ou metadados podem mudar; compare somas de verificação mesmo quando os tamanhos parecem iguais.</p><p data-i18n="enterprise.minio.ops2">Se não for possível abrir um arquivo copiado, verifique as permissões da pasta do Drive com uma conta autorizada e tente novamente a partir do objeto de origem.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Perguntas frequentes</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="enterprise.minio.faq1_q">Existe um conector MinIO integrado?</span></summary>
+            <p><span data-i18n="enterprise.minio.faq1_a">Não documentado como um conector dedicado. O Drive usa OtterIO por padrão e oferece suporte a outros back-ends compatíveis com S3, mas a página trata a migração MinIO como uma transferência manual verificada.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq2_q">Posso apontar o Drive no MinIO como backend?</span></summary>
+            <p><span data-i18n="enterprise.minio.faq2_a">Verifique a configuração de back-end de armazenamento no BotBook para sua implantação. MinIO é compatível com S3, mas confirme com seu administrador antes de alterar um back-end ativo do Drive.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq3_q">Por que comparar somas de verificação?</span></summary>
+            <p><span data-i18n="enterprise.minio.faq3_a">Os tamanhos podem corresponder, enquanto os bytes são diferentes, e alterações no final de linha ou nos metadados podem alterar o tamanho. Uma soma de verificação prova que o conteúdo copiado corresponde.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq4_q">Posso aposentar o MinIO original imediatamente?</span></summary>
+            <p><span data-i18n="enterprise.minio.faq4_a">Não. Guarde-o até que a cópia seja verificada e os usuários confirmem que a pasta do Drive funciona conforme o esperado.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.minio.faq5_q">Posso migrar em lotes?</span></summary>
+            <p><span data-i18n="enterprise.minio.faq5_a">Sim. Comece com um pequeno conjunto de testes, verifique as somas de verificação e as permissões e repita o mesmo processo para lotes maiores.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Próximas etapas</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/otterio.md"><span data-i18n="guide.common.docs">Leia a documentação</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/pt/integrations/enterprise/"><span data-i18n="enterprise.series">Integrações empresariais</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/pt/drive/"><span data-i18n="nav.apps.drive">Explorer</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/pt/contact/#demo"><span data-i18n="standard.book">Solicitar demonstração</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="enterprise.series">Integrações empresariais</h2>
-        <a class="st-link" href="/intl/pt/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">Importe um CSV para uma lista do SharePoint</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/pt/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">Importe um cronograma do Microsoft Project</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/integrations/enterprise/sharepoint/"><span data-i18n="enterprise.sharepoint.title">Integração de lista do SharePoint</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">Importação de cronograma do Microsoft Project</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/pt/drive/"><span data-i18n="apps.drive.title">Drive</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/pt/resources/"><span data-i18n="guide.all">Todos os recursos</span> <span aria-hidden="true">→</span></a>
       </section>

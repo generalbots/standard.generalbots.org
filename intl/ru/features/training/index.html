@@ -11,17 +11,20 @@
   <meta property="og:description" content="Свяжите коллекцию с сеансом с помощью USE KB. Проверьте, какую редакцию руководства бот находит после обновления." data-i18n="features.training.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ru/features/training/">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/drive.webp">
-  <meta property="og:image:alt" content="Архивариус и его коллега просматривают папки проекта в цифровом архиве." data-i18n="apppages.drive.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-training.webp">
+  <meta property="og:image:alt" content="Член команды обновляет коллекцию знаний рядом с ноутбуком." data-i18n="features.training.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/features/training/", "headline": "Как обновить руководство для бота", "name": "Как обновить руководство для бота | General Bots Standard", "inLanguage": "ru", "description": "Свяжите коллекцию с сеансом с помощью USE KB. Проверьте, какую редакцию руководства бот находит после обновления.", "image": "https://standard.generalbots.org/img/standard/apps/drive.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/features/training/", "headline": "Как обновить руководство для бота", "name": "Как обновить руководство для бота | General Bots Standard", "inLanguage": "ru", "description": "Свяжите коллекцию с сеансом с помощью USE KB. Проверьте, какую редакцию руководства бот находит после обновления.", "image": "https://standard.generalbots.org/img/standard/feature-training.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Дом", "item": "https://standard.generalbots.org/intl/ru/"}, {"@type": "ListItem", "position": 2, "name": "Возможности", "item": "https://standard.generalbots.org/intl/ru/features/"}, {"@type": "ListItem", "position": 3, "name": "Как обновить руководство для бота", "item": "https://standard.generalbots.org/intl/ru/features/training/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как прикрепить коллекцию?", "acceptedAnswer": {"@type": "Answer", "text": "Используйте USE KB с именем коллекции в скрипте или сеансе бота; это выбирает, какие документы извлекает бот."}}, {"@type": "Question", "name": "Почему до сих пор цитируется старое руководство?", "acceptedAnswer": {"@type": "Answer", "text": "Замененный файл все еще может быть проиндексирован. Удалите или заархивируйте его из коллекции и повторно проиндексируйте."}}, {"@type": "Question", "name": "Нужно ли мне переобучать модель?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. При поиске используется ваша коллекция; обновление документов и индекса является основным шагом."}}, {"@type": "Question", "name": "USE KB стабилен?", "acceptedAnswer": {"@type": "Answer", "text": "Ключевое слово отмечено бета-версией; сверяйте полученные данные с текущими документами, прежде чем использовать их для ответов клиентам."}}, {"@type": "Question", "name": "Могут ли разные боты использовать разные коллекции?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Выберите коллекцию, подходящую для каждого бота или сеанса, и просмотрите разрешения для документа."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/training/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/training/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/training/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/training/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/training/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Меню" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
-          <h1 id="guide-title" data-i18n="features.training.title">Как обновить руководство для бота</h1>
-          <p data-i18n="features.training.intro">Свяжите коллекцию с сеансом с помощью USE KB. Проверьте, какую редакцию руководства бот находит после обновления.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Посмотреть пример</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-kb.md"><span data-i18n="features.reference">Техническая справка</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ru/" data-i18n="nav.home">Дом</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.training.title">Как обновить руководство для бота</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
+            <h1 id="guide-title" data-i18n="features.training.title">Как обновить руководство для бота</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Бета</span></span></div>
+            <p data-i18n="features.training.intro">Свяжите коллекцию с сеансом с помощью USE KB. Проверьте, какую редакцию руководства бот находит после обновления.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Шаги настройки</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-kb.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-training.webp" srcset="/img/standard/thumbs/feature-training.webp 448w, /img/standard/feature-training.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Член команды обновляет коллекцию знаний рядом с ноутбуком." data-i18n-attr="alt:features.training.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/drive.webp" srcset="/img/standard/thumbs/drive.webp 448w, /img/standard/apps/drive.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="700" fetchpriority="high" decoding="async" alt="Архивариус и его коллега просматривают папки проекта в цифровом архиве." data-i18n-attr="alt:apppages.drive.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">С первого взгляда</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Статус</span></dt><dd><span data-i18n="features.training.status_detail">Бета-версия — USE KB прикрепляет коллекцию к текущему сеансу.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Лучшее для</span></dt><dd><span data-i18n="features.training.best_for">Обновление и тестирование документов знаний, которые бот извлекает после изменения документа.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Что вам нужно</span></dt><dd><span data-i18n="features.training.prereq">Коллекция базы знаний с проиндексированными документами и сеанс бота, использующий USE KB.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Связанное приложение</span></dt><dd><span data-i18n="features.training.related_app">Драйв, коллекции знаний и чат</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Возможности</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.training.matrix_caption">Обновление и тестирование документов знаний, которые бот извлекает после изменения документа.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Возможность</th><th scope="col" data-i18n="guide.common.col_support">Статус / примечания</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.training.matrix_r1_cap">Выбор коллекции</th><td data-i18n="features.training.matrix_r1_val">USE KB прикрепляет именованную коллекцию знаний к текущему сеансу.</td></tr><tr><th scope="row" data-i18n="features.training.matrix_r2_cap">Индексирование</th><td data-i18n="features.training.matrix_r2_val">Документы необходимо добавить в коллекцию и проиндексировать, прежде чем вопросы смогут их получить.</td></tr><tr><th scope="row" data-i18n="features.training.matrix_r3_cap">Проверка выпуска</th><td data-i18n="features.training.matrix_r3_val">Спросите об измененных разделах и просмотрите цитируемый отрывок, чтобы подтвердить актуальность редакции.</td></tr><tr><th scope="row" data-i18n="features.training.matrix_r4_cap">Зрелость</th><td data-i18n="features.training.matrix_r4_val">Ключевое слово бета; сверяйте поиск с текущими документами, прежде чем полагаться на него для получения ответов.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Как это работает</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.training.flow1">Загрузите утвержденное руководство или политику в коллекцию.</span></li><li><span data-i18n="features.training.flow2">Подтвердите индексацию и выберите коллекцию с помощью USE KB.</span></li><li><span data-i18n="features.training.flow3">Задавайте вопросы по измененным разделам.</span></li><li><span data-i18n="features.training.flow4">Убедитесь, что в ответе упоминается текущее издание.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Подключите и настройте</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.training.setup1_t">Индексировать одобренный источник</h3><p data-i18n="features.training.setup1_b">Поместите текущее издание в коллекцию и дождитесь завершения индексации.</p></li><li><h3 data-i18n="features.training.setup2_t">Прикрепите коллекцию</h3><p data-i18n="features.training.setup2_b">Используйте USE KB в боте или сеансе, чтобы вопросы искали нужную коллекцию.</p></li><li><h3 data-i18n="features.training.setup3_t">Тестирование измененных разделов</h3><p data-i18n="features.training.setup3_b">Спросите о деталях, которые изменились в разных изданиях, и просмотрите цитируемый отрывок.</p></li><li><h3 data-i18n="features.training.setup4_t">Следите за обновлениями</h3><p data-i18n="features.training.setup4_b">Повторно индексируйте после изменения документа и удаляйте или архивируйте замененные файлы из коллекции.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Принцип работы</h2>
@@ -87,11 +114,38 @@
             <summary><span data-i18n="features.check">Проверить ответ</span></summary>
             <p data-i18n="features.training.answer">USE KB выбирает коллекцию для следующих вопросов. Спросите об изменённом пункте и сравните ответ с действующим руководством.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ru/hosting/"><span data-i18n="standard.partner_cta">Изучите варианты хостинга</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Безопасность и обработка данных</h2>
+        <p data-i18n="features.training.security">Боту разрешено извлекать только индексные документы. Удалите из сборника старые издания, если на них не следует цитировать, и проверьте, кто может задавать вопросы по этому сборнику.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Ограничения и устранение неполадок</h2>
+        <p data-i18n="features.training.ops1">Если бот ссылается на старое издание, проверьте, находится ли старый файл еще в коллекции, и заархивируйте его перед повторной индексацией.</p><p data-i18n="features.training.ops2">Если USE KB не возвращает результатов, подтвердите имя коллекции и завершение индексации.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Часто задаваемые вопросы</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.training.faq1_q">Как прикрепить коллекцию?</span></summary>
+            <p><span data-i18n="features.training.faq1_a">Используйте USE KB с именем коллекции в скрипте или сеансе бота; это выбирает, какие документы извлекает бот.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.training.faq2_q">Почему до сих пор цитируется старое руководство?</span></summary>
+            <p><span data-i18n="features.training.faq2_a">Замененный файл все еще может быть проиндексирован. Удалите или заархивируйте его из коллекции и повторно проиндексируйте.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.training.faq3_q">Нужно ли мне переобучать модель?</span></summary>
+            <p><span data-i18n="features.training.faq3_a">Нет. При поиске используется ваша коллекция; обновление документов и индекса является основным шагом.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.training.faq4_q">USE KB стабилен?</span></summary>
+            <p><span data-i18n="features.training.faq4_a">Ключевое слово отмечено бета-версией; сверяйте полученные данные с текущими документами, прежде чем использовать их для ответов клиентам.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.training.faq5_q">Могут ли разные боты использовать разные коллекции?</span></summary>
+            <p><span data-i18n="features.training.faq5_a">Да. Выберите коллекцию, подходящую для каждого бота или сеанса, и просмотрите разрешения для документа.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Следующие шаги</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-use-kb.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/features/"><span data-i18n="nav.features">Возможности</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/use-cases/"><span data-i18n="standard.nav_workflows">Варианты использования</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="enterprise.sharepoint.meta">Importe um CSV para uma lista do SharePoint | General Bots Standard</title>
-  <meta name="description" content="Associe os dados do estoque às colunas do SharePoint e identifique uma quantidade inválida. Cada transferência ocorre uma única vez, no sentido escolhido." data-i18n="enterprise.sharepoint.intro">
+  <title data-i18n="enterprise.sharepoint.meta">Importar linhas CSV para uma lista do SharePoint | Padrão Geral de Bots</title>
+  <meta name="description" content="Mapeie linhas CSV para colunas do Microsoft Graph SharePoint, detecte erros de validação, como uma quantidade com unidades, e revise cada importação unidirecional antes de gravar na lista ativa." data-i18n="enterprise.sharepoint.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/sharepoint/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Importe um CSV para uma lista do SharePoint | General Bots Standard" data-i18n="enterprise.sharepoint.meta">
-  <meta property="og:description" content="Associe os dados do estoque às colunas do SharePoint e identifique uma quantidade inválida. Cada transferência ocorre uma única vez, no sentido escolhido." data-i18n="enterprise.sharepoint.intro">
+  <meta property="og:title" content="Importar linhas CSV para uma lista do SharePoint | Padrão Geral de Bots" data-i18n="enterprise.sharepoint.meta">
+  <meta property="og:description" content="Mapeie linhas CSV para colunas do Microsoft Graph SharePoint, detecte erros de validação, como uma quantidade com unidades, e revise cada importação unidirecional antes de gravar na lista ativa." data-i18n="enterprise.sharepoint.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/pt/integrations/enterprise/sharepoint/">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/enterprise-sharepoint.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/pt/integrations/enterprise/sharepoint/", "headline": "Importe um CSV para uma lista do SharePoint", "name": "Importe um CSV para uma lista do SharePoint | General Bots Standard", "inLanguage": "pt", "description": "Associe os dados do estoque às colunas do SharePoint e identifique uma quantidade inválida. Cada transferência ocorre uma única vez, no sentido escolhido.", "image": "https://standard.generalbots.org/img/standard/enterprise-sharepoint.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/pt/integrations/enterprise/sharepoint/", "headline": "Integração de lista do SharePoint", "name": "Importar linhas CSV para uma lista do SharePoint | Padrão Geral de Bots", "inLanguage": "pt", "description": "Mapeie linhas CSV para colunas do Microsoft Graph SharePoint, detecte erros de validação, como uma quantidade com unidades, e revise cada importação unidirecional antes de gravar na lista ativa.", "image": "https://standard.generalbots.org/img/standard/enterprise-sharepoint.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lar", "item": "https://standard.generalbots.org/intl/pt/"}, {"@type": "ListItem", "position": 2, "name": "Integrações", "item": "https://standard.generalbots.org/intl/pt/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Integrações empresariais", "item": "https://standard.generalbots.org/intl/pt/integrations/enterprise/"}, {"@type": "ListItem", "position": 4, "name": "Integração de lista do SharePoint", "item": "https://standard.generalbots.org/intl/pt/integrations/enterprise/sharepoint/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Isso sincroniza o SharePoint nos dois sentidos?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A importação documentada é executada unidirecionalmente do CSV para uma lista do SharePoint; planeje um processo separado se precisar de sincronização bidirecional contínua."}}, {"@type": "Question", "name": "Quais permissões eu preciso?", "acceptedAnswer": {"@type": "Answer", "text": "Uma conexão do Microsoft Graph com acesso ao site e à lista de destino, usando as permissões mais restritas que permitem gravar as linhas importadas."}}, {"@type": "Question", "name": "Por que uma linha foi rejeitada?", "acceptedAnswer": {"@type": "Answer", "text": "Um campo obrigatório estava vazio, o nome da coluna não correspondia ao nome interno ou um valor tinha o tipo errado, como texto em uma coluna numérica."}}, {"@type": "Question", "name": "Posso testar antes de escrever na lista real?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Use uma lista de teste do SharePoint e uma pequena amostra CSV, revise o mapeamento e valide o resultado antes de executar nos dados de produção."}}, {"@type": "Question", "name": "Onde devo manter o arquivo fonte?", "acceptedAnswer": {"@type": "Answer", "text": "Mantenha o CSV original até comparar as linhas importadas com ele; a lista importada não é um backup do arquivo de origem."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/sharepoint/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/sharepoint/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/sharepoint/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/sharepoint/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/sharepoint/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Pular para o conteúdo</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/pt/integrations/enterprise/" data-i18n="enterprise.series">Integrações empresariais</a>
-          <h1 id="guide-title" data-i18n="enterprise.sharepoint.title">Importe um CSV para uma lista do SharePoint</h1>
-          <p data-i18n="enterprise.sharepoint.intro">Associe os dados do estoque às colunas do SharePoint e identifique uma quantidade inválida. Cada transferência ocorre uma única vez, no sentido escolhido.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver exemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botdrive/src/external/sharepoint/columns.rs"><span data-i18n="features.reference">Referência técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Caminho de navegação" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/pt/" data-i18n="nav.home">Lar</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/pt/integrations/" data-i18n="nav.integrations">Integrações</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/pt/integrations/enterprise/" data-i18n="enterprise.series">Integrações empresariais</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="enterprise.sharepoint.title">Integração de lista do SharePoint</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/pt/integrations/enterprise/" data-i18n="enterprise.series">Integrações empresariais</a>
+            <h1 id="guide-title" data-i18n="enterprise.sharepoint.title">Integração de lista do SharePoint</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.partial">Parcial</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">Saída</span></span></div>
+            <p data-i18n="enterprise.sharepoint.intro">Mapeie linhas CSV para colunas do Microsoft Graph SharePoint, detecte erros de validação, como uma quantidade com unidades, e revise cada importação unidirecional antes de gravar na lista ativa.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Etapas de configuração</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://learn.microsoft.com/graph/api/resources/sharepoint"><span data-i18n="guide.common.docs">Leia a documentação</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/enterprise-sharepoint.webp" srcset="/img/standard/thumbs/enterprise-sharepoint.webp 448w, /img/standard/enterprise-sharepoint.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="A gerente de estoque aponta um item no monitor para um colega em um mostruário de peças." data-i18n-attr="alt:enterprise.sharepoint.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/enterprise-sharepoint.webp" srcset="/img/standard/thumbs/enterprise-sharepoint.webp 448w, /img/standard/enterprise-sharepoint.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="A gerente de estoque aponta um item no monitor para um colega em um mostruário de peças." data-i18n-attr="alt:enterprise.sharepoint.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">De relance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Provedor</span></dt><dd><span data-i18n="enterprise.sharepoint.provider">Integração de lista do SharePoint</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Melhor para</span></dt><dd><span data-i18n="enterprise.sharepoint.best_for">Importações unidirecionais de inventário, contato ou pesquisa para uma lista do SharePoint.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">O que você precisa</span></dt><dd><span data-i18n="enterprise.sharepoint.prereq">Um site e uma lista do SharePoint, um aplicativo ou conexão do Azure com permissões do Microsoft Graph e um pequeno exemplo de CSV com nomes de colunas correspondentes.</span></dd></div><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="enterprise.sharepoint.status_detail">Parcial — a importação de CSV e a validação de colunas são documentadas; verifique a conexão do SharePoint e as permissões do Graph em seu locatário.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacidades</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="enterprise.sharepoint.matrix_caption">Recursos de integração de lista do SharePoint</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacidade</th><th scope="col" data-i18n="guide.common.col_support">Status/notas</th></tr></thead><tbody><tr><th scope="row" data-i18n="enterprise.sharepoint.matrix_r1_cap">Lista CSV para SharePoint</th><td data-i18n="enterprise.sharepoint.matrix_r1_val">A importação unidirecional mapeia cabeçalhos CSV para nomes de colunas de listas internas e valida tipos antes que as linhas sejam gravadas.</td></tr><tr><th scope="row" data-i18n="enterprise.sharepoint.matrix_r2_cap">Mapeamento de coluna</th><td data-i18n="enterprise.sharepoint.matrix_r2_val">As colunas numéricas, de texto e obrigatórias são verificadas; unidades como pcs pertencem a uma coluna de texto separada.</td></tr><tr><th scope="row" data-i18n="enterprise.sharepoint.matrix_r3_cap">Executar modelo</th><td data-i18n="enterprise.sharepoint.matrix_r3_val">Cada transferência é executada uma vez na direção que você escolher; não há uma sincronização bidirecional contínua no caminho desta página.</td></tr><tr><th scope="row" data-i18n="enterprise.sharepoint.matrix_r4_cap">Permissões</th><td data-i18n="enterprise.sharepoint.matrix_r4_val">Usa uma conexão do Microsoft Graph; confirme o acesso ao site e as permissões delegadas com privilégios mínimos antes de escrever.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Como funciona</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="enterprise.sharepoint.flow1">Prepare um pequeno CSV e uma lista de teste do SharePoint.</span></li><li><span data-i18n="enterprise.sharepoint.flow2">Conecte o Microsoft Graph e confirme que a conexão pode gravar na lista.</span></li><li><span data-i18n="enterprise.sharepoint.flow3">Mapeie cabeçalhos CSV para nomes de colunas internas e verifique tipos de valores e campos obrigatórios.</span></li><li><span data-i18n="enterprise.sharepoint.flow4">Execute a importação uma vez, revise as linhas escritas e mantenha o CSV como cópia de origem.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Conecte e configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="enterprise.sharepoint.setup1_t">Prepare a lista e experimente o CSV</h3><p data-i18n="enterprise.sharepoint.setup1_b">Escolha uma lista de teste, confirme se a conexão pode gravar nela e colete um pequeno CSV cujos cabeçalhos correspondam às colunas da lista que você planeja mapear.</p></li><li><h3 data-i18n="enterprise.sharepoint.setup2_t">Conecte o Microsoft Graph</h3><p data-i18n="enterprise.sharepoint.setup2_b">Configure a integração do SharePoint com credenciais do Microsoft Graph e consentimento administrativo apropriado ao seu locatário. Mantenha os segredos do cliente no Vault.</p></li><li><h3 data-i18n="enterprise.sharepoint.setup3_t">Mapear colunas e validar</h3><p data-i18n="enterprise.sharepoint.setup3_b">Combine cada cabeçalho CSV com o nome interno de uma coluna da lista, verifique os campos obrigatórios e capture valores inválidos, como letras em uma coluna numérica.</p></li><li><h3 data-i18n="enterprise.sharepoint.setup4_t">Execute e compare</h3><p data-i18n="enterprise.sharepoint.setup4_b">Execute a transferência uma vez, abra a lista no SharePoint e compare as linhas importadas com o CSV antes de retirar qualquer coisa.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Como funciona</h2>
@@ -93,17 +122,44 @@
             <summary><span data-i18n="enterprise.explain">Ver explicação</span></summary>
             <p data-i18n="enterprise.sharepoint.answer">Para a peça BX-04, informe 12 e coloque a unidade em uma coluna de texto separada. O campo numérico rejeita letras. Após a importação, compare os dois registros com o CSV.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/pt/hosting/"><span data-i18n="standard.partner_cta">Ver opções de hospedagem</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/pt/contact/#demo"><span data-i18n="standard.book">Solicitar demonstração</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Segurança e tratamento de dados</h2>
+        <p data-i18n="enterprise.sharepoint.security">Use permissões do Microsoft Graph com privilégios mínimos e mantenha os segredos do cliente no Vault. As importações são gravadas em um site e lista específicos, portanto, confirme o destino e teste com linhas sintéticas antes de mover dados comerciais reais.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limites e solução de problemas</h2>
+        <p data-i18n="enterprise.sharepoint.ops1">Se as linhas falharem na validação, compare o cabeçalho e o valor do CSV com o nome e o tipo da coluna interna do SharePoint. Os campos numéricos rejeitam unidades, a menos que você use uma coluna de texto separada.</p><p data-i18n="enterprise.sharepoint.ops2">Uma execução unidirecional não atualiza os registros posteriormente. Execute novamente com o CSV corrigido e mantenha o arquivo original até confirmar as linhas armazenadas.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Perguntas frequentes</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="enterprise.sharepoint.faq1_q">Isso sincroniza o SharePoint nos dois sentidos?</span></summary>
+            <p><span data-i18n="enterprise.sharepoint.faq1_a">Não. A importação documentada é executada unidirecionalmente do CSV para uma lista do SharePoint; planeje um processo separado se precisar de sincronização bidirecional contínua.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.sharepoint.faq2_q">Quais permissões eu preciso?</span></summary>
+            <p><span data-i18n="enterprise.sharepoint.faq2_a">Uma conexão do Microsoft Graph com acesso ao site e à lista de destino, usando as permissões mais restritas que permitem gravar as linhas importadas.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.sharepoint.faq3_q">Por que uma linha foi rejeitada?</span></summary>
+            <p><span data-i18n="enterprise.sharepoint.faq3_a">Um campo obrigatório estava vazio, o nome da coluna não correspondia ao nome interno ou um valor tinha o tipo errado, como texto em uma coluna numérica.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.sharepoint.faq4_q">Posso testar antes de escrever na lista real?</span></summary>
+            <p><span data-i18n="enterprise.sharepoint.faq4_a">Sim. Use uma lista de teste do SharePoint e uma pequena amostra CSV, revise o mapeamento e valide o resultado antes de executar nos dados de produção.</span></p>
+          </details><details>
+            <summary><span data-i18n="enterprise.sharepoint.faq5_q">Onde devo manter o arquivo fonte?</span></summary>
+            <p><span data-i18n="enterprise.sharepoint.faq5_a">Mantenha o CSV original até comparar as linhas importadas com ele; a lista importada não é um backup do arquivo de origem.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Próximas etapas</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://learn.microsoft.com/graph/api/resources/sharepoint"><span data-i18n="guide.common.docs">Leia a documentação</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/pt/integrations/enterprise/"><span data-i18n="enterprise.series">Integrações empresariais</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/pt/integrations/"><span data-i18n="nav.integrations">Integrações</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/pt/contact/#demo"><span data-i18n="standard.book">Solicitar demonstração</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="enterprise.series">Integrações empresariais</h2>
-        <a class="st-link" href="/intl/pt/integrations/enterprise/minio/"><span data-i18n="enterprise.minio.title">Copie arquivos do MinIO para o Drive</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/pt/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">Importe um cronograma do Microsoft Project</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/integrations/enterprise/minio/"><span data-i18n="enterprise.minio.title">Mover arquivos do MinIO para o Drive</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/integrations/enterprise/project/"><span data-i18n="enterprise.project.title">Importação de cronograma do Microsoft Project</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/pt/integrations/"><span data-i18n="apps.integrations.title">Integrations</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/pt/resources/"><span data-i18n="guide.all">Todos os recursos</span> <span aria-hidden="true">→</span></a>
       </section>

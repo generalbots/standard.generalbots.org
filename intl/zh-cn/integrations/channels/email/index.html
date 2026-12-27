@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.email.meta">让邮件回复保留在同一会话中 | General Bots Standard</title>
-  <meta name="description" content="在 Mail 中撰写回复，发送前核对收件人。系统使用 IMAP 收取邮件，使用 SMTP 发送回复。" data-i18n="channels.email.intro">
+  <title data-i18n="channels.email.meta">电子邮件集成：邮件的 IMAP、SMTP 和 OAuth |通用机器人标准</title>
+  <meta name="description" content="将 Gmail、Microsoft 365、Outlook.com 或通用 IMAP/SMTP 邮箱连接到常规机器人邮件。阅读、回复、组织和自动化电子邮件，同时将对话保留在一处。" data-i18n="channels.email.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/integrations/channels/email/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="让邮件回复保留在同一会话中 | General Bots Standard" data-i18n="channels.email.meta">
-  <meta property="og:description" content="在 Mail 中撰写回复，发送前核对收件人。系统使用 IMAP 收取邮件，使用 SMTP 发送回复。" data-i18n="channels.email.intro">
+  <meta property="og:title" content="电子邮件集成：邮件的 IMAP、SMTP 和 OAuth |通用机器人标准" data-i18n="channels.email.meta">
+  <meta property="og:description" content="将 Gmail、Microsoft 365、Outlook.com 或通用 IMAP/SMTP 邮箱连接到常规机器人邮件。阅读、回复、组织和自动化电子邮件，同时将对话保留在一处。" data-i18n="channels.email.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/integrations/channels/email/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-email.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/email/", "headline": "让邮件回复保留在同一会话中", "name": "让邮件回复保留在同一会话中 | General Bots Standard", "inLanguage": "zh-cn", "description": "在 Mail 中撰写回复，发送前核对收件人。系统使用 IMAP 收取邮件，使用 SMTP 发送回复。", "image": "https://standard.generalbots.org/img/standard/channel-email.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/email/", "headline": "Mail 的电子邮件集成", "name": "电子邮件集成：邮件的 IMAP、SMTP 和 OAuth |通用机器人标准", "inLanguage": "zh-cn", "description": "将 Gmail、Microsoft 365、Outlook.com 或通用 IMAP/SMTP 邮箱连接到常规机器人邮件。阅读、回复、组织和自动化电子邮件，同时将对话保留在一处。", "image": "https://standard.generalbots.org/img/standard/channel-email.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "集成", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/"}, {"@type": "ListItem", "position": 3, "name": "消息渠道", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Mail 的电子邮件集成", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/email/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "我可以连接哪些邮箱？", "acceptedAnswer": {"@type": "Answer", "text": "Gmail、Microsoft 365、Outlook.com 和通用 IMAP/SMTP 邮箱。 Microsoft 邮箱需要提供商登录，而具有 2FA 的 Gmail 使用应用程序密码或 Google 登录。"}}, {"@type": "Question", "name": "为什么 Microsoft 365 需要提供商登录？", "acceptedAnswer": {"@type": "Answer", "text": "Microsoft 不再接受通过 IMAP/SMTP 的密码，因此 Mail 通过 Microsoft OAuth 同意进行连接，并存储在后台更新的刷新令牌。"}}, {"@type": "Question", "name": "回复是否保存在同一个线程中？", "acceptedAnswer": {"@type": "Answer", "text": "使用回复；邮件按 In-Reply-To 和 References 标头对对话进行分组，并在每个帐户内使用标准化主题后备，并通过 SMTP 或 OAuth 发送回复。"}}, {"@type": "Question", "name": "AI音调编辑会自动发送电子邮件吗？", "acceptedAnswer": {"@type": "Answer", "text": "否。音调编辑显示应用、放弃和撤消前后的比较，屏蔽引用的文本、链接、地址和事实值，并要求对敏感草稿进行确认。"}}, {"@type": "Question", "name": "读取跟踪是否始终开启？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。读取跟踪默认处于关闭状态，必须由具有 HTTPS 源的管理员启用；它是可选的，并且应遵循您的隐私政策。"}}, {"@type": "Question", "name": "附件限制是多少？", "acceptedAnswer": {"@type": "Answer", "text": "邮件支持最大25MB的附件；收到的附件从 MIME 部分进行解析并与消息一起存储。"}}, {"@type": "Question", "name": "我可以同时管理多个邮箱吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的。邮件支持多账户和统一收件箱；帐户可以使用密码或提供商登录，并且每个帐户都保留自己的同步状态。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/email/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/email/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/email/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/email/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/email/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,52 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
-          <h1 id="guide-title" data-i18n="channels.email.title">让邮件回复保留在同一会话中</h1>
-          <p data-i18n="channels.email.intro">在 Mail 中撰写回复，发送前核对收件人。系统使用 IMAP 收取邮件，使用 SMTP 发送回复。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botemail/src/handlers/messages/reply_headers.rs"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/" data-i18n="nav.integrations">集成</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.email.title">Mail 的电子邮件集成</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
+            <h1 id="guide-title" data-i18n="channels.email.title">Mail 的电子邮件集成</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">支持</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">双向</span></span></div>
+            <p data-i18n="channels.email.intro">将 Gmail、Microsoft 365、Outlook.com 或通用 IMAP/SMTP 邮箱连接到常规机器人邮件。阅读、回复、组织和自动化电子邮件，同时将对话保留在一处。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/07-mail/mail.html"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-email.webp" srcset="/img/standard/thumbs/channel-email.webp 448w, /img/standard/channel-email.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="一名面料专家与同事在彩色布卷前用笔记本电脑检查回复。" data-i18n-attr="alt:channels.email.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/channel-email.webp" srcset="/img/standard/thumbs/channel-email.webp 448w, /img/standard/channel-email.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="一名面料专家与同事在彩色布卷前用笔记本电脑检查回复。" data-i18n-attr="alt:channels.email.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">提供商</span></dt><dd><span data-i18n="channels.email.provider">IMAP/SMTP 邮箱和提供商 OAuth（Gmail、Microsoft 365、Outlook.com）</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="channels.email.best_for">共享服务收件箱、销售和运营跟进，以及需要人工智能帮助而不自动发送的团队。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="channels.email.prereq">邮箱地址以及带有密码或应用程序密码的 IMAP/SMTP 主机，或者管理员为 Google 或 Microsoft 配置的 OAuth 客户端凭据。</span></dd></div><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="channels.email.status_detail">支持 — Mail 是受支持的通用机器人应用程序，用于阅读、回复和组织电子邮件。</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.email.matrix_caption">邮件功能的电子邮件集成</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.email.matrix_r1_cap">入站邮件</th><td data-i18n="channels.email.matrix_r1_val">IMAP 同步将邮件带入邮箱存储和统一收件箱。</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r2_cap">出站邮件</th><td data-i18n="channels.email.matrix_r2_val">回复和新消息通过 SMTP 或连接的提供商的 OAuth 邮件范围发送。</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r3_cap">线程和组织</th><td data-i18n="channels.email.matrix_r3_val">对话按回复和参考标题进行分组，并带有主题后备；文件夹、标签、规则、搜索和批量操作可用。</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r4_cap">草稿、模板和签名</th><td data-i18n="channels.email.matrix_r4_val">草稿自动保存在本地，并带有“收件人”/“抄送”/“密件抄送”的收件人芯片、格式、模板和签名。</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r5_cap">可审阅的人工智能写作</th><td data-i18n="channels.email.matrix_r5_val">音调编辑显示之前和之后的应用、放弃和撤消，屏蔽引用的文本、链接、地址和事实值，并且从不自动发送。</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r6_cap">线程助手和上下文</th><td data-i18n="channels.email.matrix_r6_val">询问、总结、寻找承诺并起草答复；链接相关联系人、帐户、机会和票证记录。</td></tr><tr><th scope="row" data-i18n="channels.email.matrix_r7_cap">分类和集成</th><td data-i18n="channels.email.matrix_r7_val">电子邮件分类类别、CRM 面板、潜在客户建议、活动行动、暂停和跟进；读取跟踪是可选的，默认情况下处于关闭状态。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="providers" aria-labelledby="providers-title">
+        <h2 id="providers-title" data-i18n="channels.email.providers_caption">比较邮箱连接方法</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.email.providers_caption">比较邮箱连接方法</caption><thead><tr><th scope="col" data-i18n="channels.email.providers_col_connection">联系</th><th scope="col" data-i18n="channels.email.providers_col_auth">验证</th><th scope="col" data-i18n="channels.email.providers_col_notes">要知道什么</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.email.providers_r1_c1">密码（IMAP/SMTP）</th><td data-i18n="channels.email.providers_r1_c2">邮箱地址、密码或应用程序密码、IMAP/SMTP 主机和端口</td><td data-i18n="channels.email.providers_r1_c3">保存前与服务器进行验证；无法访问的主机被拒绝并给出原因。</td></tr><tr><th scope="row" data-i18n="channels.email.providers_r2_c1">Gmail 两步验证</th><td data-i18n="channels.email.providers_r2_c2">通过 IMAP/SMTP 的 Gmail 应用程序密码</td><td data-i18n="channels.email.providers_r2_c3">在Google帐户中创建应用程序密码； 2FA 不接受常规密码。</td></tr><tr><th scope="row" data-i18n="channels.email.providers_r3_c1">Microsoft 365 或 Outlook.com</th><td data-i18n="channels.email.providers_r3_c2">通过 Microsoft OAuth 同意提供程序登录</td><td data-i18n="channels.email.providers_r3_c3">Microsoft 不再接受密码 IMAP/SMTP。管理员配置 OAuth 客户端 ID 和机密以及国家机密。</td></tr><tr><th scope="row" data-i18n="channels.email.providers_r4_c1">Gmail OAuth</th><td data-i18n="channels.email.providers_r4_c2">提供商通过 Google OAuth 同意登录</td><td data-i18n="channels.email.providers_r4_c3">管理员配置 Google OAuth 客户端凭据；刷新令牌在后台更新。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="interface" aria-labelledby="interface-title">
+        <h2 id="interface-title" data-i18n="app_page.interface">界面指南</h2>
+        <figure class="guide-figure"><img src="/img/standard/email-mail-screen.svg" width="960" height="600" loading="lazy" decoding="async" alt="邮件界面显示文件夹、消息列表和阅读窗格。" data-i18n-attr="alt:channels.email.screen_alt"><figcaption data-i18n="channels.email.screen_caption">邮件界面：套件中的文件夹、标签、消息列表和阅读窗格。</figcaption></figure>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.email.flow1">邮箱提供商保存传入的消息； IMAP 轮询或 OAuth 同步将它们拉入邮件存储。</span></li><li><span data-i18n="channels.email.flow2">邮件将对话分组为线程，应用文件夹、标签和规则，并使其可搜索。</span></li><li><span data-i18n="channels.email.flow3">队友阅读帖子，使用可选的分类或人工智能辅助，并审查草稿和收件人。</span></li><li><span data-i18n="channels.email.flow4">发送使用 SMTP 或提供商的 OAuth 邮件范围；计划发送在电子邮件队列中等待，后续邮件则留在线程中。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.email.setup1_t">选择邮箱的身份验证方式</h3><p data-i18n="channels.email.setup1_b">将 IMAP/SMTP 与通用邮箱的密码或应用程序密码结合使用，并使用 2FA 的 Gmail，或通过提供商登录连接 Gmail、Microsoft 365 或 Outlook.com。</p></li><li><h3 data-i18n="channels.email.setup2_t">准备管理员 OAuth 设置</h3><p data-i18n="channels.email.setup2_b">管理员设置 Google 或 Microsoft OAuth 客户端 ID 和密码、MAIL_OAUTH_STATE_SECRET 和可选的 MAIL_OAUTH_REDIRECT_BASE。机密保留在服务器环境或保管库中，而不是页面副本中。</p></li><li><h3 data-i18n="channels.email.setup3_t">在邮件中添加邮箱</h3><p data-i18n="channels.email.setup3_b">打开邮件帐户设置，输入邮箱地址，然后选择带有 IMAP/SMTP 主机和端口的密码路径或提供商的“连接”按钮并批准请求的邮件范围。</p></li><li><h3 data-i18n="channels.email.setup4_t">验证同步运行状况并发送测试消息</h3><p data-i18n="channels.email.setup4_b">确认帐户没有同步错误徽章，向测试邮箱发送消息并回复以确认回复和线程保持不变。</p></li><li><h3 data-i18n="channels.email.setup5_t">审查人工智能、跟踪和规则</h3><p data-i18n="channels.email.setup5_b">仅当您的团队需要时才启用音调编辑或阅读跟踪；读取跟踪默认处于关闭状态，并且需要管理员配置的 HTTPS 源。根据样本邮件检查分类和规则。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -89,18 +126,52 @@
             <summary><span data-i18n="channels.verify">核对要点</span></summary>
             <p data-i18n="channels.email.answer">使用“回复”功能。在测试邮箱中检查 In-Reply-To 是否与原邮件的 Message-ID 一致。仅凭相同的主题无法关联两封邮件。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="channels.email.security_body">帐户凭据以及 OAuth 刷新和访问令牌在 Vault 中的平台主密钥下使用 AES-256-GCM 进行加密。读取跟踪是可选的，默认情况下处于关闭状态；音调编辑永远不会自动发送，敏感草稿需要确认。解释邮件在工作区中存储的内容与邮件提供商保留的内容，并在连接共享收件箱之前检查访问权限。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="channels.email.ops1">如果邮件未加载，请检查服务器的可访问性、凭据、IMAP 主机和端口以及同步错误标志原因。由于提供商垃圾邮件过滤器、本地规则或同步延迟，电子邮件可能会丢失。</p><p data-i18n="channels.email.ops2">如果发送失败，请检查收件人地址、SMTP 设置和附件大小（限制为 25 MB）。使用测试邮箱并检查线程标题。 Microsoft 密码限制和 Gmail 2FA 需要上述身份验证路径。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.email.faq1_q">我可以连接哪些邮箱？</span></summary>
+            <p><span data-i18n="channels.email.faq1_a">Gmail、Microsoft 365、Outlook.com 和通用 IMAP/SMTP 邮箱。 Microsoft 邮箱需要提供商登录，而具有 2FA 的 Gmail 使用应用程序密码或 Google 登录。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq2_q">为什么 Microsoft 365 需要提供商登录？</span></summary>
+            <p><span data-i18n="channels.email.faq2_a">Microsoft 不再接受通过 IMAP/SMTP 的密码，因此 Mail 通过 Microsoft OAuth 同意进行连接，并存储在后台更新的刷新令牌。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq3_q">回复是否保存在同一个线程中？</span></summary>
+            <p><span data-i18n="channels.email.faq3_a">使用回复；邮件按 In-Reply-To 和 References 标头对对话进行分组，并在每个帐户内使用标准化主题后备，并通过 SMTP 或 OAuth 发送回复。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq4_q">AI音调编辑会自动发送电子邮件吗？</span></summary>
+            <p><span data-i18n="channels.email.faq4_a">否。音调编辑显示应用、放弃和撤消前后的比较，屏蔽引用的文本、链接、地址和事实值，并要求对敏感草稿进行确认。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq5_q">读取跟踪是否始终开启？</span></summary>
+            <p><span data-i18n="channels.email.faq5_a">不可以。读取跟踪默认处于关闭状态，必须由具有 HTTPS 源的管理员启用；它是可选的，并且应遵循您的隐私政策。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq6_q">附件限制是多少？</span></summary>
+            <p><span data-i18n="channels.email.faq6_a">邮件支持最大25MB的附件；收到的附件从 MIME 部分进行解析并与消息一起存储。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.email.faq7_q">我可以同时管理多个邮箱吗？</span></summary>
+            <p><span data-i18n="channels.email.faq7_a">是的。邮件支持多账户和统一收件箱；帐户可以使用密码或提供商登录，并且每个帐户都保留自己的同步状态。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/intl/zh-cn/mail/"><span data-i18n="nav.apps.mail">Mail</span> <span aria-hidden="true">→</span></a><a class="st-link" href="https://docs.generalbots.org/standard/en/07-mail/mail.html"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/integrations/channels/"><span data-i18n="channels.series">消息渠道</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">消息渠道</h2>
-        <a class="st-link" href="/intl/zh-cn/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">通过 WhatsApp 解答自提问题</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/zh-cn/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">通过网站聊天帮助顾客选购</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsApp 云 API 集成</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">您网站的网络聊天</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/zh-cn/integrations/channels/"><span data-i18n="channels.home.title">为团队选择合适的沟通渠道</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/mail/"><span data-i18n="nav.apps.mail">Mail</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/zh-cn/resources/"><span data-i18n="guide.all">全部资源</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">

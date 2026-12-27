@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.sms.meta">SMS reminders with Twilio | General Bots Standard</title>
-  <meta name="description" content="Send a short reminder to a customer who opted in. The Twilio SMS provider handles delivery separately from the chat gateway." data-i18n="channels.sms.intro">
+  <title data-i18n="channels.sms.meta">SMS reminders and alerts with Twilio | General Bots Standard</title>
+  <meta name="description" content="Send concise, opted-in SMS reminders through Twilio or another configured provider, and check provider delivery status before assuming a message arrived." data-i18n="channels.sms.intro">
   <link rel="canonical" href="https://standard.generalbots.org/integrations/channels/sms/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="SMS reminders with Twilio | General Bots Standard" data-i18n="channels.sms.meta">
-  <meta property="og:description" content="Send a short reminder to a customer who opted in. The Twilio SMS provider handles delivery separately from the chat gateway." data-i18n="channels.sms.intro">
+  <meta property="og:title" content="SMS reminders and alerts with Twilio | General Bots Standard" data-i18n="channels.sms.meta">
+  <meta property="og:description" content="Send concise, opted-in SMS reminders through Twilio or another configured provider, and check provider delivery status before assuming a message arrived." data-i18n="channels.sms.intro">
   <meta property="og:url" content="https://standard.generalbots.org/integrations/channels/sms/">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/tickets.webp">
-  <meta property="og:image:alt" content="A senior camera technician and a colleague review the open repair ticket beside the camera." data-i18n="apppages.tickets.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-sms.webp">
+  <meta property="og:image:alt" content="A customer pickup order with a phone notification in a modern shop." data-i18n="channels.sms.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/integrations/channels/sms/", "headline": "SMS reminders with Twilio", "name": "SMS reminders with Twilio | General Bots Standard", "inLanguage": "en", "description": "Send a short reminder to a customer who opted in. The Twilio SMS provider handles delivery separately from the chat gateway.", "image": "https://standard.generalbots.org/img/standard/apps/tickets.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/integrations/channels/sms/", "headline": "SMS messaging with Twilio", "name": "SMS reminders and alerts with Twilio | General Bots Standard", "inLanguage": "en", "description": "Send concise, opted-in SMS reminders through Twilio or another configured provider, and check provider delivery status before assuming a message arrived.", "image": "https://standard.generalbots.org/img/standard/channel-sms.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://standard.generalbots.org/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Messaging channels", "item": "https://standard.generalbots.org/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "SMS messaging with Twilio", "item": "https://standard.generalbots.org/integrations/channels/sms/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which SMS providers can I use?", "acceptedAnswer": {"@type": "Answer", "text": "Twilio is the default. A bot can select AWS SNS, Vonage (Nexmo), MessageBird or a configured webhook provider; only one provider is active per bot."}}, {"@type": "Question", "name": "How do I connect Twilio?", "acceptedAnswer": {"@type": "Answer", "text": "In Integrations, open Twilio, enter the Account SID, Auth Token and From Number, and save securely; the Auth Token is stored in Vault."}}, {"@type": "Question", "name": "Does a queued message mean it was delivered?", "acceptedAnswer": {"@type": "Answer", "text": "No. A queued status only means the provider accepted it for processing; check delivery receipts and never treat them as proof of reading."}}, {"@type": "Question", "name": "Can I send images over SMS?", "acceptedAnswer": {"@type": "Answer", "text": "No. This path is text-only; use a messaging channel with media support when you need attachments."}}, {"@type": "Question", "name": "How do I respect opt-outs?", "acceptedAnswer": {"@type": "Answer", "text": "Track consent outside the SMS send call, exclude opted-out contacts before sending, and keep an audit trail of who authorised each message."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/sms/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/sms/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/sms/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/sms/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/sms/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,22 +48,48 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/integrations/channels/" data-i18n="channels.series">Messaging channels</a>
-          <h1 id="guide-title" data-i18n="channels.sms.title">SMS reminders with Twilio</h1>
-          <p data-i18n="channels.sms.intro">Send a short reminder to a customer who opted in. The Twilio SMS provider handles delivery separately from the chat gateway.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Explore the example</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botchannels/src/twilio_sms/send_sms.rs"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/integrations/" data-i18n="nav.integrations">Integrations</a>
+          <span aria-hidden="true">/</span>
+          <a href="/integrations/channels/" data-i18n="channels.series">Messaging channels</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.sms.title">SMS messaging with Twilio</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/integrations/channels/" data-i18n="channels.series">Messaging channels</a>
+            <h1 id="guide-title" data-i18n="channels.sms.title">SMS messaging with Twilio</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Beta</span></span><span class="guide-chip"><span data-i18n="guide.common.outbound">Outbound</span></span></div>
+            <p data-i18n="channels.sms.intro">Send concise, opted-in SMS reminders through Twilio or another configured provider, and check provider delivery status before assuming a message arrived.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Setup steps</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/sms-providers.md"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-sms.webp"
+               srcset="/img/standard/thumbs/channel-sms.webp 448w, /img/standard/channel-sms.webp 944w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="944" height="531" fetchpriority="high" decoding="async"
+               alt="A customer pickup order with a phone notification in a modern shop." data-i18n-attr="alt:channels.sms.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/tickets.webp"
-             srcset="/img/standard/thumbs/tickets.webp 448w, /img/standard/apps/tickets.webp 1400w"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="1400" height="700" fetchpriority="high" decoding="async"
-             alt="A senior camera technician and a colleague review the open repair ticket beside the camera." data-i18n-attr="alt:apppages.tickets.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">At a glance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Provider</span></dt><dd><span data-i18n="channels.sms.provider">Twilio by default; AWS SNS, Vonage and MessageBird can be configured per bot.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Best for</span></dt><dd><span data-i18n="channels.sms.best_for">Opted-in pickup reminders, appointment alerts and short operational notifications.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">What you need</span></dt><dd><span data-i18n="channels.sms.prereq">A provider account connected in Integrations (Twilio is the default), a sender number and a documented opt-in and opt-out process.</span></dd></div><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="channels.sms.status_detail">Beta — outbound SMS via SEND SMS with one active provider per bot.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capabilities</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.sms.matrix_caption">SMS messaging with Twilio capabilities</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capability</th><th scope="col" data-i18n="guide.common.col_support">Status / notes</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.sms.matrix_r1_cap">Outbound SMS</th><td data-i18n="channels.sms.matrix_r1_val">Supported — SEND SMS sends text through the selected provider and supports priority levels.</td></tr><tr><th scope="row" data-i18n="channels.sms.matrix_r2_cap">Providers</th><td data-i18n="channels.sms.matrix_r2_val">Twilio, AWS SNS, Vonage and MessageBird; one provider is active per bot with no fallback chain.</td></tr><tr><th scope="row" data-i18n="channels.sms.matrix_r3_cap">Delivery status</th><td data-i18n="channels.sms.matrix_r3_val">Check the provider response and status for the message ID; a queued message is not proof of reading.</td></tr><tr><th scope="row" data-i18n="channels.sms.matrix_r4_cap">Rich media and inbound</th><td data-i18n="channels.sms.matrix_r4_val">Not part of this outbound path; use another channel for conversations and attachments.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">How it works</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.sms.flow1">Your bot or script decides a customer should receive a reminder.</span></li><li><span data-i18n="channels.sms.flow2">The bot confirms the phone number, consent and the bot&#x27;s configured SMS provider.</span></li><li><span data-i18n="channels.sms.flow3">SEND SMS calls the provider API with the chosen priority.</span></li><li><span data-i18n="channels.sms.flow4">The provider returns a message ID; check delivery status rather than assuming arrival.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connect and configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.sms.setup1_t">Connect Twilio in Integrations</h3><p data-i18n="channels.sms.setup1_b">Open Integrations, choose Twilio, and enter the Account SID, Auth Token and From Number. Save securely so the Auth Token goes to Vault.</p></li><li><h3 data-i18n="channels.sms.setup2_t">Choose the provider</h3><p data-i18n="channels.sms.setup2_b">Leave sms-provider unset for Twilio or set it to twilio, aws, vonage or messagebird in the bot&#x27;s configuration row; the optional mode selects one provider for a call.</p></li><li><h3 data-i18n="channels.sms.setup3_t">Draft the message and consent rule</h3><p data-i18n="channels.sms.setup3_b">Keep messages short, identify the sender and confirm the recipient opted in. Respect opt-outs and quiet hours before sending.</p></li><li><h3 data-i18n="channels.sms.setup4_t">Send a test to yourself</h3><p data-i18n="channels.sms.setup4_b">Run SEND SMS to an internal number and confirm the provider returns a message ID and the delivery status reaches your test handset.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">How it works</h2>
@@ -93,17 +122,44 @@
             <summary><span data-i18n="channels.verify">What to verify</span></summary>
             <p data-i18n="channels.sms.answer">Check the status for that message ID. A queued message is still waiting. Even a delivery receipt cannot tell you whether the customer read it.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Security and data handling</h2>
+        <p data-i18n="channels.sms.security_body">The Auth Token and other provider secrets are stored in Vault through the connection form. Only send to opted-in recipients; never put personal or financial details in an SMS preview. Limit who can trigger SEND SMS.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limits and troubleshooting</h2>
+        <p data-i18n="channels.sms.ops1">If SEND SMS reports that Twilio is not configured, check that the provider connection exists for this bot and that sms-provider names the connected provider. One provider is active at a time with no automatic retry on another provider.</p><p data-i18n="channels.sms.ops2">Long messages may split into parts. High and urgent priorities add provider-specific markers or routing, so test how each provider handles them.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Frequently asked questions</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.sms.faq1_q">Which SMS providers can I use?</span></summary>
+            <p><span data-i18n="channels.sms.faq1_a">Twilio is the default. A bot can select AWS SNS, Vonage (Nexmo), MessageBird or a configured webhook provider; only one provider is active per bot.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.sms.faq2_q">How do I connect Twilio?</span></summary>
+            <p><span data-i18n="channels.sms.faq2_a">In Integrations, open Twilio, enter the Account SID, Auth Token and From Number, and save securely; the Auth Token is stored in Vault.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.sms.faq3_q">Does a queued message mean it was delivered?</span></summary>
+            <p><span data-i18n="channels.sms.faq3_a">No. A queued status only means the provider accepted it for processing; check delivery receipts and never treat them as proof of reading.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.sms.faq4_q">Can I send images over SMS?</span></summary>
+            <p><span data-i18n="channels.sms.faq4_a">No. This path is text-only; use a messaging channel with media support when you need attachments.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.sms.faq5_q">How do I respect opt-outs?</span></summary>
+            <p><span data-i18n="channels.sms.faq5_a">Track consent outside the SMS send call, exclude opted-out contacts before sending, and keep an audit trail of who authorised each message.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Next steps</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/sms-providers.md"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/integrations/channels/"><span data-i18n="channels.series">Messaging channels</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Messaging channels</h2>
-        <a class="st-link" href="/integrations/channels/instagram/"><span data-i18n="channels.instagram.title">Private messages on Instagram</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/integrations/channels/facebook-pages/"><span data-i18n="channels.facebook-pages.title">Messenger for Facebook Pages</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/channels/instagram/"><span data-i18n="channels.instagram.title">Instagram direct messages</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/channels/facebook-pages/"><span data-i18n="channels.facebook-pages.title">Facebook Page private replies</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/integrations/channels/"><span data-i18n="channels.home.title">Choose a channel for your team</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/resources/"><span data-i18n="guide.all">All resources</span> <span aria-hidden="true">→</span></a>
       </section>

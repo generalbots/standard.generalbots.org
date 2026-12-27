@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="enterprise.home.meta">企業向け連携 | General Bots Standard</title>
-  <meta name="description" content="SharePoint リストの転送、MinIO からのファイルのコピー、Microsoft Project のスケジュールの取り込みを例に、事前の確認事項を紹介します。" data-i18n="enterprise.home.intro">
+  <title data-i18n="enterprise.home.meta">SharePoint のエンタープライズ統合、ファイル移行、プロジェクト スケジュール |一般的なボット標準</title>
+  <meta name="description" content="リスト、ファイル、スケジュールを一般ボットに移動するためのソースに基づくパスを確認します。各ガイドには、何が自動化され、何が手動で行われ、本番移行前に何を確認する必要があるかが記載されています。" data-i18n="enterprise.home.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ja/integrations/enterprise/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="企業向け連携 | General Bots Standard" data-i18n="enterprise.home.meta">
-  <meta property="og:description" content="SharePoint リストの転送、MinIO からのファイルのコピー、Microsoft Project のスケジュールの取り込みを例に、事前の確認事項を紹介します。" data-i18n="enterprise.home.intro">
+  <meta property="og:title" content="SharePoint のエンタープライズ統合、ファイル移行、プロジェクト スケジュール |一般的なボット標準" data-i18n="enterprise.home.meta">
+  <meta property="og:description" content="リスト、ファイル、スケジュールを一般ボットに移動するためのソースに基づくパスを確認します。各ガイドには、何が自動化され、何が手動で行われ、本番移行前に何を確認する必要があるかが記載されています。" data-i18n="enterprise.home.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ja/integrations/enterprise/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/service-sync.webp">
@@ -19,9 +19,11 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/intl/ja/integrations/enterprise/", "headline": "データ転送を試す", "name": "企業向け連携 | General Bots Standard", "inLanguage": "ja", "description": "SharePoint リストの転送、MinIO からのファイルのコピー、Microsoft Project のスケジュールの取り込みを例に、事前の確認事項を紹介します。", "image": "https://standard.generalbots.org/img/standard/service-sync.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/intl/ja/integrations/enterprise/", "headline": "エンタープライズ統合", "name": "SharePoint のエンタープライズ統合、ファイル移行、プロジェクト スケジュール |一般的なボット標準", "inLanguage": "ja", "description": "リスト、ファイル、スケジュールを一般ボットに移動するためのソースに基づくパスを確認します。各ガイドには、何が自動化され、何が手動で行われ、本番移行前に何を確認する必要があるかが記載されています。", "image": "https://standard.generalbots.org/img/standard/service-sync.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "統合", "item": "https://standard.generalbots.org/intl/ja/integrations/"}, {"@type": "ListItem", "position": 3, "name": "企業向け連携", "item": "https://standard.generalbots.org/intl/ja/integrations/enterprise/"}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/enterprise/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/enterprise/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/enterprise/">
@@ -34,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/enterprise/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/enterprise/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,36 +47,51 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ja/integrations/enterprise/" data-i18n="enterprise.series">企業向け連携</a>
-          <h1 id="guide-title" data-i18n="enterprise.home.title">データ転送を試す</h1>
-          <p data-i18n="enterprise.home.intro">SharePoint リストの転送、MinIO からのファイルのコピー、Microsoft Project のスケジュールの取り込みを例に、事前の確認事項を紹介します。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#examples"><span data-i18n="features.browse">活用例を見る</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://features.generalbots.org/apps/integrations.html"><span data-i18n="features.reference">技術資料</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ja/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/integrations/" data-i18n="nav.integrations">統合</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="enterprise.series">企業向け連携</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ja/integrations/enterprise/" data-i18n="enterprise.series">企業向け連携</a>
+            <h1 id="guide-title" data-i18n="enterprise.home.title">エンタープライズ統合</h1>
+            <p data-i18n="enterprise.home.intro">リスト、ファイル、スケジュールを一般ボットに移動するためのソースに基づくパスを確認します。各ガイドには、何が自動化され、何が手動で行われ、本番移行前に何を確認する必要があるかが記載されています。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#compare"><span data-i18n="guide.common.compare_cta">チャンネルを比較する</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="/intl/ja/integrations/"><span data-i18n="nav.integrations">統合</span> <span aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/service-sync.webp" srcset="/img/standard/thumbs/service-sync.webp 448w, /img/standard/service-sync.webp 760w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="760" height="506" fetchpriority="high" decoding="async" alt="エンジニアがノートパソコンで 2 つのサービス間の同期を確認しています。" data-i18n-attr="alt:apppages.integrations.photo_alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/service-sync.webp" srcset="/img/standard/thumbs/service-sync.webp 448w, /img/standard/service-sync.webp 760w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="760" height="506" fetchpriority="high" decoding="async" alt="エンジニアがノートパソコンで 2 つのサービス間の同期を確認しています。" data-i18n-attr="alt:apppages.integrations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="compare" aria-labelledby="compare-title">
+        <h2 id="compare-title" data-i18n="enterprise.home.compare_caption">エンタープライズ統合パスを比較する</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="enterprise.home.compare_caption">エンタープライズ統合パスを比較する</caption><thead><tr><th scope="col" data-i18n="guide.common.col_channel">チャネル</th><th scope="col" data-i18n="guide.common.col_status">状態</th><th scope="col" data-i18n="guide.common.col_direction">方向</th><th scope="col" data-i18n="guide.common.col_best_for">こんな方に最適</th></tr></thead><tbody><tr><th scope="row" data-i18n="enterprise.sharepoint.title">SharePointリストの統合</th><td data-i18n="guide.common.partial">部分的</td><td data-i18n="guide.common.outbound">アウトバウンド</td><td data-i18n="enterprise.sharepoint.best_for">一方向の在庫、連絡先、または検索を SharePoint リストにインポートします。</td></tr><tr><th scope="row" data-i18n="enterprise.minio.title">ファイルを MinIO からドライブに移動する</th><td data-i18n="guide.common.manual">手動移行</td><td data-i18n="guide.common.outbound">アウトバウンド</td><td data-i18n="enterprise.minio.best_for">検証済みのコピーが必要な場合は、MinIO から Drive への 1 回限りの移行または段階的な移行。</td></tr><tr><th scope="row" data-i18n="enterprise.project.title">Microsoft Project スケジュールのインポート</th><td data-i18n="guide.common.preview">プレビュー</td><td data-i18n="guide.common.inbound">インバウンド</td><td data-i18n="enterprise.project.best_for">既存の Microsoft Project XML 計画をプレビュー Project アプリに取り込んでレビューします。</td></tr></tbody></table></div>
+      </section>
     <section class="st-container feature-group" id="examples">
         <h2 data-i18n="enterprise.choose">テストを選ぶ</h2>
         <div class="topics"><a class="topic" href="/intl/ja/integrations/enterprise/sharepoint/">
             <img src="/img/standard/thumbs/enterprise-sharepoint.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
-            <h3 data-i18n="enterprise.sharepoint.title">SharePoint リストに CSV を取り込む</h3>
-            <p data-i18n="enterprise.sharepoint.intro">在庫データを SharePoint の列に対応付け、検証でエラーになる数量を見つけましょう。転送は指定した方向に一度だけ行われます。</p>
+            <h3 data-i18n="enterprise.sharepoint.title">SharePointリストの統合</h3>
+            <p data-i18n="enterprise.sharepoint.intro">CSV 行を Microsoft Graph SharePoint 列にマップし、単位付き数量などの検証エラーを検出し、ライブ リストに書き込む前に各一方向インポートを確認します。</p>
             <span aria-hidden="true">→</span>
           </a><a class="topic" href="/intl/ja/integrations/enterprise/minio/">
             <img src="/img/standard/thumbs/enterprise-minio.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
-            <h3 data-i18n="enterprise.minio.title">MinIO から Drive にファイルをコピーする</h3>
-            <p data-i18n="enterprise.minio.intro">移行前にファイルを一つコピーして確認します。Drive の既定のストレージは OtterIO で、設定に MinIO 専用の選択肢はありません。</p>
+            <h3 data-i18n="enterprise.minio.title">ファイルを MinIO からドライブに移動する</h3>
+            <p data-i18n="enterprise.minio.intro">MinIO データの正直なパスを理解する: Drive は、デフォルトとして OtterIO を使用して S3 互換ストレージ上で実行されます。このガイドでは、検証を伴うプライベート Drive フォルダーへのファイルの制御された移行について説明します。</p>
             <span aria-hidden="true">→</span>
           </a><a class="topic" href="/intl/ja/integrations/enterprise/project/">
             <img src="/img/standard/thumbs/enterprise-project.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
-            <h3 data-i18n="enterprise.project.title">Microsoft Project の予定を取り込む</h3>
-            <p data-i18n="enterprise.project.intro">プレビュー版の Project で XML 形式の計画を試します。4 時間のタスクが取り込み後に 1 日と表示される理由を確認しましょう。</p>
+            <h3 data-i18n="enterprise.project.title">Microsoft Project スケジュールのインポート</h3>
+            <p data-i18n="enterprise.project.intro">プレビュー Project アプリで Microsoft Project XML スケジュールをテストし、インポート後に 4 時間のタスクが丸 1 日として表示される理由を理解します。期間、カレンダー、依存関係をソース プランと照合して確認します。</p>
             <span aria-hidden="true">→</span>
           </a></div>
+      </section>
+    <section class="st-container guide-section" id="scope" aria-labelledby="scope-title">
+        <h2 id="scope-title" data-i18n="enterprise.home.scope_title">適切な統合パスを選択する</h2>
+        <p data-i18n="enterprise.home.scope_body">SharePoint は CSV からリスト行をインポートし、MinIO は手動ファイル移行パスであり、Microsoft Project はプレビューで XML スケジュールをインポートします。実際のデータを移動する前に、テスト ワークスペースの小さなサンプルから始めて、アクセス許可、フィールド タイプ、チェックサムを確認します。</p><p data-i18n="enterprise.home.docs_note">統合アプリで使用可能な各コネクタは、生成されたコネクタ参照にリストされます。ここのページは、手動パスのみが存在するコネクタを要求しません。</p>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

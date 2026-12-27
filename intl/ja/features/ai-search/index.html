@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ja/features/ai-search/", "headline": "社内規程からAIで回答を探す", "name": "社内規程からAIで回答を探す | General Bots Standard", "inLanguage": "ja", "description": "ベータ版の AI Search テンプレートを使って、ナレッジベースで手順を検索します。Chat で回答する前に、該当箇所と適用開始日を確認します。", "image": "https://standard.generalbots.org/img/standard/feature-ai-search.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "機能", "item": "https://standard.generalbots.org/intl/ja/features/"}, {"@type": "ListItem", "position": 3, "name": "社内規程からAIで回答を探す", "item": "https://standard.generalbots.org/intl/ja/features/ai-search/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AI 検索はどのようなソースを使用しますか?", "acceptedAnswer": {"@type": "Answer", "text": "ボット用に構成されたナレッジベースのコレクションからパッセージを取得します。ボットに Web ソースがない限り、公開 Web は検索されません。"}}, {"@type": "Question", "name": "AI 検索は製品版の機能ですか?", "acceptedAnswer": {"@type": "Answer", "text": "テンプレートはベータとしてマークされています。意思決定に使用する前に、現在の文書に対して検索と引用を検証します。"}}, {"@type": "Question", "name": "新しい文書から回答できるでしょうか?", "acceptedAnswer": {"@type": "Answer", "text": "はい、ドキュメントがコレクションに追加され、インデックス作成が完了した後は可能です。変更されたセクションに関する質問を再テストします。"}}, {"@type": "Question", "name": "答えがどこから来たのかを示していますか?", "acceptedAnswer": {"@type": "Answer", "text": "検索された文章に答えを根拠付けます。査読者は引用箇所を開いて発効日を確認する必要があります。"}}, {"@type": "Question", "name": "異なるチームが異なるコレクションを使用できますか?", "acceptedAnswer": {"@type": "Answer", "text": "はい、ボットまたはセッションごとにコレクションを構成し、各ナレッジ ベースに誰がアクセスできるかを確認します。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/ai-search/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/ai-search/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/ai-search/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/ai-search/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/ai-search/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ja/features/" data-i18n="nav.features">機能</a>
-          <h1 id="guide-title" data-i18n="features.ai-search.title">社内規程からAIで回答を探す</h1>
-          <p data-i18n="features.ai-search.intro">ベータ版の AI Search テンプレートを使って、ナレッジベースで手順を検索します。Chat で回答する前に、該当箇所と適用開始日を確認します。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">例を見る</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/ai-search.md"><span data-i18n="features.reference">技術資料</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ja/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/features/" data-i18n="nav.features">機能</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.ai-search.title">社内規程からAIで回答を探す</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ja/features/" data-i18n="nav.features">機能</a>
+            <h1 id="guide-title" data-i18n="features.ai-search.title">社内規程からAIで回答を探す</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">ベータ</span></span></div>
+            <p data-i18n="features.ai-search.intro">ベータ版の AI Search テンプレートを使って、ナレッジベースで手順を検索します。Chat で回答する前に、該当箇所と適用開始日を確認します。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">セットアップ手順</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/ai-search.md"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-ai-search.webp" srcset="/img/standard/thumbs/feature-ai-search.webp 448w, /img/standard/feature-ai-search.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="業務責任者が検索結果で強調された箇所を同僚に示している様子。" data-i18n-attr="alt:features.ai-search.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/feature-ai-search.webp" srcset="/img/standard/thumbs/feature-ai-search.webp 448w, /img/standard/feature-ai-search.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="業務責任者が検索結果で強調された箇所を同僚に示している様子。" data-i18n-attr="alt:features.ai-search.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目でわかる</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">状態</span></dt><dd><span data-i18n="features.ai-search.status_detail">ベータ — 根拠のある文書回答のための AI 検索テンプレート。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">こんな方に最適</span></dt><dd><span data-i18n="features.ai-search.best_for">チームは、承認された文書に基づいてポリシーと手動の質問に回答します。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">必要なもの</span></dt><dd><span data-i18n="features.ai-search.prereq">AI 検索テンプレートを使用したインデックス付きナレッジ ベース コレクションとチャット ボット。</span></dd></div><div><dt><span data-i18n="guide.common.related_app">関連アプリ</span></dt><dd><span data-i18n="features.ai-search.related_app">チャット、ドライブ、ナレッジコレクション</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.ai-search.matrix_caption">チームは、承認された文書に基づいてポリシーと手動の質問に回答します。</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">ステータス・注意事項</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.ai-search.matrix_r1_cap">文書の検索</th><td data-i18n="features.ai-search.matrix_r1_val">選択したコレクションに対してハイブリッド キーワードとベクトル検索を使用します。</td></tr><tr><th scope="row" data-i18n="features.ai-search.matrix_r2_cap">根拠のある答え</th><td data-i18n="features.ai-search.matrix_r2_val">取得したパッセージに基づいて回答を返します。査読者は引用箇所と発効日をチェックします。</td></tr><tr><th scope="row" data-i18n="features.ai-search.matrix_r3_cap">範囲と権限</th><td data-i18n="features.ai-search.matrix_r3_val">ボットは、そのセッションまたは構成されたナレッジ ソースにアタッチされているコレクションのみを読み取ることができます。</td></tr><tr><th scope="row" data-i18n="features.ai-search.matrix_r4_cap">成熟</th><td data-i18n="features.ai-search.matrix_r4_val">ベータ版テンプレート。顧客またはスタッフに返信する前に、現在のポリシーのエディションと照合して検証してください。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">仕組み</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.ai-search.flow1">承認されたドキュメントをナレッジベースのコレクションにインデックス付けします。</span></li><li><span data-i18n="features.ai-search.flow2">USE KB またはテンプレートを使用してコレクションをボットに添付します。</span></li><li><span data-i18n="features.ai-search.flow3">チャットで質問し、一致する文章を検索します。</span></li><li><span data-i18n="features.ai-search.flow4">答えを共有する前に、引用された文章と発効日を確認してください。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">接続して設定する</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.ai-search.setup1_t">コレクションを作成する</h3><p data-i18n="features.ai-search.setup1_b">現在のポリシーまたはマニュアル ファイルをナレッジ ベース コレクションに追加し、インデックス作成を完了します。</p></li><li><h3 data-i18n="features.ai-search.setup2_t">テンプレートから始める</h3><p data-i18n="features.ai-search.setup2_b">AI Search .gbai テンプレートを使用するか、USE KB を使用してコレクションを添付するボットを構成します。</p></li><li><h3 data-i18n="features.ai-search.setup3_t">既知の答えを使ってテストする</h3><p data-i18n="features.ai-search.setup3_b">答えがソースに記載されている質問をし、引用された文章が現在の版と一致していることを確認してください。</p></li><li><h3 data-i18n="features.ai-search.setup4_t">アクセスとアップデートを確認する</h3><p data-i18n="features.ai-search.setup4_b">ソース文書が変更された場合に、誰が質問をしてインデックスを再作成できるかを決定します。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">仕組み</h2>
@@ -87,11 +114,38 @@
             <summary><span data-i18n="features.check">答えを確認する</span></summary>
             <p data-i18n="features.ai-search.answer">期限は木曜日の正午です。案内が届いた時点から数えます。実際に試す際は、テンプレートの sheetlib を規程が入ったコレクション名に置き換えてください。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ja/hosting/"><span data-i18n="standard.partner_cta">ホスティング オプションを調べる</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">セキュリティとデータの取り扱い</h2>
+        <p data-i18n="features.ai-search.security">意図しないボットによって使用されるコレクションに機密文書が入らないようにします。引用と発効日を確認し、所有者の承認なしに、取得した文章を法的または政策上のアドバイスとして扱わないでください。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">制限とトラブルシューティング</h2>
+        <p data-i18n="features.ai-search.ops1">回答に更新されたポリシーが含まれていない場合は、新しいドキュメントがインデックス付けされていることと、質問が正しいコレクションを選択していることを確認してください。</p><p data-i18n="features.ai-search.ops2">回答に引用がない場合は、検索ステップをテストし、ボットが根拠のない散文ではなく知識のコレクションを使用していることを確認します。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">よくある質問</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.ai-search.faq1_q">AI 検索はどのようなソースを使用しますか?</span></summary>
+            <p><span data-i18n="features.ai-search.faq1_a">ボット用に構成されたナレッジベースのコレクションからパッセージを取得します。ボットに Web ソースがない限り、公開 Web は検索されません。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq2_q">AI 検索は製品版の機能ですか?</span></summary>
+            <p><span data-i18n="features.ai-search.faq2_a">テンプレートはベータとしてマークされています。意思決定に使用する前に、現在の文書に対して検索と引用を検証します。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq3_q">新しい文書から回答できるでしょうか?</span></summary>
+            <p><span data-i18n="features.ai-search.faq3_a">はい、ドキュメントがコレクションに追加され、インデックス作成が完了した後は可能です。変更されたセクションに関する質問を再テストします。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq4_q">答えがどこから来たのかを示していますか?</span></summary>
+            <p><span data-i18n="features.ai-search.faq4_a">検索された文章に答えを根拠付けます。査読者は引用箇所を開いて発効日を確認する必要があります。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq5_q">異なるチームが異なるコレクションを使用できますか?</span></summary>
+            <p><span data-i18n="features.ai-search.faq5_a">はい、ボットまたはセッションごとにコレクションを構成し、各ナレッジ ベースに誰がアクセスできるかを確認します。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">次のステップ</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/ai-search.md"><span data-i18n="guide.common.docs">ドキュメントを読む</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/features/"><span data-i18n="nav.features">機能</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/use-cases/"><span data-i18n="standard.nav_workflows">ユースケース</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ja/contact/#demo"><span data-i18n="standard.book">デモを申し込む</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

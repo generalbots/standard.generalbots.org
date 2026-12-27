@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.instagram.meta">在 Instagram 上回复私信 | General Bots Standard</title>
-  <meta name="description" content="通过私信回答商品问题。Instagram 适配器通过 Webhook 接收文本并回复发件人。" data-i18n="channels.instagram.intro">
+  <title data-i18n="channels.instagram.meta">Instagram 直接消息集成 |通用机器人标准</title>
+  <meta name="description" content="通过签名的 Meta webhook 以 Instagram 直接消息的形式接收客户问题，并从您的机器人发送私人回复。" data-i18n="channels.instagram.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/zh-cn/integrations/channels/instagram/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="在 Instagram 上回复私信 | General Bots Standard" data-i18n="channels.instagram.meta">
-  <meta property="og:description" content="通过私信回答商品问题。Instagram 适配器通过 Webhook 接收文本并回复发件人。" data-i18n="channels.instagram.intro">
+  <meta property="og:title" content="Instagram 直接消息集成 |通用机器人标准" data-i18n="channels.instagram.meta">
+  <meta property="og:description" content="通过签名的 Meta webhook 以 Instagram 直接消息的形式接收客户问题，并从您的机器人发送私人回复。" data-i18n="channels.instagram.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/integrations/channels/instagram/">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/products.webp">
-  <meta property="og:image:alt" content="两位同事将陶瓷马克杯与平板电脑上的商品图片进行对比。" data-i18n="apppages.products.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-instagram.webp">
+  <meta property="og:image:alt" content="一位小企业主在明亮的工作室里拍摄产品。" data-i18n="channels.instagram.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/instagram/", "headline": "在 Instagram 上回复私信", "name": "在 Instagram 上回复私信 | General Bots Standard", "inLanguage": "zh-cn", "description": "通过私信回答商品问题。Instagram 适配器通过 Webhook 接收文本并回复发件人。", "image": "https://standard.generalbots.org/img/standard/apps/products.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/instagram/", "headline": "Instagram 直接消息", "name": "Instagram 直接消息集成 |通用机器人标准", "inLanguage": "zh-cn", "description": "通过签名的 Meta webhook 以 Instagram 直接消息的形式接收客户问题，并从您的机器人发送私人回复。", "image": "https://standard.generalbots.org/img/standard/channel-instagram.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "集成", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/"}, {"@type": "ListItem", "position": 3, "name": "消息渠道", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Instagram 直接消息", "item": "https://standard.generalbots.org/intl/zh-cn/integrations/channels/instagram/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "这是个人 Instagram 收件箱吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。它通过 Meta 的消息 API 连接专业的 Instagram 帐户。"}}, {"@type": "Question", "name": "机器人可以在评论中回答吗？", "acceptedAnswer": {"@type": "Answer", "text": "记录的流程是通过 webhook 和发送 INSTAGRAM 的私人直接消息；使用 DM 进行客户对话。"}}, {"@type": "Question", "name": "收到的照片存储在哪里？", "acceptedAnswer": {"@type": "Answer", "text": "附件存储在云端硬盘收件箱/中，并作为带有任何标题的标记传递到模型，遵循共享通道行为。"}}, {"@type": "Question", "name": "Webhook 是如何受到保护的？", "acceptedAnswer": {"@type": "Answer", "text": "Meta 使用应用程序密钥使用 X-Hub-Signature-256 对每个 POST 进行签名；未签名或无效的交付将被拒绝。"}}, {"@type": "Question", "name": "如果访问令牌过期会发生什么？", "acceptedAnswer": {"@type": "Answer", "text": "刷新或重新连接连接中的元凭据并测试新的直接消息。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/instagram/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/instagram/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/instagram/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/instagram/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/instagram/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
-          <h1 id="guide-title" data-i18n="channels.instagram.title">在 Instagram 上回复私信</h1>
-          <p data-i18n="channels.instagram.intro">通过私信回答商品问题。Instagram 适配器通过 Webhook 接收文本并回复发件人。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botinstagram/src/webhook.rs"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/" data-i18n="nav.integrations">集成</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.instagram.title">Instagram 直接消息</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/integrations/channels/" data-i18n="channels.series">消息渠道</a>
+            <h1 id="guide-title" data-i18n="channels.instagram.title">Instagram 直接消息</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">支持</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">双向</span></span></div>
+            <p data-i18n="channels.instagram.intro">通过签名的 Meta webhook 以 Instagram 直接消息的形式接收客户问题，并从您的机器人发送私人回复。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/10-channels/telegram-instagram.html"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-instagram.webp" srcset="/img/standard/thumbs/channel-instagram.webp 448w, /img/standard/channel-instagram.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="一位小企业主在明亮的工作室里拍摄产品。" data-i18n-attr="alt:channels.instagram.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/products.webp" srcset="/img/standard/thumbs/products.webp 448w, /img/standard/apps/products.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="933" fetchpriority="high" decoding="async" alt="两位同事将陶瓷马克杯与平板电脑上的商品图片进行对比。" data-i18n-attr="alt:apppages.products.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">提供商</span></dt><dd><span data-i18n="channels.instagram.provider">元 Instagram 消息传递（图形 API）</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="channels.instagram.best_for">通过 Instagram 专业帐户回答产品问题并发送私人回复。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="channels.instagram.prereq">具有 Instagram 消息传递权限、Instagram 帐户和页面 ID、访问令牌、应用程序密钥和验证令牌的元应用程序。</span></dd></div><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="channels.instagram.status_detail">支持 — 用于私人直接消息的签名 Meta webhook。</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.instagram.matrix_caption">Instagram 直接消息功能</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.instagram.matrix_r1_cap">入站消息</th><td data-i18n="channels.instagram.matrix_r1_val">支持 - /api/instagram/webhook 接收元事件并将其规范化到机器人管道中。</td></tr><tr><th scope="row" data-i18n="channels.instagram.matrix_r2_cap">出站回复</th><td data-i18n="channels.instagram.matrix_r2_val">支持 — SEND INSTAGRAM 从脚本和机器人流发送私人回复。</td></tr><tr><th scope="row" data-i18n="channels.instagram.matrix_r3_cap">附件</th><td data-i18n="channels.instagram.matrix_r3_val">收到后存储在机器人的云端硬盘收件箱中，并带有模型的标记和标题。</td></tr><tr><th scope="row" data-i18n="channels.instagram.matrix_r4_cap">Webhook 安全性</th><td data-i18n="channels.instagram.matrix_r4_val">必需 — 根据应用程序机密检查 X-Hub-Signature-256；未签字的交货将被拒绝。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.instagram.flow1">客户发送 Instagram 私信。</span></li><li><span data-i18n="channels.instagram.flow2">Meta 将事件发布到 /api/instagram/webhook 并带有签名。</span></li><li><span data-i18n="channels.instagram.flow3">适配器验证签名并将所有附件存储在 Drive inbox/ 中。</span></li><li><span data-i18n="channels.instagram.flow4">机器人在直接对话中私下回答。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.instagram.setup1_t">创建元应用程序连接</h3><p data-i18n="channels.instagram.setup1_b">将 Instagram 访问令牌、页面或帐户 ID、应用程序密钥和验证令牌添加到 Vault 中机器人的 Instagram 连接。</p></li><li><h3 data-i18n="channels.instagram.setup2_t">注册网络钩子</h3><p data-i18n="channels.instagram.setup2_b">将 Meta 指向 https://your-host/api/instagram/webhook 并使用存储的验证令牌完成验证握手。</p></li><li><h3 data-i18n="channels.instagram.setup3_t">检查权限和帐户链接</h3><p data-i18n="channels.instagram.setup3_b">确认 Instagram 专业帐户已链接到预期页面，并且令牌具有您的流程所需的消息传递范围。</p></li><li><h3 data-i18n="channels.instagram.setup4_t">测试私信</h3><p data-i18n="channels.instagram.setup4_b">从另一个帐户发送测试 DM，检查私人回复，并确认该消息出现在预期会话中。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -89,25 +118,52 @@
             <summary><span data-i18n="channels.verify">核对要点</span></summary>
             <p data-i18n="channels.instagram.answer">查看这种釉面的清洗说明。使用测试账号确认回复只出现在私信对话中。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="channels.instagram.security_body">秘密留在保险库中。每个 POST 都必须带有使用应用程序密钥制作的有效签名；丢失或错误的机密将拒绝所有交付。将客户私信视为私人数据，并限制机器人可以保留或转发的内容。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="channels.instagram.ops1">如果元验证失败，请将 Vault 中的验证令牌与元仪表板进行比较，并确认回调 URL 是通过 HTTPS 公开的。</p><p data-i18n="channels.instagram.ops2">如果未收到回复，请检查访问令牌、帐户/页面 ID 和应用程序权限。轮换后重新保存凭据并重复测试 DM。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.instagram.faq1_q">这是个人 Instagram 收件箱吗？</span></summary>
+            <p><span data-i18n="channels.instagram.faq1_a">不会。它通过 Meta 的消息 API 连接专业的 Instagram 帐户。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.instagram.faq2_q">机器人可以在评论中回答吗？</span></summary>
+            <p><span data-i18n="channels.instagram.faq2_a">记录的流程是通过 webhook 和发送 INSTAGRAM 的私人直接消息；使用 DM 进行客户对话。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.instagram.faq3_q">收到的照片存储在哪里？</span></summary>
+            <p><span data-i18n="channels.instagram.faq3_a">附件存储在云端硬盘收件箱/中，并作为带有任何标题的标记传递到模型，遵循共享通道行为。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.instagram.faq4_q">Webhook 是如何受到保护的？</span></summary>
+            <p><span data-i18n="channels.instagram.faq4_a">Meta 使用应用程序密钥使用 X-Hub-Signature-256 对每个 POST 进行签名；未签名或无效的交付将被拒绝。</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.instagram.faq5_q">如果访问令牌过期会发生什么？</span></summary>
+            <p><span data-i18n="channels.instagram.faq5_a">刷新或重新连接连接中的元凭据并测试新的直接消息。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/10-channels/telegram-instagram.html"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/integrations/channels/"><span data-i18n="channels.series">消息渠道</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">消息渠道</h2>
-        <a class="st-link" href="/intl/zh-cn/integrations/channels/sms/"><span data-i18n="channels.sms.title">通过 Twilio 发送短信提醒</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/zh-cn/integrations/channels/facebook-pages/"><span data-i18n="channels.facebook-pages.title">使用 Messenger 回复 Facebook 主页私信</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/channels/sms/"><span data-i18n="channels.sms.title">使用 Twilio 发送短信</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/integrations/channels/facebook-pages/"><span data-i18n="channels.facebook-pages.title">Facebook 页面私人回复</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/zh-cn/integrations/channels/"><span data-i18n="channels.home.title">为团队选择合适的沟通渠道</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/zh-cn/resources/"><span data-i18n="guide.all">全部资源</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">
         <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">相关阅读</h2>
-        <a class="st-link" href="/intl/zh-cn/blog/rcs-vs-whatsapp/"><span data-i18n="standard.article_rcs_vs_whatsapp_title">评估客户服务的WhatsApp Business和RCS</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/zh-cn/blog/beyond-chatbots/"><span data-i18n="standard.article_beyond_chatbots_title">将对话连接到业务系统</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/zh-cn/blog/no-forms/"><span data-i18n="standard.article_no_forms_title">设计对话式接收工作流程</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/blog/marginalized-e-mail-services/"><span data-i18n="standard.article_marginalized_e_mail_services_title">连接独立邮件服务</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">评估开源企业堆栈</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/blog/saas-hidden-costs/"><span data-i18n="standard.article_saas_hidden_costs_title">计算 AI 工作空间的总成本</span> <span aria-hidden="true">→</span></a>
       </section>
     </div>
   </main>

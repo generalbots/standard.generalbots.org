@@ -17,8 +17,10 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "General Bots Standard", "item": "https://standard.generalbots.org/intl/pt/"}, {"@type": "ListItem", "position": 2, "name": "Casos de uso", "item": "https://standard.generalbots.org/intl/pt/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Assistente para WhatsApp Business", "item": "https://standard.generalbots.org/intl/pt/use-cases/whatsapp-business-assistant/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "A integração do WhatsApp é estável?", "acceptedAnswer": {"@type": "Answer", "text": "O canal WhatsApp Cloud API é Beta; teste primeiro o webhook, a vinculação do número de telefone e as respostas com contas internas."}}, {"@type": "Question", "name": "O bot pode enviar imagens ou modelos?", "acceptedAnswer": {"@type": "Answer", "text": "As respostas enviadas são apenas texto no guia atual do WhatsApp; inicie conversas do lado do cliente ou do WhatsApp Manager para modelos."}}, {"@type": "Question", "name": "Para que são usados os ingressos?", "acceptedAnswer": {"@type": "Answer", "text": "Tickets é um aplicativo de visualização para registrar e atribuir solicitações de acompanhamento após o assistente identificá-las."}}, {"@type": "Question", "name": "Como entrego um cliente a uma pessoa?", "acceptedAnswer": {"@type": "Answer", "text": "Utilize TRANSFER TO HUMAN na lógica do bot e gerencie a fila através de Handoff e Attendant."}}, {"@type": "Question", "name": "O que devo evitar prometer?", "acceptedAnswer": {"@type": "Answer", "text": "Não prometa horários de coleta, reembolsos ou estoque até que a ferramenta configurada ou um colega de equipe confirme o pedido."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/use-cases/whatsapp-business-assistant/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/use-cases/whatsapp-business-assistant/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/use-cases/whatsapp-business-assistant/">
@@ -31,7 +33,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/use-cases/whatsapp-business-assistant/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/use-cases/whatsapp-business-assistant/">
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Pular para o conteúdo</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -43,7 +45,7 @@
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
-        <nav class="st-breadcrumb" aria-label="Caminho de navegação" data-i18n-attr="aria-label:standard.case_breadcrumb">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Caminho de navegação" data-i18n-attr="aria-label:standard.case_breadcrumb">
           <a href="/intl/pt/">General Bots Standard</a><span aria-hidden="true">/</span>
           <a href="/intl/pt/use-cases/" data-i18n="standard.nav_workflows">Casos de uso</a><span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="standard.case_whatsapp_business_assistant_label">Assistente para WhatsApp Business</span>
@@ -98,6 +100,41 @@
           <p data-i18n="standard.case_whatsapp_business_assistant_example_body">Na feira, uma cliente pergunta onde retirar a encomenda. O assistente informa o endereço e o horário pelo WhatsApp. Quando a cliente pede para trocar um item, a equipe confere o estoque antes de confirmar a alteração.</p>
         </div>
       </section>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">De relance</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">Status</dt><dd data-i18n="standard.case_whatsapp_business_assistant_status">Padrão Beta – WhatsApp Cloud API e modelo AI Search são Beta; Os ingressos são pré-visualizados. Teste primeiro com contas internas.</dd></div>
+        <div><dt data-i18n="guide.common.team">Equipe</dt><dd data-i18n="standard.case_whatsapp_business_assistant_team">Atendimento ao cliente</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">Aplicativos usados</dt><dd><span class="guide-inline-links"><a href="/intl/pt/integrations/channels/whatsapp/">WhatsApp Business</a> <a href="/intl/pt/features/ai-search/" data-i18n="feature.ai-search">Busca com IA</a> <a href="/intl/pt/tickets/">Tickets</a></span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">O que você precisa</dt><dd data-i18n="standard.case_whatsapp_business_assistant_setup">O canal do WhatsApp está em versão beta e requer uma conta do WhatsApp Business na Meta. Neste exemplo, o assistente recebe mensagens e responde por texto. Para usar o Tickets, ative o modo Preview.</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">Segurança e tratamento de dados</h2>
+      <p data-i18n="standard.case_whatsapp_business_assistant_security">Proteja os tokens do WhatsApp e as conversas dos clientes, colete apenas os dados necessários e entregue solicitações confidenciais a uma pessoa. Não prometa retirada ou reembolso sem verificar o pedido.</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">Limites e solução de problemas</h2>
+      <p data-i18n="standard.case_whatsapp_business_assistant_limits">As respostas da API do WhatsApp Cloud são enviadas somente em texto no guia de canal atual; modelos e respostas da mídia ainda não estão disponíveis. Teste primeiro a verificação do webhook e a vinculação do número de telefone.</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">Perguntas frequentes</h2>
+      <div data-faq-list>
+        <details><summary data-i18n="standard.case_whatsapp_business_assistant_faq_0_q">A integração do WhatsApp é estável?</summary><p data-i18n="standard.case_whatsapp_business_assistant_faq_0_a">O canal WhatsApp Cloud API é Beta; teste primeiro o webhook, a vinculação do número de telefone e as respostas com contas internas.</p></details>
+        <details><summary data-i18n="standard.case_whatsapp_business_assistant_faq_1_q">O bot pode enviar imagens ou modelos?</summary><p data-i18n="standard.case_whatsapp_business_assistant_faq_1_a">As respostas enviadas são apenas texto no guia atual do WhatsApp; inicie conversas do lado do cliente ou do WhatsApp Manager para modelos.</p></details>
+        <details><summary data-i18n="standard.case_whatsapp_business_assistant_faq_2_q">Para que são usados os ingressos?</summary><p data-i18n="standard.case_whatsapp_business_assistant_faq_2_a">Tickets é um aplicativo de visualização para registrar e atribuir solicitações de acompanhamento após o assistente identificá-las.</p></details>
+        <details><summary data-i18n="standard.case_whatsapp_business_assistant_faq_3_q">Como entrego um cliente a uma pessoa?</summary><p data-i18n="standard.case_whatsapp_business_assistant_faq_3_a">Utilize TRANSFER TO HUMAN na lógica do bot e gerencie a fila através de Handoff e Attendant.</p></details>
+        <details><summary data-i18n="standard.case_whatsapp_business_assistant_faq_4_q">O que devo evitar prometer?</summary><p data-i18n="standard.case_whatsapp_business_assistant_faq_4_a">Não prometa horários de coleta, reembolsos ou estoque até que a ferramenta configurada ou um colega de equipe confirme o pedido.</p></details>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Próximas etapas</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="https://docs.generalbots.org/standard/en/10-channels/whatsapp.html" hreflang="en"><span data-i18n="standard.case_whatsapp_business_assistant_guide">Guia de WhatsApp (em inglês)</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/apps/"><span data-i18n="standard.all_apps">Ver catálogo de aplicativos</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/contact/#demo"><span data-i18n="standard.book">Solicitar demonstração</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="st-case-related" aria-label="Outros casos de uso" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">

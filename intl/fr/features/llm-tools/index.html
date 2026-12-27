@@ -11,17 +11,20 @@
   <meta property="og:description" content="Associez un outil BASIC à la conversation pour retrouver un produit dans le catalogue. Prévoyez le cas où la recherche ne donne rien." data-i18n="features.llm-tools.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/fr/features/llm-tools/">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/products.webp">
-  <meta property="og:image:alt" content="Deux collègues comparent une tasse en céramique à sa photo sur le catalogue numérique." data-i18n="apppages.products.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-llm-tools.webp">
+  <meta property="og:image:alt" content="Un spécialiste du support vérifie le résultat d'un outil de recherche de produit sur un ordinateur portable." data-i18n="features.llm-tools.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/fr/features/llm-tools/", "headline": "Consulter un prix dans Chat", "name": "Consulter un prix dans Chat | General Bots Standard", "inLanguage": "fr", "description": "Associez un outil BASIC à la conversation pour retrouver un produit dans le catalogue. Prévoyez le cas où la recherche ne donne rien.", "image": "https://standard.generalbots.org/img/standard/apps/products.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/fr/features/llm-tools/", "headline": "Consulter un prix dans Chat", "name": "Consulter un prix dans Chat | General Bots Standard", "inLanguage": "fr", "description": "Associez un outil BASIC à la conversation pour retrouver un produit dans le catalogue. Prévoyez le cas où la recherche ne donne rien.", "image": "https://standard.generalbots.org/img/standard/feature-llm-tools.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Maison", "item": "https://standard.generalbots.org/intl/fr/"}, {"@type": "ListItem", "position": 2, "name": "Fonctionnalités", "item": "https://standard.generalbots.org/intl/fr/features/"}, {"@type": "ListItem", "position": 3, "name": "Consulter un prix dans Chat", "item": "https://standard.generalbots.org/intl/fr/features/llm-tools/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qu'est-ce qu'un outil LLM ?", "acceptedAnswer": {"@type": "Answer", "text": "Une fonction BASIC que le bot enregistre afin que le modèle puisse l'appeler lors d'une conversation pour rechercher des données ou effectuer une action approuvée."}}, {"@type": "Question", "name": "Comment activer un outil ?", "acceptedAnswer": {"@type": "Answer", "text": "Enregistrez-le dans le modèle de bot et activez-le pour la session ou le bot qui doit l'utiliser."}}, {"@type": "Question", "name": "Que se passe-t-il lorsqu'un produit manque ?", "acceptedAnswer": {"@type": "Answer", "text": "L'outil doit renvoyer une valeur ou une erreur claire introuvable ; demandez au modèle de demander des éclaircissements plutôt que de présenter un faux prix."}}, {"@type": "Question", "name": "Les outils peuvent-ils modifier les données ?", "acceptedAnswer": {"@type": "Answer", "text": "Ils le peuvent si votre script BASIC effectue une écriture ; ces outils restent restreints et nécessitent une confirmation ou un examen."}}, {"@type": "Question", "name": "Les outils LLM sont-ils stables ?", "acceptedAnswer": {"@type": "Answer", "text": "Le modèle est marqué Beta ; testez les appels de l’outil et les chemins d’erreur avant de connecter des actions en direct."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/llm-tools/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/llm-tools/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/llm-tools/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/llm-tools/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/llm-tools/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Passer au contenu</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/fr/features/" data-i18n="nav.features">Fonctionnalités</a>
-          <h1 id="guide-title" data-i18n="features.llm-tools.title">Consulter un prix dans Chat</h1>
-          <p data-i18n="features.llm-tools.intro">Associez un outil BASIC à la conversation pour retrouver un produit dans le catalogue. Prévoyez le cas où la recherche ne donne rien.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Voir l’exemple</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/bottemplates/bots/ai/llm-tools.gbai/llm-tools.gbdialog/get-price.bas"><span data-i18n="features.reference">Référence technique</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Fil d’Ariane" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/fr/" data-i18n="nav.home">Maison</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/fr/features/" data-i18n="nav.features">Fonctionnalités</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.llm-tools.title">Consulter un prix dans Chat</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/fr/features/" data-i18n="nav.features">Fonctionnalités</a>
+            <h1 id="guide-title" data-i18n="features.llm-tools.title">Consulter un prix dans Chat</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Bêta</span></span></div>
+            <p data-i18n="features.llm-tools.intro">Associez un outil BASIC à la conversation pour retrouver un produit dans le catalogue. Prévoyez le cas où la recherche ne donne rien.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Étapes de configuration</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/02-architecture-packages/template-llm-tools.md"><span data-i18n="guide.common.docs">Lire la documentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-llm-tools.webp" srcset="/img/standard/thumbs/feature-llm-tools.webp 448w, /img/standard/feature-llm-tools.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Un spécialiste du support vérifie le résultat d'un outil de recherche de produit sur un ordinateur portable." data-i18n-attr="alt:features.llm-tools.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/products.webp" srcset="/img/standard/thumbs/products.webp 448w, /img/standard/apps/products.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="933" fetchpriority="high" decoding="async" alt="Deux collègues comparent une tasse en céramique à sa photo sur le catalogue numérique." data-i18n-attr="alt:apppages.products.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">En un coup d'œil</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Statut</span></dt><dd><span data-i18n="features.llm-tools.status_detail">Bêta : les outils sont activés par session et renvoient des valeurs à la conversation.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Idéal pour</span></dt><dd><span data-i18n="features.llm-tools.best_for">Laisser un modèle appeler des outils BASIC approuvés pour le catalogue, la recherche et les actions opérationnelles.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Ce dont vous avez besoin</span></dt><dd><span data-i18n="features.llm-tools.prereq">Un script d'outil BASIC dans le modèle de bot, un schéma pour ses entrées et sorties et une session de test.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Application associée</span></dt><dd><span data-i18n="features.llm-tools.related_app">Modèles de chat, de produits et de bot BASIC</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacités</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.llm-tools.matrix_caption">Laisser un modèle appeler des outils BASIC approuvés pour le catalogue, la recherche et les actions opérationnelles.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacité</th><th scope="col" data-i18n="guide.common.col_support">Statut / remarques</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.llm-tools.matrix_r1_cap">Appels d'outils</th><td data-i18n="features.llm-tools.matrix_r1_val">Le modèle peut appeler une fonction BASIC enregistrée pendant une conversation.</td></tr><tr><th scope="row" data-i18n="features.llm-tools.matrix_r2_cap">Modèle de recherche</th><td data-i18n="features.llm-tools.matrix_r2_val">Un outil peut interroger un catalogue tel que products.csv et renvoyer un prix ou un signal de valeur manquante.</td></tr><tr><th scope="row" data-i18n="features.llm-tools.matrix_r3_cap">Erreurs</th><td data-i18n="features.llm-tools.matrix_r3_val">Les scripts doivent renvoyer des erreurs claires ou des valeurs sentinelles afin que le bot demande des éclaircissements.</td></tr><tr><th scope="row" data-i18n="features.llm-tools.matrix_r4_cap">Maturité</th><td data-i18n="features.llm-tools.matrix_r4_val">Modèle bêta ; testez les entrées, les autorisations et les chemins d’erreur avant de connecter des actions en direct.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Comment ça marche</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.llm-tools.flow1">Définissez un outil BASIC avec une valeur d'entrée et de retour étroite.</span></li><li><span data-i18n="features.llm-tools.flow2">Activez l'outil pour la session ou le bot.</span></li><li><span data-i18n="features.llm-tools.flow3">Le modèle décide de l'appeler et reçoit le résultat structuré.</span></li><li><span data-i18n="features.llm-tools.flow4">Vérifiez les erreurs et les valeurs manquantes avant de présenter la réponse.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connectez-vous et configurez</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.llm-tools.setup1_t">Créer l'outil</h3><p data-i18n="features.llm-tools.setup1_b">Écrivez un outil BASIC qui valide son entrée et renvoie un résultat clair ou un code d'erreur.</p></li><li><h3 data-i18n="features.llm-tools.setup2_t">Inscrivez-vous et activez-le</h3><p data-i18n="features.llm-tools.setup2_b">Ajoutez l'outil au modèle de bot et activez-le pour la session où le modèle doit l'utiliser.</p></li><li><h3 data-i18n="features.llm-tools.setup3_t">Gérer les données manquantes</h3><p data-i18n="features.llm-tools.setup3_b">Définissez ce que l'outil renvoie lorsqu'un enregistrement est manquant, comme -1 ou une erreur, afin que le bot demande des éclaircissements.</p></li><li><h3 data-i18n="features.llm-tools.setup4_t">Appels d’outils de test</h3><p data-i18n="features.llm-tools.setup4_b">Posez une question qui nécessite l'outil, inspectez la valeur renvoyée et confirmez que le bot n'expose pas d'erreurs brutes.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Fonctionnement</h2>
@@ -87,11 +114,38 @@
             <summary><span data-i18n="features.check">Vérifier la réponse</span></summary>
             <p data-i18n="features.llm-tools.answer">Dans cet exemple, −1 indique un produit introuvable. Demandez le nom complet et réessayez. Ne présentez jamais cette valeur comme un prix.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/fr/hosting/"><span data-i18n="standard.partner_cta">Explorez les options d'hébergement</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/fr/contact/#demo"><span data-i18n="standard.book">Demander une démo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Sécurité et traitement des données</h2>
+        <p data-i18n="features.llm-tools.security">Les outils s'exécutent avec les autorisations du bot. Validez chaque entrée, évitez de renvoyer des secrets et conservez les actions d'écriture derrière une révision explicite et des informations d'identification de moindre privilège.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limites et dépannage</h2>
+        <p data-i18n="features.llm-tools.ops1">Si le modèle n'appelle jamais l'outil, vérifiez qu'il est activé pour la session et que la description de l'outil indique clairement quand l'utiliser.</p><p data-i18n="features.llm-tools.ops2">Si l'outil renvoie une sentinelle telle que -1, demandez au bot de demander le nom complet du produit au lieu de citer un prix.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Questions fréquemment posées</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.llm-tools.faq1_q">Qu'est-ce qu'un outil LLM ?</span></summary>
+            <p><span data-i18n="features.llm-tools.faq1_a">Une fonction BASIC que le bot enregistre afin que le modèle puisse l'appeler lors d'une conversation pour rechercher des données ou effectuer une action approuvée.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.llm-tools.faq2_q">Comment activer un outil ?</span></summary>
+            <p><span data-i18n="features.llm-tools.faq2_a">Enregistrez-le dans le modèle de bot et activez-le pour la session ou le bot qui doit l'utiliser.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.llm-tools.faq3_q">Que se passe-t-il lorsqu'un produit manque ?</span></summary>
+            <p><span data-i18n="features.llm-tools.faq3_a">L'outil doit renvoyer une valeur ou une erreur claire introuvable ; demandez au modèle de demander des éclaircissements plutôt que de présenter un faux prix.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.llm-tools.faq4_q">Les outils peuvent-ils modifier les données ?</span></summary>
+            <p><span data-i18n="features.llm-tools.faq4_a">Ils le peuvent si votre script BASIC effectue une écriture ; ces outils restent restreints et nécessitent une confirmation ou un examen.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.llm-tools.faq5_q">Les outils LLM sont-ils stables ?</span></summary>
+            <p><span data-i18n="features.llm-tools.faq5_a">Le modèle est marqué Beta ; testez les appels de l’outil et les chemins d’erreur avant de connecter des actions en direct.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Prochaines étapes</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/02-architecture-packages/template-llm-tools.md"><span data-i18n="guide.common.docs">Lire la documentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/fr/features/"><span data-i18n="nav.features">Fonctionnalités</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/fr/use-cases/"><span data-i18n="standard.nav_workflows">Cas d'utilisation</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/fr/contact/#demo"><span data-i18n="standard.book">Demander une démo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

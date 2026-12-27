@@ -17,8 +17,10 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "General Bots Standard", "item": "https://standard.generalbots.org/intl/it/"}, {"@type": "ListItem", "position": 2, "name": "Casi d'uso", "item": "https://standard.generalbots.org/intl/it/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Riflessione quotidiana", "item": "https://standard.generalbots.org/intl/it/use-cases/daily-reflection/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "La riflessione quotidiana è un'integrazione aziendale?", "acceptedAnswer": {"@type": "Answer", "text": "No. È un flusso di lavoro personale facoltativo che utilizza Chat, Paper e Calendario, non un connettore."}}, {"@type": "Question", "name": "Dove sono archiviate le note di riflessione?", "acceptedAnswer": {"@type": "Answer", "text": "In Paper, ovunque il tuo spazio di lavoro memorizzi i dati; rivedere l'area di lavoro e la gestione dei dati del modello prima di scrivere note personali."}}, {"@type": "Question", "name": "Ho bisogno di un modello specifico?", "acceptedAnswer": {"@type": "Answer", "text": "No. Utilizza il modello configurato per il tuo spazio di lavoro Chat; un modello locale è un'opzione se controlli la distribuzione."}}, {"@type": "Question", "name": "Posso programmare un promemoria?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, aggiungi un breve evento ricorrente nel calendario se desideri un check-in regolare."}}, {"@type": "Question", "name": "È un sostituto della consulenza professionale?", "acceptedAnswer": {"@type": "Answer", "text": "No. Si tratta di un leggero diario e di uno schema di suggerimenti, non di cure mediche o terapeutiche."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/use-cases/daily-reflection/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/use-cases/daily-reflection/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/use-cases/daily-reflection/">
@@ -31,7 +33,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/use-cases/daily-reflection/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/use-cases/daily-reflection/">
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Vai al contenuto</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -43,7 +45,7 @@
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
-        <nav class="st-breadcrumb" aria-label="Percorso di navigazione" data-i18n-attr="aria-label:standard.case_breadcrumb">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Percorso di navigazione" data-i18n-attr="aria-label:standard.case_breadcrumb">
           <a href="/intl/it/">General Bots Standard</a><span aria-hidden="true">/</span>
           <a href="/intl/it/use-cases/" data-i18n="standard.nav_workflows">Casi d'uso</a><span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="standard.case_daily_reflection_label">Riflessione quotidiana</span>
@@ -98,6 +100,41 @@
           <p data-i18n="standard.case_daily_reflection_example_body">Dopo una giornata intensa, due persone scelgono insieme una domanda. Ognuna scrive per conto proprio e condivide solo ciò di cui vuole parlare.</p>
         </div>
       </section>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">A colpo d'occhio</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">Stato</dt><dd data-i18n="standard.case_daily_reflection_status">Flusso di lavoro personale opzionale: non un connettore aziendale; utilizza Chat, Carta e Calendario.</dd></div>
+        <div><dt data-i18n="guide.common.team">Squadra</dt><dd data-i18n="standard.case_daily_reflection_team">Pratica personale</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">App utilizzate</dt><dd><span class="guide-inline-links"><a href="/intl/it/chat/">Chat</a> <a href="/intl/it/paper/">Paper</a> <a href="/intl/it/calendar/">Calendar</a></span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">Di cosa hai bisogno</dt><dd data-i18n="standard.case_daily_reflection_setup">Accesso a Chat e un modello configurato. Un modello locale è un'opzione se desideri mantenere i prompt sull'infrastruttura che controlli.</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">Sicurezza e gestione dei dati</h2>
+      <p data-i18n="standard.case_daily_reflection_security">Gli appunti di riflessione possono essere personali. Utilizza uno spazio di lavoro e un modello di cui accetti la gestione dei dati, evita di inserire dettagli sensibili di terze parti e mantieni le note private.</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">Limiti e risoluzione dei problemi</h2>
+      <p data-i18n="standard.case_daily_reflection_limits">Si tratta di un modello di prompt e note personale, non di un servizio monitorato. La disponibilità della chat dipende dal modello configurato e le note di Paper rimangono ovunque siano memorizzate nell'area di lavoro.</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">Domande frequenti</h2>
+      <div data-faq-list>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_0_q">La riflessione quotidiana è un'integrazione aziendale?</summary><p data-i18n="standard.case_daily_reflection_faq_0_a">No. È un flusso di lavoro personale facoltativo che utilizza Chat, Paper e Calendario, non un connettore.</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_1_q">Dove sono archiviate le note di riflessione?</summary><p data-i18n="standard.case_daily_reflection_faq_1_a">In Paper, ovunque il tuo spazio di lavoro memorizzi i dati; rivedere l'area di lavoro e la gestione dei dati del modello prima di scrivere note personali.</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_2_q">Ho bisogno di un modello specifico?</summary><p data-i18n="standard.case_daily_reflection_faq_2_a">No. Utilizza il modello configurato per il tuo spazio di lavoro Chat; un modello locale è un'opzione se controlli la distribuzione.</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_3_q">Posso programmare un promemoria?</summary><p data-i18n="standard.case_daily_reflection_faq_3_a">Sì, aggiungi un breve evento ricorrente nel calendario se desideri un check-in regolare.</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_4_q">È un sostituto della consulenza professionale?</summary><p data-i18n="standard.case_daily_reflection_faq_4_a">No. Si tratta di un leggero diario e di uno schema di suggerimenti, non di cure mediche o terapeutiche.</p></details>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Prossimi passi</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="https://docs.generalbots.org/standard/en/03-write/paper.html" hreflang="en"><span data-i18n="standard.case_daily_reflection_guide">Guida a Paper (in inglese)</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/apps/"><span data-i18n="standard.all_apps">Sfoglia la directory dell'app</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/it/contact/#demo"><span data-i18n="standard.book">Richiedi una demo</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="st-case-related" aria-label="Altri casi d'uso" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">

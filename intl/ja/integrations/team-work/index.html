@@ -3,25 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="teamwork.home.meta">WhatsApp の相談をチームに伝える | General Bots Standard</title>
-  <meta name="description" content="個別の相談を Microsoft Teams や Google Chat 向けの短い連絡にまとめます。相手に必要な情報を見極め、Meta の Workplace に代わる連絡手段も検討しましょう。" data-i18n="teamwork.home.intro">
+  <title data-i18n="teamwork.home.meta">内部更新のためのチームメッセージングワークフロー |一般的なボット標準</title>
+  <meta name="description" content="WhatsApp からの顧客リクエストを Microsoft Teams または Google Chat の簡潔な社内メモに移動し、顧客の個人情報をチーム チャネルに漏らさないようにします。" data-i18n="teamwork.home.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ja/integrations/team-work/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="WhatsApp の相談をチームに伝える | General Bots Standard" data-i18n="teamwork.home.meta">
-  <meta property="og:description" content="個別の相談を Microsoft Teams や Google Chat 向けの短い連絡にまとめます。相手に必要な情報を見極め、Meta の Workplace に代わる連絡手段も検討しましょう。" data-i18n="teamwork.home.intro">
+  <meta property="og:title" content="内部更新のためのチームメッセージングワークフロー |一般的なボット標準" data-i18n="teamwork.home.meta">
+  <meta property="og:description" content="WhatsApp からの顧客リクエストを Microsoft Teams または Google Chat の簡潔な社内メモに移動し、顧客の個人情報をチーム チャネルに漏らさないようにします。" data-i18n="teamwork.home.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ja/integrations/team-work/">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/delivery-review.webp">
-  <meta property="og:image:alt" content="物流責任者が画面上で注意マークの付いた荷物を同僚に示しています。" data-i18n="apppages.automations.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/team-discussion.webp">
+  <meta property="og:image:alt" content="明るいワークショップでラップトップを囲んでサービスのアップデートについて話し合う同僚。" data-i18n="teamwork.home.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/intl/ja/integrations/team-work/", "headline": "WhatsApp の相談をチームに伝える", "name": "WhatsApp の相談をチームに伝える | General Bots Standard", "inLanguage": "ja", "description": "個別の相談を Microsoft Teams や Google Chat 向けの短い連絡にまとめます。相手に必要な情報を見極め、Meta の Workplace に代わる連絡手段も検討しましょう。", "image": "https://standard.generalbots.org/img/standard/delivery-review.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://standard.generalbots.org/intl/ja/integrations/team-work/", "headline": "チームメッセージングのワークフロー", "name": "内部更新のためのチームメッセージングワークフロー |一般的なボット標準", "inLanguage": "ja", "description": "WhatsApp からの顧客リクエストを Microsoft Teams または Google Chat の簡潔な社内メモに移動し、顧客の個人情報をチーム チャネルに漏らさないようにします。", "image": "https://standard.generalbots.org/img/standard/team-discussion.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/ja/"}, {"@type": "ListItem", "position": 2, "name": "統合", "item": "https://standard.generalbots.org/intl/ja/integrations/"}, {"@type": "ListItem", "position": 3, "name": "チーム内の連絡", "item": "https://standard.generalbots.org/intl/ja/integrations/team-work/"}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/team-work/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/team-work/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/team-work/">
@@ -34,7 +36,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/team-work/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/team-work/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">コンテンツにスキップ</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="メニュー" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,34 +47,45 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ja/integrations/team-work/" data-i18n="teamwork.series">チーム内の連絡</a>
-          <h1 id="guide-title" data-i18n="teamwork.home.title">WhatsApp の相談をチームに伝える</h1>
-          <p data-i18n="teamwork.home.intro">個別の相談を Microsoft Teams や Google Chat 向けの短い連絡にまとめます。相手に必要な情報を見極め、Meta の Workplace に代わる連絡手段も検討しましょう。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#examples"><span data-i18n="features.browse">活用例を見る</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/session.rs"><span data-i18n="features.reference">技術資料</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="パンくずリスト" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ja/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ja/integrations/" data-i18n="nav.integrations">統合</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="teamwork.series">チーム内の連絡</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ja/integrations/team-work/" data-i18n="teamwork.series">チーム内の連絡</a>
+            <h1 id="guide-title" data-i18n="teamwork.home.title">チームメッセージングのワークフロー</h1>
+            <p data-i18n="teamwork.home.intro">WhatsApp からの顧客リクエストを Microsoft Teams または Google Chat の簡潔な社内メモに移動し、顧客の個人情報をチーム チャネルに漏らさないようにします。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#compare"><span data-i18n="guide.common.compare_cta">チャンネルを比較する</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="/intl/ja/integrations/channels/"><span data-i18n="channels.series">メッセージチャネル</span> <span aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/team-discussion.webp" srcset="/img/standard/thumbs/team-discussion.webp 448w, /img/standard/team-discussion.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="明るいワークショップでラップトップを囲んでサービスのアップデートについて話し合う同僚。" data-i18n-attr="alt:teamwork.home.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/delivery-review.webp" srcset="/img/standard/thumbs/delivery-review.webp 448w, /img/standard/delivery-review.webp 1152w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1152" height="768" fetchpriority="high" decoding="async" alt="物流責任者が画面上で注意マークの付いた荷物を同僚に示しています。" data-i18n-attr="alt:apppages.automations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="compare" aria-labelledby="compare-title">
+        <h2 id="compare-title" data-i18n="teamwork.home.compare_caption">チームメッセージングのワークフローを比較する</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="teamwork.home.compare_caption">チームメッセージングのワークフローを比較する</caption><thead><tr><th scope="col" data-i18n="guide.common.col_channel">チャネル</th><th scope="col" data-i18n="guide.common.col_status">状態</th><th scope="col" data-i18n="guide.common.col_direction">方向</th><th scope="col" data-i18n="guide.common.col_best_for">こんな方に最適</th></tr></thead><tbody><tr><th scope="row" data-i18n="teamwork.teams.title">WhatsApp と Microsoft Teams の修復アップデート</th><td data-i18n="guide.common.beta">ベータ</td><td data-i18n="guide.common.two_way">双方向</td><td data-i18n="teamwork.teams.best_for">WhatsApp での顧客との会話を離れることなく、Teams で顧客の質問を調整するサービス チーム。</td></tr><tr><th scope="row" data-i18n="teamwork.workspace.title">Google Chat での WhatsApp アラート</th><td data-i18n="guide.common.supported">サポートされています</td><td data-i18n="guide.common.two_way">双方向</td><td data-i18n="teamwork.workspace.best_for">Google Chat スペースで簡潔なスケジュール変更を共有する運用チームと派遣チーム。</td></tr><tr><th scope="row" data-i18n="teamwork.workplace.title">職場の退職とシフトのアラート</th><td data-i18n="guide.common.retired">退職した</td><td data-i18n="guide.common.outbound_only">アウトバウンドのみ</td><td data-i18n="teamwork.workplace.best_for">職場を離れるチームは、シフト引継ぎ通知用の安全でテスト済みの代替品を必要としています。</td></tr></tbody></table></div>
+      </section>
     <section class="st-container feature-group" id="examples">
         <h2 data-i18n="teamwork.choose">場面を選ぶ</h2>
         <div class="topics"><a class="topic" href="/intl/ja/integrations/team-work/whatsapp-microsoft-teams/">
             <img src="/img/standard/thumbs/team-repair.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
-            <h3 data-i18n="teamwork.teams.title">WhatsApp と Microsoft Teams で修理状況を確認</h3>
-            <p data-i18n="teamwork.teams.intro">お客様から修理の進捗について質問が届きました。Teams で整備担当者に確認し、元の WhatsApp チャットで返信します。二つの会話は別々に扱われます。</p>
+            <h3 data-i18n="teamwork.teams.title">WhatsApp と Microsoft Teams の修復アップデート</h3>
+            <p data-i18n="teamwork.teams.intro">お客様から WhatsApp で修理について問い合わせがありました。修理番号を確認し、Microsoft Teams で整備工場に問い合わせ、整備士が確認したら WhatsApp で顧客に返信します。</p>
             <span aria-hidden="true">→</span>
           </a><a class="topic" href="/intl/ja/integrations/team-work/whatsapp-google-workspace/">
             <img src="/img/standard/thumbs/team-shuttle.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
-            <h3 data-i18n="teamwork.workspace.title">WhatsApp の連絡を Google Workspace で共有</h3>
-            <p data-i18n="teamwork.workspace.intro">運転手から WhatsApp で遅延の連絡が届きました。乗客の個人情報を伏せて、新しい出発時刻を配車担当の Google Chat スペースに投稿します。</p>
+            <h3 data-i18n="teamwork.workspace.title">Google Chat での WhatsApp アラート</h3>
+            <p data-i18n="teamwork.workspace.intro">シャトルの運転手がWhatsAppで遅延を報告。乗客リストや個人情報を転送することなく、修正された出発情報を配車チームの Google チャット スペースで共有します。</p>
             <span aria-hidden="true">→</span>
           </a><a class="topic" href="/intl/ja/integrations/team-work/whatsapp-facebook-workplace/">
             <img src="/img/standard/thumbs/team-shift.webp" width="448" height="252" loading="lazy" decoding="async" alt="">
-            <h3 data-i18n="teamwork.workplace.title">Workplace 終了後のシフト連絡</h3>
-            <p data-i18n="teamwork.workplace.intro">Meta は 2026年5月に Workplace を終了しました。新しい連絡先をテストして古いリンクを差し替え、WhatsApp で個別に連絡する条件を決めましょう。</p>
+            <h3 data-i18n="teamwork.workplace.title">職場の退職とシフトのアラート</h3>
+            <p data-i18n="teamwork.workplace.intro">Meta は 2026 年 5 月に Meta から Workplace を閉鎖しました。この廃止ガイドを使用して、古いグループ リンクをテスト済みのチーム チャネルに置き換え、個人のフォローアップに WhatsApp をいつ使用するかについて合意します。</p>
             <span aria-hidden="true">→</span>
           </a></div>
       </section>

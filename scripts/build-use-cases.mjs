@@ -126,6 +126,70 @@ const cases = [
     },
 ];
 
+
+const extras = {
+    'knowledge-assistant': {
+        status: 'Supported pattern — Drive, AI Search (Beta template) and Chat; verify indexing and citations.',
+        security: "Only index documents the intended team may read. Review source passages and permissions before answering policy questions; AI Search does not replace an owner's decision.",
+        limits: 'If an answer misses a new policy, confirm the document is indexed and the correct collection is attached; re-test with questions created before and after the update.',
+        faq: [
+            ['Which apps does the knowledge assistant need?', 'Drive for reference documents, AI Search for retrieval and Chat as the conversation surface.'],
+            ['Does it answer from any document?', 'Only from collections configured for the bot; check indexing and permissions before inviting users.'],
+            ['How do I test the assistant?', 'Ask questions with answers in the documents, open the cited passage and test a question with no clear answer.'],
+            ['Is AI Search final?', 'The AI Search template is Beta; verify retrieval and answers against current documents before relying on them.'],
+            ['Can it replace policy owners?', 'No. It helps find and summarize material; people remain responsible for policy interpretation and exceptions.'],
+        ],
+    },
+    'sales-pipeline': {
+        status: 'Supported pattern — CRM, Calendar, Billing and Products; verify permissions and invoice totals.',
+        security: 'Give sales and finance only the CRM, Billing and Products access they need. Verify customer, line items and totals before sending a quote or invoice.',
+        limits: 'If the invoice shows unexpected totals, check product catalog prices and line items. Preview and verify actions before sending anything to a customer.',
+        faq: [
+            ['Which apps make up this workflow?', 'CRM for accounts and opportunities, Calendar for follow-up, Billing for quotes and invoices, and Products for the catalog.'],
+            ['Can I send an invoice from a summary?', 'No. Review customer, line items, quantities and totals in Billing before sending; automated output is a draft.'],
+            ['Where do I record a payment?', 'In Billing after the customer pays, and keep the opportunity stage in CRM current.'],
+            ['Who should have access?', 'Give sales and finance the narrowest roles they need for their part of the workflow.'],
+            ['What should I check before a quote?', 'Confirm scope, prices, product availability and who approves the final quote or invoice.'],
+        ],
+    },
+    'workflow-automation': {
+        status: 'Preview pattern — Automations is Preview; review run history and exceptions before relying on schedules.',
+        security: 'Agents can read and act on connected data. Limit tools and data scope, test the schedule on sample data, and keep a human review step for exceptions.',
+        limits: 'Automations is Preview. Check the run dashboard for failures, confirm access tokens and tools still work, and do not assume a scheduled run completed until you inspect it.',
+        faq: [
+            ['Is Automations stable?', 'Automations is marked Preview; test a small schedule and inspect runs before relying on it for critical work.'],
+            ['What tools does the agent need?', 'Only the data sources and actions required for the weekly review; remove unneeded skills and secrets.'],
+            ['How do I inspect a run?', 'Open the Automations run dashboard, compare output with source figures and note failures or exceptions.'],
+            ['Can it act without review?', 'Keep a human review for decisions and follow-up; inspect proposed plans before execution.'],
+            ['What happens if the schedule fails?', 'Check the run history, data access and model availability, then rerun the trial with sample data before rescheduling.'],
+        ],
+    },
+    'whatsapp-business-assistant': {
+        status: 'Beta pattern — WhatsApp Cloud API and AI Search template are Beta; Tickets is Preview. Test with internal accounts first.',
+        security: 'Protect WhatsApp tokens and customer conversations, collect only necessary data, and hand sensitive requests to a person. Do not promise pickup or refunds without checking the order.',
+        limits: 'WhatsApp Cloud API replies are text-only outbound in the current channel guide; templates and media replies are not available yet. Test webhook verification and phone-number binding first.',
+        faq: [
+            ['Is WhatsApp integration stable?', 'The WhatsApp Cloud API channel is Beta; test the webhook, phone number binding and replies with internal accounts first.'],
+            ['Can the bot send images or templates?', 'Outbound replies are text only in the current WhatsApp guide; start conversations from the customer side or WhatsApp Manager for templates.'],
+            ['What is Tickets used for?', 'Tickets is a Preview app for recording and assigning follow-up requests after the assistant identifies them.'],
+            ['How do I hand a customer to a person?', 'Use TRANSFER TO HUMAN in the bot logic and manage the queue through Handoff and Attendant.'],
+            ['What should I avoid promising?', 'Do not promise pickup times, refunds or stock until the configured tool or a teammate confirms the order.'],
+        ],
+    },
+    'daily-reflection': {
+        status: 'Optional personal workflow — not an enterprise connector; uses Chat, Paper and Calendar.',
+        security: 'Reflection notes can be personal. Use a workspace and model whose data handling you accept, avoid entering sensitive third-party details, and keep notes private.',
+        limits: 'This is a personal prompt-and-notes pattern, not a monitored service. Chat availability depends on your configured model, and Paper notes stay wherever your workspace stores them.',
+        faq: [
+            ['Is daily reflection an enterprise integration?', 'No. It is an optional personal workflow using Chat, Paper and Calendar, not a connector.'],
+            ['Where are reflection notes stored?', 'In Paper, wherever your workspace stores data; review workspace and model data handling before writing personal notes.'],
+            ['Do I need a specific model?', 'No. Use the model configured for your Chat workspace; a local model is an option if you control the deployment.'],
+            ['Can I schedule a reminder?', 'Yes, add a short recurring Calendar event if you want a regular check-in.'],
+            ['Is this a substitute for professional advice?', 'No. It is a light journaling and prompting pattern, not medical or therapeutic care.'],
+        ],
+    },
+};
+
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const casePath = entry => `/use-cases/${entry.id}/`;
 const caseKey = (entry, field) => `standard.case_${entry.id.replaceAll('-', '_')}_${field}`;
@@ -143,7 +207,7 @@ function photo(entry, loading = 'lazy') {
                alt="${escape(entry.photoAlt)}" data-i18n-attr="alt:${caseKey(entry, 'alt')}">`;
 }
 
-function page({ title, description, url, content, breadcrumbs, key, sharePhoto = 'workspace' }) {
+function page({ title, description, url, content, breadcrumbs, key, sharePhoto = 'workspace', faqSchema = null }) {
     const structured = {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
@@ -154,6 +218,9 @@ function page({ title, description, url, content, breadcrumbs, key, sharePhoto =
             item: site + route,
         })),
     };
+    const schemas = [structured];
+    if (faqSchema) schemas.push(faqSchema);
+    const schemaScripts = schemas.map(item => `<script type="application/ld+json">${JSON.stringify(item)}</script>`).join('\n  ');
     return `<!DOCTYPE html>
 <html lang="en" data-theme="system">
 <head>
@@ -173,10 +240,11 @@ function page({ title, description, url, content, breadcrumbs, key, sharePhoto =
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">${JSON.stringify(structured)}</script>
+  ${schemaScripts}
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -197,7 +265,7 @@ ${content}
 }
 
 function breadcrumb(items) {
-    return `<nav class="st-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb">
+    return `<nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb">
           ${items.map(([name, url, key]) => url
         ? `<a href="${url}"${key ? ` data-i18n="${key}"` : ''}>${name}</a><span aria-hidden="true">/</span>`
         : `<span aria-current="page"${key ? ` data-i18n="${key}"` : ''}>${name}</span>`).join('\n          ')}
@@ -220,6 +288,20 @@ const hubContent = `    <section class="st-case-top" aria-labelledby="case-title
                alt="A team lead discussing a project with two colleagues around a tablet" data-i18n-attr="alt:standard.case_hub_alt">
         </div>
       </div>
+    </section>
+    <section class="st-container guide-section" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title" data-i18n="standard.case_compare_caption">Compare use cases</h2>
+      <div class="guide-table-wrap"><table class="guide-table">
+        <caption data-i18n="standard.case_compare_caption">Compare use cases</caption>
+        <thead><tr>
+          <th scope="col" data-i18n="guide.common.col_use_case">Use case</th>
+          <th scope="col" data-i18n="guide.common.col_team">Team</th>
+          <th scope="col" data-i18n="guide.common.col_status">Status</th>
+        </tr></thead>
+        <tbody>
+${cases.map(entry => `          <tr><th scope="row"><a href="${casePath(entry)}" data-i18n="${caseKey(entry, 'label')}">${entry.label}</a></th><td data-i18n="${caseKey(entry, 'team')}">${entry.team}</td><td data-i18n="${caseKey(entry, 'status')}">${extras[entry.id].status}</td></tr>`).join('\n')}
+        </tbody>
+      </table></div>
     </section>
     <section class="st-section st-container st-case-list" aria-label="Use cases by team" data-i18n-attr="aria-label:standard.case_by_team">
 ${cases.map(entry => `      <article class="st-case-card">
@@ -288,6 +370,37 @@ ${entry.apps.map(([name, href, labelKey]) => `          <a class="st-link" href=
         </div>
       </section>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">At a glance</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">Status</dt><dd data-i18n="${caseKey(entry, 'status')}">${extras[entry.id].status}</dd></div>
+        <div><dt data-i18n="guide.common.team">Team</dt><dd data-i18n="${caseKey(entry, 'team')}">${entry.team}</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">Apps used</dt><dd><span class="guide-inline-links">${entry.apps.map(([name, href, labelKey]) => `<a href="${href}"${labelKey ? ` data-i18n="${labelKey}"` : ''}>${name}</a>`).join(' ')}</span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">What you need</dt><dd data-i18n="${caseKey(entry, 'setup')}">${entry.setup}</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">Security and data handling</h2>
+      <p data-i18n="${caseKey(entry, 'security')}">${extras[entry.id].security}</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">Limits and troubleshooting</h2>
+      <p data-i18n="${caseKey(entry, 'limits')}">${extras[entry.id].limits}</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">Frequently asked questions</h2>
+      <div data-faq-list>
+${extras[entry.id].faq.map(([q, a], i) => `        <details><summary data-i18n="${caseKey(entry, `faq_${i}_q`)}">${q}</summary><p data-i18n="${caseKey(entry, `faq_${i}_a`)}">${a}</p></details>`).join('\n')}
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Next steps</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="${entry.guide[1]}" hreflang="en"><span data-i18n="${caseKey(entry, 'guide')}">${entry.guide[0]}</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/apps/"><span data-i18n="standard.all_apps">Browse the app directory</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
     <section class="st-case-related" aria-label="Other use cases" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">
         ${cases.filter(other => other !== entry).map(other => `<a class="st-link" href="${casePath(other)}"><span data-i18n="${caseKey(other, 'label')}">${other.label}</span> <span aria-hidden="true">→</span></a>`).join('\n        ')}
@@ -321,5 +434,13 @@ for (const entry of cases) {
         content: caseContent(entry),
         sharePhoto: entry.photo,
         breadcrumbs: [...commonBreadcrumbs, [entry.label, casePath(entry)]],
+        faqSchema: {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: extras[entry.id].faq.map(([q, a]) => ({
+                '@type': 'Question', name: q,
+                acceptedAnswer: { '@type': 'Answer', text: a },
+            })),
+        },
     }));
 }

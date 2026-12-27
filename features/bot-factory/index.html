@@ -11,17 +11,20 @@
   <meta property="og:description" content="Choose a .gbai package that fits the task. Review its conversation scripts and knowledge sources before connecting a customer channel." data-i18n="features.bot-factory.intro">
   <meta property="og:url" content="https://standard.generalbots.org/features/bot-factory/">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/chat.webp">
-  <meta property="og:image:alt" content="An engineer discusses a motor test with an assistant in a tablet chat thread." data-i18n="apppages.chat.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-bot-factory.webp">
+  <meta property="og:image:alt" content="A builder assembles a modular bot template from clean blocks." data-i18n="features.bot-factory.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/features/bot-factory/", "headline": "Start a bot from a template", "name": "Start a bot from a template | General Bots Standard", "inLanguage": "en", "description": "Choose a .gbai package that fits the task. Review its conversation scripts and knowledge sources before connecting a customer channel.", "image": "https://standard.generalbots.org/img/standard/apps/chat.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/features/bot-factory/", "headline": "Start a bot from a template", "name": "Start a bot from a template | General Bots Standard", "inLanguage": "en", "description": "Choose a .gbai package that fits the task. Review its conversation scripts and knowledge sources before connecting a customer channel.", "image": "https://standard.generalbots.org/img/standard/feature-bot-factory.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://standard.generalbots.org/features/"}, {"@type": "ListItem", "position": 3, "name": "Start a bot from a template", "item": "https://standard.generalbots.org/features/bot-factory/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a .gbai package?", "acceptedAnswer": {"@type": "Answer", "text": "A packaged bot template containing its dialog, scripts, prompts and optional knowledge or sample data."}}, {"@type": "Question", "name": "Can I edit a template after creating it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Review and adapt scripts, prompts, tools and knowledge sources for your workspace."}}, {"@type": "Question", "name": "Does Bot Factory connect channels automatically?", "acceptedAnswer": {"@type": "Answer", "text": "No; channel setup is separate and should be tested after the bot works in Chat."}}, {"@type": "Question", "name": "Where do credentials go?", "acceptedAnswer": {"@type": "Answer", "text": "Use Integrations and Vault; do not hard-code secrets in template scripts or prompts."}}, {"@type": "Question", "name": "How do I test a new bot?", "acceptedAnswer": {"@type": "Answer", "text": "Use a test workspace and representative questions, including cases where the answer is missing or the user asks for a person."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/bot-factory/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/bot-factory/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/bot-factory/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/bot-factory/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/bot-factory/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,22 +48,46 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/features/" data-i18n="nav.features">Features</a>
-          <h1 id="guide-title" data-i18n="features.bot-factory.title">Start a bot from a template</h1>
-          <p data-i18n="features.bot-factory.intro">Choose a .gbai package that fits the task. Review its conversation scripts and knowledge sources before connecting a customer channel.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Explore the example</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/02-architecture-packages/templates.md"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/features/" data-i18n="nav.features">Features</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.bot-factory.title">Start a bot from a template</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/features/" data-i18n="nav.features">Features</a>
+            <h1 id="guide-title" data-i18n="features.bot-factory.title">Start a bot from a template</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">Supported</span></span></div>
+            <p data-i18n="features.bot-factory.intro">Choose a .gbai package that fits the task. Review its conversation scripts and knowledge sources before connecting a customer channel.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Setup steps</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/02-architecture-packages/templates.md"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-bot-factory.webp"
+               srcset="/img/standard/thumbs/feature-bot-factory.webp 448w, /img/standard/feature-bot-factory.webp 944w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="944" height="531" fetchpriority="high" decoding="async"
+               alt="A builder assembles a modular bot template from clean blocks." data-i18n-attr="alt:features.bot-factory.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/chat.webp"
-             srcset="/img/standard/thumbs/chat.webp 448w, /img/standard/apps/chat.webp 1400w"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="1400" height="933" fetchpriority="high" decoding="async"
-             alt="An engineer discusses a motor test with an assistant in a tablet chat thread." data-i18n-attr="alt:apppages.chat.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">At a glance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="features.bot-factory.status_detail">Supported workflow — start from a .gbai package and review scripts before connecting channels.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Best for</span></dt><dd><span data-i18n="features.bot-factory.best_for">Teams creating a new bot from a packaged template without starting from scratch.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">What you need</span></dt><dd><span data-i18n="features.bot-factory.prereq">A chosen .gbai template package and a workspace where you can review its scripts and knowledge sources.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Related app</span></dt><dd><span data-i18n="features.bot-factory.related_app">Chat, Apps and template packages</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capabilities</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.bot-factory.matrix_caption">Teams creating a new bot from a packaged template without starting from scratch.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capability</th><th scope="col" data-i18n="guide.common.col_support">Status / notes</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.bot-factory.matrix_r1_cap">Template packages</th><td data-i18n="features.bot-factory.matrix_r1_val">Start from a .gbai package that contains dialog, scripts, prompts and optional knowledge.</td></tr><tr><th scope="row" data-i18n="features.bot-factory.matrix_r2_cap">Inspection</th><td data-i18n="features.bot-factory.matrix_r2_val">Review package files for placeholder data, tools and assumptions before running it.</td></tr><tr><th scope="row" data-i18n="features.bot-factory.matrix_r3_cap">Testing</th><td data-i18n="features.bot-factory.matrix_r3_val">Test in Chat before connecting a customer channel or production data.</td></tr><tr><th scope="row" data-i18n="features.bot-factory.matrix_r4_cap">Channels</th><td data-i18n="features.bot-factory.matrix_r4_val">Channel setup is a separate step; this guide does not bundle provider credentials.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">How it works</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.bot-factory.flow1">Choose a template that matches the task.</span></li><li><span data-i18n="features.bot-factory.flow2">Inspect its dialog, BASIC scripts and knowledge sources.</span></li><li><span data-i18n="features.bot-factory.flow3">Configure credentials, models and data for your workspace.</span></li><li><span data-i18n="features.bot-factory.flow4">Test in Chat, then connect the customer channel.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connect and configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.bot-factory.setup1_t">Choose a template</h3><p data-i18n="features.bot-factory.setup1_b">Compare available .gbai packages and pick one close to the workflow you need.</p></li><li><h3 data-i18n="features.bot-factory.setup2_t">Inspect the package</h3><p data-i18n="features.bot-factory.setup2_b">Review the dialog, scripts, prompt and knowledge sources for placeholder data or assumptions that do not fit.</p></li><li><h3 data-i18n="features.bot-factory.setup3_t">Configure and test</h3><p data-i18n="features.bot-factory.setup3_b">Set models, tools and knowledge, run test conversations and check failure paths.</p></li><li><h3 data-i18n="features.bot-factory.setup4_t">Connect a channel</h3><p data-i18n="features.bot-factory.setup4_b">Add the messaging channel only after tests pass, using a test account first.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">How it works</h2>
@@ -93,11 +120,38 @@
             <summary><span data-i18n="features.check">Check your answer</span></summary>
             <p data-i18n="features.bot-factory.answer">Check the documents in .gbkb and the collection selected by the script in .gbdialog. After indexing, repeat the question and verify the source date.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Security and data handling</h2>
+        <p data-i18n="features.bot-factory.security">Review package contents before running them; templates can include scripts and tools with permissions. Do not connect production channels until you understand what the bot can read and do.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limits and troubleshooting</h2>
+        <p data-i18n="features.bot-factory.ops1">If the bot behaves differently from the template example, compare your edited scripts, model and knowledge configuration with the original package.</p><p data-i18n="features.bot-factory.ops2">If a channel does not respond, test Chat first to separate bot logic from channel setup.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Frequently asked questions</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.bot-factory.faq1_q">What is a .gbai package?</span></summary>
+            <p><span data-i18n="features.bot-factory.faq1_a">A packaged bot template containing its dialog, scripts, prompts and optional knowledge or sample data.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.bot-factory.faq2_q">Can I edit a template after creating it?</span></summary>
+            <p><span data-i18n="features.bot-factory.faq2_a">Yes. Review and adapt scripts, prompts, tools and knowledge sources for your workspace.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.bot-factory.faq3_q">Does Bot Factory connect channels automatically?</span></summary>
+            <p><span data-i18n="features.bot-factory.faq3_a">No; channel setup is separate and should be tested after the bot works in Chat.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.bot-factory.faq4_q">Where do credentials go?</span></summary>
+            <p><span data-i18n="features.bot-factory.faq4_a">Use Integrations and Vault; do not hard-code secrets in template scripts or prompts.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.bot-factory.faq5_q">How do I test a new bot?</span></summary>
+            <p><span data-i18n="features.bot-factory.faq5_a">Use a test workspace and representative questions, including cases where the answer is missing or the user asks for a person.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Next steps</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/02-architecture-packages/templates.md"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/features/"><span data-i18n="nav.features">Features</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/use-cases/"><span data-i18n="standard.nav_workflows">Use cases</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

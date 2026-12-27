@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/features/ai-search/", "headline": "Search company policies with AI", "name": "Search company policies with AI | General Bots Standard", "inLanguage": "en", "description": "Use the AI Search beta template to look up a procedure in a knowledge base. Check the passage and its effective date before replying in Chat.", "image": "https://standard.generalbots.org/img/standard/feature-ai-search.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://standard.generalbots.org/features/"}, {"@type": "ListItem", "position": 3, "name": "Search company policies with AI", "item": "https://standard.generalbots.org/features/ai-search/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What sources does AI Search use?", "acceptedAnswer": {"@type": "Answer", "text": "It retrieves passages from the knowledge-base collection configured for the bot; it does not search the public web unless the bot also has a web source."}}, {"@type": "Question", "name": "Is AI Search a production feature?", "acceptedAnswer": {"@type": "Answer", "text": "The template is marked Beta. Validate retrieval and citations against current documents before using it for decisions."}}, {"@type": "Question", "name": "Can it answer from a new document?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, after the document is added to the collection and indexing finishes; re-test questions about changed sections."}}, {"@type": "Question", "name": "Does it show where the answer came from?", "acceptedAnswer": {"@type": "Answer", "text": "It grounds answers in retrieved passages; reviewers should open the cited passage and check the effective date."}}, {"@type": "Question", "name": "Can different teams use different collections?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, configure the collection per bot or session and review who can access each knowledge base."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/ai-search/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/ai-search/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/ai-search/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/ai-search/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/ai-search/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,22 +48,46 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/features/" data-i18n="nav.features">Features</a>
-          <h1 id="guide-title" data-i18n="features.ai-search.title">Search company policies with AI</h1>
-          <p data-i18n="features.ai-search.intro">Use the AI Search beta template to look up a procedure in a knowledge base. Check the passage and its effective date before replying in Chat.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Explore the example</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/ai-search.md"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/features/" data-i18n="nav.features">Features</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.ai-search.title">Search company policies with AI</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/features/" data-i18n="nav.features">Features</a>
+            <h1 id="guide-title" data-i18n="features.ai-search.title">Search company policies with AI</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Beta</span></span></div>
+            <p data-i18n="features.ai-search.intro">Use the AI Search beta template to look up a procedure in a knowledge base. Check the passage and its effective date before replying in Chat.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Setup steps</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/ai-search.md"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-ai-search.webp"
+               srcset="/img/standard/thumbs/feature-ai-search.webp 448w, /img/standard/feature-ai-search.webp 944w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="944" height="531" fetchpriority="high" decoding="async"
+               alt="An operations manager points out a highlighted search result to a colleague." data-i18n-attr="alt:features.ai-search.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/feature-ai-search.webp"
-             srcset="/img/standard/thumbs/feature-ai-search.webp 448w, /img/standard/feature-ai-search.webp 944w"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="944" height="531" fetchpriority="high" decoding="async"
-             alt="An operations manager points out a highlighted search result to a colleague." data-i18n-attr="alt:features.ai-search.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">At a glance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="features.ai-search.status_detail">Beta — AI Search template for grounded document answers.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Best for</span></dt><dd><span data-i18n="features.ai-search.best_for">Teams answering policy and manual questions from approved documents.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">What you need</span></dt><dd><span data-i18n="features.ai-search.prereq">An indexed knowledge-base collection and a Chat bot using the AI Search template.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Related app</span></dt><dd><span data-i18n="features.ai-search.related_app">Chat, Drive and knowledge collections</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capabilities</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.ai-search.matrix_caption">Teams answering policy and manual questions from approved documents.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capability</th><th scope="col" data-i18n="guide.common.col_support">Status / notes</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.ai-search.matrix_r1_cap">Document retrieval</th><td data-i18n="features.ai-search.matrix_r1_val">Uses hybrid keyword and vector retrieval over the selected collection.</td></tr><tr><th scope="row" data-i18n="features.ai-search.matrix_r2_cap">Grounded answers</th><td data-i18n="features.ai-search.matrix_r2_val">Returns an answer based on retrieved passages; reviewers check the cited passage and effective date.</td></tr><tr><th scope="row" data-i18n="features.ai-search.matrix_r3_cap">Scope and permissions</th><td data-i18n="features.ai-search.matrix_r3_val">The bot can only read collections attached to its session or configured knowledge sources.</td></tr><tr><th scope="row" data-i18n="features.ai-search.matrix_r4_cap">Maturity</th><td data-i18n="features.ai-search.matrix_r4_val">Beta template; validate against current policy editions before replying to customers or staff.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">How it works</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.ai-search.flow1">Index approved documents into a knowledge-base collection.</span></li><li><span data-i18n="features.ai-search.flow2">Attach the collection to the bot with USE KB or the template.</span></li><li><span data-i18n="features.ai-search.flow3">Ask a question in Chat and retrieve matching passages.</span></li><li><span data-i18n="features.ai-search.flow4">Check the cited passage and effective date before sharing the answer.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connect and configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.ai-search.setup1_t">Create a collection</h3><p data-i18n="features.ai-search.setup1_b">Add current policy or manual files to a knowledge-base collection and let indexing finish.</p></li><li><h3 data-i18n="features.ai-search.setup2_t">Start from the template</h3><p data-i18n="features.ai-search.setup2_b">Use the AI Search .gbai template or configure a bot that attaches the collection with USE KB.</p></li><li><h3 data-i18n="features.ai-search.setup3_t">Test with known answers</h3><p data-i18n="features.ai-search.setup3_b">Ask questions whose answers are in the source and confirm the cited passage matches the current edition.</p></li><li><h3 data-i18n="features.ai-search.setup4_t">Review access and updates</h3><p data-i18n="features.ai-search.setup4_b">Decide who can ask questions and re-index when source documents change.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">How it works</h2>
@@ -91,11 +118,38 @@
             <summary><span data-i18n="features.check">Check your answer</span></summary>
             <p data-i18n="features.ai-search.answer">The deadline is Thursday at noon. The notice starts the clock. The template uses the sheetlib collection. For this exercise, substitute a collection that contains your policy.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Security and data handling</h2>
+        <p data-i18n="features.ai-search.security">Keep confidential documents out of collections used by unintended bots. Review citations and effective dates, and do not treat a retrieved passage as legal or policy advice without an owner&#x27;s approval.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limits and troubleshooting</h2>
+        <p data-i18n="features.ai-search.ops1">If answers miss an updated policy, check that the new document was indexed and that the question selects the right collection.</p><p data-i18n="features.ai-search.ops2">If answers lack a citation, test the retrieval step and confirm the bot is using the knowledge collection rather than ungrounded prose.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Frequently asked questions</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.ai-search.faq1_q">What sources does AI Search use?</span></summary>
+            <p><span data-i18n="features.ai-search.faq1_a">It retrieves passages from the knowledge-base collection configured for the bot; it does not search the public web unless the bot also has a web source.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq2_q">Is AI Search a production feature?</span></summary>
+            <p><span data-i18n="features.ai-search.faq2_a">The template is marked Beta. Validate retrieval and citations against current documents before using it for decisions.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq3_q">Can it answer from a new document?</span></summary>
+            <p><span data-i18n="features.ai-search.faq3_a">Yes, after the document is added to the collection and indexing finishes; re-test questions about changed sections.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq4_q">Does it show where the answer came from?</span></summary>
+            <p><span data-i18n="features.ai-search.faq4_a">It grounds answers in retrieved passages; reviewers should open the cited passage and check the effective date.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq5_q">Can different teams use different collections?</span></summary>
+            <p><span data-i18n="features.ai-search.faq5_a">Yes, configure the collection per bot or session and review who can access each knowledge base.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Next steps</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/ai-search.md"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/features/"><span data-i18n="nav.features">Features</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/use-cases/"><span data-i18n="standard.nav_workflows">Use cases</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

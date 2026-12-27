@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.instagram.meta">Messages privés sur Instagram | General Bots Standard</title>
-  <meta name="description" content="Répondez aux questions sur les produits par message privé. L’adaptateur Instagram reçoit le texte via un webhook et répond à l’expéditeur." data-i18n="channels.instagram.intro">
+  <title data-i18n="channels.instagram.meta">Intégration des messages directs Instagram | Norme générale sur les robots</title>
+  <meta name="description" content="Recevez les questions des clients sous forme de messages directs Instagram via un méta-webhook signé et envoyez des réponses privées depuis votre bot." data-i18n="channels.instagram.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/fr/integrations/channels/instagram/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Messages privés sur Instagram | General Bots Standard" data-i18n="channels.instagram.meta">
-  <meta property="og:description" content="Répondez aux questions sur les produits par message privé. L’adaptateur Instagram reçoit le texte via un webhook et répond à l’expéditeur." data-i18n="channels.instagram.intro">
+  <meta property="og:title" content="Intégration des messages directs Instagram | Norme générale sur les robots" data-i18n="channels.instagram.meta">
+  <meta property="og:description" content="Recevez les questions des clients sous forme de messages directs Instagram via un méta-webhook signé et envoyez des réponses privées depuis votre bot." data-i18n="channels.instagram.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/fr/integrations/channels/instagram/">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/products.webp">
-  <meta property="og:image:alt" content="Deux collègues comparent une tasse en céramique à sa photo sur le catalogue numérique." data-i18n="apppages.products.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-instagram.webp">
+  <meta property="og:image:alt" content="Un propriétaire de petite entreprise photographie un produit dans un studio lumineux." data-i18n="channels.instagram.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/fr/integrations/channels/instagram/", "headline": "Messages privés sur Instagram", "name": "Messages privés sur Instagram | General Bots Standard", "inLanguage": "fr", "description": "Répondez aux questions sur les produits par message privé. L’adaptateur Instagram reçoit le texte via un webhook et répond à l’expéditeur.", "image": "https://standard.generalbots.org/img/standard/apps/products.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/fr/integrations/channels/instagram/", "headline": "Messages directs Instagram", "name": "Intégration des messages directs Instagram | Norme générale sur les robots", "inLanguage": "fr", "description": "Recevez les questions des clients sous forme de messages directs Instagram via un méta-webhook signé et envoyez des réponses privées depuis votre bot.", "image": "https://standard.generalbots.org/img/standard/channel-instagram.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Maison", "item": "https://standard.generalbots.org/intl/fr/"}, {"@type": "ListItem", "position": 2, "name": "Intégrations", "item": "https://standard.generalbots.org/intl/fr/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Canaux de communication", "item": "https://standard.generalbots.org/intl/fr/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Messages directs Instagram", "item": "https://standard.generalbots.org/intl/fr/integrations/channels/instagram/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Est-ce une boîte de réception Instagram personnelle ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, il connecte un compte Instagram professionnel via l'API de messagerie de Meta."}}, {"@type": "Question", "name": "Le bot peut-il répondre dans les commentaires ?", "acceptedAnswer": {"@type": "Answer", "text": "Le flux documenté est constitué de messages directs privés via le webhook et ENVOYER INSTAGRAM ; utilisez les DM pour les conversations avec les clients."}}, {"@type": "Question", "name": "Où sont stockées les photos reçues ?", "acceptedAnswer": {"@type": "Answer", "text": "Les pièces jointes sont stockées dans la boîte de réception Drive/ et transmises au modèle en tant que marqueur avec n'importe quelle légende, en suivant le comportement du canal partagé."}}, {"@type": "Question", "name": "Comment le webhook est-il protégé ?", "acceptedAnswer": {"@type": "Answer", "text": "Meta signe chaque POST avec X-Hub-Signature-256 en utilisant le secret de l'application ; les livraisons non signées ou invalides sont rejetées."}}, {"@type": "Question", "name": "Que se passe-t-il si le jeton d'accès expire ?", "acceptedAnswer": {"@type": "Answer", "text": "Actualisez ou reconnectez les informations d'identification Meta dans la connexion et testez un nouveau message direct."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/instagram/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/instagram/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/instagram/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/instagram/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/instagram/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Passer au contenu</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/fr/integrations/channels/" data-i18n="channels.series">Canaux de communication</a>
-          <h1 id="guide-title" data-i18n="channels.instagram.title">Messages privés sur Instagram</h1>
-          <p data-i18n="channels.instagram.intro">Répondez aux questions sur les produits par message privé. L’adaptateur Instagram reçoit le texte via un webhook et répond à l’expéditeur.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Voir l’exemple</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botinstagram/src/webhook.rs"><span data-i18n="features.reference">Référence technique</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Fil d’Ariane" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/fr/" data-i18n="nav.home">Maison</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/fr/integrations/" data-i18n="nav.integrations">Intégrations</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/fr/integrations/channels/" data-i18n="channels.series">Canaux de communication</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.instagram.title">Messages directs Instagram</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/fr/integrations/channels/" data-i18n="channels.series">Canaux de communication</a>
+            <h1 id="guide-title" data-i18n="channels.instagram.title">Messages directs Instagram</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">Soutenu</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">Bidirectionnel</span></span></div>
+            <p data-i18n="channels.instagram.intro">Recevez les questions des clients sous forme de messages directs Instagram via un méta-webhook signé et envoyez des réponses privées depuis votre bot.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Étapes de configuration</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/10-channels/telegram-instagram.html"><span data-i18n="guide.common.docs">Lire la documentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-instagram.webp" srcset="/img/standard/thumbs/channel-instagram.webp 448w, /img/standard/channel-instagram.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Un propriétaire de petite entreprise photographie un produit dans un studio lumineux." data-i18n-attr="alt:channels.instagram.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/products.webp" srcset="/img/standard/thumbs/products.webp 448w, /img/standard/apps/products.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="933" fetchpriority="high" decoding="async" alt="Deux collègues comparent une tasse en céramique à sa photo sur le catalogue numérique." data-i18n-attr="alt:apppages.products.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">En un coup d'œil</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Fournisseur</span></dt><dd><span data-i18n="channels.instagram.provider">Messagerie méta Instagram (API Graph)</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Idéal pour</span></dt><dd><span data-i18n="channels.instagram.best_for">Répondre aux questions sur les produits et envoyer des réponses privées depuis un compte professionnel Instagram.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Ce dont vous avez besoin</span></dt><dd><span data-i18n="channels.instagram.prereq">Une application Meta avec les autorisations de messagerie Instagram, le compte Instagram et les identifiants de page, un jeton d'accès, un secret d'application et un jeton de vérification.</span></dd></div><div><dt><span data-i18n="guide.common.status">Statut</span></dt><dd><span data-i18n="channels.instagram.status_detail">Pris en charge : méta-webhooks signés pour les messages directs privés.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacités</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.instagram.matrix_caption">Capacités de messages directs Instagram</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacité</th><th scope="col" data-i18n="guide.common.col_support">Statut / remarques</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.instagram.matrix_r1_cap">Messages entrants</th><td data-i18n="channels.instagram.matrix_r1_val">Pris en charge — /api/instagram/webhook reçoit les événements Meta et les normalise dans le pipeline du bot.</td></tr><tr><th scope="row" data-i18n="channels.instagram.matrix_r2_cap">Réponses sortantes</th><td data-i18n="channels.instagram.matrix_r2_val">Pris en charge – SEND INSTAGRAM envoie des réponses privées à partir de scripts et de flux de robots.</td></tr><tr><th scope="row" data-i18n="channels.instagram.matrix_r3_cap">Pièces jointes</th><td data-i18n="channels.instagram.matrix_r3_val">Stocké dans la boîte de réception Drive du bot/une fois reçu, avec un marqueur et une légende pour le modèle.</td></tr><tr><th scope="row" data-i18n="channels.instagram.matrix_r4_cap">Sécurité des webhooks</th><td data-i18n="channels.instagram.matrix_r4_val">Obligatoire : X-Hub-Signature-256 est vérifié par rapport au secret de l'application ; les livraisons non signées sont refusées.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Comment ça marche</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.instagram.flow1">Un client envoie un message direct sur Instagram.</span></li><li><span data-i18n="channels.instagram.flow2">Meta publie l'événement sur /api/instagram/webhook avec une signature.</span></li><li><span data-i18n="channels.instagram.flow3">L'adaptateur vérifie la signature et stocke toutes les pièces jointes dans Drive inbox/.</span></li><li><span data-i18n="channels.instagram.flow4">Le bot répond en privé lors de la conversation directe.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connectez-vous et configurez</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.instagram.setup1_t">Créer la connexion à l'application Meta</h3><p data-i18n="channels.instagram.setup1_b">Ajoutez le jeton d'accès Instagram, l'ID de page ou de compte, le secret de l'application et vérifiez le jeton à la connexion Instagram du bot dans Vault.</p></li><li><h3 data-i18n="channels.instagram.setup2_t">Enregistrez le webhook</h3><p data-i18n="channels.instagram.setup2_b">Pointez Meta sur https://your-host/api/instagram/webhook et terminez la poignée de main de vérification avec le jeton de vérification stocké.</p></li><li><h3 data-i18n="channels.instagram.setup3_t">Vérifiez les autorisations et les liens de compte</h3><p data-i18n="channels.instagram.setup3_b">Confirmez que le compte professionnel Instagram est lié à la page prévue et que le jeton possède les étendues de messagerie dont votre flux a besoin.</p></li><li><h3 data-i18n="channels.instagram.setup4_t">Tester un message direct</h3><p data-i18n="channels.instagram.setup4_b">Envoyez un DM test depuis un autre compte, vérifiez la réponse privée et confirmez que le message apparaît dans la session attendue.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Fonctionnement</h2>
@@ -89,25 +118,52 @@
             <summary><span data-i18n="channels.verify">Points à vérifier</span></summary>
             <p data-i18n="channels.instagram.answer">Consultez les consignes de lavage pour cet émail. Avec un compte de test, vérifiez que la réponse apparaît uniquement dans la conversation privée.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/fr/hosting/"><span data-i18n="standard.partner_cta">Explorez les options d'hébergement</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/fr/contact/#demo"><span data-i18n="standard.book">Demander une démo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Sécurité et traitement des données</h2>
+        <p data-i18n="channels.instagram.security_body">Les secrets restent dans le coffre-fort. Chaque POST doit porter une signature valide faite avec le secret de l'application ; Les secrets manquants ou erronés refusent toutes les livraisons. Traitez les DM des clients comme des données privées et limitez ce que le bot peut conserver ou transmettre.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limites et dépannage</h2>
+        <p data-i18n="channels.instagram.ops1">Si la méta-vérification échoue, comparez le jeton de vérification dans Vault avec le tableau de bord Meta et confirmez que l'URL de rappel est publique via HTTPS.</p><p data-i18n="channels.instagram.ops2">Si les réponses n'arrivent pas, vérifiez le jeton d'accès, les identifiants de compte/page et les autorisations de l'application. Réenregistrez les informations d'identification après la rotation et répétez un DM de test.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Questions fréquemment posées</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.instagram.faq1_q">Est-ce une boîte de réception Instagram personnelle ?</span></summary>
+            <p><span data-i18n="channels.instagram.faq1_a">Non, il connecte un compte Instagram professionnel via l'API de messagerie de Meta.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.instagram.faq2_q">Le bot peut-il répondre dans les commentaires ?</span></summary>
+            <p><span data-i18n="channels.instagram.faq2_a">Le flux documenté est constitué de messages directs privés via le webhook et ENVOYER INSTAGRAM ; utilisez les DM pour les conversations avec les clients.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.instagram.faq3_q">Où sont stockées les photos reçues ?</span></summary>
+            <p><span data-i18n="channels.instagram.faq3_a">Les pièces jointes sont stockées dans la boîte de réception Drive/ et transmises au modèle en tant que marqueur avec n'importe quelle légende, en suivant le comportement du canal partagé.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.instagram.faq4_q">Comment le webhook est-il protégé ?</span></summary>
+            <p><span data-i18n="channels.instagram.faq4_a">Meta signe chaque POST avec X-Hub-Signature-256 en utilisant le secret de l'application ; les livraisons non signées ou invalides sont rejetées.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.instagram.faq5_q">Que se passe-t-il si le jeton d'accès expire ?</span></summary>
+            <p><span data-i18n="channels.instagram.faq5_a">Actualisez ou reconnectez les informations d'identification Meta dans la connexion et testez un nouveau message direct.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Prochaines étapes</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/10-channels/telegram-instagram.html"><span data-i18n="guide.common.docs">Lire la documentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/fr/integrations/channels/"><span data-i18n="channels.series">Canaux de communication</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/fr/contact/#demo"><span data-i18n="standard.book">Demander une démo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Canaux de communication</h2>
-        <a class="st-link" href="/intl/fr/integrations/channels/sms/"><span data-i18n="channels.sms.title">Rappels par SMS avec Twilio</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/fr/integrations/channels/facebook-pages/"><span data-i18n="channels.facebook-pages.title">Messenger pour les Pages Facebook</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/integrations/channels/sms/"><span data-i18n="channels.sms.title">Envoi de SMS avec Twilio</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/integrations/channels/facebook-pages/"><span data-i18n="channels.facebook-pages.title">Réponses privées de la page Facebook</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/fr/integrations/channels/"><span data-i18n="channels.home.title">Choisir un canal pour votre équipe</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/fr/resources/"><span data-i18n="guide.all">Toutes les ressources</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">
         <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Lecture connexe</h2>
-        <a class="st-link" href="/intl/fr/blog/rcs-vs-whatsapp/"><span data-i18n="standard.article_rcs_vs_whatsapp_title">Évaluation de WhatsApp Business et RCS pour le service client</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/fr/blog/beyond-chatbots/"><span data-i18n="standard.article_beyond_chatbots_title">Connecter une conversation à un système d'entreprise</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/fr/blog/no-forms/"><span data-i18n="standard.article_no_forms_title">Concevoir un flux de travail d'admission conversationnel</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/blog/marginalized-e-mail-services/"><span data-i18n="standard.article_marginalized_e_mail_services_title">Connecter un service de messagerie indépendant</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/blog/escape-from-bigtech/"><span data-i18n="standard.article_escape_from_bigtech_title">Évaluation d'une pile d'entreprise open source</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/fr/blog/saas-hidden-costs/"><span data-i18n="standard.article_saas_hidden_costs_title">Calculer le coût total d'un espace de travail IA</span> <span aria-hidden="true">→</span></a>
       </section>
     </div>
   </main>

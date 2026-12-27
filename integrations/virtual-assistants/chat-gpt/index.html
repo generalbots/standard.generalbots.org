@@ -1,46 +1,29 @@
 <!DOCTYPE html>
-<html lang="en" data-page-language="en">
+<html lang="en" data-theme="system">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-i18n="integrations.virtual-assistants.chat-gpt.meta_title">ChatGPT and the OpenAI API | General Bots</title>
-<meta name="description" content="Explore how an application sends a prompt to an OpenAI model and handles the answer." data-i18n="integrations.virtual-assistants.chat-gpt.meta_description">
-    <meta property="og:locale" content="en_US" data-i18n="common.og_locale">
-<meta property="og:title" content="ChatGPT and the OpenAI API | General Bots" data-i18n="integrations.virtual-assistants.chat-gpt.meta_title">
-    <meta property="og:description" content="Explore how an application sends a prompt to an OpenAI model and handles the answer." data-i18n="integrations.virtual-assistants.chat-gpt.meta_description">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://standard.generalbots.org/integrations/virtual-assistants/chat-gpt/">
-    <meta property="og:image" content="https://standard.generalbots.org/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="General Bots open source AI platform" data-i18n="common.platform_alt">
-    <meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://standard.generalbots.org/integrations/virtual-assistants/chat-gpt/">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/svg+xml" href="/logo.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/site.min.css?v=12">
-<link rel="stylesheet" href="/css/design-system.css?v=12">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("gb-theme")||"system"}catch(e){}</script>
-
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "ChatGPT and the OpenAI API | General Bots",
-  "description": "Explore how an application sends a prompt to an OpenAI model and handles the answer.",
-  "url": "https://standard.generalbots.org/integrations/virtual-assistants/chat-gpt/",
-  "isPartOf": {
-    "@type": "WebSite",
-    "name": "General Bots Standard",
-    "url": "https://standard.generalbots.org/"
-  },
-  "inLanguage": "en"
-}
-</script>
-<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="openai.page.meta">OpenAI models and ChatGPT account connections | General Bots Standard</title>
+  <meta name="description" content="Connect OpenAI models or a ChatGPT account to General Bots, understand which account pays for requests and where tokens are stored." data-i18n="openai.page.intro">
+  <link rel="canonical" href="https://standard.generalbots.org/integrations/virtual-assistants/chat-gpt/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="OpenAI models and ChatGPT account connections | General Bots Standard" data-i18n="openai.page.meta">
+  <meta property="og:description" content="Connect OpenAI models or a ChatGPT account to General Bots, understand which account pays for requests and where tokens are stored." data-i18n="openai.page.intro">
+  <meta property="og:url" content="https://standard.generalbots.org/integrations/virtual-assistants/chat-gpt/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/integrations-openai.webp">
+  <meta property="og:image:alt" content="An administrator reviews connected services in a bright office." data-i18n="openai.page.alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/site.min.css?v=12">
+  <link rel="stylesheet" href="/css/design-system.css?v=11">
+  <link rel="stylesheet" href="/css/standard.css">
+  <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
+  <script src="/js/standard-theme.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/integrations/virtual-assistants/chat-gpt/", "headline": "OpenAI and ChatGPT accounts in General Bots", "name": "OpenAI models and ChatGPT account connections | General Bots Standard", "inLanguage": "en", "description": "Connect OpenAI models or a ChatGPT account to General Bots, understand which account pays for requests and where tokens are stored.", "image": "https://standard.generalbots.org/img/standard/integrations-openai.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://standard.generalbots.org/integrations/"}, {"@type": "ListItem", "position": 3, "name": "OpenAI and ChatGPT accounts in General Bots", "item": "https://standard.generalbots.org/integrations/virtual-assistants/chat-gpt/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does a ChatGPT plan cover API requests?", "acceptedAnswer": {"@type": "Answer", "text": "No. Requests sent with an API key are billed to the API project separately from the ChatGPT plan; check usage and spending limits."}}, {"@type": "Question", "name": "Where should I store my OpenAI key?", "acceptedAnswer": {"@type": "Answer", "text": "In Vault or the provider connection, never in chat messages, prompts or source files."}}, {"@type": "Question", "name": "What is the routing caveat?", "acceptedAnswer": {"@type": "Answer", "text": "BotBook model-routing.md says the multi-profile router and fallback are library-only and not wired to chat; configure one provider or document a deployment runbook."}}, {"@type": "Question", "name": "Can I use OpenAI models as a fallback?", "acceptedAnswer": {"@type": "Answer", "text": "Not through the unwired multi-profile router today. If you need a fallback, plan it in deployment configuration and test it explicitly."}}, {"@type": "Question", "name": "Is this page the same as the model guide?", "acceptedAnswer": {"@type": "Answer", "text": "It focuses on OpenAI and ChatGPT account choices; see the language model guide for Vault paths and provider configuration details."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/virtual-assistants/chat-gpt/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/virtual-assistants/chat-gpt/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/virtual-assistants/chat-gpt/">
@@ -53,138 +36,107 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/virtual-assistants/chat-gpt/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/virtual-assistants/chat-gpt/">
 </head>
-<body>
-<a href="#main-content" class="sr-only skip-link" data-i18n="common.skip_to_content">Skip to content</a>
-
-<div hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<main id="main-content" role="main" style="padding-top:4rem">
-<section class="page-section-lg vitral-bg">
-<div class="container">
-<div class="grid-2 items-center">
-<div class="reveal">
-<div class="badge mb-4" data-i18n="integrations.virtual-assistants.chat-gpt.plugin_infrastructure">Plugin Infrastructure</div>
-<h1 class="text-5xl font-bold tracking-tighter mb-6" style="line-height:1.1" data-i18n="integrations.virtual-assistants.chat-gpt.hero">ChatGPT and the OpenAI API</h1>
-<p class="text-xl text-muted leading-relaxed mb-8" data-i18n="integrations.virtual-assistants.chat-gpt.hero_sub">Explore how an application sends a prompt to an OpenAI model and handles the answer.</p>
-<div class="flex flex-wrap items-center gap-4">
-<a href="/contact/#demo" data-edition-link="/contact/#demo" class="btn btn-primary btn-lg" data-i18n="standard.book">Request a demo</a>
-<a href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/ai_accounts_chatgpt/mod.rs" class="btn btn-outline btn-lg" data-i18n="features.reference">Technical reference</a>
-</div>
-</div>
-<div class="reveal">
-<div style="aspect-ratio:1/1;background:var(--bg-tertiary);border:1px solid var(--border-subtle);border-radius:2rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,0.06)">
-  <svg width="80%" height="80%" viewBox="0 0 400 400" fill="none">
-    <defs><pattern id="gridGPT" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,0,0,0.03)" stroke-width="1"/></pattern></defs>
-    <rect width="400" height="400" fill="url(#gridGPT)"/>
-    <path d="M100 200 H300 M200 100 V300" stroke="#111" stroke-width="1" opacity="0.1" />
-    <path d="M150 150 L250 250 M150 250 L250 150" stroke="#059669" stroke-width="2" />
-    <circle cx="200" cy="200" r="40" stroke="#059669" stroke-width="2" fill="none" />
-  </svg>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="page-section-lg">
-<div class="container">
-<div class="text-center mb-16 reveal">
-<h2 class="text-3xl font-bold tracking-tighter mb-4" data-i18n="integrations.virtual-assistants.chat-gpt.the_synapse_of_conversational_reach">Prompts and replies</h2>
-<p class="text-lg text-muted max-w-2xl mx-auto" data-i18n="integrations.virtual-assistants.chat-gpt.intro">General Bots on desktop can connect to a ChatGPT plan through OAuth. Check how your application sends requests before estimating the cost.</p>
-</div>
-<div class="grid-3">
-<div class="glass-card p-8 reveal">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:1rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewBox="0 0 400 225" fill="none">
-    <path d="M160 112 H240" stroke="#059669" stroke-width="2" />
-    <path d="M180 90 V134" stroke="#111" stroke-width="1" opacity="0.2" />
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.review.account">Account</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.chat-gpt.first">Identify the account and model in use.</p>
-</div>
-<div class="glass-card p-8 reveal" style="transition-delay:0.1s">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:1rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewBox="0 0 400 225" fill="none">
-    <circle cx="200" cy="112" r="30" stroke="#111" stroke-width="2" fill="none" />
-    <path d="M170 112 H230" stroke="#059669" stroke-width="2" />
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.review.authorization">Authorization</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.chat-gpt.second">Authorize access in the browser. General Bots stores the tokens in Vault.</p>
-</div>
-<div class="glass-card p-8 reveal" style="transition-delay:0.2s">
-<div style="width:100%;aspect-ratio:16/9;background:var(--bg-tertiary);border-radius:1rem;margin-bottom:1.5rem;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
-  <svg width="100%" height="100%" viewBox="0 0 400 225" fill="none">
-    <path d="M150 112 L200 62 L250 112 L200 162 Z" stroke="#059669" stroke-width="2" fill="none" />
-  </svg>
-</div>
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.review.usage">Usage</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.chat-gpt.third">Check API usage in the project that owns the key.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="page-section-lg reveal">
-<div class="container">
-<h2 class="text-3xl font-bold tracking-tighter text-center mb-12" data-i18n="integrations.review.example">Example</h2>
-<div class="grid-3" style="gap:2rem">
-
-<div class="glass-card p-6 card-hover reveal">
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.virtual-assistants.chat-gpt.speaker">A developer asks</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.chat-gpt.message">I linked my ChatGPT plan. Does it cover requests sent with my OpenAI API key?</p>
-</div>
-<div class="glass-card p-6 card-hover reveal">
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.virtual-assistants.chat-gpt.question">Which account pays for the request?</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.virtual-assistants.chat-gpt.answer">No. Requests sent with the API key are billed separately from the ChatGPT plan. Check the project’s usage and spending limits. Keep the key out of chat messages.</p>
-</div>
-<div class="glass-card p-6 card-hover reveal">
-<h3 class="text-xl font-bold mb-3" data-i18n="integrations.review.verify">Verification</h3>
-<p class="text-sm text-muted leading-relaxed" data-i18n="integrations.review.configuration">Check the configuration with your team before enabling access.</p>
-</div>
-</div>
-</div>
-</section>
-<section class="page-section-lg vitral-bg reveal">
-<div class="container text-center">
-<h2 class="text-3xl font-bold tracking-tighter mb-4" data-i18n="contact.title">Talk to the General Bots team</h2>
-<p class="text-lg text-muted max-w-2xl mx-auto mb-8" data-i18n="standard.contact_demo">Request a demo of General Bots Standard for a task your team handles every day. You can edit the email before sending it.</p>
-<div class="flex items-center justify-center gap-4 flex-wrap">
-<a href="/contact/" data-edition-link="/contact/" class="btn btn-primary btn-lg" data-i18n="cta.contact">Contact Us</a>
-<a href="/hosting/" data-edition-link="/hosting/" class="btn btn-outline btn-lg" data-i18n="nav.hosting">Hosting</a>
-</div>
-</div>
-</section><section class="related-posts">
-<div class="container">
-  <h2 class="section-title" data-i18n="common.related_reading">Related Reading</h2>
-  <p class="section-desc" data-i18n="common.from_the_blog">From the General Bots blog</p>
-  <div class="related-posts-grid">
-<a href="/blog/carl-vs-wilson/" data-edition-link="/blog/carl-vs-wilson/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.carl_vs_wilson">2025</time>
-  <h3 data-i18n="standard.article_carl_vs_wilson_title">Choosing who operates your AI workspace</h3>
-  <p data-i18n="standard.article_carl_vs_wilson_subtitle">The original Carl and Wilson article frames a procurement decision through two fictional executives. A useful comparison starts with the work each team will own.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/llm-myths-2025/" data-edition-link="/blog/llm-myths-2025/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.llm_myths_2025">March 28, 2025</time>
-  <h3 data-i18n="standard.article_llm_myths_2025_title">Questions to ask about an enterprise language model</h3>
-  <p data-i18n="standard.article_llm_myths_2025_subtitle">Context length, access controls and deployment location answer different purchasing questions. Ask for a demonstration of each.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
-<a href="/blog/the-economic-impact-of-us-tariffs-on-ai/" data-edition-link="/blog/the-economic-impact-of-us-tariffs-on-ai/" class="related-post-card">
-  <time class="post-date" data-i18n="blog.date.the_economic_impact_of_us_tariffs_on_ai">2025</time>
-  <h3 data-i18n="standard.article_the_economic_impact_of_us_tariffs_on_ai_title">Modeling tariff exposure in an AI infrastructure budget</h3>
-  <p data-i18n="standard.article_the_economic_impact_of_us_tariffs_on_ai_subtitle">A change in hardware import costs can affect a deployment budget. Its impact depends on the item, destination, timing and supplier terms.</p>
-  <span class="read-more" data-i18n="common.read_more">Read more →</span>
-</a>
+<body class="standard-page workshop feature-guide long-guide">
+  <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
+  <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
+    <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
+      <a href="/">General Bots Standard</a>
+      <a href="/resources/" data-i18n="gb.nav.resources">Resources</a>
+      <a href="/apps/" data-i18n="nav.apps">Apps</a>
+    </nav>
   </div>
-</div>
-</section>
-
-<!-- related-posts -->
-</main>
-<div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
-<script defer src="/lite/vendor/htmx.min.js"></script>
-<script defer src="/js/site.min.js?v=14"></script>
+  <main id="main-content">
+    <section class="st-case-top" aria-labelledby="guide-title">
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/integrations/" data-i18n="nav.integrations">Integrations</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="openai.page.title">OpenAI and ChatGPT accounts in General Bots</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/integrations/" data-i18n="nav.integrations">Integrations</a>
+            <h1 id="guide-title" data-i18n="openai.page.title">OpenAI and ChatGPT accounts in General Bots</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">Supported</span></span></div>
+            <p data-i18n="openai.page.intro">Connect OpenAI models or a ChatGPT account to General Bots, understand which account pays for requests and where tokens are stored.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Setup steps</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/llm-config.md"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <img class="st-case-photo" src="/img/standard/integrations-openai.webp"
+               srcset="/img/standard/thumbs/integrations-openai.webp 448w, /img/standard/integrations-openai.webp 944w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="944" height="531" fetchpriority="high" decoding="async"
+               alt="An administrator reviews connected services in a bright office." data-i18n-attr="alt:openai.page.alt">
+        </div>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">At a glance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Provider</span></dt><dd><span data-i18n="openai.page.provider">OpenAI API models and ChatGPT account OAuth (desktop)</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Best for</span></dt><dd><span data-i18n="openai.page.best_for">Teams choosing OpenAI models or connecting a ChatGPT plan in the desktop app.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">What you need</span></dt><dd><span data-i18n="openai.page.prereq">An OpenAI API key or a ChatGPT account supported by desktop OAuth, a configured model route and a test workspace.</span></dd></div><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="openai.page.status_detail">Supported with caveats — API-key model configuration and ChatGPT account OAuth exist; verify your deployment surface and billing.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capabilities</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="openai.page.matrix_caption">OpenAI and ChatGPT accounts in General Bots capabilities</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capability</th><th scope="col" data-i18n="guide.common.col_support">Status / notes</th></tr></thead><tbody><tr><th scope="row" data-i18n="openai.page.matrix_r1_cap">OpenAI API models</th><td data-i18n="openai.page.matrix_r1_val">OpenAI and OpenAI-compatible providers are configured as LLM providers; API-key requests are billed to the API project separately from a ChatGPT plan.</td></tr><tr><th scope="row" data-i18n="openai.page.matrix_r2_cap">ChatGPT account OAuth</th><td data-i18n="openai.page.matrix_r2_val">The desktop surface includes ChatGPT account OAuth handling and stores account tokens in Vault; verify scopes and current limits before relying on it.</td></tr><tr><th scope="row" data-i18n="openai.page.matrix_r3_cap">Secrets and billing</th><td data-i18n="openai.page.matrix_r3_val">API keys and tokens belong in Vault or provider connection storage. Never paste keys into chat messages, prompts or source files.</td></tr><tr><th scope="row" data-i18n="openai.page.matrix_r4_cap">Routing caveat</th><td data-i18n="openai.page.matrix_r4_val">Multi-profile fallback routing is library-only per model-routing.md; do not expect automatic profile fallback in chat today.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">How it works</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="openai.page.flow1">Choose whether the bot uses an OpenAI API key or a connected ChatGPT account.</span></li><li><span data-i18n="openai.page.flow2">Configure the provider or OAuth connection and store credentials in Vault.</span></li><li><span data-i18n="openai.page.flow3">Route chat turns through the configured provider and record usage.</span></li><li><span data-i18n="openai.page.flow4">Review billing in the owning API project or ChatGPT plan and test the answer against source data.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connect and configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="openai.page.setup1_t">Choose the account model</h3><p data-i18n="openai.page.setup1_b">Use an API key for project-scoped API billing and model control, or connect a ChatGPT plan in desktop where that surface is available.</p></li><li><h3 data-i18n="openai.page.setup2_t">Configure the provider</h3><p data-i18n="openai.page.setup2_b">Open Integrations or the LLM configuration, enter the provider URL and model, and store the key or OAuth token securely.</p></li><li><h3 data-i18n="openai.page.setup3_t">Keep secrets out of chat</h3><p data-i18n="openai.page.setup3_b">Do not paste API keys into prompts or store them in template scripts. Use Vault and rotate keys when staff access changes.</p></li><li><h3 data-i18n="openai.page.setup4_t">Test and inspect billing</h3><p data-i18n="openai.page.setup4_b">Send a test question, check the response and usage, and confirm which account or API project is billed before rollout.</p></li></ol>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Security and data handling</h2>
+        <p data-i18n="openai.page.security">API keys and OAuth tokens grant access to paid models and possibly account data. Store them in Vault, grant the narrowest scope available and review provider data handling before sending confidential content. ChatGPT plan access and API-key billing are separate.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limits and troubleshooting</h2>
+        <p data-i18n="openai.page.ops1">If requests fail, check the provider URL, model name, key validity and quota for the project that owns the key.</p><p data-i18n="openai.page.ops2">If the ChatGPT account connection expires, reconnect through OAuth and confirm the desktop surface and vault entry before retrying.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Frequently asked questions</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="openai.page.faq1_q">Does a ChatGPT plan cover API requests?</span></summary>
+            <p><span data-i18n="openai.page.faq1_a">No. Requests sent with an API key are billed to the API project separately from the ChatGPT plan; check usage and spending limits.</span></p>
+          </details><details>
+            <summary><span data-i18n="openai.page.faq2_q">Where should I store my OpenAI key?</span></summary>
+            <p><span data-i18n="openai.page.faq2_a">In Vault or the provider connection, never in chat messages, prompts or source files.</span></p>
+          </details><details>
+            <summary><span data-i18n="openai.page.faq3_q">What is the routing caveat?</span></summary>
+            <p><span data-i18n="openai.page.faq3_a">BotBook model-routing.md says the multi-profile router and fallback are library-only and not wired to chat; configure one provider or document a deployment runbook.</span></p>
+          </details><details>
+            <summary><span data-i18n="openai.page.faq4_q">Can I use OpenAI models as a fallback?</span></summary>
+            <p><span data-i18n="openai.page.faq4_a">Not through the unwired multi-profile router today. If you need a fallback, plan it in deployment configuration and test it explicitly.</span></p>
+          </details><details>
+            <summary><span data-i18n="openai.page.faq5_q">Is this page the same as the model guide?</span></summary>
+            <p><span data-i18n="openai.page.faq5_a">It focuses on OpenAI and ChatGPT account choices; see the language model guide for Vault paths and provider configuration details.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Next steps</h2>
+        <div class="guide-inline-links"><a class="st-link" href="/general-bots/llm/"><span data-i18n="general-bots.llm.title">Configure language models</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/features/llm-tools/"><span data-i18n="features.llm-tools.label">LLM tools</span> <span aria-hidden="true">→</span></a><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/10-configuration-deployment/llm-config.md"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a></div>
+      </section>
+    <div class="st-container study-links">
+      <section aria-labelledby="guides">
+        <h2 id="guides" class="st-kicker" data-i18n="nav.integrations">Integrations</h2>
+        <a class="st-link" href="/general-bots/llm/"><span data-i18n="general-bots.llm.title">Configure language models</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/features/llm-tools/"><span data-i18n="features.llm-tools.label">LLM tools</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/integrations/"><span data-i18n="nav.integrations">Integrations</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/resources/"><span data-i18n="guide.all">All resources</span> <span aria-hidden="true">→</span></a>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading" class="st-kicker" data-i18n="common.related_reading">Related Reading</h2>
+        <a class="st-link" href="/blog/what-is-llm/"><span data-i18n="standard.article_what_is_llm_title">How a language model uses context</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/blog/llm-myths-2025/"><span data-i18n="standard.article_llm_myths_2025_title">Questions to ask about an enterprise language model</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/blog/llm-boom-is-over/"><span data-i18n="standard.article_llm_boom_is_over_title">Evaluating models after the pilot</span> <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+  <div hx-get="/partials/footer.html" hx-swap="innerHTML" hx-trigger="load"></div>
+  <script defer src="/lite/vendor/htmx.min.js"></script>
+  <script defer src="/js/site.min.js?v=14"></script>
 </body>
 </html>

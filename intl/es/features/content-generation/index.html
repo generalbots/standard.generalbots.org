@@ -11,17 +11,20 @@
   <meta property="og:description" content="Pida a Chat un mensaje para el cliente, guarde una copia en Drive y revise el texto antes de publicarlo." data-i18n="features.content-generation.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/es/features/content-generation/">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/paper.webp">
-  <meta property="og:image:alt" content="Un escritor revisa un borrador en una computadora portátil en un teatro tranquilo." data-i18n="apppages.paper.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-content-generation.webp">
+  <meta property="og:image:alt" content="Un escritor revisa un borrador en un escritorio ordenado en una oficina luminosa." data-i18n="features.content-generation.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/es/features/content-generation/", "headline": "Convierta instrucciones en un borrador", "name": "Convierta instrucciones en un borrador | General Bots Standard", "inLanguage": "es", "description": "Pida a Chat un mensaje para el cliente, guarde una copia en Drive y revise el texto antes de publicarlo.", "image": "https://standard.generalbots.org/img/standard/apps/paper.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/es/features/content-generation/", "headline": "Convierta instrucciones en un borrador", "name": "Convierta instrucciones en un borrador | General Bots Standard", "inLanguage": "es", "description": "Pida a Chat un mensaje para el cliente, guarde una copia en Drive y revise el texto antes de publicarlo.", "image": "https://standard.generalbots.org/img/standard/feature-content-generation.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hogar", "item": "https://standard.generalbots.org/intl/es/"}, {"@type": "ListItem", "position": 2, "name": "Funciones", "item": "https://standard.generalbots.org/intl/es/features/"}, {"@type": "ListItem", "position": 3, "name": "Convierta instrucciones en un borrador", "item": "https://standard.generalbots.org/intl/es/features/content-generation/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Se publica automáticamente?", "acceptedAnswer": {"@type": "Answer", "text": "No. Produce un borrador; una persona revisa y publica a través de la aplicación adecuada."}}, {"@type": "Question", "name": "¿Dónde se guarda el borrador?", "acceptedAnswer": {"@type": "Answer", "text": "WRITE almacena el texto como un objeto en la ruta de Drive del bot que usted especifique."}}, {"@type": "Question", "name": "¿Puede utilizar mis documentos fuente?", "acceptedAnswer": {"@type": "Answer", "text": "Adjunte el contexto aprobado o proporcione los hechos en el mensaje; No asuma que el modelo ha leído sus documentos a menos que el robot esté conectado a tierra."}}, {"@type": "Question", "name": "¿La generación de contenidos es Beta?", "acceptedAnswer": {"@type": "Answer", "text": "La palabra clave WRITE y el patrón de plantilla están marcados como Beta; Pruebe el flujo de trabajo antes de confiar en él para publicaciones rutinarias."}}, {"@type": "Question", "name": "¿Cómo evito los hechos inventados?", "acceptedAnswer": {"@type": "Answer", "text": "Proporcione datos originales, solicite citas o incógnitas y revise cada afirmación antes de publicarla."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/content-generation/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/content-generation/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/content-generation/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/content-generation/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/content-generation/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Saltar al contenido</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menú" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/es/features/" data-i18n="nav.features">Funciones</a>
-          <h1 id="guide-title" data-i18n="features.content-generation.title">Convierta instrucciones en un borrador</h1>
-          <p data-i18n="features.content-generation.intro">Pida a Chat un mensaje para el cliente, guarde una copia en Drive y revise el texto antes de publicarlo.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Ver ejemplo</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-write.md"><span data-i18n="features.reference">Referencia técnica</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Ruta de navegación" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/es/" data-i18n="nav.home">Hogar</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/es/features/" data-i18n="nav.features">Funciones</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.content-generation.title">Convierta instrucciones en un borrador</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/es/features/" data-i18n="nav.features">Funciones</a>
+            <h1 id="guide-title" data-i18n="features.content-generation.title">Convierta instrucciones en un borrador</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Beta</span></span></div>
+            <p data-i18n="features.content-generation.intro">Pida a Chat un mensaje para el cliente, guarde una copia en Drive y revise el texto antes de publicarlo.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Pasos de configuración</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-write.md"><span data-i18n="guide.common.docs">Leer la documentación</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-content-generation.webp" srcset="/img/standard/thumbs/feature-content-generation.webp 448w, /img/standard/feature-content-generation.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Un escritor revisa un borrador en un escritorio ordenado en una oficina luminosa." data-i18n-attr="alt:features.content-generation.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/paper.webp" srcset="/img/standard/thumbs/paper.webp 448w, /img/standard/apps/paper.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="933" fetchpriority="high" decoding="async" alt="Un escritor revisa un borrador en una computadora portátil en un teatro tranquilo." data-i18n-attr="alt:apppages.paper.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">De un vistazo</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Estado</span></dt><dd><span data-i18n="features.content-generation.status_detail">Beta: WRITE almacena el texto generado en Drive para su revisión.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Lo mejor para</span></dt><dd><span data-i18n="features.content-generation.best_for">Redacción de actualizaciones de clientes, notas internas y primeras versiones con paso de revisión humana.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">lo que necesitas</span></dt><dd><span data-i18n="features.content-generation.prereq">Un modelo configurado en Chat, acceso a Drive y un flujo de trabajo de revisión aprobado.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Aplicación relacionada</span></dt><dd><span data-i18n="features.content-generation.related_app">Chatear, escribir y conducir</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capacidades</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.content-generation.matrix_caption">Redacción de actualizaciones de clientes, notas internas y primeras versiones con paso de revisión humana.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capacidad</th><th scope="col" data-i18n="guide.common.col_support">Estado / notas</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.content-generation.matrix_r1_cap">Redacción</th><td data-i18n="features.content-generation.matrix_r1_val">Chat produce un borrador a partir de una fuente breve, hechos y limitaciones.</td></tr><tr><th scope="row" data-i18n="features.content-generation.matrix_r2_cap">Ahorro</th><td data-i18n="features.content-generation.matrix_r2_val">WRITE almacena el texto como un objeto en la ruta de Drive del bot.</td></tr><tr><th scope="row" data-i18n="features.content-generation.matrix_r3_cap">Revisar</th><td data-i18n="features.content-generation.matrix_r3_val">Una persona verifica los hechos, los enlaces, el tono y las aprobaciones antes de publicar a través de otra aplicación.</td></tr><tr><th scope="row" data-i18n="features.content-generation.matrix_r4_cap">Madurez</th><td data-i18n="features.content-generation.matrix_r4_val">Patrón de plantilla y palabra clave beta; indicaciones de prueba y rutas de almacenamiento antes del uso rutinario.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">como funciona</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.content-generation.flow1">Proporcione a Chat un informe sobre la audiencia, las fuentes y las limitaciones.</span></li><li><span data-i18n="features.content-generation.flow2">Solicite un borrador y repita el tono o la estructura.</span></li><li><span data-i18n="features.content-generation.flow3">Guarde la copia de trabajo en Drive con WRITE.</span></li><li><span data-i18n="features.content-generation.flow4">Revise los datos, los enlaces y la redacción antes de publicarlos o enviarlos.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Conectar y configurar</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.content-generation.setup1_t">Preparar datos fuente</h3><p data-i18n="features.content-generation.setup1_b">Reúna los detalles aprobados que el borrador debe usar y dígale al modelo lo que no debe inventar.</p></li><li><h3 data-i18n="features.content-generation.setup2_t">Generar una copia de trabajo</h3><p data-i18n="features.content-generation.setup2_b">Solicite a Chat un borrador y guárdelo en una ruta de Drive con la palabra clave WRITE.</p></li><li><h3 data-i18n="features.content-generation.setup3_t">Revisar y editar</h3><p data-i18n="features.content-generation.setup3_b">Abra el archivo guardado, verifique los datos y el tono, y edítelo antes de compartirlo; Guarde las notas originales junto con el borrador.</p></li><li><h3 data-i18n="features.content-generation.setup4_t">Publica a través de la aplicación adecuada</h3><p data-i18n="features.content-generation.setup4_b">Mueva la copia aprobada a Paper, Mail u otra aplicación y registre quién aprobó la versión final.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Cómo funciona</h2>
@@ -87,11 +114,38 @@
             <summary><span data-i18n="features.check">Comprobar la respuesta</span></summary>
             <p data-i18n="features.content-generation.answer">Sustituya la promesa de entrega por la fecha de envío confirmada. WRITE guarda una copia en Drive. El envío del mensaje es un paso aparte.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/es/hosting/"><span data-i18n="standard.partner_cta">Explora las opciones de alojamiento</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Seguridad y manejo de datos</h2>
+        <p data-i18n="features.content-generation.security">Los modelos pueden inventar detalles. No pegue secretos ni datos personales innecesarios en un mensaje y solicite una revisión humana antes de publicar contenido regulado o orientado al cliente.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Límites y solución de problemas</h2>
+        <p data-i18n="features.content-generation.ops1">Si el borrador ignora las restricciones, replantee la audiencia, los hechos requeridos y las afirmaciones prohibidas en el mensaje.</p><p data-i18n="features.content-generation.ops2">Si la ESCRITURA falla, verifique la ruta de la unidad y que el bot tenga permiso de escritura en esa carpeta.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Preguntas frecuentes</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.content-generation.faq1_q">¿Se publica automáticamente?</span></summary>
+            <p><span data-i18n="features.content-generation.faq1_a">No. Produce un borrador; una persona revisa y publica a través de la aplicación adecuada.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.content-generation.faq2_q">¿Dónde se guarda el borrador?</span></summary>
+            <p><span data-i18n="features.content-generation.faq2_a">WRITE almacena el texto como un objeto en la ruta de Drive del bot que usted especifique.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.content-generation.faq3_q">¿Puede utilizar mis documentos fuente?</span></summary>
+            <p><span data-i18n="features.content-generation.faq3_a">Adjunte el contexto aprobado o proporcione los hechos en el mensaje; No asuma que el modelo ha leído sus documentos a menos que el robot esté conectado a tierra.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.content-generation.faq4_q">¿La generación de contenidos es Beta?</span></summary>
+            <p><span data-i18n="features.content-generation.faq4_a">La palabra clave WRITE y el patrón de plantilla están marcados como Beta; Pruebe el flujo de trabajo antes de confiar en él para publicaciones rutinarias.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.content-generation.faq5_q">¿Cómo evito los hechos inventados?</span></summary>
+            <p><span data-i18n="features.content-generation.faq5_a">Proporcione datos originales, solicite citas o incógnitas y revise cada afirmación antes de publicarla.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Próximos pasos</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-write.md"><span data-i18n="guide.common.docs">Leer la documentación</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/features/"><span data-i18n="nav.features">Funciones</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/use-cases/"><span data-i18n="standard.nav_workflows">Casos de uso</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/es/contact/#demo"><span data-i18n="standard.book">Solicitar una demostración</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

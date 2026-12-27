@@ -17,8 +17,10 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "General Bots Standard", "item": "https://standard.generalbots.org/intl/ko/"}, {"@type": "ListItem", "position": 2, "name": "사용 사례", "item": "https://standard.generalbots.org/intl/ko/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "반복 업무 자동화", "item": "https://standard.generalbots.org/intl/ko/use-cases/workflow-automation/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "자동화는 안정적인가요?", "acceptedAnswer": {"@type": "Answer", "text": "자동화는 미리보기로 표시됩니다. 중요한 작업에 사용하기 전에 작은 일정을 테스트하고 실행을 검사하세요."}}, {"@type": "Question", "name": "상담원에게 필요한 도구는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "주간 검토에 필요한 데이터 소스 및 작업만 불필요한 기술과 비밀을 제거하십시오."}}, {"@type": "Question", "name": "실행을 어떻게 검사하나요?", "acceptedAnswer": {"@type": "Answer", "text": "자동화 실행 대시보드를 열고 출력을 소스 수치와 비교하고 실패 또는 예외를 기록합니다."}}, {"@type": "Question", "name": "검토 없이 실행될 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "결정 및 후속 조치를 위해 인적 검토를 유지합니다. 실행하기 전에 제안된 계획을 검사합니다."}}, {"@type": "Question", "name": "일정이 실패하면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "실행 기록, 데이터 액세스 및 모델 가용성을 확인한 다음 일정을 변경하기 전에 샘플 데이터로 시험을 다시 실행하세요."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/use-cases/workflow-automation/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/use-cases/workflow-automation/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/use-cases/workflow-automation/">
@@ -31,7 +33,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/use-cases/workflow-automation/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/use-cases/workflow-automation/">
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -43,7 +45,7 @@
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
-        <nav class="st-breadcrumb" aria-label="현재 위치" data-i18n-attr="aria-label:standard.case_breadcrumb">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="현재 위치" data-i18n-attr="aria-label:standard.case_breadcrumb">
           <a href="/intl/ko/">General Bots Standard</a><span aria-hidden="true">/</span>
           <a href="/intl/ko/use-cases/" data-i18n="standard.nav_workflows">사용 사례</a><span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="standard.case_workflow_automation_label">반복 업무 자동화</span>
@@ -98,6 +100,41 @@
           <p data-i18n="standard.case_workflow_automation_example_body">매주 월요일 에이전트가 배송이 늦어진 주문 목록을 만듭니다. 운영 담당자는 원본 시트와 대조한 뒤 어떤 주문을 배송 업체에 문의할지 결정합니다.</p>
         </div>
       </section>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">한눈에</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">상태</dt><dd data-i18n="standard.case_workflow_automation_status">미리보기 패턴 — 자동화는 미리보기입니다. 일정을 따르기 전에 실행 기록과 예외를 검토하세요.</dd></div>
+        <div><dt data-i18n="guide.common.team">팀</dt><dd data-i18n="standard.case_workflow_automation_team">운영 및 배송</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">사용된 앱</dt><dd><span class="guide-inline-links"><a href="/intl/ko/sheet/">Sheets</a> <a href="/intl/ko/automations/">Automations</a> <a href="/intl/ko/tasks/">Tasks</a></span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">필요한 것</dt><dd data-i18n="standard.case_workflow_automation_setup">Automations를 사용하려면 Preview 모드를 켜세요. 에이전트에 모델과 데이터 조회 도구 사용 권한을 부여하세요. 적은 양의 데이터로 시험한 뒤 실행 대시보드에서 결과를 확인하세요.</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">보안 및 데이터 처리</h2>
+      <p data-i18n="standard.case_workflow_automation_security">에이전트는 연결된 데이터를 읽고 조치를 취할 수 있습니다. 도구와 데이터 범위를 제한하고, 샘플 데이터에 대한 일정을 테스트하고, 예외 사항에 대해 인적 검토 단계를 유지하세요.</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">제한 사항 및 문제 해결</h2>
+      <p data-i18n="standard.case_workflow_automation_limits">자동화는 미리보기입니다. 실행 대시보드에서 오류를 확인하고, 액세스 토큰과 도구가 여전히 작동하는지 확인하고, 검사할 때까지 예약된 실행이 완료되었다고 가정하지 마세요.</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">자주 묻는 질문</h2>
+      <div data-faq-list>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_0_q">자동화는 안정적인가요?</summary><p data-i18n="standard.case_workflow_automation_faq_0_a">자동화는 미리보기로 표시됩니다. 중요한 작업에 사용하기 전에 작은 일정을 테스트하고 실행을 검사하세요.</p></details>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_1_q">상담원에게 필요한 도구는 무엇인가요?</summary><p data-i18n="standard.case_workflow_automation_faq_1_a">주간 검토에 필요한 데이터 소스 및 작업만 불필요한 기술과 비밀을 제거하십시오.</p></details>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_2_q">실행을 어떻게 검사하나요?</summary><p data-i18n="standard.case_workflow_automation_faq_2_a">자동화 실행 대시보드를 열고 출력을 소스 수치와 비교하고 실패 또는 예외를 기록합니다.</p></details>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_3_q">검토 없이 실행될 수 있나요?</summary><p data-i18n="standard.case_workflow_automation_faq_3_a">결정 및 후속 조치를 위해 인적 검토를 유지합니다. 실행하기 전에 제안된 계획을 검사합니다.</p></details>
+        <details><summary data-i18n="standard.case_workflow_automation_faq_4_q">일정이 실패하면 어떻게 되나요?</summary><p data-i18n="standard.case_workflow_automation_faq_4_a">실행 기록, 데이터 액세스 및 모델 가용성을 확인한 다음 일정을 변경하기 전에 샘플 데이터로 시험을 다시 실행하세요.</p></details>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">다음 단계</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/automations.html" hreflang="en"><span data-i18n="standard.case_workflow_automation_guide">Automations 가이드(영어)</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/apps/"><span data-i18n="standard.all_apps">앱 디렉토리 찾아보기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="st-case-related" aria-label="기타 사용 사례" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">

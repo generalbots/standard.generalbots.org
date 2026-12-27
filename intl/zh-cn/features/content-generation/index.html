@@ -11,17 +11,20 @@
   <meta property="og:description" content="让 Chat 起草一则客户通知，在 Drive 中保存副本，并在发布前审核措辞。" data-i18n="features.content-generation.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/features/content-generation/">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/paper.webp">
-  <meta property="og:image:alt" content="一位作家在安静的剧院里用笔记本电脑修改草稿。" data-i18n="apppages.paper.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-content-generation.webp">
+  <meta property="og:image:alt" content="一位作家在明亮的办公室里整洁的办公桌前审阅草稿。" data-i18n="features.content-generation.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/features/content-generation/", "headline": "根据要求起草文案", "name": "根据要求起草文案 | General Bots Standard", "inLanguage": "zh-cn", "description": "让 Chat 起草一则客户通知，在 Drive 中保存副本，并在发布前审核措辞。", "image": "https://standard.generalbots.org/img/standard/apps/paper.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/features/content-generation/", "headline": "根据要求起草文案", "name": "根据要求起草文案 | General Bots Standard", "inLanguage": "zh-cn", "description": "让 Chat 起草一则客户通知，在 Drive 中保存副本，并在发布前审核措辞。", "image": "https://standard.generalbots.org/img/standard/feature-content-generation.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "功能", "item": "https://standard.generalbots.org/intl/zh-cn/features/"}, {"@type": "ListItem", "position": 3, "name": "根据要求起草文案", "item": "https://standard.generalbots.org/intl/zh-cn/features/content-generation/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "会自动发布吗？", "acceptedAnswer": {"@type": "Answer", "text": "不，它会产生草稿；一个人通过适当的应用程序进行评论和发布。"}}, {"@type": "Question", "name": "草稿保存在哪里？", "acceptedAnswer": {"@type": "Answer", "text": "WRITE 将文本作为对象存储在您指定的机器人驱动器路径中。"}}, {"@type": "Question", "name": "它可以使用我的源文件吗？", "acceptedAnswer": {"@type": "Answer", "text": "附上批准的上下文或在提示中提供事实；不要假设模型已经阅读了您的文档，除非机器人已接地。"}}, {"@type": "Question", "name": "内容生成是 Beta 版吗？", "acceptedAnswer": {"@type": "Answer", "text": "WRITE关键字和模板模式被标记为Beta；在依赖工作流程进行例行发布之前先对其进行测试。"}}, {"@type": "Question", "name": "我如何避免捏造事实？", "acceptedAnswer": {"@type": "Answer", "text": "提供来源事实，要求引用或未知，并在发布前审查每项声明。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/content-generation/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/content-generation/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/content-generation/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/content-generation/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/content-generation/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
-          <h1 id="guide-title" data-i18n="features.content-generation.title">根据要求起草文案</h1>
-          <p data-i18n="features.content-generation.intro">让 Chat 起草一则客户通知，在 Drive 中保存副本，并在发布前审核措辞。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-write.md"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.content-generation.title">根据要求起草文案</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+            <h1 id="guide-title" data-i18n="features.content-generation.title">根据要求起草文案</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">贝塔</span></span></div>
+            <p data-i18n="features.content-generation.intro">让 Chat 起草一则客户通知，在 Drive 中保存副本，并在发布前审核措辞。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-write.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-content-generation.webp" srcset="/img/standard/thumbs/feature-content-generation.webp 448w, /img/standard/feature-content-generation.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="一位作家在明亮的办公室里整洁的办公桌前审阅草稿。" data-i18n-attr="alt:features.content-generation.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/paper.webp" srcset="/img/standard/thumbs/paper.webp 448w, /img/standard/apps/paper.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="933" fetchpriority="high" decoding="async" alt="一位作家在安静的剧院里用笔记本电脑修改草稿。" data-i18n-attr="alt:apppages.paper.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="features.content-generation.status_detail">测试版 — WRITE 将生成的文本存储在云端硬盘中以供审阅。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="features.content-generation.best_for">通过人工审核步骤起草客户更新、内部注释和第一个版本。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="features.content-generation.prereq">Chat 中配置的模型、云端硬盘的访问权限以及经过批准的审核工作流程。</span></dd></div><div><dt><span data-i18n="guide.common.related_app">相关应用</span></dt><dd><span data-i18n="features.content-generation.related_app">聊天、纸张和驾驶</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.content-generation.matrix_caption">通过人工审核步骤起草客户更新、内部注释和第一个版本。</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.content-generation.matrix_r1_cap">起草</th><td data-i18n="features.content-generation.matrix_r1_val">聊天根据简短的事实和限制生成草稿。</td></tr><tr><th scope="row" data-i18n="features.content-generation.matrix_r2_cap">保存</th><td data-i18n="features.content-generation.matrix_r2_val">WRITE 将文本存储为机器人驱动器路径中的对象。</td></tr><tr><th scope="row" data-i18n="features.content-generation.matrix_r3_cap">审查</th><td data-i18n="features.content-generation.matrix_r3_val">一个人在通过另一个应用程序发布之前会检查事实、链接、语气和批准。</td></tr><tr><th scope="row" data-i18n="features.content-generation.matrix_r4_cap">到期</th><td data-i18n="features.content-generation.matrix_r4_val">Beta 关键字和模板模式；日常使用前测试提示和存储路径。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.content-generation.flow1">向 Chat 简要介绍受众、来源事实和限制。</span></li><li><span data-i18n="features.content-generation.flow2">要求草稿并迭代语气或结构。</span></li><li><span data-i18n="features.content-generation.flow3">使用 WRITE 将工作副本保存到 Drive。</span></li><li><span data-i18n="features.content-generation.flow4">在发布或发送之前查看事实、链接和措辞。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.content-generation.setup1_t">准备来源事实</h3><p data-i18n="features.content-generation.setup1_b">收集草案必须使用的经批准的详细信息，并告诉模型不得发明什么。</p></li><li><h3 data-i18n="features.content-generation.setup2_t">生成工作副本</h3><p data-i18n="features.content-generation.setup2_b">向 Chat 请求草稿，并使用 WRITE 关键字将其保存到云端硬盘路径。</p></li><li><h3 data-i18n="features.content-generation.setup3_t">审查和编辑</h3><p data-i18n="features.content-generation.setup3_b">打开保存的文件，检查事实和语气，并在共享前进行编辑；将源注释与草稿一起保存。</p></li><li><h3 data-i18n="features.content-generation.setup4_t">通过正确的应用程序发布</h3><p data-i18n="features.content-generation.setup4_b">将批准的副本移至 Paper、Mail 或其他应用程序中，并记录谁批准了最终版本。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -87,11 +114,38 @@
             <summary><span data-i18n="features.check">核对答案</span></summary>
             <p data-i18n="features.content-generation.answer">把送达承诺改成已确认的发货日期。WRITE 会在 Drive 中保存副本，发送消息需要另行操作。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="features.content-generation.security">模型可以发明细节。不要将秘密或不必要的个人数据粘贴到提示中，并在发布面向客户或受监管的内容之前要求进行人工审核。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="features.content-generation.ops1">如果草案忽略了限制，请在提示中重申受众、所需事实和禁止的主张。</p><p data-i18n="features.content-generation.ops2">如果写入失败，请检查驱动器路径以及机器人是否具有对该文件夹的写入权限。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.content-generation.faq1_q">会自动发布吗？</span></summary>
+            <p><span data-i18n="features.content-generation.faq1_a">不，它会产生草稿；一个人通过适当的应用程序进行评论和发布。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.content-generation.faq2_q">草稿保存在哪里？</span></summary>
+            <p><span data-i18n="features.content-generation.faq2_a">WRITE 将文本作为对象存储在您指定的机器人驱动器路径中。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.content-generation.faq3_q">它可以使用我的源文件吗？</span></summary>
+            <p><span data-i18n="features.content-generation.faq3_a">附上批准的上下文或在提示中提供事实；不要假设模型已经阅读了您的文档，除非机器人已接地。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.content-generation.faq4_q">内容生成是 Beta 版吗？</span></summary>
+            <p><span data-i18n="features.content-generation.faq4_a">WRITE关键字和模板模式被标记为Beta；在依赖工作流程进行例行发布之前先对其进行测试。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.content-generation.faq5_q">我如何避免捏造事实？</span></summary>
+            <p><span data-i18n="features.content-generation.faq5_a">提供来源事实，要求引用或未知，并在发布前审查每项声明。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-write.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/features/"><span data-i18n="nav.features">功能</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/use-cases/"><span data-i18n="standard.nav_workflows">使用案例</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

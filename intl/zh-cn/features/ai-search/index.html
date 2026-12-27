@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/features/ai-search/", "headline": "用 AI 在内部规定中查找答案", "name": "用 AI 在内部规定中查找答案 | General Bots Standard", "inLanguage": "zh-cn", "description": "使用测试版 AI Search 模板在知识库中查找操作流程。在 Chat 中回复之前，先核对原文和生效日期。", "image": "https://standard.generalbots.org/img/standard/feature-ai-search.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "功能", "item": "https://standard.generalbots.org/intl/zh-cn/features/"}, {"@type": "ListItem", "position": 3, "name": "用 AI 在内部规定中查找答案", "item": "https://standard.generalbots.org/intl/zh-cn/features/ai-search/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AI 搜索使用哪些来源？", "acceptedAnswer": {"@type": "Answer", "text": "它从为机器人配置的知识库集合中检索段落；它不会搜索公共网络，除非机器人也有网络源。"}}, {"@type": "Question", "name": "AI 搜索是生产功能吗？", "acceptedAnswer": {"@type": "Answer", "text": "该模板标记为 Beta。在将其用于决策之前，根据当前文档验证检索和引用。"}}, {"@type": "Question", "name": "它可以从新文档中回答吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的，在文档添加到集合并索引完成后；重新测试有关更改部分的问题。"}}, {"@type": "Question", "name": "它是否显示了答案的来源？", "acceptedAnswer": {"@type": "Answer", "text": "它将答案建立在检索到的段落中；审稿人应打开引用的段落并检查生效日期。"}}, {"@type": "Question", "name": "不同的团队可以使用不同的集合吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的，配置每个机器人或会话的集合，并查看谁可以访问每个知识库。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/ai-search/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/ai-search/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/ai-search/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/ai-search/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/ai-search/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
-          <h1 id="guide-title" data-i18n="features.ai-search.title">用 AI 在内部规定中查找答案</h1>
-          <p data-i18n="features.ai-search.intro">使用测试版 AI Search 模板在知识库中查找操作流程。在 Chat 中回复之前，先核对原文和生效日期。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/ai-search.md"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.ai-search.title">用 AI 在内部规定中查找答案</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+            <h1 id="guide-title" data-i18n="features.ai-search.title">用 AI 在内部规定中查找答案</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">贝塔</span></span></div>
+            <p data-i18n="features.ai-search.intro">使用测试版 AI Search 模板在知识库中查找操作流程。在 Chat 中回复之前，先核对原文和生效日期。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/ai-search.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-ai-search.webp" srcset="/img/standard/thumbs/feature-ai-search.webp 448w, /img/standard/feature-ai-search.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="运营经理向同事指出搜索结果中高亮显示的段落。" data-i18n-attr="alt:features.ai-search.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/feature-ai-search.webp" srcset="/img/standard/thumbs/feature-ai-search.webp 448w, /img/standard/feature-ai-search.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="运营经理向同事指出搜索结果中高亮显示的段落。" data-i18n-attr="alt:features.ai-search.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="features.ai-search.status_detail">Beta — 用于提供可靠文档答案的 AI 搜索模板。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="features.ai-search.best_for">团队根据批准的文档回答政策和手册问题。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="features.ai-search.prereq">使用 AI 搜索模板的索引知识库集合和聊天机器人。</span></dd></div><div><dt><span data-i18n="guide.common.related_app">相关应用</span></dt><dd><span data-i18n="features.ai-search.related_app">聊天、驾车和知识收集</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.ai-search.matrix_caption">团队根据批准的文档回答政策和手册问题。</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.ai-search.matrix_r1_cap">文献检索</th><td data-i18n="features.ai-search.matrix_r1_val">对所选集合使用混合关键字和向量检索。</td></tr><tr><th scope="row" data-i18n="features.ai-search.matrix_r2_cap">接地气的答案</th><td data-i18n="features.ai-search.matrix_r2_val">根据检索到的段落返回答案；审稿人检查引用的段落和生效日期。</td></tr><tr><th scope="row" data-i18n="features.ai-search.matrix_r3_cap">范围和权限</th><td data-i18n="features.ai-search.matrix_r3_val">机器人只能读取附加到其会话或配置的知识源的集合。</td></tr><tr><th scope="row" data-i18n="features.ai-search.matrix_r4_cap">到期</th><td data-i18n="features.ai-search.matrix_r4_val">测试版模板；在回复客户或员工之前，根据当前保单版本进行验证。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.ai-search.flow1">将批准的文档索引到知识库集合中。</span></li><li><span data-i18n="features.ai-search.flow2">使用 USE KB 或模板将集合附加到机器人。</span></li><li><span data-i18n="features.ai-search.flow3">在聊天中提出问题并检索匹配的段落。</span></li><li><span data-i18n="features.ai-search.flow4">在分享答案之前检查引用的段落和生效日期。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.ai-search.setup1_t">创建一个集合</h3><p data-i18n="features.ai-search.setup1_b">将当前策略或手册文件添加到知识库集合中，然后完成索引编制。</p></li><li><h3 data-i18n="features.ai-search.setup2_t">从模板开始</h3><p data-i18n="features.ai-search.setup2_b">使用 AI Search .gbai 模板或配置使用 USE KB 附加集合的机器人。</p></li><li><h3 data-i18n="features.ai-search.setup3_t">用已知答案进行测试</h3><p data-i18n="features.ai-search.setup3_b">提出问题，其答案在来源中，并确认引用的段落与当前版本匹配。</p></li><li><h3 data-i18n="features.ai-search.setup4_t">审查访问和更新</h3><p data-i18n="features.ai-search.setup4_b">决定当源文档发生变化时谁可以提出问题并重新索引。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -87,11 +114,38 @@
             <summary><span data-i18n="features.check">核对答案</span></summary>
             <p data-i18n="features.ai-search.answer">截止时间是周四中午，从收到通知时开始计算。模板使用 sheetlib 集合。实际测试时，请将其替换为存放相关规定的集合名称。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="features.ai-search.security">不要让机密文档被无意的机器人使用。检查引文和生效日期，未经所有者批准，请勿将检索到的段落视为法律或政策建议。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="features.ai-search.ops1">如果答案错过更新的策略，请检查新文档是否已编入索引以及问题是否选择了正确的集合。</p><p data-i18n="features.ai-search.ops2">如果答案缺少引用，请测试检索步骤并确认机器人使用的是知识集合而不是毫无根据的散文。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.ai-search.faq1_q">AI 搜索使用哪些来源？</span></summary>
+            <p><span data-i18n="features.ai-search.faq1_a">它从为机器人配置的知识库集合中检索段落；它不会搜索公共网络，除非机器人也有网络源。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq2_q">AI 搜索是生产功能吗？</span></summary>
+            <p><span data-i18n="features.ai-search.faq2_a">该模板标记为 Beta。在将其用于决策之前，根据当前文档验证检索和引用。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq3_q">它可以从新文档中回答吗？</span></summary>
+            <p><span data-i18n="features.ai-search.faq3_a">是的，在文档添加到集合并索引完成后；重新测试有关更改部分的问题。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq4_q">它是否显示了答案的来源？</span></summary>
+            <p><span data-i18n="features.ai-search.faq4_a">它将答案建立在检索到的段落中；审稿人应打开引用的段落并检查生效日期。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq5_q">不同的团队可以使用不同的集合吗？</span></summary>
+            <p><span data-i18n="features.ai-search.faq5_a">是的，配置每个机器人或会话的集合，并查看谁可以访问每个知识库。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/ai-search.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/features/"><span data-i18n="nav.features">功能</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/use-cases/"><span data-i18n="standard.nav_workflows">使用案例</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

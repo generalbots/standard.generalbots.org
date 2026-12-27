@@ -11,17 +11,20 @@
   <meta property="og:description" content="在 BASIC 脚本中为接收 HTTP 请求的端点命名。用于自动化之前，先核对订单系统发送的字段。" data-i18n="features.create-apis-in-word.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/zh-cn/features/create-apis-in-word/">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/service-sync.webp">
-  <meta property="og:image:alt" content="工程师在笔记本电脑上检查两个服务之间的同步情况。" data-i18n="apppages.integrations.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-create-apis-in-word.webp">
+  <meta property="og:image:alt" content="开发人员在笔记本电脑上连接订单 Webhook 端点。" data-i18n="features.create-apis-in-word.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/features/create-apis-in-word/", "headline": "通过 Webhook 接收订单", "name": "通过 Webhook 接收订单 | General Bots Standard", "inLanguage": "zh-cn", "description": "在 BASIC 脚本中为接收 HTTP 请求的端点命名。用于自动化之前，先核对订单系统发送的字段。", "image": "https://standard.generalbots.org/img/standard/service-sync.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/zh-cn/features/create-apis-in-word/", "headline": "通过 Webhook 接收订单", "name": "通过 Webhook 接收订单 | General Bots Standard", "inLanguage": "zh-cn", "description": "在 BASIC 脚本中为接收 HTTP 请求的端点命名。用于自动化之前，先核对订单系统发送的字段。", "image": "https://standard.generalbots.org/img/standard/feature-create-apis-in-word.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "家", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "功能", "item": "https://standard.generalbots.org/intl/zh-cn/features/"}, {"@type": "ListItem", "position": 3, "name": "通过 Webhook 接收订单", "item": "https://standard.generalbots.org/intl/zh-cn/features/create-apis-in-word/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "WEBHOOK 的作用是什么？", "acceptedAnswer": {"@type": "Answer", "text": "它命名一个 HTTP 端点，该端点在请求到达时运行当前的 BASIC 脚本。"}}, {"@type": "Question", "name": "我应该使用哪种有效负载格式？", "acceptedAnswer": {"@type": "Answer", "text": "使用记录的订单或合作伙伴字段进行集成；使用示例 JSON 负载进行测试并验证所需字段。"}}, {"@type": "Question", "name": "如何保护端点？", "acceptedAnswer": {"@type": "Answer", "text": "限制访问并验证脚本中的请求；不要依赖默默无闻，也不要记录凭据。"}}, {"@type": "Question", "name": "我可以从脚本调用其他系统吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的，通过为机器人配置的工具和操作；在启用写入之前检查风险和最低权限。"}}, {"@type": "Question", "name": "WEBHOOK稳定吗？", "acceptedAnswer": {"@type": "Answer", "text": "关键字标记为Beta；在连接生产订单系统之前测试错误处理和重复。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/create-apis-in-word/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/create-apis-in-word/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/create-apis-in-word/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/create-apis-in-word/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/create-apis-in-word/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="菜单" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
-          <h1 id="guide-title" data-i18n="features.create-apis-in-word.title">通过 Webhook 接收订单</h1>
-          <p data-i18n="features.create-apis-in-word.intro">在 BASIC 脚本中为接收 HTTP 请求的端点命名。用于自动化之前，先核对订单系统发送的字段。</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">查看示例</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-webhook.md"><span data-i18n="features.reference">技术参考</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/zh-cn/" data-i18n="nav.home">家</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.create-apis-in-word.title">通过 Webhook 接收订单</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/zh-cn/features/" data-i18n="nav.features">功能</a>
+            <h1 id="guide-title" data-i18n="features.create-apis-in-word.title">通过 Webhook 接收订单</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">贝塔</span></span></div>
+            <p data-i18n="features.create-apis-in-word.intro">在 BASIC 脚本中为接收 HTTP 请求的端点命名。用于自动化之前，先核对订单系统发送的字段。</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">设置步骤</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-webhook.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-create-apis-in-word.webp" srcset="/img/standard/thumbs/feature-create-apis-in-word.webp 448w, /img/standard/feature-create-apis-in-word.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="开发人员在笔记本电脑上连接订单 Webhook 端点。" data-i18n-attr="alt:features.create-apis-in-word.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/service-sync.webp" srcset="/img/standard/thumbs/service-sync.webp 448w, /img/standard/service-sync.webp 760w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="760" height="506" fetchpriority="high" decoding="async" alt="工程师在笔记本电脑上检查两个服务之间的同步情况。" data-i18n-attr="alt:apppages.integrations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">地位</span></dt><dd><span data-i18n="features.create-apis-in-word.status_detail">Beta — WEBHOOK 命名运行当前脚本的 HTTP 端点。</span></dd></div><div><dt><span data-i18n="guide.common.best_for">最适合</span></dt><dd><span data-i18n="features.create-apis-in-word.best_for">通过 HTTP 端点接收来自订单或合作伙伴系统的结构化请求。</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">你需要什么</span></dt><dd><span data-i18n="features.create-apis-in-word.prereq">使用 WEBHOOK、可访问的服务器端点和记录的请求负载的 BASIC 脚本。</span></dd></div><div><dt><span data-i18n="guide.common.related_app">相关应用</span></dt><dd><span data-i18n="features.create-apis-in-word.related_app">自动化、集成和 BASIC</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">能力</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.create-apis-in-word.matrix_caption">通过 HTTP 端点接收来自订单或合作伙伴系统的结构化请求。</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">能力</th><th scope="col" data-i18n="guide.common.col_support">状态/注释</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r1_cap">HTTP端点</th><td data-i18n="features.create-apis-in-word.matrix_r1_val">WEBHOOK 命名一个端点，该端点在请求到达时运行当前的 BASIC 脚本。</td></tr><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r2_cap">请求字段</th><td data-i18n="features.create-apis-in-word.matrix_r2_val">读取并验证您的订单或合作伙伴系统发送的 JSON 字段。</td></tr><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r3_cap">验证</th><td data-i18n="features.create-apis-in-word.matrix_r3_val">在创建记录或发送回复之前检查必填字段、类型和重复项。</td></tr><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r4_cap">到期</th><td data-i18n="features.create-apis-in-word.matrix_r4_val">测试版关键字；在连接生产系统之前测试格式错误和重复的有效负载。</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">它是如何运作的</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.create-apis-in-word.flow1">在 BASIC 中定义端点名称和请求字段。</span></li><li><span data-i18n="features.create-apis-in-word.flow2">发送带有示例 JSON 的测试 POST。</span></li><li><span data-i18n="features.create-apis-in-word.flow3">读取并验证脚本中的字段。</span></li><li><span data-i18n="features.create-apis-in-word.flow4">在连接发送者之前检查响应和副作用。</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">连接并配置</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.create-apis-in-word.setup1_t">命名端点</h3><p data-i18n="features.create-apis-in-word.setup1_b">在 BASIC 脚本中添加 WEBHOOK 关键字并记录路径和预期字段。</p></li><li><h3 data-i18n="features.create-apis-in-word.setup2_t">发送测试负载</h3><p data-i18n="features.create-apis-in-word.setup2_b">使用示例订单有效负载并验证脚本收到您期望的字段。</p></li><li><h3 data-i18n="features.create-apis-in-word.setup3_t">行动前先验证</h3><p data-i18n="features.create-apis-in-word.setup3_b">在创建记录或发送回复之前检查必填字段、类型和重复项。</p></li><li><h3 data-i18n="features.create-apis-in-word.setup4_t">确保发件人安全</h3><p data-i18n="features.create-apis-in-word.setup4_b">决定如何对端点进行身份验证或限制，并在没有秘密的情况下记录请求。</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">工作原理</h2>
@@ -88,11 +115,38 @@ order = body</code></pre>
             <summary><span data-i18n="features.check">核对答案</span></summary>
             <p data-i18n="features.create-apis-in-word.answer">该指令负责注册端点。脚本需要自行验证数据。在修改任何记录之前停止处理，并明确处理缺少 ID 的情况。</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/zh-cn/hosting/"><span data-i18n="standard.partner_cta">探索托管选项</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">安全和数据处理</h2>
+        <p data-i18n="features.create-apis-in-word.security">不要暴露未经验证而接受未经身份验证的写入的端点。在连接实时订单系统之前，限制字段、拒绝格式错误的请求、避免日志中的秘密并使用示例数据进行测试。</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+        <p data-i18n="features.create-apis-in-word.ops1">如果缺少字段，请将发送者 JSON 与读取它们的脚本进行比较，并记录不包含敏感值的请求形状。</p><p data-i18n="features.create-apis-in-word.ops2">如果出现重复订单，请在创建记录前添加外部订单ID等幂等性检查。</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq1_q">WEBHOOK 的作用是什么？</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq1_a">它命名一个 HTTP 端点，该端点在请求到达时运行当前的 BASIC 脚本。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq2_q">我应该使用哪种有效负载格式？</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq2_a">使用记录的订单或合作伙伴字段进行集成；使用示例 JSON 负载进行测试并验证所需字段。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq3_q">如何保护端点？</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq3_a">限制访问并验证脚本中的请求；不要依赖默默无闻，也不要记录凭据。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq4_q">我可以从脚本调用其他系统吗？</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq4_a">是的，通过为机器人配置的工具和操作；在启用写入之前检查风险和最低权限。</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq5_q">WEBHOOK稳定吗？</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq5_a">关键字标记为Beta；在连接生产订单系统之前测试错误处理和重复。</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-webhook.md"><span data-i18n="guide.common.docs">阅读文档</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/features/"><span data-i18n="nav.features">功能</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/use-cases/"><span data-i18n="standard.nav_workflows">使用案例</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

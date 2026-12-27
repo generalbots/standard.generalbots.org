@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/features/ai-search/", "headline": "Как найти правило во внутреннем регламенте", "name": "Как найти правило во внутреннем регламенте | General Bots Standard", "inLanguage": "ru", "description": "С помощью бета-версии шаблона AI Search найдите инструкцию в базе знаний. Прежде чем ответить в Chat, проверьте текст и дату вступления правила в силу.", "image": "https://standard.generalbots.org/img/standard/feature-ai-search.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Дом", "item": "https://standard.generalbots.org/intl/ru/"}, {"@type": "ListItem", "position": 2, "name": "Возможности", "item": "https://standard.generalbots.org/intl/ru/features/"}, {"@type": "ListItem", "position": 3, "name": "Как найти правило во внутреннем регламенте", "item": "https://standard.generalbots.org/intl/ru/features/ai-search/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какие источники использует AI Search?", "acceptedAnswer": {"@type": "Answer", "text": "Он извлекает отрывки из коллекции базы знаний, настроенной для бота; он не выполняет поиск в общедоступной сети, если у бота также нет веб-источника."}}, {"@type": "Question", "name": "Является ли AI-поиск производственной функцией?", "acceptedAnswer": {"@type": "Answer", "text": "Шаблон имеет пометку Beta. Проверяйте поиск и цитирование по текущим документам, прежде чем использовать их для принятия решений."}}, {"@type": "Question", "name": "Может ли он ответить из нового документа?", "acceptedAnswer": {"@type": "Answer", "text": "Да, после добавления документа в коллекцию и завершения индексации; повторно проверить вопросы по измененным разделам."}}, {"@type": "Question", "name": "Показывает ли это, откуда пришел ответ?", "acceptedAnswer": {"@type": "Answer", "text": "Он обосновывает ответы в найденных отрывках; рецензенты должны открыть цитируемый отрывок и проверить дату вступления в силу."}}, {"@type": "Question", "name": "Могут ли разные команды использовать разные коллекции?", "acceptedAnswer": {"@type": "Answer", "text": "Да, настройте сбор для каждого бота или сеанса и проверьте, кто может получить доступ к каждой базе знаний."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/ai-search/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/ai-search/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/ai-search/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/ai-search/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/ai-search/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Меню" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
-          <h1 id="guide-title" data-i18n="features.ai-search.title">Как найти правило во внутреннем регламенте</h1>
-          <p data-i18n="features.ai-search.intro">С помощью бета-версии шаблона AI Search найдите инструкцию в базе знаний. Прежде чем ответить в Chat, проверьте текст и дату вступления правила в силу.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Посмотреть пример</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/ai-search.md"><span data-i18n="features.reference">Техническая справка</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ru/" data-i18n="nav.home">Дом</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.ai-search.title">Как найти правило во внутреннем регламенте</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ru/features/" data-i18n="nav.features">Возможности</a>
+            <h1 id="guide-title" data-i18n="features.ai-search.title">Как найти правило во внутреннем регламенте</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Бета</span></span></div>
+            <p data-i18n="features.ai-search.intro">С помощью бета-версии шаблона AI Search найдите инструкцию в базе знаний. Прежде чем ответить в Chat, проверьте текст и дату вступления правила в силу.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Шаги настройки</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/ai-search.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-ai-search.webp" srcset="/img/standard/thumbs/feature-ai-search.webp 448w, /img/standard/feature-ai-search.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Руководитель отдела показывает коллеге выделенный фрагмент в результатах поиска." data-i18n-attr="alt:features.ai-search.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/feature-ai-search.webp" srcset="/img/standard/thumbs/feature-ai-search.webp 448w, /img/standard/feature-ai-search.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Руководитель отдела показывает коллеге выделенный фрагмент в результатах поиска." data-i18n-attr="alt:features.ai-search.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">С первого взгляда</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Статус</span></dt><dd><span data-i18n="features.ai-search.status_detail">Бета — шаблон AI-поиска для обоснованных ответов на документы.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Лучшее для</span></dt><dd><span data-i18n="features.ai-search.best_for">Команды отвечают на вопросы политики и руководства из утвержденных документов.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Что вам нужно</span></dt><dd><span data-i18n="features.ai-search.prereq">Индексированная коллекция базы знаний и чат-бот, использующий шаблон AI Search.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Связанное приложение</span></dt><dd><span data-i18n="features.ai-search.related_app">Чат, Диск и коллекции знаний</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Возможности</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.ai-search.matrix_caption">Команды отвечают на вопросы политики и руководства из утвержденных документов.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Возможность</th><th scope="col" data-i18n="guide.common.col_support">Статус / примечания</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.ai-search.matrix_r1_cap">Поиск документов</th><td data-i18n="features.ai-search.matrix_r1_val">Использует гибридное ключевое слово и векторный поиск по выбранной коллекции.</td></tr><tr><th scope="row" data-i18n="features.ai-search.matrix_r2_cap">Обоснованные ответы</th><td data-i18n="features.ai-search.matrix_r2_val">Возвращает ответ на основе полученных отрывков; рецензенты проверяют цитируемый отрывок и дату вступления в силу.</td></tr><tr><th scope="row" data-i18n="features.ai-search.matrix_r3_cap">Область применения и разрешения</th><td data-i18n="features.ai-search.matrix_r3_val">Бот может читать только коллекции, прикрепленные к его сеансу или настроенным источникам знаний.</td></tr><tr><th scope="row" data-i18n="features.ai-search.matrix_r4_cap">Зрелость</th><td data-i18n="features.ai-search.matrix_r4_val">Бета-шаблон; Прежде чем отвечать клиентам или персоналу, сверьтесь с текущими редакциями политики.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Как это работает</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.ai-search.flow1">Индексируйте утвержденные документы в коллекцию базы знаний.</span></li><li><span data-i18n="features.ai-search.flow2">Прикрепите коллекцию к боту с помощью USE KB или шаблона.</span></li><li><span data-i18n="features.ai-search.flow3">Задайте вопрос в чате и найдите совпадающие отрывки.</span></li><li><span data-i18n="features.ai-search.flow4">Прежде чем поделиться ответом, проверьте цитируемый отрывок и дату вступления в силу.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Подключите и настройте</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.ai-search.setup1_t">Создать коллекцию</h3><p data-i18n="features.ai-search.setup1_b">Добавьте текущие файлы политики или руководства в коллекцию базы знаний и дождитесь завершения индексации.</p></li><li><h3 data-i18n="features.ai-search.setup2_t">Начните с шаблона</h3><p data-i18n="features.ai-search.setup2_b">Используйте шаблон AI Search .gbai или настройте бота, который прикрепляет коллекцию с помощью USE KB.</p></li><li><h3 data-i18n="features.ai-search.setup3_t">Тест с известными ответами</h3><p data-i18n="features.ai-search.setup3_b">Задайте вопросы, ответы на которые есть в источнике, и убедитесь, что цитируемый отрывок соответствует текущему изданию.</p></li><li><h3 data-i18n="features.ai-search.setup4_t">Проверьте доступ и обновления</h3><p data-i18n="features.ai-search.setup4_b">Решите, кто может задавать вопросы и повторно индексировать при изменении исходных документов.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Принцип работы</h2>
@@ -87,11 +114,38 @@
             <summary><span data-i18n="features.check">Проверить ответ</span></summary>
             <p data-i18n="features.ai-search.answer">Срок истекает в четверг в полдень. Отсчёт начинается с уведомления. В шаблоне используется коллекция sheetlib. Для проверки укажите вместо неё коллекцию с вашим регламентом.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ru/hosting/"><span data-i18n="standard.partner_cta">Изучите варианты хостинга</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Безопасность и обработка данных</h2>
+        <p data-i18n="features.ai-search.security">Не допускайте попадания конфиденциальных документов в коллекции, используемые непреднамеренными ботами. Просмотрите цитаты и даты вступления в силу и не рассматривайте полученный отрывок как юридическую или политическую рекомендацию без одобрения владельца.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Ограничения и устранение неполадок</h2>
+        <p data-i18n="features.ai-search.ops1">Если в ответах отсутствует обновленная политика, убедитесь, что новый документ был проиндексирован и что в вопросе выбрана правильная коллекция.</p><p data-i18n="features.ai-search.ops2">Если в ответах отсутствует цитирование, протестируйте этап поиска и убедитесь, что бот использует сбор знаний, а не необоснованную прозу.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Часто задаваемые вопросы</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.ai-search.faq1_q">Какие источники использует AI Search?</span></summary>
+            <p><span data-i18n="features.ai-search.faq1_a">Он извлекает отрывки из коллекции базы знаний, настроенной для бота; он не выполняет поиск в общедоступной сети, если у бота также нет веб-источника.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq2_q">Является ли AI-поиск производственной функцией?</span></summary>
+            <p><span data-i18n="features.ai-search.faq2_a">Шаблон имеет пометку Beta. Проверяйте поиск и цитирование по текущим документам, прежде чем использовать их для принятия решений.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq3_q">Может ли он ответить из нового документа?</span></summary>
+            <p><span data-i18n="features.ai-search.faq3_a">Да, после добавления документа в коллекцию и завершения индексации; повторно проверить вопросы по измененным разделам.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq4_q">Показывает ли это, откуда пришел ответ?</span></summary>
+            <p><span data-i18n="features.ai-search.faq4_a">Он обосновывает ответы в найденных отрывках; рецензенты должны открыть цитируемый отрывок и проверить дату вступления в силу.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq5_q">Могут ли разные команды использовать разные коллекции?</span></summary>
+            <p><span data-i18n="features.ai-search.faq5_a">Да, настройте сбор для каждого бота или сеанса и проверьте, кто может получить доступ к каждой базе знаний.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Следующие шаги</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/ai-search.md"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/features/"><span data-i18n="nav.features">Возможности</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/use-cases/"><span data-i18n="standard.nav_workflows">Варианты использования</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

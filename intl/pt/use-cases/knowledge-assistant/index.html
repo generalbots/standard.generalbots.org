@@ -17,8 +17,10 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "General Bots Standard", "item": "https://standard.generalbots.org/intl/pt/"}, {"@type": "ListItem", "position": 2, "name": "Casos de uso", "item": "https://standard.generalbots.org/intl/pt/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Assistente de IA para consultas internas", "item": "https://standard.generalbots.org/intl/pt/use-cases/knowledge-assistant/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "De quais aplicativos o assistente de conhecimento precisa?", "acceptedAnswer": {"@type": "Answer", "text": "Drive para documentos de referência, AI Search para recuperação e Chat como superfície de conversa."}}, {"@type": "Question", "name": "Responde de algum documento?", "acceptedAnswer": {"@type": "Answer", "text": "Somente de coleções configuradas para o bot; verifique a indexação e as permissões antes de convidar usuários."}}, {"@type": "Question", "name": "Como faço para testar o assistente?", "acceptedAnswer": {"@type": "Answer", "text": "Faça perguntas com respostas nos documentos, abra o trecho citado e teste uma pergunta sem resposta clara."}}, {"@type": "Question", "name": "A pesquisa de IA é definitiva?", "acceptedAnswer": {"@type": "Answer", "text": "O modelo AI Search é Beta; verifique a recuperação e as respostas em relação aos documentos atuais antes de confiar neles."}}, {"@type": "Question", "name": "Ele pode substituir os proprietários de apólices?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Ajuda a encontrar e resumir o material; as pessoas continuam responsáveis pela interpretação e exceções das políticas."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/use-cases/knowledge-assistant/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/use-cases/knowledge-assistant/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/use-cases/knowledge-assistant/">
@@ -31,7 +33,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/use-cases/knowledge-assistant/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/use-cases/knowledge-assistant/">
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Pular para o conteúdo</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -43,7 +45,7 @@
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
-        <nav class="st-breadcrumb" aria-label="Caminho de navegação" data-i18n-attr="aria-label:standard.case_breadcrumb">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Caminho de navegação" data-i18n-attr="aria-label:standard.case_breadcrumb">
           <a href="/intl/pt/">General Bots Standard</a><span aria-hidden="true">/</span>
           <a href="/intl/pt/use-cases/" data-i18n="standard.nav_workflows">Casos de uso</a><span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="standard.case_knowledge_assistant_label">Assistente de IA para consultas internas</span>
@@ -98,6 +100,41 @@
           <p data-i18n="standard.case_knowledge_assistant_example_body">Uma pessoa recém-contratada pergunta quais despesas de viagem exigem autorização prévia. O assistente resume a regra e indica o trecho da política. Se houver uma exceção, o RH consulta a mesma fonte para decidir como proceder.</p>
         </div>
       </section>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">De relance</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">Status</dt><dd data-i18n="standard.case_knowledge_assistant_status">Padrão compatível — Drive, AI Search (modelo Beta) e Chat; verificar indexação e citações.</dd></div>
+        <div><dt data-i18n="guide.common.team">Equipe</dt><dd data-i18n="standard.case_knowledge_assistant_team">TI e gestão do conhecimento</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">Aplicativos usados</dt><dd><span class="guide-inline-links"><a href="/intl/pt/drive/">Drive</a> <a href="/intl/pt/features/ai-search/" data-i18n="feature.ai-search">Busca com IA</a> <a href="/intl/pt/chat/">Chat</a></span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">O que você precisa</dt><dd data-i18n="standard.case_knowledge_assistant_setup">Escolha um modelo local ou hospedado. Defina quais documentos entram na base de conhecimento e quais equipes podem consultar cada coleção.</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">Segurança e tratamento de dados</h2>
+      <p data-i18n="standard.case_knowledge_assistant_security">Apenas indexe documentos que a equipe pretendida possa ler. Revise as passagens originais e as permissões antes de responder a perguntas sobre políticas; O AI Search não substitui a decisão do proprietário.</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">Limites e solução de problemas</h2>
+      <p data-i18n="standard.case_knowledge_assistant_limits">Se uma resposta perder uma nova política, confirme se o documento está indexado e a coleção correta está anexada; teste novamente com perguntas criadas antes e depois da atualização.</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">Perguntas frequentes</h2>
+      <div data-faq-list>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_0_q">De quais aplicativos o assistente de conhecimento precisa?</summary><p data-i18n="standard.case_knowledge_assistant_faq_0_a">Drive para documentos de referência, AI Search para recuperação e Chat como superfície de conversa.</p></details>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_1_q">Responde de algum documento?</summary><p data-i18n="standard.case_knowledge_assistant_faq_1_a">Somente de coleções configuradas para o bot; verifique a indexação e as permissões antes de convidar usuários.</p></details>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_2_q">Como faço para testar o assistente?</summary><p data-i18n="standard.case_knowledge_assistant_faq_2_a">Faça perguntas com respostas nos documentos, abra o trecho citado e teste uma pergunta sem resposta clara.</p></details>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_3_q">A pesquisa de IA é definitiva?</summary><p data-i18n="standard.case_knowledge_assistant_faq_3_a">O modelo AI Search é Beta; verifique a recuperação e as respostas em relação aos documentos atuais antes de confiar neles.</p></details>
+        <details><summary data-i18n="standard.case_knowledge_assistant_faq_4_q">Ele pode substituir os proprietários de apólices?</summary><p data-i18n="standard.case_knowledge_assistant_faq_4_a">Não. Ajuda a encontrar e resumir o material; as pessoas continuam responsáveis pela interpretação e exceções das políticas.</p></details>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Próximas etapas</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="https://docs.generalbots.org/standard/en/02-talk/chat.html" hreflang="en"><span data-i18n="standard.case_knowledge_assistant_guide">Guia de Chat (em inglês)</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/apps/"><span data-i18n="standard.all_apps">Ver catálogo de aplicativos</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/pt/contact/#demo"><span data-i18n="standard.book">Solicitar demonstração</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="st-case-related" aria-label="Outros casos de uso" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="channels.whatsapp.meta">Самовывоз заказов через WhatsApp | General Bots Standard</title>
-  <meta name="description" content="Отвечайте на вопросы о самовывозе через WhatsApp Cloud API. Прежде чем назвать время, проверьте настройку вебхука и статус заказа." data-i18n="channels.whatsapp.intro">
+  <title data-i18n="channels.whatsapp.meta">Интеграция WhatsApp Cloud API | Общий стандарт ботов</title>
+  <meta name="description" content="Подключите номер WhatsApp Business через Meta Cloud API, чтобы отвечать на сообщения клиентов, получать фотографии и файлы и передавать сложные запросы своей команде." data-i18n="channels.whatsapp.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ru/integrations/channels/whatsapp/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Самовывоз заказов через WhatsApp | General Bots Standard" data-i18n="channels.whatsapp.meta">
-  <meta property="og:description" content="Отвечайте на вопросы о самовывозе через WhatsApp Cloud API. Прежде чем назвать время, проверьте настройку вебхука и статус заказа." data-i18n="channels.whatsapp.intro">
+  <meta property="og:title" content="Интеграция WhatsApp Cloud API | Общий стандарт ботов" data-i18n="channels.whatsapp.meta">
+  <meta property="og:description" content="Подключите номер WhatsApp Business через Meta Cloud API, чтобы отвечать на сообщения клиентов, получать фотографии и файлы и передавать сложные запросы своей команде." data-i18n="channels.whatsapp.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ru/integrations/channels/whatsapp/">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/channel-whatsapp.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/integrations/channels/whatsapp/", "headline": "Самовывоз заказов через WhatsApp", "name": "Самовывоз заказов через WhatsApp | General Bots Standard", "inLanguage": "ru", "description": "Отвечайте на вопросы о самовывозе через WhatsApp Cloud API. Прежде чем назвать время, проверьте настройку вебхука и статус заказа.", "image": "https://standard.generalbots.org/img/standard/channel-whatsapp.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ru/integrations/channels/whatsapp/", "headline": "Интеграция WhatsApp Cloud API", "name": "Интеграция WhatsApp Cloud API | Общий стандарт ботов", "inLanguage": "ru", "description": "Подключите номер WhatsApp Business через Meta Cloud API, чтобы отвечать на сообщения клиентов, получать фотографии и файлы и передавать сложные запросы своей команде.", "image": "https://standard.generalbots.org/img/standard/channel-whatsapp.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Дом", "item": "https://standard.generalbots.org/intl/ru/"}, {"@type": "ListItem", "position": 2, "name": "Интеграции", "item": "https://standard.generalbots.org/intl/ru/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Каналы связи", "item": "https://standard.generalbots.org/intl/ru/integrations/channels/"}, {"@type": "ListItem", "position": 4, "name": "Интеграция WhatsApp Cloud API", "item": "https://standard.generalbots.org/intl/ru/integrations/channels/whatsapp/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какой API WhatsApp используют General Bots?", "acceptedAnswer": {"@type": "Answer", "text": "Он подключается напрямую к API-интерфейсу WhatsApp Cloud от Meta; ни один поставщик бизнес-решений не находится между ними."}}, {"@type": "Question", "name": "Могут ли клиенты отправлять фотографии и документы?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Входящие медиафайлы загружаются с помощью токена доступа и сохраняются в папке «Входящие» на Диске бота; модель видит маркер и любую подпись."}}, {"@type": "Question", "name": "Может ли бот отправлять изображения или шаблоны?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Исходящие сообщения представляют собой только обычный текст, поэтому начните разговор со стороны клиента или менеджера WhatsApp, если требуется шаблон."}}, {"@type": "Question", "name": "Почему ответы приходят не от того бота?", "acceptedAnswer": {"@type": "Answer", "text": "Входящая доставка сопоставляется с идентификатором номера телефона. Подключите идентификатор номера телефона каждого номера к предполагаемому боту и передайте bot_id для исходящих вызовов в рабочих областях с несколькими номерами."}}, {"@type": "Question", "name": "Где хранятся учетные данные?", "acceptedAnswer": {"@type": "Answer", "text": "Секретные поля сохраняются в записи хранилища подключения, и маршрутизатор применяет изменения после перезапуска бот-сервера."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/channels/whatsapp/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/channels/whatsapp/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/channels/whatsapp/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/channels/whatsapp/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/channels/whatsapp/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Перейти к содержимому</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Меню" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ru/integrations/channels/" data-i18n="channels.series">Каналы связи</a>
-          <h1 id="guide-title" data-i18n="channels.whatsapp.title">Самовывоз заказов через WhatsApp</h1>
-          <p data-i18n="channels.whatsapp.intro">Отвечайте на вопросы о самовывозе через WhatsApp Cloud API. Прежде чем назвать время, проверьте настройку вебхука и статус заказа.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Посмотреть пример</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/crates/botwhatsapp/src/webhooks.rs"><span data-i18n="features.reference">Техническая справка</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Путь навигации" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ru/" data-i18n="nav.home">Дом</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/integrations/" data-i18n="nav.integrations">Интеграции</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ru/integrations/channels/" data-i18n="channels.series">Каналы связи</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="channels.whatsapp.title">Интеграция WhatsApp Cloud API</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ru/integrations/channels/" data-i18n="channels.series">Каналы связи</a>
+            <h1 id="guide-title" data-i18n="channels.whatsapp.title">Интеграция WhatsApp Cloud API</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Бета</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">двусторонний</span></span></div>
+            <p data-i18n="channels.whatsapp.intro">Подключите номер WhatsApp Business через Meta Cloud API, чтобы отвечать на сообщения клиентов, получать фотографии и файлы и передавать сложные запросы своей команде.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Шаги настройки</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/10-channels/whatsapp.html"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/channel-whatsapp.webp" srcset="/img/standard/thumbs/channel-whatsapp.webp 448w, /img/standard/channel-whatsapp.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Руководительница склада читает сообщение на телефоне рядом со штабелем транспортных ящиков." data-i18n-attr="alt:channels.whatsapp.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/channel-whatsapp.webp" srcset="/img/standard/thumbs/channel-whatsapp.webp 448w, /img/standard/channel-whatsapp.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Руководительница склада читает сообщение на телефоне рядом со штабелем транспортных ящиков." data-i18n-attr="alt:channels.whatsapp.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">С первого взгляда</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">Поставщик</span></dt><dd><span data-i18n="channels.whatsapp.provider">Мета-API облака WhatsApp</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Лучшее для</span></dt><dd><span data-i18n="channels.whatsapp.best_for">Вопросы о получении, обновления заказов и поддержка клиентов, где WhatsApp является основным каналом.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Что вам нужно</span></dt><dd><span data-i18n="channels.whatsapp.prereq">Учетная запись Meta WhatsApp Business, идентификатор номера телефона, токен доступа, токен проверки веб-перехватчика и секрет приложения.</span></dd></div><div><dt><span data-i18n="guide.common.status">Статус</span></dt><dd><span data-i18n="channels.whatsapp.status_detail">Бета-версия — поддерживаются входящие сообщения и входящие медиафайлы; исходящие ответы представляют собой обычный текст.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Возможности</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="channels.whatsapp.matrix_caption">Возможности интеграции WhatsApp Cloud API</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Возможность</th><th scope="col" data-i18n="guide.common.col_support">Статус / примечания</th></tr></thead><tbody><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r1_cap">Входящий текст</th><td data-i18n="channels.whatsapp.matrix_r1_val">Поддерживается — сообщения проходят через обычный конвейер бота.</td></tr><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r2_cap">Входящие медиа</th><td data-i18n="channels.whatsapp.matrix_r2_val">Поддерживается — фотографии, аудио, документы и стикеры хранятся в папке «Входящие» на Диске и передаются в виде маркера и подписи.</td></tr><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r3_cap">Исходящие ответы</th><td data-i18n="channels.whatsapp.matrix_r3_val">Только текст — ответы отправляются частями обычного текста размером до 4096 байт.</td></tr><tr><th scope="row" data-i18n="channels.whatsapp.matrix_r4_cap">Исходящие медиа и шаблоны</th><td data-i18n="channels.whatsapp.matrix_r4_val">Пока недоступно — начните общение со стороны клиента или через WhatsApp Manager.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Как это работает</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="channels.whatsapp.flow1">Клиент отправляет сообщение WhatsApp на ваш рабочий номер.</span></li><li><span data-i18n="channels.whatsapp.flow2">Meta публикует подписанный веб-хук в /api/whatsapp/webhook, и секрет приложения проверяется.</span></li><li><span data-i18n="channels.whatsapp.flow3">Бот разрешает соединение по идентификатору номера телефона и запускает конвейер бота.</span></li><li><span data-i18n="channels.whatsapp.flow4">Ответ доставляется в виде обычного текста через Cloud API.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Подключите и настройте</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="channels.whatsapp.setup1_t">Создайте подключение к WhatsApp Business</h3><p data-i18n="channels.whatsapp.setup1_b">В разделе «Интеграции» откройте соединение бота с WhatsApp Business и введите идентификатор номера телефона, токен доступа, токен проверки веб-перехватчика и секрет приложения. Секреты хранятся в Vault.</p></li><li><h3 data-i18n="channels.whatsapp.setup2_t">Зарегистрируйте вебхук</h3><p data-i18n="channels.whatsapp.setup2_b">На панели управления мета-приложением укажите URL-адрес обратного вызова по адресу https://your-host/api/whatsapp/webhook и используйте тот же токен проверки. Убедитесь, что настроены отчеты GET /api/whatsapp/status.</p></li><li><h3 data-i18n="channels.whatsapp.setup3_t">Привязать номер к боту</h3><p data-i18n="channels.whatsapp.setup3_b">Сопоставьте идентификатор номера телефона в соединении, которое должно ответить. В рабочей области с несколькими номерами передавайте bot_id при исходящих вызовах.</p></li><li><h3 data-i18n="channels.whatsapp.setup4_t">Отправить тестовое сообщение</h3><p data-i18n="channels.whatsapp.setup4_b">Отправьте сообщение на номер телефона клиента, подтвердите ответы бота и отправьте фотографию, чтобы убедиться, что она попала на Диск.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">Принцип работы</h2>
@@ -90,17 +119,44 @@
             <summary><span data-i18n="channels.verify">Что проверить</span></summary>
             <p data-i18n="channels.whatsapp.answer">Уточните личность клиента и откройте заказ. Если подтверждена только оплата, узнайте в магазине, готов ли заказ, прежде чем называть время.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ru/hosting/"><span data-i18n="standard.partner_cta">Изучите варианты хостинга</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Безопасность и обработка данных</h2>
+        <p data-i18n="channels.whatsapp.security_body">Секреты и токены приложений хранятся в записи хранилища подключения. Каждая доставка проверяется на соответствие X-Hub-Signature-256, и недействительные или неподписанные запросы отклоняются. Медиафайлы хранятся в папке «Входящие» на Диске; держите контент клиентов в рамках своей политики.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Ограничения и устранение неполадок</h2>
+        <p data-i18n="channels.whatsapp.ops1">Маршрутизатор считывает учетные данные при запуске; перезапустите бот-сервер после их ротации. За пределами 24-часового окна обслуживания клиентов Meta разрешены только утвержденные шаблоны, и этот канал пока не может их отправлять.</p><p data-i18n="channels.whatsapp.ops2">Если ничего не приходит, убедитесь, что веб-перехватчик доступен из Meta, токен проверки соответствует и секрет приложения установлен. Если ответы не получены, проверьте идентификатор номера телефона и путь к хранилищу бота.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Часто задаваемые вопросы</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="channels.whatsapp.faq1_q">Какой API WhatsApp используют General Bots?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq1_a">Он подключается напрямую к API-интерфейсу WhatsApp Cloud от Meta; ни один поставщик бизнес-решений не находится между ними.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq2_q">Могут ли клиенты отправлять фотографии и документы?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq2_a">Да. Входящие медиафайлы загружаются с помощью токена доступа и сохраняются в папке «Входящие» на Диске бота; модель видит маркер и любую подпись.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq3_q">Может ли бот отправлять изображения или шаблоны?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq3_a">Нет. Исходящие сообщения представляют собой только обычный текст, поэтому начните разговор со стороны клиента или менеджера WhatsApp, если требуется шаблон.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq4_q">Почему ответы приходят не от того бота?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq4_a">Входящая доставка сопоставляется с идентификатором номера телефона. Подключите идентификатор номера телефона каждого номера к предполагаемому боту и передайте bot_id для исходящих вызовов в рабочих областях с несколькими номерами.</span></p>
+          </details><details>
+            <summary><span data-i18n="channels.whatsapp.faq5_q">Где хранятся учетные данные?</span></summary>
+            <p><span data-i18n="channels.whatsapp.faq5_a">Секретные поля сохраняются в записи хранилища подключения, и маршрутизатор применяет изменения после перезапуска бот-сервера.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Следующие шаги</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/10-channels/whatsapp.html"><span data-i18n="guide.common.docs">Прочтите документацию</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/integrations/channels/"><span data-i18n="channels.series">Каналы связи</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/use-cases/whatsapp-business-assistant/"><span data-i18n="standard.case_whatsapp_business_assistant_label">Помощник для WhatsApp Business</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ru/contact/#demo"><span data-i18n="standard.book">Запросить демонстрацию</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="channels.series">Каналы связи</h2>
-        <a class="st-link" href="/intl/ru/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">Помощь с выбором товара в чате на сайте</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/ru/integrations/channels/email/"><span data-i18n="channels.email.title">Ответы на письма в одной цепочке</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/integrations/channels/web-chat/"><span data-i18n="channels.web-chat.title">Веб-чат для вашего сайта</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ru/integrations/channels/email/"><span data-i18n="channels.email.title">Интеграция электронной почты для почты</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/use-cases/whatsapp-business-assistant/"><span data-i18n="standard.case_whatsapp_business_assistant_label">Помощник для WhatsApp Business</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/integrations/channels/"><span data-i18n="channels.home.title">Выберите канал для команды</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ru/resources/"><span data-i18n="guide.all">Все материалы</span> <span aria-hidden="true">→</span></a>

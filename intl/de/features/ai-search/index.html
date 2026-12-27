@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/de/features/ai-search/", "headline": "Interne Richtlinien mit KI durchsuchen", "name": "Interne Richtlinien mit KI durchsuchen | General Bots Standard", "inLanguage": "de", "description": "Mit der Betaversion der Vorlage AI Search finden Sie Abläufe in der Wissensdatenbank. Prüfen Sie die Textstelle und das Gültigkeitsdatum vor Ihrer Antwort in Chat.", "image": "https://standard.generalbots.org/img/standard/feature-ai-search.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Heim", "item": "https://standard.generalbots.org/intl/de/"}, {"@type": "ListItem", "position": 2, "name": "Funktionen", "item": "https://standard.generalbots.org/intl/de/features/"}, {"@type": "ListItem", "position": 3, "name": "Interne Richtlinien mit KI durchsuchen", "item": "https://standard.generalbots.org/intl/de/features/ai-search/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Welche Quellen nutzt AI Search?", "acceptedAnswer": {"@type": "Answer", "text": "Es ruft Passagen aus der für den Bot konfigurierten Wissensdatenbanksammlung ab; Es durchsucht das öffentliche Web nicht, es sei denn, der Bot verfügt auch über eine Webquelle."}}, {"@type": "Question", "name": "Ist AI Search eine Produktionsfunktion?", "acceptedAnswer": {"@type": "Answer", "text": "Die Vorlage ist als Beta gekennzeichnet. Überprüfen Sie den Abruf und die Zitate anhand aktueller Dokumente, bevor Sie sie für Entscheidungen verwenden."}}, {"@type": "Question", "name": "Kann es aus einem neuen Dokument antworten?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, nachdem das Dokument zur Sammlung hinzugefügt und die Indizierung abgeschlossen ist; Fragen zu geänderten Abschnitten erneut testen."}}, {"@type": "Question", "name": "Zeigt es, woher die Antwort kam?", "acceptedAnswer": {"@type": "Answer", "text": "Es begründet Antworten in wiedergefundenen Passagen; Gutachter sollten die zitierte Passage öffnen und das Gültigkeitsdatum überprüfen."}}, {"@type": "Question", "name": "Können verschiedene Teams unterschiedliche Sammlungen verwenden?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, konfigurieren Sie die Sammlung pro Bot oder Sitzung und überprüfen Sie, wer auf die einzelnen Wissensdatenbanken zugreifen kann."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/ai-search/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/ai-search/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/ai-search/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/ai-search/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/ai-search/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Zum Inhalt springen</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menü" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/de/features/" data-i18n="nav.features">Funktionen</a>
-          <h1 id="guide-title" data-i18n="features.ai-search.title">Interne Richtlinien mit KI durchsuchen</h1>
-          <p data-i18n="features.ai-search.intro">Mit der Betaversion der Vorlage AI Search finden Sie Abläufe in der Wissensdatenbank. Prüfen Sie die Textstelle und das Gültigkeitsdatum vor Ihrer Antwort in Chat.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Beispiel ansehen</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/ai-search.md"><span data-i18n="features.reference">Technische Referenz</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Navigationspfad" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/de/" data-i18n="nav.home">Heim</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/de/features/" data-i18n="nav.features">Funktionen</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.ai-search.title">Interne Richtlinien mit KI durchsuchen</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/de/features/" data-i18n="nav.features">Funktionen</a>
+            <h1 id="guide-title" data-i18n="features.ai-search.title">Interne Richtlinien mit KI durchsuchen</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Beta</span></span></div>
+            <p data-i18n="features.ai-search.intro">Mit der Betaversion der Vorlage AI Search finden Sie Abläufe in der Wissensdatenbank. Prüfen Sie die Textstelle und das Gültigkeitsdatum vor Ihrer Antwort in Chat.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Einrichtungsschritte</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/ai-search.md"><span data-i18n="guide.common.docs">Lesen Sie die Dokumentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-ai-search.webp" srcset="/img/standard/thumbs/feature-ai-search.webp 448w, /img/standard/feature-ai-search.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Eine Betriebsleiterin zeigt einem Kollegen eine markierte Stelle im Suchergebnis." data-i18n-attr="alt:features.ai-search.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/feature-ai-search.webp" srcset="/img/standard/thumbs/feature-ai-search.webp 448w, /img/standard/feature-ai-search.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="Eine Betriebsleiterin zeigt einem Kollegen eine markierte Stelle im Suchergebnis." data-i18n-attr="alt:features.ai-search.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">Auf einen Blick</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="features.ai-search.status_detail">Beta – AI-Suchvorlage für fundierte Dokumentantworten.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Am besten für</span></dt><dd><span data-i18n="features.ai-search.best_for">Teams beantworten Richtlinien- und manuelle Fragen aus genehmigten Dokumenten.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">Was Sie brauchen</span></dt><dd><span data-i18n="features.ai-search.prereq">Eine indizierte Wissensdatenbanksammlung und ein Chatbot unter Verwendung der AI Search-Vorlage.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Verwandte App</span></dt><dd><span data-i18n="features.ai-search.related_app">Chat, Drive und Wissenssammlungen</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Fähigkeiten</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.ai-search.matrix_caption">Teams beantworten Richtlinien- und manuelle Fragen aus genehmigten Dokumenten.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Fähigkeit</th><th scope="col" data-i18n="guide.common.col_support">Status/Notizen</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.ai-search.matrix_r1_cap">Dokumentenabruf</th><td data-i18n="features.ai-search.matrix_r1_val">Verwendet hybride Schlüsselwort- und Vektorabfrage für die ausgewählte Sammlung.</td></tr><tr><th scope="row" data-i18n="features.ai-search.matrix_r2_cap">Bodenständige Antworten</th><td data-i18n="features.ai-search.matrix_r2_val">Gibt eine Antwort basierend auf den abgerufenen Passagen zurück; Gutachter prüfen die zitierte Passage und das Datum des Inkrafttretens.</td></tr><tr><th scope="row" data-i18n="features.ai-search.matrix_r3_cap">Umfang und Berechtigungen</th><td data-i18n="features.ai-search.matrix_r3_val">Der Bot kann nur Sammlungen lesen, die an seine Sitzung oder konfigurierte Wissensquellen angehängt sind.</td></tr><tr><th scope="row" data-i18n="features.ai-search.matrix_r4_cap">Reife</th><td data-i18n="features.ai-search.matrix_r4_val">Beta-Vorlage; Überprüfen Sie die aktuellen Richtlinienversionen, bevor Sie Kunden oder Mitarbeitern antworten.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">Wie es funktioniert</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.ai-search.flow1">Indexieren Sie genehmigte Dokumente in einer Wissensdatenbanksammlung.</span></li><li><span data-i18n="features.ai-search.flow2">Hängen Sie die Sammlung mit USE KB oder der Vorlage an den Bot an.</span></li><li><span data-i18n="features.ai-search.flow3">Stellen Sie im Chat eine Frage und rufen Sie passende Passagen ab.</span></li><li><span data-i18n="features.ai-search.flow4">Überprüfen Sie die zitierte Passage und das Datum des Inkrafttretens, bevor Sie die Antwort weitergeben.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Anschließen und konfigurieren</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.ai-search.setup1_t">Erstellen Sie eine Sammlung</h3><p data-i18n="features.ai-search.setup1_b">Fügen Sie aktuelle Richtlinien- oder Handbuchdateien zu einer Wissensdatenbanksammlung hinzu und lassen Sie die Indizierung abschließen.</p></li><li><h3 data-i18n="features.ai-search.setup2_t">Beginnen Sie mit der Vorlage</h3><p data-i18n="features.ai-search.setup2_b">Verwenden Sie die AI Search .gbai-Vorlage oder konfigurieren Sie einen Bot, der die Sammlung mit USE KB anhängt.</p></li><li><h3 data-i18n="features.ai-search.setup3_t">Testen Sie mit bekannten Antworten</h3><p data-i18n="features.ai-search.setup3_b">Stellen Sie Fragen, deren Antworten in der Quelle enthalten sind, und stellen Sie sicher, dass die zitierte Passage mit der aktuellen Ausgabe übereinstimmt.</p></li><li><h3 data-i18n="features.ai-search.setup4_t">Überprüfen Sie den Zugriff und die Aktualisierungen</h3><p data-i18n="features.ai-search.setup4_b">Entscheiden Sie, wer Fragen stellen und neu indizieren darf, wenn sich Quelldokumente ändern.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">So funktioniert es</h2>
@@ -87,11 +114,38 @@
             <summary><span data-i18n="features.check">Antwort prüfen</span></summary>
             <p data-i18n="features.ai-search.answer">Die Frist endet am Donnerstag um zwölf Uhr mittags. Maßgeblich ist die Nachricht. Ersetzen Sie die Sammlung sheetlib in der Vorlage für den Test durch die Sammlung mit Ihrer Richtlinie.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/de/hosting/"><span data-i18n="standard.partner_cta">Entdecken Sie Hosting-Optionen</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/de/contact/#demo"><span data-i18n="standard.book">Demo anfragen</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Sicherheit und Datenverarbeitung</h2>
+        <p data-i18n="features.ai-search.security">Halten Sie vertrauliche Dokumente von Sammlungen fern, die von unbeabsichtigten Bots verwendet werden. Überprüfen Sie Zitate und Gültigkeitsdaten und behandeln Sie eine abgerufene Passage nicht ohne Zustimmung des Eigentümers als Rechts- oder Richtlinienberatung.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Grenzen und Fehlerbehebung</h2>
+        <p data-i18n="features.ai-search.ops1">Wenn in den Antworten eine aktualisierte Richtlinie fehlt, überprüfen Sie, ob das neue Dokument indiziert wurde und ob die Frage die richtige Sammlung auswählt.</p><p data-i18n="features.ai-search.ops2">Wenn in den Antworten kein Zitat enthalten ist, testen Sie den Abrufschritt und stellen Sie sicher, dass der Bot die Wissenssammlung und nicht unbegründete Prosa verwendet.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Häufig gestellte Fragen</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.ai-search.faq1_q">Welche Quellen nutzt AI Search?</span></summary>
+            <p><span data-i18n="features.ai-search.faq1_a">Es ruft Passagen aus der für den Bot konfigurierten Wissensdatenbanksammlung ab; Es durchsucht das öffentliche Web nicht, es sei denn, der Bot verfügt auch über eine Webquelle.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq2_q">Ist AI Search eine Produktionsfunktion?</span></summary>
+            <p><span data-i18n="features.ai-search.faq2_a">Die Vorlage ist als Beta gekennzeichnet. Überprüfen Sie den Abruf und die Zitate anhand aktueller Dokumente, bevor Sie sie für Entscheidungen verwenden.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq3_q">Kann es aus einem neuen Dokument antworten?</span></summary>
+            <p><span data-i18n="features.ai-search.faq3_a">Ja, nachdem das Dokument zur Sammlung hinzugefügt und die Indizierung abgeschlossen ist; Fragen zu geänderten Abschnitten erneut testen.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq4_q">Zeigt es, woher die Antwort kam?</span></summary>
+            <p><span data-i18n="features.ai-search.faq4_a">Es begründet Antworten in wiedergefundenen Passagen; Gutachter sollten die zitierte Passage öffnen und das Gültigkeitsdatum überprüfen.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.ai-search.faq5_q">Können verschiedene Teams unterschiedliche Sammlungen verwenden?</span></summary>
+            <p><span data-i18n="features.ai-search.faq5_a">Ja, konfigurieren Sie die Sammlung pro Bot oder Sitzung und überprüfen Sie, wer auf die einzelnen Wissensdatenbanken zugreifen kann.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Nächste Schritte</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/templates/ai-search.md"><span data-i18n="guide.common.docs">Lesen Sie die Dokumentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/de/features/"><span data-i18n="nav.features">Funktionen</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/de/use-cases/"><span data-i18n="standard.nav_workflows">Anwendungsfälle</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/de/contact/#demo"><span data-i18n="standard.book">Demo anfragen</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

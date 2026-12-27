@@ -11,17 +11,20 @@
   <meta property="og:description" content="Name an incoming HTTP endpoint in a BASIC script. Check which fields the order system sends before using them in an automation." data-i18n="features.create-apis-in-word.intro">
   <meta property="og:url" content="https://standard.generalbots.org/features/create-apis-in-word/">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/service-sync.webp">
-  <meta property="og:image:alt" content="An engineer checks synchronization between two services on a laptop." data-i18n="apppages.integrations.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-create-apis-in-word.webp">
+  <meta property="og:image:alt" content="A developer connects an order webhook endpoint on a laptop." data-i18n="features.create-apis-in-word.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/features/create-apis-in-word/", "headline": "Receive orders through a webhook", "name": "Receive orders through a webhook | General Bots Standard", "inLanguage": "en", "description": "Name an incoming HTTP endpoint in a BASIC script. Check which fields the order system sends before using them in an automation.", "image": "https://standard.generalbots.org/img/standard/service-sync.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/features/create-apis-in-word/", "headline": "Receive orders through a webhook", "name": "Receive orders through a webhook | General Bots Standard", "inLanguage": "en", "description": "Name an incoming HTTP endpoint in a BASIC script. Check which fields the order system sends before using them in an automation.", "image": "https://standard.generalbots.org/img/standard/feature-create-apis-in-word.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://standard.generalbots.org/"}, {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://standard.generalbots.org/features/"}, {"@type": "ListItem", "position": 3, "name": "Receive orders through a webhook", "item": "https://standard.generalbots.org/features/create-apis-in-word/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does WEBHOOK do?", "acceptedAnswer": {"@type": "Answer", "text": "It names an HTTP endpoint that runs the current BASIC script when a request arrives."}}, {"@type": "Question", "name": "Which payload format should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Use the documented order or partner fields for your integration; test with a sample JSON payload and validate required fields."}}, {"@type": "Question", "name": "How do I secure the endpoint?", "acceptedAnswer": {"@type": "Answer", "text": "Restrict access and validate requests in the script; do not rely on obscurity and never log credentials."}}, {"@type": "Question", "name": "Can I call other systems from the script?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, through the tools and actions configured for the bot; review risk and least privilege before enabling writes."}}, {"@type": "Question", "name": "Is WEBHOOK stable?", "acceptedAnswer": {"@type": "Answer", "text": "The keyword is marked Beta; test error handling and duplicates before connecting a production order system."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/create-apis-in-word/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/create-apis-in-word/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/create-apis-in-word/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/create-apis-in-word/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/create-apis-in-word/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">Skip to content</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,22 +48,46 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/features/" data-i18n="nav.features">Features</a>
-          <h1 id="guide-title" data-i18n="features.create-apis-in-word.title">Receive orders through a webhook</h1>
-          <p data-i18n="features.create-apis-in-word.intro">Name an incoming HTTP endpoint in a BASIC script. Check which fields the order system sends before using them in an automation.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">Explore the example</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-webhook.md"><span data-i18n="features.reference">Technical reference</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/" data-i18n="nav.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/features/" data-i18n="nav.features">Features</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.create-apis-in-word.title">Receive orders through a webhook</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/features/" data-i18n="nav.features">Features</a>
+            <h1 id="guide-title" data-i18n="features.create-apis-in-word.title">Receive orders through a webhook</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">Beta</span></span></div>
+            <p data-i18n="features.create-apis-in-word.intro">Name an incoming HTTP endpoint in a BASIC script. Check which fields the order system sends before using them in an automation.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">Setup steps</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-webhook.md"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-create-apis-in-word.webp"
+               srcset="/img/standard/thumbs/feature-create-apis-in-word.webp 448w, /img/standard/feature-create-apis-in-word.webp 944w"
+               sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
+               width="944" height="531" fetchpriority="high" decoding="async"
+               alt="A developer connects an order webhook endpoint on a laptop." data-i18n-attr="alt:features.create-apis-in-word.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/service-sync.webp"
-             srcset="/img/standard/thumbs/service-sync.webp 448w, /img/standard/service-sync.webp 760w"
-             sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px"
-             width="760" height="506" fetchpriority="high" decoding="async"
-             alt="An engineer checks synchronization between two services on a laptop." data-i18n-attr="alt:apppages.integrations.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">At a glance</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">Status</span></dt><dd><span data-i18n="features.create-apis-in-word.status_detail">Beta — WEBHOOK names an HTTP endpoint that runs the current script.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">Best for</span></dt><dd><span data-i18n="features.create-apis-in-word.best_for">Receiving structured requests from an order or partner system through an HTTP endpoint.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">What you need</span></dt><dd><span data-i18n="features.create-apis-in-word.prereq">A BASIC script using WEBHOOK, a reachable server endpoint and a documented request payload.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">Related app</span></dt><dd><span data-i18n="features.create-apis-in-word.related_app">Automations, Integrations and BASIC</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">Capabilities</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.create-apis-in-word.matrix_caption">Receiving structured requests from an order or partner system through an HTTP endpoint.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">Capability</th><th scope="col" data-i18n="guide.common.col_support">Status / notes</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r1_cap">HTTP endpoint</th><td data-i18n="features.create-apis-in-word.matrix_r1_val">WEBHOOK names an endpoint that runs the current BASIC script when a request arrives.</td></tr><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r2_cap">Request fields</th><td data-i18n="features.create-apis-in-word.matrix_r2_val">Read and validate the JSON fields your order or partner system sends.</td></tr><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r3_cap">Validation</th><td data-i18n="features.create-apis-in-word.matrix_r3_val">Check required fields, types and duplicates before creating records or sending replies.</td></tr><tr><th scope="row" data-i18n="features.create-apis-in-word.matrix_r4_cap">Maturity</th><td data-i18n="features.create-apis-in-word.matrix_r4_val">Beta keyword; test malformed and duplicate payloads before connecting production systems.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">How it works</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.create-apis-in-word.flow1">Define the endpoint name and request fields in BASIC.</span></li><li><span data-i18n="features.create-apis-in-word.flow2">Send a test POST with sample JSON.</span></li><li><span data-i18n="features.create-apis-in-word.flow3">Read and validate the fields in the script.</span></li><li><span data-i18n="features.create-apis-in-word.flow4">Check the response and side effects before connecting the sender.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">Connect and configure</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.create-apis-in-word.setup1_t">Name the endpoint</h3><p data-i18n="features.create-apis-in-word.setup1_b">Add a WEBHOOK keyword in the BASIC script and document the path and expected fields.</p></li><li><h3 data-i18n="features.create-apis-in-word.setup2_t">Send a test payload</h3><p data-i18n="features.create-apis-in-word.setup2_b">Use a sample order payload and verify the script receives the fields you expect.</p></li><li><h3 data-i18n="features.create-apis-in-word.setup3_t">Validate before acting</h3><p data-i18n="features.create-apis-in-word.setup3_b">Check required fields, types and duplicates before creating records or sending replies.</p></li><li><h3 data-i18n="features.create-apis-in-word.setup4_t">Secure the sender</h3><p data-i18n="features.create-apis-in-word.setup4_b">Decide how the endpoint is authenticated or restricted, and log requests without secrets.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">How it works</h2>
@@ -92,11 +119,38 @@ order = body</code></pre>
             <summary><span data-i18n="features.check">Check your answer</span></summary>
             <p data-i18n="features.create-apis-in-word.answer">The directive registers an endpoint. It does not validate the payload. Stop before updating any records and handle the missing ID explicitly.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/hosting/"><span data-i18n="standard.partner_cta">Explore hosting options</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">Security and data handling</h2>
+        <p data-i18n="features.create-apis-in-word.security">Do not expose an endpoint that accepts unauthenticated writes without validation. Limit fields, reject malformed requests, avoid secrets in logs and test with sample data before connecting a live order system.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">Limits and troubleshooting</h2>
+        <p data-i18n="features.create-apis-in-word.ops1">If fields are missing, compare the sender JSON with the script reading them and log the request shape without sensitive values.</p><p data-i18n="features.create-apis-in-word.ops2">If duplicate orders appear, add an idempotency check such as the external order ID before creating records.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">Frequently asked questions</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq1_q">What does WEBHOOK do?</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq1_a">It names an HTTP endpoint that runs the current BASIC script when a request arrives.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq2_q">Which payload format should I use?</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq2_a">Use the documented order or partner fields for your integration; test with a sample JSON payload and validate required fields.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq3_q">How do I secure the endpoint?</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq3_a">Restrict access and validate requests in the script; do not rely on obscurity and never log credentials.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq4_q">Can I call other systems from the script?</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq4_a">Yes, through the tools and actions configured for the bot; review risk and least privilege before enabling writes.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.create-apis-in-word.faq5_q">Is WEBHOOK stable?</span></summary>
+            <p><span data-i18n="features.create-apis-in-word.faq5_a">The keyword is marked Beta; test error handling and duplicates before connecting a production order system.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">Next steps</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/04-basic-scripting/keyword-webhook.md"><span data-i18n="guide.common.docs">Read the documentation</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/features/"><span data-i18n="nav.features">Features</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/use-cases/"><span data-i18n="standard.nav_workflows">Use cases</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/contact/#demo"><span data-i18n="standard.book">Request a demo</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

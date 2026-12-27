@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="teamwork.workspace.meta">WhatsApp 알림을 Google Workspace에 공유하기 | General Bots Standard</title>
-  <meta name="description" content="운전기사가 WhatsApp으로 출발 지연을 알립니다. 승객 정보를 전달하지 않고 배차팀의 Google Chat 스페이스에 변경된 출발 시각을 알리세요." data-i18n="teamwork.workspace.intro">
+  <title data-i18n="teamwork.workspace.meta">파견 팀을 위한 Google Chat의 WhatsApp 알림 | 일반 봇 표준</title>
+  <meta name="description" content="셔틀 운전사가 WhatsApp에 지연을 보고했습니다. 승객 목록이나 개인 정보를 전달하지 않고 배차팀의 Google Chat 공간에서 수정된 출발 정보를 공유하세요." data-i18n="teamwork.workspace.intro">
   <link rel="canonical" href="https://standard.generalbots.org/intl/ko/integrations/team-work/whatsapp-google-workspace/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="WhatsApp 알림을 Google Workspace에 공유하기 | General Bots Standard" data-i18n="teamwork.workspace.meta">
-  <meta property="og:description" content="운전기사가 WhatsApp으로 출발 지연을 알립니다. 승객 정보를 전달하지 않고 배차팀의 Google Chat 스페이스에 변경된 출발 시각을 알리세요." data-i18n="teamwork.workspace.intro">
+  <meta property="og:title" content="파견 팀을 위한 Google Chat의 WhatsApp 알림 | 일반 봇 표준" data-i18n="teamwork.workspace.meta">
+  <meta property="og:description" content="셔틀 운전사가 WhatsApp에 지연을 보고했습니다. 승객 목록이나 개인 정보를 전달하지 않고 배차팀의 Google Chat 공간에서 수정된 출발 정보를 공유하세요." data-i18n="teamwork.workspace.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ko/integrations/team-work/whatsapp-google-workspace/">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:image" content="https://standard.generalbots.org/img/standard/team-shuttle.webp">
@@ -19,9 +19,12 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/integrations/team-work/whatsapp-google-workspace/", "headline": "WhatsApp 알림을 Google Workspace에 공유하기", "name": "WhatsApp 알림을 Google Workspace에 공유하기 | General Bots Standard", "inLanguage": "ko", "description": "운전기사가 WhatsApp으로 출발 지연을 알립니다. 승객 정보를 전달하지 않고 배차팀의 Google Chat 스페이스에 변경된 출발 시각을 알리세요.", "image": "https://standard.generalbots.org/img/standard/team-shuttle.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/integrations/team-work/whatsapp-google-workspace/", "headline": "Google Chat의 WhatsApp 알림", "name": "파견 팀을 위한 Google Chat의 WhatsApp 알림 | 일반 봇 표준", "inLanguage": "ko", "description": "셔틀 운전사가 WhatsApp에 지연을 보고했습니다. 승객 목록이나 개인 정보를 전달하지 않고 배차팀의 Google Chat 공간에서 수정된 출발 정보를 공유하세요.", "image": "https://standard.generalbots.org/img/standard/team-shuttle.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "집", "item": "https://standard.generalbots.org/intl/ko/"}, {"@type": "ListItem", "position": 2, "name": "통합", "item": "https://standard.generalbots.org/intl/ko/integrations/"}, {"@type": "ListItem", "position": 3, "name": "팀 커뮤니케이션", "item": "https://standard.generalbots.org/intl/ko/integrations/team-work/"}, {"@type": "ListItem", "position": 4, "name": "Google Chat의 WhatsApp 알림", "item": "https://standard.generalbots.org/intl/ko/integrations/team-work/whatsapp-google-workspace/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "봇이 Google Chat 답글을 읽을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 아웃바운드 경로를 통하지 않습니다. 확인을 위해 원본 WhatsApp 대화 또는 다른 인바운드 통합을 사용하세요."}}, {"@type": "Question", "name": "페이지 이름이 Google Workspace가 아니라 Google Chat인 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "문서화된 대상은 Google Chat 공간입니다. Google Workspace 관리자 설정이나 기타 Workspace 앱은 관리하지 않습니다."}}, {"@type": "Question", "name": "발송 게시물에는 어떤 정보가 포함되어야 합니까?", "acceptedAnswer": {"@type": "Answer", "text": "경로, 지연 및 수정된 출발 시간입니다. 승객 이름, 전화번호, 목록을 공간 밖에 남겨두세요."}}, {"@type": "Question", "name": "대상 공간을 어떻게 선택하나요?", "acceptedAnswer": {"@type": "Answer", "text": "Google Chat에서 공간 식별자를 복사하여 연결에 저장하고 실시간 파견에 사용하기 전에 테스트 게시물로 확인하세요."}}, {"@type": "Question", "name": "이 워크플로는 베타인가요?", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp 및 Google Chat 채널 프로필에 의존합니다. 실제 운영에 사용하기 전에 현재 상태를 확인하고 내부 사용자와 테스트하세요."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/integrations/team-work/whatsapp-google-workspace/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/integrations/team-work/whatsapp-google-workspace/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/integrations/team-work/whatsapp-google-workspace/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/integrations/team-work/whatsapp-google-workspace/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/integrations/team-work/whatsapp-google-workspace/">
 </head>
-<body class="standard-page workshop feature-guide channel-guide">
+<body class="standard-page workshop feature-guide channel-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,44 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ko/integrations/team-work/" data-i18n="teamwork.series">팀 커뮤니케이션</a>
-          <h1 id="guide-title" data-i18n="teamwork.workspace.title">WhatsApp 알림을 Google Workspace에 공유하기</h1>
-          <p data-i18n="teamwork.workspace.intro">운전기사가 WhatsApp으로 출발 지연을 알립니다. 승객 정보를 전달하지 않고 배차팀의 Google Chat 스페이스에 변경된 출발 시각을 알리세요.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">예시 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/botserver/src/core/bot/messaging_gateway/contracts.rs"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="현재 위치" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ko/" data-i18n="nav.home">집</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/integrations/" data-i18n="nav.integrations">통합</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/integrations/team-work/" data-i18n="teamwork.series">팀 커뮤니케이션</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="teamwork.workspace.title">Google Chat의 WhatsApp 알림</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ko/integrations/team-work/" data-i18n="teamwork.series">팀 커뮤니케이션</a>
+            <h1 id="guide-title" data-i18n="teamwork.workspace.title">Google Chat의 WhatsApp 알림</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.supported">지원됨</span></span><span class="guide-chip"><span data-i18n="guide.common.two_way">양방향</span></span></div>
+            <p data-i18n="teamwork.workspace.intro">셔틀 운전사가 WhatsApp에 지연을 보고했습니다. 승객 목록이나 개인 정보를 전달하지 않고 배차팀의 Google Chat 공간에서 수정된 출발 정보를 공유하세요.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">설정 단계</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/team-shuttle.webp" srcset="/img/standard/thumbs/team-shuttle.webp 448w, /img/standard/team-shuttle.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="공항에 늘어선 보라색 셔틀버스 옆에서 운송 담당자가 휴대전화를 확인합니다." data-i18n-attr="alt:teamwork.workspace.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/team-shuttle.webp" srcset="/img/standard/thumbs/team-shuttle.webp 448w, /img/standard/team-shuttle.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="공항에 늘어선 보라색 셔틀버스 옆에서 운송 담당자가 휴대전화를 확인합니다." data-i18n-attr="alt:teamwork.workspace.alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">한눈에</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.provider">공급자</span></dt><dd><span data-i18n="teamwork.workspace.provider">WhatsApp 클라우드 API 및 Google Chat API</span></dd></div><div><dt><span data-i18n="guide.common.best_for">다음에 가장 적합</span></dt><dd><span data-i18n="teamwork.workspace.best_for">Google Chat 공간에서 간결한 일정 변경 사항을 공유하는 운영 및 파견팀입니다.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">필요한 것</span></dt><dd><span data-i18n="teamwork.workspace.prereq">WhatsApp Cloud API 연결, 대상 공간에 액세스할 수 있는 Google Chat 연결 및 내부적으로 공유할 수 있는 정보에 대한 합의된 목록입니다.</span></dd></div><div><dt><span data-i18n="guide.common.status">상태</span></dt><dd><span data-i18n="teamwork.workspace.status_detail">지원되는 워크플로 — Google Chat 게시는 발신 전용입니다. Google Chat 답글을 읽으려면 별도의 통합이 필요합니다.</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">기능</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="teamwork.workspace.matrix_caption">Google Chat 기능의 WhatsApp 알림</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">능력</th><th scope="col" data-i18n="guide.common.col_support">상태 / 메모</th></tr></thead><tbody><tr><th scope="row" data-i18n="teamwork.workspace.matrix_r1_cap">인바운드 드라이버 메시지</th><td data-i18n="teamwork.workspace.matrix_r1_val">WhatsApp Cloud API는 서명된 웹훅을 통해 드라이버의 메시지를 수신합니다.</td></tr><tr><th scope="row" data-i18n="teamwork.workspace.matrix_r2_cap">내부 Google Chat 게시물</th><td data-i18n="teamwork.workspace.matrix_r2_val">게이트웨이는 특정 Google Chat 공간 식별자에 대한 간결한 업데이트를 게시합니다.</td></tr><tr><th scope="row" data-i18n="teamwork.workspace.matrix_r3_cap">Google Chat 답장 수신</th><td data-i18n="teamwork.workspace.matrix_r3_val">이 아웃바운드 게시물 경로에서는 처리되지 않습니다. 팀은 합의된 채널이나 다른 통합에서 확인해야 합니다.</td></tr><tr><th scope="row" data-i18n="teamwork.workspace.matrix_r4_cap">개인 승객 데이터</th><td data-i18n="teamwork.workspace.matrix_r4_val">해당 공간에 승객 이름이나 목록을 게시하지 마십시오. 경로, 지연 및 새로운 출발 시간만 공유합니다.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">작동 원리</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="teamwork.workspace.flow1">운전자가 WhatsApp에 지연을 보고했습니다.</span></li><li><span data-i18n="teamwork.workspace.flow2">봇은 운전자에게 경로와 출발 시간을 확인합니다.</span></li><li><span data-i18n="teamwork.workspace.flow3">게이트웨이는 업데이트된 출발을 Google Chat 파견 공간에 게시합니다.</span></li><li><span data-i18n="teamwork.workspace.flow4">팀은 업데이트를 따릅니다. 영향을 받은 승객은 대화를 통해 비공개로 연락을 받습니다.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">연결 및 구성</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="teamwork.workspace.setup1_t">WhatsApp에 연결</h3><p data-i18n="teamwork.workspace.setup1_b">드라이버 메시지가 봇에 안정적으로 도달하도록 WhatsApp Business 연결 및 서명된 웹후크를 구성하세요.</p></li><li><h3 data-i18n="teamwork.workspace.setup2_t">Google Chat 공간 준비</h3><p data-i18n="teamwork.workspace.setup2_b">Google Chat 액세스 토큰 또는 서비스 계정을 연결에 저장하고 테스트 공간의 대상 공간 식별자를 기록합니다.</p></li><li><h3 data-i18n="teamwork.workspace.setup3_t">업데이트 형식에 동의</h3><p data-i18n="teamwork.workspace.setup3_b">경로, 출발 시간 등 배차 포스트에 속하는 필드를 결정하고 승객 세부 정보를 명시적으로 제외합니다.</p></li><li><h3 data-i18n="teamwork.workspace.setup4_t">끝까지 테스트하세요</h3><p data-i18n="teamwork.workspace.setup4_b">테스트 운전자에게 메시지를 보내고, Google Chat 게시물이 올바른 공간에 있는지 확인하고, 승객이 여전히 비공개 답장만 받고 있는지 확인하세요.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">작동 방식</h2>
@@ -93,19 +122,45 @@
           </figure>
             <p data-i18n="teamwork.workspace.answer">배차팀에는 노선과 새 출발 시각이 필요합니다. 승객 명단은 비공개로 유지하세요. 게이트웨이는 지정된 스페이스로 메시지를 보냅니다. 답장을 읽으려면 별도 연동이 필요합니다.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">보안 및 데이터 처리</h2>
+        <p data-i18n="teamwork.workspace.security">WhatsApp 및 Google Chat 사용자 인증 정보를 Vault에 보관하세요. WhatsApp 서명을 검증하고 의도한 공간에만 게시 권한을 부여합니다. 승객 목록과 개인 데이터는 정책에서 명시적으로 허용하지 않는 한 공유 팀 채널에서 제외됩니다.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">제한 사항 및 문제 해결</h2>
+        <p data-i18n="teamwork.workspace.ops1">게시물이 잘못된 공간에 나타나면 저장된 공간 식별자를 의도한 공간과 비교하세요. 이름은 팀 공간 전체에서 반복될 수 있습니다.</p><p data-i18n="teamwork.workspace.ops2">Google Chat 게시물이 성공했지만 아무도 응답하지 않는 경우 이 경로는 아웃바운드 전용이라는 점을 기억하세요. 답글을 읽으려면 별도의 통합이 필요합니다.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">자주 묻는 질문</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="teamwork.workspace.faq1_q">봇이 Google Chat 답글을 읽을 수 있나요?</span></summary>
+            <p><span data-i18n="teamwork.workspace.faq1_a">이 아웃바운드 경로를 통하지 않습니다. 확인을 위해 원본 WhatsApp 대화 또는 다른 인바운드 통합을 사용하세요.</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.workspace.faq2_q">페이지 이름이 Google Workspace가 아니라 Google Chat인 이유는 무엇인가요?</span></summary>
+            <p><span data-i18n="teamwork.workspace.faq2_a">문서화된 대상은 Google Chat 공간입니다. Google Workspace 관리자 설정이나 기타 Workspace 앱은 관리하지 않습니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.workspace.faq3_q">발송 게시물에는 어떤 정보가 포함되어야 합니까?</span></summary>
+            <p><span data-i18n="teamwork.workspace.faq3_a">경로, 지연 및 수정된 출발 시간입니다. 승객 이름, 전화번호, 목록을 공간 밖에 남겨두세요.</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.workspace.faq4_q">대상 공간을 어떻게 선택하나요?</span></summary>
+            <p><span data-i18n="teamwork.workspace.faq4_a">Google Chat에서 공간 식별자를 복사하여 연결에 저장하고 실시간 파견에 사용하기 전에 테스트 게시물로 확인하세요.</span></p>
+          </details><details>
+            <summary><span data-i18n="teamwork.workspace.faq5_q">이 워크플로는 베타인가요?</span></summary>
+            <p><span data-i18n="teamwork.workspace.faq5_a">WhatsApp 및 Google Chat 채널 프로필에 의존합니다. 실제 운영에 사용하기 전에 현재 상태를 확인하고 내부 사용자와 테스트하세요.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">다음 단계</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://docs.generalbots.org/standard/en/09-automate/connectors-webhooks.html"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/integrations/team-work/"><span data-i18n="teamwork.series">팀 커뮤니케이션</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/integrations/channels/"><span data-i18n="channels.series">메시지 채널</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">
         <h2 id="guides" class="st-kicker" data-i18n="teamwork.series">팀 커뮤니케이션</h2>
-        <a class="st-link" href="/intl/ko/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsApp으로 주문 상품 수령 안내하기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/channels/whatsapp/"><span data-i18n="channels.whatsapp.title">WhatsApp 클라우드 API 통합</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ko/integrations/channels/google-chat/"><span data-i18n="channels.google-chat.title">Google Chat 스페이스에 공지하기</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/ko/integrations/team-work/whatsapp-microsoft-teams/"><span data-i18n="teamwork.teams.title">WhatsApp과 Microsoft Teams로 수리 문의 처리하기</span> <span aria-hidden="true">→</span></a>
-        <a class="st-link" href="/intl/ko/integrations/team-work/whatsapp-facebook-workplace/"><span data-i18n="teamwork.workplace.title">Workplace 종료 후 교대 근무 공지하기</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/ko/integrations/team-work/whatsapp-microsoft-teams/"><span data-i18n="teamwork.teams.title">WhatsApp 및 Microsoft Teams 복구 업데이트</span> <span aria-hidden="true">→</span></a>
         <a class="st-link" href="/intl/ko/resources/"><span data-i18n="guide.all">전체 자료</span> <span aria-hidden="true">→</span></a>
       </section>
       <section aria-labelledby="reading">

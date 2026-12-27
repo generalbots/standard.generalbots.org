@@ -11,17 +11,20 @@
   <meta property="og:description" content="BASIC 도구를 대화에 연결해 상품 카탈로그를 검색하세요. 일치하는 상품이 없을 때의 대응 방식도 정하세요." data-i18n="features.llm-tools.intro">
   <meta property="og:url" content="https://standard.generalbots.org/intl/ko/features/llm-tools/">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:image" content="https://standard.generalbots.org/img/standard/apps/products.webp">
-  <meta property="og:image:alt" content="두 동료가 도자기 머그잔과 태블릿의 카탈로그 사진을 비교합니다." data-i18n="apppages.products.photo_alt">
+  <meta property="og:image" content="https://standard.generalbots.org/img/standard/feature-llm-tools.webp">
+  <meta property="og:image:alt" content="지원 전문가가 노트북에서 제품 조회 도구 결과를 확인합니다." data-i18n="features.llm-tools.alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/site.min.css?v=12">
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workshop.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <link rel="stylesheet" href="/css/feature-guides.css">
   <script src="/js/standard-theme.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/features/llm-tools/", "headline": "Chat에서 가격 조회하기", "name": "Chat에서 가격 조회하기 | General Bots Standard", "inLanguage": "ko", "description": "BASIC 도구를 대화에 연결해 상품 카탈로그를 검색하세요. 일치하는 상품이 없을 때의 대응 방식도 정하세요.", "image": "https://standard.generalbots.org/img/standard/apps/products.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "url": "https://standard.generalbots.org/intl/ko/features/llm-tools/", "headline": "Chat에서 가격 조회하기", "name": "Chat에서 가격 조회하기 | General Bots Standard", "inLanguage": "ko", "description": "BASIC 도구를 대화에 연결해 상품 카탈로그를 검색하세요. 일치하는 상품이 없을 때의 대응 방식도 정하세요.", "image": "https://standard.generalbots.org/img/standard/feature-llm-tools.webp", "author": {"@type": "Organization", "name": "General Bots"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "집", "item": "https://standard.generalbots.org/intl/ko/"}, {"@type": "ListItem", "position": 2, "name": "기능", "item": "https://standard.generalbots.org/intl/ko/features/"}, {"@type": "ListItem", "position": 3, "name": "Chat에서 가격 조회하기", "item": "https://standard.generalbots.org/intl/ko/features/llm-tools/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "LLM 도구란 무엇입니까?", "acceptedAnswer": {"@type": "Answer", "text": "모델이 대화 중에 호출하여 데이터를 조회하거나 승인된 작업을 수행할 수 있도록 봇이 등록하는 기본 기능입니다."}}, {"@type": "Question", "name": "도구를 활성화하려면 어떻게 해야 합니까?", "acceptedAnswer": {"@type": "Answer", "text": "이를 봇 템플릿에 등록하고 이를 사용해야 하는 세션이나 봇에 대해 활성화합니다."}}, {"@type": "Question", "name": "제품이 누락되면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "도구는 찾을 수 없는 명확한 값이나 오류를 반환해야 합니다. 가짜 가격을 제시하기보다는 설명을 요청하도록 모델에 지시합니다."}}, {"@type": "Question", "name": "도구가 데이터를 변경할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "BASIC 스크립트가 쓰기를 수행하면 가능합니다. 그러한 도구를 좁게 유지하고 확인이나 검토가 필요합니다."}}, {"@type": "Question", "name": "LLM 도구는 안정적인가요?", "acceptedAnswer": {"@type": "Answer", "text": "템플릿은 베타로 표시되어 있습니다. 라이브 액션을 연결하기 전에 도구 호출 및 오류 경로를 테스트하세요."}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/features/llm-tools/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/features/llm-tools/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/features/llm-tools/">
@@ -34,7 +37,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/features/llm-tools/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/features/llm-tools/">
 </head>
-<body class="standard-page workshop feature-guide">
+<body class="standard-page workshop feature-guide long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">콘텐츠로 건너뛰기</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="메뉴" data-i18n-attr="aria-label:gb.nav.menu">
@@ -45,18 +48,42 @@
   </div>
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="guide-title">
-      <div class="st-container st-case-hero-grid st-technical-hero">
-        <div>
-          <a class="st-kicker" href="/intl/ko/features/" data-i18n="nav.features">기능</a>
-          <h1 id="guide-title" data-i18n="features.llm-tools.title">Chat에서 가격 조회하기</h1>
-          <p data-i18n="features.llm-tools.intro">BASIC 도구를 대화에 연결해 상품 카탈로그를 검색하세요. 일치하는 상품이 없을 때의 대응 방식도 정하세요.</p>
-          <div class="st-actions">
-            <a class="st-button st-button-primary" href="#example"><span data-i18n="features.example">예시 보기</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/generalbots/blob/main/bottemplates/bots/ai/llm-tools.gbai/llm-tools.gbdialog/get-price.bas"><span data-i18n="features.reference">기술 자료</span> <span class="st-diag" aria-hidden="true">→</span></a>
+      <div class="st-container">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="현재 위치" data-i18n-attr="aria-label:standard.case_breadcrumb"><a href="/intl/ko/" data-i18n="nav.home">집</a>
+          <span aria-hidden="true">/</span>
+          <a href="/intl/ko/features/" data-i18n="nav.features">기능</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="features.llm-tools.title">Chat에서 가격 조회하기</span></nav>
+        <div class="st-case-hero-grid st-technical-hero">
+          <div>
+            <a class="st-kicker" href="/intl/ko/features/" data-i18n="nav.features">기능</a>
+            <h1 id="guide-title" data-i18n="features.llm-tools.title">Chat에서 가격 조회하기</h1>
+            <div class="hero-badges"><span class="guide-chip"><span data-i18n="guide.common.beta">베타</span></span></div>
+            <p data-i18n="features.llm-tools.intro">BASIC 도구를 대화에 연결해 상품 카탈로그를 검색하세요. 일치하는 상품이 없을 때의 대응 방식도 정하세요.</p>
+            <div class="st-actions">
+              <a class="st-button st-button-primary" href="#setup"><span data-i18n="guide.common.setup_cta">설정 단계</span> <span aria-hidden="true">↓</span></a><a class="st-button st-button-outline" href="https://github.com/generalbots/botbook/blob/main/src/02-architecture-packages/template-llm-tools.md"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a>
+            </div>
           </div>
+          <img class="st-case-photo" src="/img/standard/feature-llm-tools.webp" srcset="/img/standard/thumbs/feature-llm-tools.webp 448w, /img/standard/feature-llm-tools.webp 944w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="944" height="531" fetchpriority="high" decoding="async" alt="지원 전문가가 노트북에서 제품 조회 도구 결과를 확인합니다." data-i18n-attr="alt:features.llm-tools.alt">
         </div>
-        <img class="st-case-photo" src="/img/standard/apps/products.webp" srcset="/img/standard/thumbs/products.webp 448w, /img/standard/apps/products.webp 1400w" sizes="(max-width: 900px) 95vw, (max-width: 1200px) 45vw, 528px" width="1400" height="933" fetchpriority="high" decoding="async" alt="두 동료가 도자기 머그잔과 태블릿의 카탈로그 사진을 비교합니다." data-i18n-attr="alt:apppages.products.photo_alt">
       </div>
     </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title" data-i18n="guide.common.at_a_glance">한눈에</h2>
+        <dl class="guide-glance"><div><dt><span data-i18n="guide.common.status">상태</span></dt><dd><span data-i18n="features.llm-tools.status_detail">베타 — 도구는 세션별로 활성화되며 대화에 값을 반환합니다.</span></dd></div><div><dt><span data-i18n="guide.common.best_for">다음에 가장 적합</span></dt><dd><span data-i18n="features.llm-tools.best_for">카탈로그, 조회 및 운영 작업을 위해 모델 호출 승인된 BASIC 도구를 허용합니다.</span></dd></div><div><dt><span data-i18n="guide.common.prerequisites">필요한 것</span></dt><dd><span data-i18n="features.llm-tools.prereq">봇 템플릿의 BASIC 도구 스크립트, 입력 및 출력에 대한 스키마, 테스트 세션입니다.</span></dd></div><div><dt><span data-i18n="guide.common.related_app">관련 앱</span></dt><dd><span data-i18n="features.llm-tools.related_app">채팅, 제품 및 BASIC 봇 템플릿</span></dd></div></dl>
+      </section>
+    <section class="st-container guide-section" id="capabilities" aria-labelledby="capabilities-title">
+        <h2 id="capabilities-title" data-i18n="guide.common.capabilities">기능</h2>
+        <div class="guide-table-wrap"><table class="guide-table"><caption data-i18n="features.llm-tools.matrix_caption">카탈로그, 조회 및 운영 작업을 위해 모델 호출 승인된 BASIC 도구를 허용합니다.</caption><thead><tr><th scope="col" data-i18n="guide.common.col_capability">능력</th><th scope="col" data-i18n="guide.common.col_support">상태 / 메모</th></tr></thead><tbody><tr><th scope="row" data-i18n="features.llm-tools.matrix_r1_cap">도구 호출</th><td data-i18n="features.llm-tools.matrix_r1_val">모델은 대화 중에 등록된 BASIC 함수를 호출할 수 있습니다.</td></tr><tr><th scope="row" data-i18n="features.llm-tools.matrix_r2_cap">조회 패턴</th><td data-i18n="features.llm-tools.matrix_r2_val">도구는 products.csv와 같은 카탈로그를 쿼리하고 가격이나 누락된 값 신호를 반환할 수 있습니다.</td></tr><tr><th scope="row" data-i18n="features.llm-tools.matrix_r3_cap">오류</th><td data-i18n="features.llm-tools.matrix_r3_val">스크립트는 명확한 오류나 감시 값을 반환해야 봇이 설명을 요청할 수 있습니다.</td></tr><tr><th scope="row" data-i18n="features.llm-tools.matrix_r4_cap">성숙함</th><td data-i18n="features.llm-tools.matrix_r4_val">베타 템플릿; 라이브 액션을 연결하기 전에 입력, 권한 및 오류 경로를 테스트하세요.</td></tr></tbody></table></div>
+      </section>
+    <section class="st-container guide-section" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title" data-i18n="guide.common.architecture">작동 원리</h2>
+        <ol class="guide-flow" start="1"><li><span data-i18n="features.llm-tools.flow1">좁은 입력 및 반환 값을 사용하여 BASIC 도구를 정의합니다.</span></li><li><span data-i18n="features.llm-tools.flow2">세션 또는 봇에 대한 도구를 활성화합니다.</span></li><li><span data-i18n="features.llm-tools.flow3">모델은 이를 호출하기로 결정하고 구조화된 결과를 받습니다.</span></li><li><span data-i18n="features.llm-tools.flow4">답을 제시하기 전에 오류와 누락된 값을 확인하세요.</span></li></ol>
+      </section>
+    <section class="st-container guide-section" id="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" data-i18n="guide.common.setup">연결 및 구성</h2>
+        <ol class="guide-steps"><li><h3 data-i18n="features.llm-tools.setup1_t">도구 만들기</h3><p data-i18n="features.llm-tools.setup1_b">입력을 검증하고 명확한 결과나 오류 코드를 반환하는 BASIC 도구를 작성합니다.</p></li><li><h3 data-i18n="features.llm-tools.setup2_t">등록하고 활성화하세요</h3><p data-i18n="features.llm-tools.setup2_b">봇 템플릿에 도구를 추가하고 모델이 이를 사용해야 하는 세션에 대해 활성화합니다.</p></li><li><h3 data-i18n="features.llm-tools.setup3_t">누락된 데이터 처리</h3><p data-i18n="features.llm-tools.setup3_b">-1 또는 오류와 같이 레코드가 누락된 경우 도구에서 무엇을 반환하는지 정의하여 봇이 설명을 요청하도록 합니다.</p></li><li><h3 data-i18n="features.llm-tools.setup4_t">테스트 도구 호출</h3><p data-i18n="features.llm-tools.setup4_b">도구가 필요한 질문을 하고, 반환된 값을 검사하고, 봇이 원시 오류를 노출하지 않는지 확인하세요.</p></li></ol>
+      </section>
     <section class="st-container workbench feature-example" id="example" aria-labelledby="question">
         <div>
           <h2 class="st-kicker" data-i18n="features.flow">작동 방식</h2>
@@ -87,11 +114,38 @@
             <summary><span data-i18n="features.check">정답 확인</span></summary>
             <p data-i18n="features.llm-tools.answer">이 예시에서 −1은 상품을 찾지 못했다는 뜻입니다. 전체 상품명을 물어보고 다시 검색하세요. 이 값을 가격으로 안내하면 안 됩니다.</p>
           </details>
-          <div class="st-source-links">
-            <a class="st-link" href="/intl/ko/hosting/"><span data-i18n="standard.partner_cta">호스팅 옵션 살펴보기</span> <span aria-hidden="true">→</span></a>
-            <a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a>
-          </div>
         </div>
+      </section>
+    <section class="st-container guide-section" id="security" aria-labelledby="security-title">
+        <h2 id="security-title" data-i18n="guide.common.security">보안 및 데이터 처리</h2>
+        <p data-i18n="features.llm-tools.security">도구는 봇의 권한으로 실행됩니다. 모든 입력을 검증하고, 비밀 반환을 방지하고, 명시적인 검토 및 최소 권한 자격 증명 뒤에 쓰기 작업을 유지하세요.</p>
+      </section>
+    <section class="st-container guide-section" id="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" data-i18n="guide.common.operations">제한 사항 및 문제 해결</h2>
+        <p data-i18n="features.llm-tools.ops1">모델이 도구를 호출하지 않는 경우 해당 도구가 세션에 활성화되어 있는지, 도구 설명에 도구 사용 시기가 명확하게 나와 있는지 확인하세요.</p><p data-i18n="features.llm-tools.ops2">도구가 -1과 같은 센티널을 반환하는 경우 봇이 가격을 인용하는 대신 전체 제품 이름을 묻도록 합니다.</p>
+      </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i18n="guide.common.faq_title">자주 묻는 질문</h2>
+        <div data-faq-list><details>
+            <summary><span data-i18n="features.llm-tools.faq1_q">LLM 도구란 무엇입니까?</span></summary>
+            <p><span data-i18n="features.llm-tools.faq1_a">모델이 대화 중에 호출하여 데이터를 조회하거나 승인된 작업을 수행할 수 있도록 봇이 등록하는 기본 기능입니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.llm-tools.faq2_q">도구를 활성화하려면 어떻게 해야 합니까?</span></summary>
+            <p><span data-i18n="features.llm-tools.faq2_a">이를 봇 템플릿에 등록하고 이를 사용해야 하는 세션이나 봇에 대해 활성화합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.llm-tools.faq3_q">제품이 누락되면 어떻게 되나요?</span></summary>
+            <p><span data-i18n="features.llm-tools.faq3_a">도구는 찾을 수 없는 명확한 값이나 오류를 반환해야 합니다. 가짜 가격을 제시하기보다는 설명을 요청하도록 모델에 지시합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.llm-tools.faq4_q">도구가 데이터를 변경할 수 있나요?</span></summary>
+            <p><span data-i18n="features.llm-tools.faq4_a">BASIC 스크립트가 쓰기를 수행하면 가능합니다. 그러한 도구를 좁게 유지하고 확인이나 검토가 필요합니다.</span></p>
+          </details><details>
+            <summary><span data-i18n="features.llm-tools.faq5_q">LLM 도구는 안정적인가요?</span></summary>
+            <p><span data-i18n="features.llm-tools.faq5_a">템플릿은 베타로 표시되어 있습니다. 라이브 액션을 연결하기 전에 도구 호출 및 오류 경로를 테스트하세요.</span></p>
+          </details></div>
+      </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+        <h2 id="next-steps-title" data-i18n="guide.common.next_steps">다음 단계</h2>
+        <div class="guide-inline-links"><a class="st-link" href="https://github.com/generalbots/botbook/blob/main/src/02-architecture-packages/template-llm-tools.md"><span data-i18n="guide.common.docs">문서 읽기</span> <span class="st-diag" aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/features/"><span data-i18n="nav.features">기능</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/use-cases/"><span data-i18n="standard.nav_workflows">사용 사례</span> <span aria-hidden="true">→</span></a><a class="st-link" href="/intl/ko/contact/#demo"><span data-i18n="standard.book">데모 요청</span> <span aria-hidden="true">→</span></a></div>
       </section>
     <div class="st-container study-links">
       <section aria-labelledby="guides">

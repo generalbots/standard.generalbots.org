@@ -17,8 +17,10 @@
   <link rel="stylesheet" href="/css/design-system.css?v=11">
   <link rel="stylesheet" href="/css/standard.css">
   <link rel="stylesheet" href="/css/workflow-figure.css">
+  <link rel="stylesheet" href="/css/guide-pages.css?v=1">
   <script src="/js/standard-theme.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "General Bots Standard", "item": "https://standard.generalbots.org/intl/zh-cn/"}, {"@type": "ListItem", "position": 2, "name": "使用案例", "item": "https://standard.generalbots.org/intl/zh-cn/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "每日回顾", "item": "https://standard.generalbots.org/intl/zh-cn/use-cases/daily-reflection/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "日常反思是企业整合吗？", "acceptedAnswer": {"@type": "Answer", "text": "不。它是使用聊天、Paper 和日历的可选个人工作流程，而不是连接器。"}}, {"@type": "Question", "name": "反思笔记存储在哪里？", "acceptedAnswer": {"@type": "Answer", "text": "在 Paper 中，工作区存储数据的位置；在撰写个人笔记之前检查工作空间和模型数据处理。"}}, {"@type": "Question", "name": "我需要特定型号吗？", "acceptedAnswer": {"@type": "Answer", "text": "否。使用为您的聊天工作区配置的模型；如果您控制部署，则可以选择本地模型。"}}, {"@type": "Question", "name": "我可以安排提醒吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的，如果您想要定期签到，请添加一个简短的定期日历事件。"}}, {"@type": "Question", "name": "这可以替代专业建议吗？", "acceptedAnswer": {"@type": "Answer", "text": "不。这是一种轻松的日记和提示模式，而不是医疗或治疗护理。"}}]}</script>
   <link rel="alternate" data-static-locale hreflang="en" href="https://standard.generalbots.org/use-cases/daily-reflection/">
   <link rel="alternate" data-static-locale hreflang="pt" href="https://standard.generalbots.org/intl/pt/use-cases/daily-reflection/">
   <link rel="alternate" data-static-locale hreflang="es" href="https://standard.generalbots.org/intl/es/use-cases/daily-reflection/">
@@ -31,7 +33,7 @@
   <link rel="alternate" data-static-locale hreflang="ru" href="https://standard.generalbots.org/intl/ru/use-cases/daily-reflection/">
   <link rel="alternate" hreflang="x-default" href="https://standard.generalbots.org/use-cases/daily-reflection/">
 </head>
-<body class="standard-page">
+<body class="standard-page long-guide">
   <a class="st-skip" href="#main-content" data-i18n="common.skip_to_content">跳至内容</a>
   <div class="st-header" hx-get="/partials/header.html" hx-swap="innerHTML" hx-trigger="load">
     <nav class="st-header-fallback st-container" aria-label="Menu">
@@ -43,7 +45,7 @@
   <main id="main-content">
     <section class="st-case-top" aria-labelledby="case-title">
       <div class="st-container">
-        <nav class="st-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb">
+        <nav class="st-breadcrumb guide-breadcrumb" aria-label="当前位置" data-i18n-attr="aria-label:standard.case_breadcrumb">
           <a href="/intl/zh-cn/">General Bots Standard</a><span aria-hidden="true">/</span>
           <a href="/intl/zh-cn/use-cases/" data-i18n="standard.nav_workflows">使用案例</a><span aria-hidden="true">/</span>
           <span aria-current="page" data-i18n="standard.case_daily_reflection_label">每日回顾</span>
@@ -98,6 +100,41 @@
           <p data-i18n="standard.case_daily_reflection_example_body">忙碌一天后，两个人共同选一个问题，各自写下想法，只分享愿意与对方讨论的内容。</p>
         </div>
       </section>
+    </section>
+    <section class="st-container guide-section" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" data-i18n="guide.common.at_a_glance">一目了然</h2>
+      <dl class="guide-glance">
+        <div><dt data-i18n="guide.common.status">地位</dt><dd data-i18n="standard.case_daily_reflection_status">可选的个人工作流程——不是企业连接器；使用聊天、纸张和日历。</dd></div>
+        <div><dt data-i18n="guide.common.team">团队</dt><dd data-i18n="standard.case_daily_reflection_team">个人实践</dd></div>
+        <div><dt data-i18n="guide.common.apps_used">使用的应用程序</dt><dd><span class="guide-inline-links"><a href="/intl/zh-cn/chat/">Chat</a> <a href="/intl/zh-cn/paper/">Paper</a> <a href="/intl/zh-cn/calendar/">Calendar</a></span></dd></div>
+        <div><dt data-i18n="guide.common.prerequisites">你需要什么</dt><dd data-i18n="standard.case_daily_reflection_setup">访问 Chat 和配置的模型。如果您想在您控制的基础设施上保留提示，则可以选择本地模型。</dd></div>
+      </dl>
+    </section>
+    <section class="st-container guide-section" id="guardrails" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title" data-i18n="guide.common.security">安全和数据处理</h2>
+      <p data-i18n="standard.case_daily_reflection_security">反思笔记可以是个人的。使用您接受其数据处理的工作区和模型，避免输入敏感的第三方详细信息，并将笔记保密。</p>
+    </section>
+    <section class="st-container guide-section" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" data-i18n="guide.common.operations">限制和故障排除</h2>
+      <p data-i18n="standard.case_daily_reflection_limits">这是个人提示和注释模式，而不是受监控的服务。聊天可用性取决于您配置的模型，纸质笔记会保留在工作区存储它们的位置。</p>
+    </section>
+    <section class="st-container guide-section guide-faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="guide.common.faq_title">常见问题</h2>
+      <div data-faq-list>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_0_q">日常反思是企业整合吗？</summary><p data-i18n="standard.case_daily_reflection_faq_0_a">不。它是使用聊天、Paper 和日历的可选个人工作流程，而不是连接器。</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_1_q">反思笔记存储在哪里？</summary><p data-i18n="standard.case_daily_reflection_faq_1_a">在 Paper 中，工作区存储数据的位置；在撰写个人笔记之前检查工作空间和模型数据处理。</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_2_q">我需要特定型号吗？</summary><p data-i18n="standard.case_daily_reflection_faq_2_a">否。使用为您的聊天工作区配置的模型；如果您控制部署，则可以选择本地模型。</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_3_q">我可以安排提醒吗？</summary><p data-i18n="standard.case_daily_reflection_faq_3_a">是的，如果您想要定期签到，请添加一个简短的定期日历事件。</p></details>
+        <details><summary data-i18n="standard.case_daily_reflection_faq_4_q">这可以替代专业建议吗？</summary><p data-i18n="standard.case_daily_reflection_faq_4_a">不。这是一种轻松的日记和提示模式，而不是医疗或治疗护理。</p></details>
+      </div>
+    </section>
+    <section class="st-container guide-section" id="next-steps" aria-labelledby="next-steps-title">
+      <h2 id="next-steps-title" data-i18n="guide.common.next_steps">后续步骤</h2>
+      <div class="guide-inline-links">
+        <a class="st-link" href="https://docs.generalbots.org/standard/en/03-write/paper.html" hreflang="en"><span data-i18n="standard.case_daily_reflection_guide">Paper 使用指南（英文）</span> <span class="st-diag" aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/apps/"><span data-i18n="standard.all_apps">浏览应用程序目录</span> <span aria-hidden="true">→</span></a>
+        <a class="st-link" href="/intl/zh-cn/contact/#demo"><span data-i18n="standard.book">预约演示</span> <span aria-hidden="true">→</span></a>
+      </div>
     </section>
     <section class="st-case-related" aria-label="其他用例" data-i18n-attr="aria-label:standard.case_other">
       <div class="st-container">
