@@ -58,6 +58,7 @@ EXAMPLES = {
                            related=('training', 'talk-to-data', 'broadcast'), fragment='gridWeb',
                            status='guide.common.beta', docs=BASIC + 'keyword-use-website.md'),
 }
+HERO = {'training': 'feature-training-update'}
 INTRO = 'general-bots-ai-templates'
 LIMITS = 'illusion-of-intelligence'
 LLM = 'what-is-llm'
@@ -179,7 +180,7 @@ def directory():
         for slug in slugs:
             base = key(slug)
             entries.append(f'''<a class="topic" href="{route(slug)}">
-              <img src="/img/standard/thumbs/feature-{slug}.webp" alt="" width="448" height="252" loading="lazy" decoding="async">
+              <img src="/img/standard/thumbs/{HERO.get(slug, "feature-" + slug)}.webp" alt="" width="448" height="252" loading="lazy" decoding="async">
               {label(base + 'label', 'h3')}
               {label(base + 'intro', 'p')}
               <span aria-hidden="true">→</span>
@@ -209,7 +210,7 @@ def example(slug):
                link(cfg['docs'], 'guide.common.docs', 'st-button st-button-outline'))
     links = [link(route(s), key(s) + 'label') for s in cfg['related']]
     badges = f'<div class="hero-badges"><span class="guide-chip">{label(cfg["status"])}</span></div>'
-    return page(slug, route(slug), cover('feature-' + slug, base + 'alt'), buttons, content, links,
+    return page(slug, route(slug), cover(HERO.get(slug, 'feature-' + slug), base + 'alt'), buttons, content, links,
                 bcs, [breadcrumb_schema(bcs, route(slug)), faq_schema(pairs)], badges)
 
 
